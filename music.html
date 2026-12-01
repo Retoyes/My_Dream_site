@@ -11,30 +11,14 @@ button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px s
 button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
 a{color:var(--rose);text-underline-offset:4px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.hero{min-height:78vh;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:30px}
 h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em}
 h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
-.lead{color:var(--dim);font:italic 20px/1.6 Georgia,serif;margin-top:18px;max-width:28ch}
-.night{width:100%;max-width:300px;justify-self:center}
-.smoke{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:60 18;animation:rise 9s linear infinite}
-@keyframes rise{to{stroke-dashoffset:156}}
 section{padding:56px 0}
 h2{font:400 28px Georgia,serif;margin-bottom:22px}
-dl{background:var(--panel);padding:8px 26px;box-shadow:0 0 70px #501c3266}
-dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid #9a97ad26}
-dl div:last-child{border:0}
-dt{color:var(--dim)}
-.door{display:flex;gap:24px;align-items:center}
-.door i{flex:none;width:56px;height:96px;border:2px solid var(--wine);background:linear-gradient(90deg,var(--panel) 78%,#e8c9a8 78%);box-shadow:12px 0 36px #e8c9a833}
-.soon{color:var(--dim);font-size:14px}
-ul{list-style:none;border-left:1px solid var(--wine)}
-li{padding:0 0 24px 22px}
-time{display:block;color:var(--dim);font:13px ui-monospace,Consolas,monospace}
 footer{padding-top:50px;padding-bottom:40px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer a{color:var(--dim)}
 footer a:hover{color:var(--rose)}
-@media(max-width:620px){.hero{grid-template-columns:1fr;padding:50px 0;min-height:0}dl div{grid-template-columns:1fr;gap:2px}}
-@media(prefers-reduced-motion:reduce){.smoke{animation:none}h1:hover{text-shadow:none}}
+@media(prefers-reduced-motion:reduce){h1:hover{text-shadow:none}}
 
 main{padding-top:50px}
 .next{margin-top:54px}
