@@ -1,1339 +1,572 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RETOYES — Music</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RETOYES — Music</title>
 <style>
-:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD;--paper:#d9cfc4;--ink:#241c24;--ok:#6fa88b;--draft:#c29a5b;--err:#d46a7e}
+:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 main,header,footer{max-width:880px;margin:auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace}
-button,input,select,textarea{font:inherit;color:var(--text)}
-button{font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer;transition:border-color .2s,color .2s,background-color .2s}
-button:hover:not(:disabled){color:var(--text);border-color:#501c3288}
-button:disabled{opacity:.45;cursor:not-allowed}
-button[aria-pressed=true]{color:var(--text);border-color:var(--wine);background:#101b38aa}
+button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer}
+button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
 a{color:var(--rose);text-underline-offset:4px}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.hero{min-height:78vh;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:30px}
 h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em}
 h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
-section{padding:42px 0 28px}
+.lead{color:var(--dim);font:italic 20px/1.6 Georgia,serif;margin-top:18px;max-width:28ch}
+.night{width:100%;max-width:300px;justify-self:center}
+.smoke{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:60 18;animation:rise 9s linear infinite}
+@keyframes rise{to{stroke-dashoffset:156}}
+section{padding:56px 0}
 h2{font:400 28px Georgia,serif;margin-bottom:22px}
-footer{padding-top:50px;padding-bottom:44px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:ui-monospace,Consolas,monospace}
+dl{background:var(--panel);padding:8px 26px;box-shadow:0 0 70px #501c3266}
+dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid #9a97ad26}
+dl div:last-child{border:0}
+dt{color:var(--dim)}
+.door{display:flex;gap:24px;align-items:center}
+.door i{flex:none;width:56px;height:96px;border:2px solid var(--wine);background:linear-gradient(90deg,var(--panel) 78%,#e8c9a8 78%);box-shadow:12px 0 36px #e8c9a833}
+.soon{color:var(--dim);font-size:14px}
+ul{list-style:none;border-left:1px solid var(--wine)}
+li{padding:0 0 24px 22px}
+time{display:block;color:var(--dim);font:13px ui-monospace,Consolas,monospace}
+footer{padding-top:50px;padding-bottom:40px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer a{color:var(--dim)}
 footer a:hover{color:var(--rose)}
-.admin-trigger{opacity:.38;font-size:12px;padding:4px 7px;border-color:transparent}
-.admin-trigger:hover,.admin-trigger:focus-visible{opacity:1;color:var(--rose);border-color:var(--wine)}
+@media(max-width:620px){.hero{grid-template-columns:1fr;padding:50px 0;min-height:0}dl div{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){.smoke{animation:none}h1:hover{text-shadow:none}}
 
 main{padding-top:50px}
 .next{margin-top:54px}
-.intro{color:var(--dim);margin:12px 0 8px}
-.kbd-hint{color:var(--dim);font:13px/1.6 ui-monospace,Consolas,monospace;margin-bottom:22px;opacity:.85}
-kbd{display:inline-block;padding:1px 6px;border:1px solid #9a97ad4d;border-radius:3px;background:#101b3899;color:var(--text);font:12px ui-monospace,Consolas,monospace}
-@media(hover:none) and (pointer:coarse){.kbd-hint{display:none}}
-
-.status-box{background:var(--panel);border:1px solid #501c3280;padding:18px 20px;margin:14px 0;color:var(--dim);font-size:15px}
-.status-box.error{border-color:#d46a7e88;color:var(--text)}
-.status-box .retry-btn{margin-top:12px;border-color:var(--wine);color:var(--text)}
-
-.tape{margin-bottom:12px;perspective:900px;transition:transform .2s ease}
-.tape:has(.spine:focus-visible){transform:translateX(6px)}
+.intro{color:var(--dim);margin:12px 0}
+.tape{margin-bottom:12px;perspective:900px}
 .spine{display:block;position:relative;width:100%;min-height:66px;padding:0;border:0;transform-style:preserve-3d;transition:transform .5s;text-align:left;color:var(--text);font-size:15px}
-.spine:focus-visible{outline:none}
-.spine:focus-visible .face{border-color:var(--rose);box-shadow:0 0 24px #c9718f38}
-.face{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 16px;background:var(--panel);border:1px solid #501c32;border-left:14px solid var(--wine);backface-visibility:hidden;overflow-wrap:anywhere;transition:border-color .2s,box-shadow .2s}
-.back{position:absolute;inset:0;transform:rotateX(180deg);background:var(--paper);color:var(--ink);font:italic 15px/1.4 Georgia,serif}
+.face{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 16px;background:var(--panel);border:1px solid #501c32;border-left:14px solid var(--wine);backface-visibility:hidden;overflow-wrap:anywhere}
+.back{position:absolute;inset:0;transform:rotateX(180deg);background:#d9cfc4;color:#241c24;font:italic 15px/1.4 Georgia,serif}
 .open .spine{transform:rotateX(180deg)}
-.paper{display:none;margin:0 12px;padding:20px 22px 62px;position:relative;background:var(--paper);color:var(--ink);font:17px/1.7 Georgia,serif;box-shadow:0 12px 30px #0008}
+.paper{display:none;margin:0 12px;padding:20px 22px 62px;position:relative;background:#d9cfc4;color:#241c24;font:17px/1.7 Georgia,serif;box-shadow:0 12px 30px #0008}
 .open .paper{display:block}
-.paper a{color:var(--wine);font:14px system-ui,sans-serif;display:inline-block;margin-top:12px}
-.fold{position:absolute;right:0;bottom:0;color:var(--ink);font:13px system-ui,sans-serif;padding:20px 14px 8px 38px;background:linear-gradient(135deg,transparent 28%,#b8a998 29%);border:0;transition:filter .2s}
-.fold:hover{filter:brightness(.94)}
+.paper a{color:#501C32;font:14px system-ui,sans-serif;display:inline-block;margin-top:12px}
+.fold{position:absolute;right:0;bottom:0;color:#241c24;font:13px system-ui,sans-serif;padding:20px 14px 8px 38px;background:linear-gradient(135deg,transparent 28%,#b8a998 29%);border:0}
+.fold:hover{padding-top:26px}
+@media(prefers-reduced-motion:reduce){.spine{transition:none}}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-right:50px}
-.acts button{color:var(--ink);border:1px solid #501c3280;font:13px system-ui,sans-serif}
+.acts button{color:#241c24;border:1px solid #501c3280;font:13px system-ui,sans-serif}
 .fold[hidden],.acts button[hidden]{display:none}
 
-/* CMS / Admin Panel */
-.cms-wrap{margin-top:64px;padding:28px 24px;background:#0c152d;border:1px solid var(--wine);box-shadow:0 0 80px #501c3244}
-.cms-wrap[hidden]{display:none}
-.cms-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid #9a97ad26}
-.cms-top h2{margin:0;font-size:24px}
-.cms-meta{font:12px/1.4 ui-monospace,Consolas,monospace;color:var(--dim)}
-.cms-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;margin-top:22px;align-items:start}
-@media(max-width:780px){.cms-grid{grid-template-columns:1fr}}
-
-.cms-list{display:flex;flex-direction:column;gap:10px}
-.cms-item{background:var(--panel);border:1px solid #501c3266;padding:12px 14px}
-.cms-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.cms-item-title{font-weight:600;font-size:15px;overflow-wrap:anywhere}
-.cms-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font:12px/1.2 ui-monospace,Consolas,monospace}
-.badge{padding:2px 7px;border:1px solid #9a97ad38;color:var(--dim)}
-.badge.pub{border-color:#6fa88b88;color:var(--ok)}
-.badge.draft{border-color:#c29a5b88;color:var(--draft)}
-.cms-dates{margin-top:8px;font:11px/1.5 ui-monospace,Consolas,monospace;color:var(--dim)}
-.cms-item-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.btn-accent{border-color:var(--rose);color:var(--text);background:#501c3255}
-.btn-danger{border-color:#d46a7e66;color:#f3a4b3}
-.btn-danger:hover:not(:disabled){border-color:var(--err);background:#501c3288}
-
-.cms-form{background:var(--panel);border:1px solid #501c3266;padding:18px}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:13px;color:var(--dim);margin-bottom:6px;font-family:ui-monospace,Consolas,monospace}
-.field input[type="text"],.field input[type="email"],.field input[type="password"],.field input[type="number"],.field select,.field textarea{width:100%;background:var(--bg);border:1px solid #9a97ad38;padding:9px 11px;font-size:14px}
-.field textarea{min-height:78px;resize:vertical;line-height:1.5}
-.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:520px){.row-2{grid-template-columns:1fr}}
-
-.lang-tabs{display:flex;gap:6px;margin-bottom:12px}
-.para-list{display:flex;flex-direction:column;gap:8px}
-.para-row{display:flex;gap:8px;align-items:flex-start}
-.para-row textarea{flex:1;min-height:68px}
-.para-idx{font:12px ui-monospace,Consolas,monospace;color:var(--dim);padding-top:10px;min-width:22px}
-
-.cms-feedback{margin:12px 0;padding:10px 12px;font-size:13px;border:1px solid transparent;display:none}
-.cms-feedback.show{display:block}
-.cms-feedback.ok{border-color:#6fa88b88;color:var(--ok);background:#10261e66}
-.cms-feedback.err{border-color:#d46a7e88;color:#f5b0bd;background:#2b111a88}
-.cms-feedback.info{border-color:#9a97ad55;color:var(--dim);background:#101b3888}
-
-.cms-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.preview-box{margin-top:20px;padding-top:16px;border-top:1px dashed #9a97ad38}
-.preview-label{font:12px ui-monospace,Consolas,monospace;color:var(--dim);margin-bottom:10px}
-.preview-box .paper{display:block;margin:8px 8px 0;padding-bottom:20px}
-
-/* Auth Modal */
-.modal-backdrop{position:fixed;inset:0;background:#050811cc;display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
-.modal-backdrop.open{display:flex}
-.modal-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--wine);padding:22px;box-shadow:0 20px 60px #000a}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.modal-head h3{font:400 20px Georgia,serif}
-
-@media(prefers-reduced-motion:reduce){.spine,.tape,.face,button{transition:none}h1:hover{text-shadow:none}.tape:has(.spine:focus-visible){transform:none}}
+.status-box{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px solid #501c32;color:var(--dim);font-size:14px}
+.status-box.err{border-color:var(--rose);color:var(--text)}
+.status-box button{margin-top:10px;border-color:var(--wine);color:var(--text)}
+.cms-panel{margin-top:56px;padding:22px;background:var(--panel);border:1px solid var(--wine);box-shadow:0 0 50px #501c3244}
+.cms-panel[hidden]{display:none}
+.cms-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cms-head h2{margin:0;font-size:22px}
+.cms-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cms-field{display:flex;flex-direction:column;gap:6px}
+.cms-field.full{grid-column:1 / -1}
+.cms-field label{font:12px ui-monospace,Consolas,monospace;color:var(--dim)}
+.cms-field input,.cms-field select,.cms-field textarea{width:100%;padding:9px 11px;background:#090D19;color:var(--text);border:1px solid #501c32;font:14px/1.5 system-ui,-apple-system,sans-serif}
+.cms-field textarea{min-height:84px;resize:vertical}
+.cms-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cms-actions button{border-color:var(--wine);color:var(--text)}
+.cms-msg{margin-top:12px;font-size:13px;color:var(--rose);min-height:18px}
+.cms-list{margin-top:20px;border-top:1px solid #9a97ad26;padding-top:14px;display:grid;gap:8px}
+.cms-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;background:#090D19;border:1px solid #501c3255;font-size:14px}
+.cms-row-meta{color:var(--dim);font-size:12px;font-family:ui-monospace,Consolas,monospace}
+.cms-row-btns{display:flex;gap:6px;flex-shrink:0}
+.cms-row-btns button{border-color:#501c3280;color:var(--text);padding:4px 8px;font-size:12px}
+.modal-backdrop{position:fixed;inset:0;background:#050811cc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal-backdrop[hidden]{display:none}
+.modal-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--wine);padding:22px;box-shadow:0 18px 50px #000a}
+.modal-card h3{font:400 22px Georgia,serif;margin-bottom:14px}
+@media(max-width:620px){.cms-grid{grid-template-columns:1fr}.cms-row{flex-direction:column;align-items:flex-start}}
 </style>
-</head>
-<body>
-<header>
-  <span>retoyes://music</span>
-  <nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav>
-</header>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body><header><span>retoyes://music</span><nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav></header>
 <main>
-  <a href="index.html" data-t="home"></a>
-  <section><h1 data-t="h"></h1></section>
+<a href="index.html" data-t="home"></a><section><h1 data-t="h"></h1></section>
+<h2 data-t="c"></h2><p class="intro" data-t="i"></p><div id="shelf"></div>
+<h2 class="next" data-t="c2"></h2><div id="shelf2"></div>
+<div id="status" class="status-box" hidden></div>
 
-  <h2 data-t="c"></h2>
-  <p class="intro" data-t="i"></p>
-  <p class="kbd-hint" data-k="hint"></p>
-  <div id="feed-status" class="status-box" role="status" aria-live="polite"></div>
-  <div id="shelf"></div>
-
-  <h2 class="next" data-t="c2"></h2>
-  <div id="shelf2"></div>
-
-  <!-- Приватная панель управления (видна только авторизованному администратору) -->
-  <section id="cms-panel" class="cms-wrap" hidden aria-label="CMS">
-    <div class="cms-top">
-      <div>
-        <h2 data-t="cmsTitle"></h2>
-        <div class="cms-meta" id="cms-user-email"></div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" id="cms-new-btn" class="btn-accent" data-t="cmsNew"></button>
-        <button type="button" id="cms-refresh-btn" data-t="cmsRefresh"></button>
-        <button type="button" id="cms-logout-btn" class="btn-danger" data-t="cmsLogout"></button>
-      </div>
+<section id="cmsPanel" class="cms-panel" hidden>
+  <div class="cms-head">
+    <h2>CMS — Кассеты</h2>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span id="cmsUser" class="cms-row-meta"></span>
+      <button type="button" id="cmsNewBtn">+ Новая кассета</button>
+      <button type="button" id="cmsLogoutBtn">Выйти</button>
     </div>
-
-    <div id="cms-global-msg" class="cms-feedback" role="status" aria-live="polite"></div>
-
+  </div>
+  <form id="cmsForm">
+    <input type="hidden" id="cmsId">
     <div class="cms-grid">
-      <div>
-        <h3 style="font:400 18px Georgia,serif;margin-bottom:12px" data-t="cmsTracksList"></h3>
-        <div id="cms-tracks-list" class="cms-list"></div>
+      <div class="cms-field full">
+        <label for="cmsTitle">Название трека / клипа</label>
+        <input id="cmsTitle" required placeholder="Например: [MV] ABM - '好きな隙間'...">
       </div>
-
-      <form id="cms-form" class="cms-form" novalidate>
-        <h3 id="cms-form-heading" style="font:400 18px Georgia,serif;margin-bottom:14px" data-t="cmsCreateHeading"></h3>
-        <input type="hidden" id="track-id">
-
-        <div class="field">
-          <label for="track-title" data-t="lblTitle"></label>
-          <input type="text" id="track-title" required placeholder="Artist - Song Title">
-        </div>
-
-        <div class="field">
-          <label for="track-url" data-t="lblUrl"></label>
-          <input type="text" id="track-url" placeholder="https://youtu.be/...">
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label for="track-chapter" data-t="lblChapter"></label>
-            <select id="track-chapter">
-              <option value="1" data-t="ch1Opt"></option>
-              <option value="2" data-t="ch2Opt"></option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="track-sort" data-t="lblSort"></label>
-            <input type="number" id="track-sort" value="1" step="1">
-          </div>
-        </div>
-
-        <div class="field">
-          <label data-t="lblStoryLang"></label>
-          <div class="lang-tabs" role="tablist">
-            <button type="button" data-ed-l="ru" aria-pressed="true">RU</button>
-            <button type="button" data-ed-l="uk" aria-pressed="false">UA</button>
-            <button type="button" data-ed-l="en" aria-pressed="false">EN</button>
-          </div>
-          <div id="para-rows" class="para-list"></div>
-          <div style="margin-top:8px">
-            <button type="button" id="add-para-btn" data-t="addPara"></button>
-          </div>
-        </div>
-
-        <div id="cms-form-msg" class="cms-feedback" role="alert"></div>
-
-        <div class="cms-actions">
-          <button type="button" id="save-draft-btn" data-t="saveDraft"></button>
-          <button type="submit" id="publish-btn" class="btn-accent" data-t="publishTrack"></button>
-          <button type="button" id="cancel-edit-btn" data-t="cancelEdit"></button>
-        </div>
-
-        <div class="preview-box">
-          <div class="preview-label" data-t="previewLabel"></div>
-          <div id="cms-preview"></div>
-        </div>
-      </form>
+      <div class="cms-field">
+        <label for="cmsUrl">Ссылка (YouTube или поиск)</label>
+        <input id="cmsUrl" required placeholder="https://youtu.be/...">
+      </div>
+      <div class="cms-field">
+        <label for="cmsChapter">Глава</label>
+        <select id="cmsChapter">
+          <option value="1">Глава 1 — Недавние открытия</option>
+          <option value="2">Глава 2 — Проверенное временем искусство</option>
+        </select>
+      </div>
+      <div class="cms-field">
+        <label for="cmsSort">Порядок (меньше — выше)</label>
+        <input id="cmsSort" type="number" value="100">
+      </div>
+      <div class="cms-field" style="justify-content:flex-end">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text)">
+          <input id="cmsPub" type="checkbox" checked style="width:auto"> Опубликовано
+        </label>
+      </div>
+      <div class="cms-field full">
+        <label for="cmsRu">Абзацы RU (каждый абзац с новой строки)</label>
+        <textarea id="cmsRu"></textarea>
+      </div>
+      <div class="cms-field full">
+        <label for="cmsUk">Абзацы UA (каждый абзац с новой строки)</label>
+        <textarea id="cmsUk"></textarea>
+      </div>
+      <div class="cms-field full">
+        <label for="cmsEn">Абзацы EN (каждый абзац с новой строки)</label>
+        <textarea id="cmsEn"></textarea>
+      </div>
     </div>
-  </section>
+    <div class="cms-actions">
+      <button type="submit" id="cmsSaveBtn">Сохранить в Supabase</button>
+      <button type="button" id="cmsResetBtn">Очистить форму</button>
+    </div>
+    <div id="cmsMsg" class="cms-msg"></div>
+  </form>
+  <div id="cmsList" class="cms-list"></div>
+</section>
 </main>
 
 <footer>
-  <a href="index.html" data-t="home"></a>
-  <button type="button" id="admin-auth-btn" class="admin-trigger" aria-label="Owner access" title="Owner access">key</button>
+  <span>retoyes</span>
+  <button type="button" id="openAuthBtn">key</button>
 </footer>
 
-<!-- Модальное окно входа владельца -->
-<div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+<div id="authModal" class="modal-backdrop" hidden>
   <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="auth-modal-title" data-t="authTitle"></h3>
-      <button type="button" id="auth-close-btn" aria-label="Close">✕</button>
-    </div>
-    <form id="auth-form">
-      <div class="field">
-        <label for="auth-email" data-t="authEmail"></label>
-        <input type="email" id="auth-email" autocomplete="username" required>
+    <h3>Вход в CMS</h3>
+    <form id="authForm">
+      <div class="cms-grid" style="grid-template-columns:1fr">
+        <div class="cms-field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" required autocomplete="username">
+        </div>
+        <div class="cms-field">
+          <label for="authPass">Пароль</label>
+          <input id="authPass" type="password" required autocomplete="current-password">
+        </div>
       </div>
-      <div class="field">
-        <label for="auth-password" data-t="authPassword"></label>
-        <input type="password" id="auth-password" autocomplete="current-password" required>
-      </div>
-      <div id="auth-msg" class="cms-feedback" role="alert"></div>
       <div class="cms-actions">
-        <button type="submit" id="auth-submit-btn" class="btn-accent" data-t="authSubmit"></button>
+        <button type="submit">Войти</button>
+        <button type="button" id="closeAuthBtn">Закрыть</button>
       </div>
+      <div id="authMsg" class="cms-msg"></div>
     </form>
   </div>
 </div>
 
-<!-- Supabase JS SDK v2 (только anon key на клиенте; service_role никогда не используется) -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
-// ============================================================================
-// 1. КОНФИГУРАЦИЯ И ИНИЦИАЛИЗАЦИЯ SUPABASE
-// ============================================================================
 const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
 
-function isSupabaseConfigured() {
-  return (
-    typeof window.supabase !== "undefined" &&
-    typeof window.supabase.createClient === "function" &&
-    SUPABASE_URL &&
-    SUPABASE_ANON_KEY &&
-    !SUPABASE_URL.includes("YOUR_SUPABASE_") &&
-    !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_")
-  );
-}
+const FALLBACK_D = [
+  {"id": "fb-1", "t": "[MV] ABM - '好きな隙間' (My Lovely Nook) feat. 音街ウナ", "ru": ["Приятно удивил клип, который просто божественно играет с субтитрами YouTube.", "Музыка отлично описывает картинку и настроение.", "Приятно послушать в любом настроении: даже в подавленном состоянии она радовала."], "uk": ["Приємно здивував кліп, який просто божественно грає із субтитрами YouTube.", "Музика чудово передає картинку й настрій.", "Приємно послухати в будь-якому настрої: навіть у пригніченому стані вона тішила."], "en": ["A lovely surprise: the video plays with YouTube subtitles in a simply divine way.", "The music captures the picture and the mood perfectly.", "It is nice to hear in any mood: even when I felt low, it made me glad."], "u": "https://youtu.be/OlprURqnZw8", "ch": 1, "sort_order": 10, "is_published": true},
+  {"id": "fb-2", "t": "【ゼンゼロ】モエチャッカファイア / エレン・ジョー（CV：若山詩音）cover", "ru": ["Именно этот кавер запал в душу: клип идентичен оригиналу, но голос подходит под персонажа.", "Анимация в клипе невероятная, звучание песни на высоте.", "Нравятся маленькие хореографические движения из клипа.", "Нарисовано на высоте, и чувствуется и трепет, и величие песни."], "uk": ["Саме цей кавер запав у душу: кліп ідентичний оригіналу, але голос пасує персонажу.", "Анімація в кліпі неймовірна, звучання пісні на висоті.", "Подобаються маленькі хореографічні рухи з кліпу.", "Намальовано на висоті, і відчуваються і трепет, і велич пісні."], "en": ["This is the cover that stayed with me: the video is identical to the original, but the voice suits the character.", "The animation is incredible and the song sounds superb.", "I like the little choreographic moves in the video.", "The art is superb, and you can feel both the thrill and the grandeur of the song."], "u": "https://youtu.be/rTqYRWcA-Yw", "ch": 1, "sort_order": 20, "is_published": true},
+  {"id": "fb-3", "t": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]", "ru": ["Песня удивила тем, что по факту является вторым трейлером игры.", "Музыка подходит для более приподнятого состояния, чувствуется, что в песню вложили старания.", "Клип даёт дополнительный вайб «демонической» игры: есть разного рода искажения, рекурсии и помехи.", "Очень классно работает милая рисовка с тем «ужасом», который происходит в клипе."], "uk": ["Пісня здивувала тим, що фактично є другим трейлером гри.", "Музика пасує до піднесенішого настрою, відчувається, що в пісню вклали старання.", "Кліп додає вайбу «демонічної» гри: є різні спотворення, рекурсії та завади.", "Дуже класно працює мила малювка разом із тим «жахом», що відбувається в кліпі."], "en": ["The surprise is that the song is effectively the game's second trailer.", "The music suits a more upbeat mood, and you can feel the effort put into it.", "The video adds to the vibe of a “demonic” game with all kinds of distortion, recursion and glitches.", "The cute art style works really well against the “horror” happening in the video."], "u": "https://youtu.be/OWDcn7hl16A", "ch": 1, "sort_order": 30, "is_published": true},
+  {"id": "fb-4", "t": "東京真中 - ドゥーマー feat. 重音テト", "ru": ["Музыкальная составляющая на высоте.", "Ощущается некий ретро-стиль как в рисовке, так и в качестве песни, что является огромным плюсом.", "Но сама тема песни пугающая: там куча аллегорий на запретное."], "uk": ["Музична складова на висоті.", "Відчувається певний ретростиль і в малюванні, і в якості пісні, що є величезним плюсом.", "Але сама тема пісні лячна: там купа алегорій на заборонене."], "en": ["Musically it is superb.", "There is a retro feel in both the art and the sound of the song, which is a huge plus.", "But the theme itself is frightening: it is full of allegories about forbidden things."], "u": "https://youtu.be/YcO-MxPf_Vg", "ch": 1, "sort_order": 40, "is_published": true},
+  {"id": "fb-5", "t": "ヨルシカ - あぶく", "ru": ["Каждая нота подходит под видеоряд: приглушения, активность игры, лирика.", "Чувствуется одновременно и воодушевление, и страх перед неизбежным.", "Набор инструментов подобран на высшем уровне.", "Тяжело передать восхищение в полном спектре."], "uk": ["Кожна нота пасує до відеоряду: приглушення, активність гри, лірика.", "Водночас відчуваються і натхнення, і страх перед неминучим.", "Набір інструментів дібрано на найвищому рівні.", "Важко передати захоплення в повному спектрі."], "en": ["Every note fits the visuals: the muted moments, the energy of the playing, the lyrics.", "You feel both elation and fear of the inevitable at once.", "The choice of instruments is of the highest level.", "It is hard to convey the full range of my admiration."], "u": "https://youtu.be/OHAjc-ayhus", "ch": 1, "sort_order": 50, "is_published": true},
+  {"id": "fb-6", "t": "Tokyo Manaka - Brain Rot feat. Kasane Teto", "ru": ["Та самая dreamcore-песня, которая не пытается разным визуальным и музыкальным шумом доказать тебе, что она такая загадочная.", "Эта песня отлично смотрится, даже если не думать о том, что в каком-то плане она берёт начало из этой стилистики.", "Она спокойная и драйвовая, с ней не заскучать.", "Выбор для клипа, можно сказать, специфичный, но лучше будто и не придумаешь: песня отлично на этом играет."], "uk": ["Та сама dreamcore-пісня, яка не намагається різним візуальним і музичним шумом довести тобі, що вона така загадочна.", "Ця пісня чудово сприймається, навіть якщо не думати про те, що в певному сенсі вона бере початок із цієї стилістики.", "Вона спокійна й драйвова, з нею не занудьгуєш.", "Вибір для кліпу, можна сказати, специфічний, але кращого наче й не придумаєш: пісня чудово на цьому грає."], "en": ["This is that dreamcore song that doesn't try to prove how mysterious it is with all sorts of visual and musical noise.", "It works wonderfully even if you don't think about the fact that, in a way, it grew out of that style.", "It is calm yet driving, and you won't get bored with it.", "The choice for the video is, you could say, peculiar, but it's hard to imagine a better one: the song plays off it brilliantly."], "u": "https://www.youtube.com/results?search_query=Tokyo+Manaka+Brain+Rot+feat.+Kasane+Teto", "ch": 2, "sort_order": 60, "is_published": true}
+];
 
-const sb = isSupabaseConfigured()
+const U = {
+  "ru": {"z": "закрыть кассету", "h": "Музыка", "c": "Глава 1. Недавние открытия", "i": "Нажми на кассету, чтобы открыть.", "c2": "Глава 2. Проверенное временем искусство", "w": "смотреть на YouTube ↗", "m": "ещё", "x": "свернуть", "b": "читать историю", "y": "найти на YouTube ↗", "home": "← на главную"},
+  "uk": {"z": "закрити касету", "h": "Музика", "c": "Розділ 1. Нещодавні відкриття", "i": "Натисни на касету, щоб відкрити.", "c2": "Розділ 2. Перевірене часом мистецтво", "w": "дивитися на YouTube ↗", "m": "ще", "x": "згорнути", "b": "читати історію", "y": "знайти на YouTube ↗", "home": "← на головну"},
+  "en": {"z": "close tape", "h": "Music", "c": "Chapter 1. Recent discoveries", "i": "Click a tape to open it.", "c2": "Chapter 2. Art that stood the test of time", "w": "watch on YouTube ↗", "m": "more", "x": "fold back", "b": "read the story", "y": "find on YouTube ↗", "home": "← home"}
+};
+
+const shelf = document.getElementById("shelf");
+const shelf2 = document.getElementById("shelf2");
+const statusEl = document.getElementById("status");
+
+const hasSupabaseConfig =
+  window.supabase &&
+  SUPABASE_URL && !SUPABASE_URL.includes("YOUR_SUPABASE_URL") &&
+  SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+
+const sb = hasSupabaseConfig
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 
-// ============================================================================
-// 2. ЛОКАЛИЗАЦИЯ ИНТЕРФЕЙСА
-// ============================================================================
-const U = {
-  ru: {
-    z: "закрыть кассету",
-    h: "Музыка",
-    c: "Глава 1. Недавние открытия",
-    i: "Нажми на кассету, чтобы открыть.",
-    c2: "Глава 2. Проверенное временем искусство",
-    w: "смотреть на YouTube ↗",
-    m: "ещё",
-    x: "свернуть",
-    b: "читать историю",
-    y: "найти на YouTube ↗",
-    home: "← на главную",
-    hint: "<kbd>↑</kbd> <kbd>↓</kbd> полка · <kbd>Enter</kbd> открыть · <kbd>→</kbd> <kbd>←</kbd> история · <kbd>Esc</kbd> закрыть",
-    loading: "Загружаю кассеты из архива...",
-    empty: "Опубликованных кассет пока нет.",
-    errLoad: "Не удалось загрузить кассеты. Проверь соединение или настройки Supabase.",
-    notConfigured: "Подключи SUPABASE_URL и SUPABASE_ANON_KEY в коде music.html, чтобы загружать кассеты из базы.",
-    retry: "Повторить загрузку",
-    authTitle: "Вход владельца",
-    authEmail: "Электронная почта",
-    authPassword: "Пароль",
-    authSubmit: "Войти",
-    authSigningIn: "Вход...",
-    authErrCreds: "Неверный логин или пароль либо ошибка входа.",
-    authNotAdmin: "Аккаунт авторизован, но не добавлен в admin_users.",
-    cmsTitle: "RETOYES Music CMS",
-    cmsNew: "+ Новая кассета",
-    cmsRefresh: "Обновить список",
-    cmsLogout: "Выйти",
-    cmsTracksList: "Кассеты в базе",
-    cmsCreateHeading: "Новая кассета",
-    cmsEditHeading: "Редактирование кассеты",
-    lblTitle: "Название песни и исполнителя",
-    lblUrl: "Ссылка на YouTube",
-    lblChapter: "Глава",
-    ch1Opt: "Глава 1. Недавние открытия",
-    ch2Opt: "Глава 2. Проверенное временем искусство",
-    lblSort: "Порядок (sort_order)",
-    lblStoryLang: "История по языкам (абзацы)",
-    addPara: "+ Добавить абзац",
-    delPara: "Удалить",
-    saveDraft: "Сохранить черновик",
-    publishTrack: "Опубликовать",
-    cancelEdit: "Сбросить форму",
-    previewLabel: "Предпросмотр кассеты",
-    stPublished: "опубликовано",
-    stDraft: "черновик",
-    stChapter: "гл.",
-    stOrder: "порядок",
-    createdAt: "создано",
-    updatedAt: "обновлено",
-    btnEdit: "Изменить",
-    btnTogglePub: "Перекл. статус",
-    btnDelete: "Удалить",
-    confirmDelete: "Точно удалить кассету «{title}»? Действие необратимо.",
-    unsavedWarn: "Есть несохранённые изменения. Закрыть или сбросить форму?",
-    saving: "Сохраняю...",
-    savedPub: "Кассета опубликована.",
-    savedDraft: "Черновик сохранён.",
-    deletedOk: "Кассета удалена.",
-    statusToggled: "Статус публикации обновлён.",
-    errTitleReq: "Укажи название песни.",
-    errSave: "Ошибка при сохранении записи.",
-    errDelete: "Ошибка при удалении записи."
-  },
-  uk: {
-    z: "закрити касету",
-    h: "Музика",
-    c: "Розділ 1. Нещодавні відкриття",
-    i: "Натисни на касету, щоб відкрити.",
-    c2: "Розділ 2. Перевірене часом мистецтво",
-    w: "дивитися на YouTube ↗",
-    m: "ще",
-    x: "згорнути",
-    b: "читати історію",
-    y: "знайти на YouTube ↗",
-    home: "← на головну",
-    hint: "<kbd>↑</kbd> <kbd>↓</kbd> полиця · <kbd>Enter</kbd> відкрити · <kbd>→</kbd> <kbd>←</kbd> історія · <kbd>Esc</kbd> закрити",
-    loading: "Завантажую касети з архіву...",
-    empty: "Опублікованих касет поки немає.",
-    errLoad: "Не вдалося завантажити касети. Перевір з'єднання або налаштування Supabase.",
-    notConfigured: "Вкажи SUPABASE_URL та SUPABASE_ANON_KEY у коді music.html, щоб завантажувати касети з бази.",
-    retry: "Повторити завантаження",
-    authTitle: "Вхід власника",
-    authEmail: "Електронна пошта",
-    authPassword: "Пароль",
-    authSubmit: "Увійти",
-    authSigningIn: "Вхід...",
-    authErrCreds: "Невірний логін або пароль чи помилка входу.",
-    authNotAdmin: "Акаунт увійшов, але відсутній у таблиці admin_users.",
-    cmsTitle: "RETOYES Music CMS",
-    cmsNew: "+ Нова касета",
-    cmsRefresh: "Оновити список",
-    cmsLogout: "Вийти",
-    cmsTracksList: "Касети в базі",
-    cmsCreateHeading: "Нова касета",
-    cmsEditHeading: "Редагування касети",
-    lblTitle: "Назва пісні та виконавця",
-    lblUrl: "Посилання на YouTube",
-    lblChapter: "Розділ",
-    ch1Opt: "Розділ 1. Нещодавні відкриття",
-    ch2Opt: "Розділ 2. Перевірене часом мистецтво",
-    lblSort: "Порядок (sort_order)",
-    lblStoryLang: "Історія за мовами (абзаци)",
-    addPara: "+ Додати абзац",
-    delPara: "Видалити",
-    saveDraft: "Зберегти чернетку",
-    publishTrack: "Опублікувати",
-    cancelEdit: "Скинути форму",
-    previewLabel: "Попередній перегляд касети",
-    stPublished: "опубліковано",
-    stDraft: "чернетка",
-    stChapter: "розд.",
-    stOrder: "порядок",
-    createdAt: "створено",
-    updatedAt: "оновлено",
-    btnEdit: "Змінити",
-    btnTogglePub: "Змінити статус",
-    btnDelete: "Видалити",
-    confirmDelete: "Точно видалити касету «{title}»? Цю дію не можна скасувати.",
-    unsavedWarn: "Є незбережені зміни. Продовжити?",
-    saving: "Зберігаю...",
-    savedPub: "Касету опубліковано.",
-    savedDraft: "Чернетку збережено.",
-    deletedOk: "Касету видалено.",
-    statusToggled: "Статус публікації оновлено.",
-    errTitleReq: "Вкажи назву пісні.",
-    errSave: "Помилка під час збереження запису.",
-    errDelete: "Помилка під час видалення запису."
-  },
-  en: {
-    z: "close tape",
-    h: "Music",
-    c: "Chapter 1. Recent discoveries",
-    i: "Click a tape to open it.",
-    c2: "Chapter 2. Art that stood the test of time",
-    w: "watch on YouTube ↗",
-    m: "more",
-    x: "fold back",
-    b: "read the story",
-    y: "find on YouTube ↗",
-    home: "← home",
-    hint: "<kbd>↑</kbd> <kbd>↓</kbd> shelf · <kbd>Enter</kbd> open · <kbd>→</kbd> <kbd>←</kbd> story · <kbd>Esc</kbd> close",
-    loading: "Loading tapes from archive...",
-    empty: "No published tapes yet.",
-    errLoad: "Failed to load tapes. Check your connection or Supabase settings.",
-    notConfigured: "Set SUPABASE_URL and SUPABASE_ANON_KEY in music.html to load tapes from the database.",
-    retry: "Retry loading",
-    authTitle: "Owner Sign In",
-    authEmail: "Email",
-    authPassword: "Password",
-    authSubmit: "Sign In",
-    authSigningIn: "Signing in...",
-    authErrCreds: "Invalid credentials or sign-in error.",
-    authNotAdmin: "Signed in, but this user is not listed in admin_users.",
-    cmsTitle: "RETOYES Music CMS",
-    cmsNew: "+ New Tape",
-    cmsRefresh: "Refresh List",
-    cmsLogout: "Sign Out",
-    cmsTracksList: "Database Tapes",
-    cmsCreateHeading: "New Tape",
-    cmsEditHeading: "Edit Tape",
-    lblTitle: "Song & Artist Title",
-    lblUrl: "YouTube URL",
-    lblChapter: "Chapter",
-    ch1Opt: "Chapter 1. Recent discoveries",
-    ch2Opt: "Chapter 2. Art that stood the test of time",
-    lblSort: "Sort Order",
-    lblStoryLang: "Story by Language (paragraphs)",
-    addPara: "+ Add Paragraph",
-    delPara: "Remove",
-    saveDraft: "Save Draft",
-    publishTrack: "Publish",
-    cancelEdit: "Reset Form",
-    previewLabel: "Tape Preview",
-    stPublished: "published",
-    stDraft: "draft",
-    stChapter: "ch.",
-    stOrder: "order",
-    createdAt: "created",
-    updatedAt: "updated",
-    btnEdit: "Edit",
-    btnTogglePub: "Toggle Status",
-    btnDelete: "Delete",
-    confirmDelete: "Delete tape “{title}”? This cannot be undone.",
-    unsavedWarn: "You have unsaved changes. Continue?",
-    saving: "Saving...",
-    savedPub: "Tape published.",
-    savedDraft: "Draft saved.",
-    deletedOk: "Tape deleted.",
-    statusToggled: "Publication status updated.",
-    errTitleReq: "Please enter a song title.",
-    errSave: "Failed to save record.",
-    errDelete: "Failed to delete record."
-  }
-};
-
-// ============================================================================
-// 3. СОСТОЯНИЕ И НОРМАЛИЗАЦИЯ ДАННЫХ
-// ============================================================================
-let lang = "ru";
-let publicTracks = [];
-let adminTracks = [];
+let D = [...FALLBACK_D];
+let allTracks = [...FALLBACK_D];
 let tapes = [];
+let lang = "ru";
 let currentUser = null;
 let isAdmin = false;
-let editorLang = "ru";
-let isDirty = false;
-let isBusy = false;
 
-const shelf1El = document.getElementById("shelf");
-const shelf2El = document.getElementById("shelf2");
-const statusEl = document.getElementById("feed-status");
-
-function normalizeParagraphs(raw) {
-  if (!Array.isArray(raw)) return [];
-  return raw
-    .map(item => (typeof item === "string" ? item.trim() : ""))
-    .filter(Boolean);
+function normalizeLines(val) {
+  if (Array.isArray(val)) return val.map(s => String(s).trim()).filter(Boolean);
+  return String(val || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
 }
 
-function normalizeTrackRow(row, index = 0) {
-  const title = typeof row?.title === "string" && row.title.trim()
-    ? row.title.trim()
-    : `Untitled #${index + 1}`;
-  const rawUrl = typeof row?.youtube_url === "string" ? row.youtube_url.trim() : "";
-  const safeUrl = /^https?:\/\//i.test(rawUrl)
-    ? rawUrl
-    : `https://www.youtube.com/results?search_query=${encodeURIComponent(title)}`;
-  const chapterNum = Number.isFinite(Number(row?.chapter)) && Number(row.chapter) >= 1
-    ? Math.trunc(Number(row.chapter))
-    : 1;
-  const sortNum = Number.isFinite(Number(row?.sort_order))
-    ? Math.trunc(Number(row.sort_order))
-    : index + 1;
-
+function mapRowToTrack(row) {
   return {
-    id: row?.id ?? null,
-    t: title,
-    u: safeUrl,
-    ru: normalizeParagraphs(row?.description_ru),
-    uk: normalizeParagraphs(row?.description_uk),
-    en: normalizeParagraphs(row?.description_en),
-    ch: chapterNum,
-    sort_order: sortNum,
-    is_published: Boolean(row?.is_published),
-    created_at: row?.created_at || "",
-    updated_at: row?.updated_at || ""
+    id: row.id,
+    t: row.title || "",
+    u: row.url || "",
+    ch: Number(row.chapter) === 2 ? 2 : 1,
+    sort_order: Number(row.sort_order ?? 100),
+    is_published: Boolean(row.is_published ?? true),
+    ru: normalizeLines(row.body_ru),
+    uk: normalizeLines(row.body_uk),
+    en: normalizeLines(row.body_en)
   };
 }
 
-function formatDate(iso) {
-  if (!iso) return "—";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "—";
-  return d.toLocaleString(lang === "uk" ? "uk-UA" : lang === "en" ? "en-GB" : "ru-RU", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit"
-  });
-}
-
-// ============================================================================
-// 4. ПОЛУЧЕНИЕ ПУБЛИЧНЫХ ТРЕКОВ И ОТРИСОВКА КАССЕТ
-// ============================================================================
-function setFeedStatus(type, text, showRetry = false) {
-  if (!text) {
-    statusEl.hidden = true;
-    statusEl.innerHTML = "";
-    return;
-  }
+function showStatus(msg, isErr = false, withRetry = false) {
   statusEl.hidden = false;
-  statusEl.className = "status-box" + (type === "error" ? " error" : "");
+  statusEl.className = "status-box" + (isErr ? " err" : "");
   statusEl.innerHTML = "";
   const p = document.createElement("div");
-  p.textContent = text;
-  statusEl.append(p);
-  if (showRetry) {
+  p.textContent = msg;
+  statusEl.appendChild(p);
+  if (withRetry) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "retry-btn";
-    btn.textContent = U[lang].retry;
-    btn.onclick = () => loadPublicTracks();
-    statusEl.append(btn);
+    btn.textContent = "Повторить загрузку";
+    btn.onclick = () => loadTracks();
+    statusEl.appendChild(btn);
   }
 }
 
-async function loadPublicTracks() {
-  setFeedStatus("loading", U[lang].loading, false);
-  shelf1El.innerHTML = "";
-  shelf2El.innerHTML = "";
-  tapes = [];
-
-  if (!sb) {
-    publicTracks = [];
-    setFeedStatus("error", U[lang].notConfigured, false);
-    return;
-  }
-
-  try {
-    const { data, error } = await sb
-      .from("tracks")
-      .select("id,title,youtube_url,description_ru,description_uk,description_en,chapter,sort_order,is_published,created_at,updated_at")
-      .eq("is_published", true)
-      .order("chapter", { ascending: true })
-      .order("sort_order", { ascending: true })
-      .order("created_at", { ascending: true });
-
-    if (error) throw error;
-
-    publicTracks = (data || []).map((row, idx) => normalizeTrackRow(row, idx));
-    renderPublicShelves();
-  } catch (err) {
-    console.error("Public tracks load error:", err);
-    publicTracks = [];
-    setFeedStatus("error", U[lang].errLoad, true);
-  }
+function hideStatus() {
+  statusEl.hidden = true;
+  statusEl.textContent = "";
 }
 
-function renderPublicShelves() {
-  shelf1El.innerHTML = "";
-  shelf2El.innerHTML = "";
-  tapes = [];
-
-  if (!publicTracks.length) {
-    setFeedStatus("empty", U[lang].empty, sb ? true : false);
-    return;
-  }
-  setFeedStatus("", "", false);
-
-  tapes = publicTracks.map((d, i) => {
+function renderTapes() {
+  shelf.innerHTML = "";
+  shelf2.innerHTML = "";
+  tapes = D.map((d, i) => {
     const el = document.createElement("article");
     el.className = "tape";
     el.innerHTML =
-      '<button type="button" class="spine" aria-expanded="false" aria-controls="p' + i + '">' +
+      '<button class="spine" aria-expanded="false" aria-controls="p' + i + '">' +
         '<span class="face"></span>' +
         '<span class="face back" aria-hidden="true"></span>' +
       '</button>' +
       '<div class="paper" id="p' + i + '">' +
         '<p></p>' +
-        '<a target="_blank" rel="noopener noreferrer"></a>' +
-        '<div class="acts"><button type="button" class="less"></button><button type="button" class="shut"></button></div>' +
-        '<button type="button" class="fold"></button>' +
+        '<a target="_blank" rel="noopener"></a>' +
+        '<div class="acts"><button class="less"></button><button class="shut"></button></div>' +
+        '<button class="fold"></button>' +
       '</div>';
+    (d.ch === 2 ? shelf2 : shelf).append(el);
 
-    (d.ch === 2 ? shelf2El : shelf1El).append(el);
-    const o = { el, n: 1, d };
+    const o = { el, n: 1 };
     const s = el.querySelector(".spine");
-    o.s = s;
-
     el.querySelector(".face").textContent = d.t;
     el.querySelector("a").href = d.u;
-
     o.set = v => {
       el.classList.toggle("open", v);
-      s.setAttribute("aria-expanded", String(v));
+      s.setAttribute("aria-expanded", v);
     };
-    o.close = () => {
-      o.n = 1;
-      drawTape(o, d);
-      o.set(false);
-      s.focus({ preventScroll: true });
-    };
-
     s.onclick = () => {
       const v = !el.classList.contains("open");
-      if (!v) {
-        o.n = 1;
-        drawTape(o, d);
-      }
+      if (!v) { o.n = 1; draw(o, d); }
       o.set(v);
     };
-    el.querySelector(".less").onclick = () => {
-      o.n = 1;
-      drawTape(o, d);
-    };
-    el.querySelector(".shut").onclick = () => o.close();
-    el.querySelector(".fold").onclick = () => {
-      o.n++;
-      drawTape(o, d);
-    };
-
-    updateTapeLang(o, d);
+    el.querySelector(".less").onclick = () => { o.n = 1; draw(o, d); };
+    el.querySelector(".shut").onclick = () => { o.n = 1; draw(o, d); o.set(false); s.focus({ preventScroll: true }); };
+    el.querySelector(".fold").onclick = () => { o.n++; draw(o, d); };
     return o;
   });
+  setLang(lang);
 }
 
-function drawTape(o, d) {
-  const paras = d[lang] && d[lang].length ? d[lang] : (d.ru.length ? d.ru : d.en);
-  const safeCount = Math.max(1, Math.min(o.n, Math.max(1, paras.length)));
-  o.n = safeCount;
-  const rest = paras.length > 0 && o.n < paras.length;
-  const shownText = paras.length ? paras.slice(0, o.n).join(" ") + (rest ? " …" : "") : "";
-
-  o.el.querySelector("p").textContent = shownText;
-  const foldBtn = o.el.querySelector(".fold");
-  const lessBtn = o.el.querySelector(".less");
-  const shutBtn = o.el.querySelector(".shut");
-
-  foldBtn.textContent = U[lang].m;
-  foldBtn.hidden = !rest;
-  lessBtn.textContent = U[lang].x;
-  lessBtn.hidden = o.n < 2;
-  shutBtn.textContent = U[lang].z;
+function draw(o, d) {
+  const q = c => o.el.querySelector(c);
+  const lines = Array.isArray(d[lang]) && d[lang].length ? d[lang] : (d.ru || d.uk || d.en || []);
+  const rest = o.n < lines.length;
+  q("p").textContent = lines.slice(0, o.n).join(" ") + (rest ? " …" : "");
+  q(".fold").textContent = U[lang].m;
+  q(".fold").hidden = !rest;
+  q(".less").textContent = U[lang].x;
+  q(".less").hidden = o.n < 2;
+  q(".shut").textContent = U[lang].z;
 }
 
-function updateTapeLang(o, d) {
-  o.el.querySelector(".back").textContent = d.t + " — " + U[lang].b;
-  o.el.querySelector("a").textContent = U[lang][d.u.includes("results?") ? "y" : "w"];
-  drawTape(o, d);
-}
-
-// ============================================================================
-// 5. ЛОКАЛИЗАЦИЯ И КЛАВИАТУРНАЯ НАВИГАЦИЯ
-// ============================================================================
 function setLang(l) {
   lang = U[l] ? l : "ru";
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(e => {
-    const key = e.dataset.t;
-    if (U[lang][key] !== undefined) e.textContent = U[lang][key];
+    if (U[lang][e.dataset.t] !== undefined) e.textContent = U[lang][e.dataset.t];
   });
-  document.querySelectorAll("[data-k]").forEach(e => {
-    const key = e.dataset.k;
-    if (U[lang][key] !== undefined) e.innerHTML = U[lang][key];
+  tapes.forEach((o, i) => {
+    const item = D[i];
+    if (!item) return;
+    o.el.querySelector(".back").textContent = item.t + " — " + U[lang].b;
+    o.el.querySelector("a").textContent = U[lang][(item.u || "").includes("results?") ? "y" : "w"];
+    draw(o, item);
   });
-  tapes.forEach(o => updateTapeLang(o, o.d));
-  document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
-
-  if (!sb && publicTracks.length === 0) {
-    setFeedStatus("error", U[lang].notConfigured, false);
-  } else if (statusEl && !statusEl.hidden && !publicTracks.length) {
-    setFeedStatus("empty", U[lang].empty, Boolean(sb));
-  }
-
-  if (isAdmin) {
-    renderAdminList();
-    updateEditorHeading();
-    renderParaInputs();
-    renderPreview();
-  }
-
-  try {
-    localStorage.setItem("lang", lang);
-  } catch (e) {}
+  document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  try { localStorage.setItem("lang", lang); } catch (e) {}
 }
 
-function focusTape(idx) {
-  if (!tapes.length) return;
-  const t = tapes[(idx + tapes.length) % tapes.length];
-  t.s.focus({ preventScroll: true });
-  t.el.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-document.addEventListener("keydown", e => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-  // Не перехватываем клавиши при вводе в поля формы / модалки
-  const tag = document.activeElement?.tagName;
-  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
-    if (e.key === "Escape") closeAuthModal();
-    return;
-  }
-
-  if (e.key === "Escape" && authModal.classList.contains("open")) {
-    e.preventDefault();
-    closeAuthModal();
-    return;
-  }
-
-  const activeTape = tapes.find(o => o.el.contains(document.activeElement));
-  const curIdx = activeTape ? tapes.indexOf(activeTape) : -1;
-
-  if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
-    e.preventDefault();
-    focusTape(curIdx === -1 ? 0 : curIdx + 1);
-  } else if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
-    e.preventDefault();
-    focusTape(curIdx === -1 ? tapes.length - 1 : curIdx - 1);
-  } else if ((e.key === "ArrowRight" || e.key === "d" || e.key === "D") && activeTape) {
-    e.preventDefault();
-    if (!activeTape.el.classList.contains("open")) {
-      activeTape.set(true);
-    } else if (activeTape.n < activeTape.d[lang].length) {
-      activeTape.n++;
-      drawTape(activeTape, activeTape.d);
-    }
-  } else if ((e.key === "ArrowLeft" || e.key === "a" || e.key === "A") && activeTape) {
-    e.preventDefault();
-    if (activeTape.el.classList.contains("open")) {
-      if (activeTape.n > 1) {
-        activeTape.n--;
-        drawTape(activeTape, activeTape.d);
-      } else {
-        activeTape.close();
-      }
-    }
-  } else if (e.key === "Escape") {
-    const opened = activeTape && activeTape.el.classList.contains("open")
-      ? activeTape
-      : tapes.find(o => o.el.classList.contains("open"));
-    if (opened) {
-      e.preventDefault();
-      opened.close();
-    }
-  } else if (e.key >= "1" && e.key <= "9") {
-    const n = Number(e.key) - 1;
-    if (n < tapes.length) {
-      e.preventDefault();
-      focusTape(n);
-    }
-  }
-});
-
-// ============================================================================
-// 6. АВТОРИЗАЦИЯ SUPABASE AUTH + ПРОВЕРКА ADMIN_USERS
-// ============================================================================
-const authModal = document.getElementById("auth-modal");
-const authForm = document.getElementById("auth-form");
-const authEmailEl = document.getElementById("auth-email");
-const authPassEl = document.getElementById("auth-password");
-const authMsgEl = document.getElementById("auth-msg");
-const authSubmitBtn = document.getElementById("auth-submit-btn");
-const cmsPanelEl = document.getElementById("cms-panel");
-const cmsUserEmailEl = document.getElementById("cms-user-email");
-
-function showAuthMsg(type, text) {
-  authMsgEl.className = "cms-feedback show " + type;
-  authMsgEl.textContent = text;
-}
-
-function openAuthModal() {
+async function loadTracks() {
   if (!sb) {
-    showAuthMsg("err", U[lang].notConfigured);
-  } else {
-    authMsgEl.className = "cms-feedback";
-    authMsgEl.textContent = "";
+    D = [...FALLBACK_D];
+    renderTapes();
+    showStatus("Ключи Supabase ещё не прописаны — показан локальный список кассет.", false, false);
+    return;
   }
-  authModal.classList.add("open");
-  authEmailEl.focus();
+
+  hideStatus();
+  const { data, error } = await sb
+    .from("tracks")
+    .select("*")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("Supabase loadTracks error:", error);
+    D = [...FALLBACK_D];
+    renderTapes();
+    showStatus("Не удалось загрузить кассеты из Supabase (" + error.message + "). Показан резервный список.", true, true);
+    return;
+  }
+
+  allTracks = (data || []).map(mapRowToTrack);
+  D = allTracks.filter(t => t.is_published);
+  if (!D.length && !isAdmin) {
+    D = [...FALLBACK_D];
+    renderTapes();
+    showStatus("В таблице tracks пока нет опубликованных записей — показан резервный список.", false, true);
+    return;
+  }
+  renderTapes();
+  if (isAdmin) renderCmsList();
 }
 
-function closeAuthModal() {
-  authModal.classList.remove("open");
-  authPassEl.value = "";
-  document.getElementById("admin-auth-btn").focus({ preventScroll: true });
+const cmsPanel = document.getElementById("cmsPanel");
+const cmsUser = document.getElementById("cmsUser");
+const cmsForm = document.getElementById("cmsForm");
+const cmsMsg = document.getElementById("cmsMsg");
+const cmsList = document.getElementById("cmsList");
+const authModal = document.getElementById("authModal");
+const authForm = document.getElementById("authForm");
+const authMsg = document.getElementById("authMsg");
+
+function resetCmsForm() {
+  document.getElementById("cmsId").value = "";
+  document.getElementById("cmsTitle").value = "";
+  document.getElementById("cmsUrl").value = "";
+  document.getElementById("cmsChapter").value = "1";
+  document.getElementById("cmsSort").value = String((allTracks.length + 1) * 10);
+  document.getElementById("cmsPub").checked = true;
+  document.getElementById("cmsRu").value = "";
+  document.getElementById("cmsUk").value = "";
+  document.getElementById("cmsEn").value = "";
+  cmsMsg.textContent = "";
 }
 
-async function verifyAdminRole(user) {
-  if (!sb || !user) return false;
+function fillCmsForm(track) {
+  document.getElementById("cmsId").value = track.id || "";
+  document.getElementById("cmsTitle").value = track.t || "";
+  document.getElementById("cmsUrl").value = track.u || "";
+  document.getElementById("cmsChapter").value = String(track.ch || 1);
+  document.getElementById("cmsSort").value = String(track.sort_order ?? 100);
+  document.getElementById("cmsPub").checked = Boolean(track.is_published);
+  document.getElementById("cmsRu").value = (track.ru || []).join("\n");
+  document.getElementById("cmsUk").value = (track.uk || []).join("\n");
+  document.getElementById("cmsEn").value = (track.en || []).join("\n");
+  cmsMsg.textContent = "Редактируется: " + (track.t || "");
+  cmsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderCmsList() {
+  cmsList.innerHTML = "";
+  allTracks.forEach(track => {
+    const row = document.createElement("div");
+    row.className = "cms-row";
+
+    const info = document.createElement("div");
+    const title = document.createElement("div");
+    title.textContent = track.t;
+    const meta = document.createElement("div");
+    meta.className = "cms-row-meta";
+    meta.textContent = `гл.${track.ch} • порядок:${track.sort_order} • ${track.is_published ? "опубл." : "скрыто"}`;
+    info.append(title, meta);
+
+    const btns = document.createElement("div");
+    btns.className = "cms-row-btns";
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.textContent = "Изм.";
+    editBtn.onclick = () => fillCmsForm(track);
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.textContent = "Уд.";
+    delBtn.onclick = async () => {
+      if (!sb || !track.id) return;
+      if (!confirm("Удалить кассету «" + track.t + "»?")) return;
+      const { error } = await sb.from("tracks").delete().eq("id", track.id);
+      if (error) {
+        cmsMsg.textContent = "Ошибка удаления: " + error.message;
+      } else {
+        cmsMsg.textContent = "Удалено.";
+        if (document.getElementById("cmsId").value === String(track.id)) resetCmsForm();
+        await loadTracks();
+      }
+    };
+
+    btns.append(editBtn, delBtn);
+    row.append(info, btns);
+    cmsList.appendChild(row);
+  });
+}
+
+async function checkAdminAccess(user) {
+  currentUser = user || null;
+  isAdmin = false;
+  if (!sb || !currentUser) {
+    cmsPanel.hidden = true;
+    return;
+  }
+
   const { data, error } = await sb
     .from("admin_users")
     .select("user_id")
-    .eq("user_id", user.id)
+    .eq("user_id", currentUser.id)
     .maybeSingle();
-  if (error) {
-    console.error("admin_users check error:", error);
-    return false;
-  }
-  return Boolean(data && data.user_id === user.id);
-}
 
-async function syncAuthState(session) {
-  currentUser = session?.user || null;
-  if (!currentUser) {
+  if (!error && data) {
+    isAdmin = true;
+    cmsPanel.hidden = false;
+    cmsUser.textContent = currentUser.email || currentUser.id;
+    resetCmsForm();
+    await loadTracks();
+  } else {
     isAdmin = false;
-    cmsPanelEl.hidden = true;
-    cmsUserEmailEl.textContent = "";
-    return;
+    cmsPanel.hidden = true;
   }
-
-  const allowed = await verifyAdminRole(currentUser);
-  isAdmin = allowed;
-  if (!allowed) {
-    cmsPanelEl.hidden = true;
-    showAuthMsg("err", U[lang].authNotAdmin);
-    return;
-  }
-
-  cmsUserEmailEl.textContent = currentUser.email || currentUser.id;
-  cmsPanelEl.hidden = false;
-  authModal.classList.remove("open");
-  authPassEl.value = "";
-  await loadAdminTracks();
 }
 
-document.getElementById("admin-auth-btn").onclick = async () => {
-  if (isAdmin) {
-    cmsPanelEl.hidden = false;
-    cmsPanelEl.scrollIntoView({ behavior: "smooth", block: "start" });
+document.getElementById("openAuthBtn").onclick = () => {
+  authMsg.textContent = "";
+  if (!sb) {
+    authModal.hidden = false;
+    authMsg.textContent = "Сначала укажи SUPABASE_URL и SUPABASE_ANON_KEY в коде.";
     return;
   }
-  openAuthModal();
+  if (isAdmin) {
+    cmsPanel.hidden = false;
+    cmsPanel.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  authModal.hidden = false;
+  document.getElementById("authEmail").focus();
 };
 
-document.getElementById("auth-close-btn").onclick = closeAuthModal;
-authModal.onclick = e => {
-  if (e.target === authModal) closeAuthModal();
+document.getElementById("closeAuthBtn").onclick = () => {
+  authModal.hidden = true;
 };
 
 authForm.onsubmit = async e => {
   e.preventDefault();
-  if (!sb || isBusy) return;
-
-  const email = authEmailEl.value.trim();
-  const password = authPassEl.value;
-  if (!email || !password) return;
-
-  isBusy = true;
-  authSubmitBtn.disabled = true;
-  showAuthMsg("info", U[lang].authSigningIn);
-
-  try {
-    const { data, error } = await sb.auth.signInWithPassword({ email, password });
-    if (error) {
-      showAuthMsg("err", U[lang].authErrCreds);
-      return;
-    }
-    await syncAuthState(data.session);
-  } catch (err) {
-    console.error("Sign-in error:", err);
-    showAuthMsg("err", U[lang].authErrCreds);
-  } finally {
-    isBusy = false;
-    authSubmitBtn.disabled = false;
-  }
-};
-
-document.getElementById("cms-logout-btn").onclick = async () => {
-  if (!sb || isBusy) return;
-  if (!confirmUnsavedChanges()) return;
-  isBusy = true;
-  try {
-    await sb.auth.signOut();
-    isAdmin = false;
-    currentUser = null;
-    cmsPanelEl.hidden = true;
-    resetEditorForm(false);
-  } finally {
-    isBusy = false;
-  }
-};
-
-// ============================================================================
-// 7. АДМИНИСТРАТИВНЫЙ РЕДАКТОР И CRUD-ОПЕРАЦИИ
-// ============================================================================
-const cmsListEl = document.getElementById("cms-tracks-list");
-const cmsFormEl = document.getElementById("cms-form");
-const cmsGlobalMsgEl = document.getElementById("cms-global-msg");
-const cmsFormMsgEl = document.getElementById("cms-form-msg");
-const paraRowsEl = document.getElementById("para-rows");
-const previewEl = document.getElementById("cms-preview");
-
-const trackIdEl = document.getElementById("track-id");
-const trackTitleEl = document.getElementById("track-title");
-const trackUrlEl = document.getElementById("track-url");
-const trackChapterEl = document.getElementById("track-chapter");
-const trackSortEl = document.getElementById("track-sort");
-
-let draftStoryByLang = { ru: [""], uk: [""], en: [""] };
-
-function showGlobalMsg(type, text) {
-  cmsGlobalMsgEl.className = "cms-feedback show " + type;
-  cmsGlobalMsgEl.textContent = text;
-}
-
-function showFormMsg(type, text) {
-  if (!text) {
-    cmsFormMsgEl.className = "cms-feedback";
-    cmsFormMsgEl.textContent = "";
+  authMsg.textContent = "";
+  if (!sb) return;
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPass").value;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) {
+    authMsg.textContent = "Ошибка входа: " + error.message;
     return;
   }
-  cmsFormMsgEl.className = "cms-feedback show " + type;
-  cmsFormMsgEl.textContent = text;
-}
-
-function confirmUnsavedChanges() {
-  if (!isDirty) return true;
-  return window.confirm(U[lang].unsavedWarn);
-}
-
-window.addEventListener("beforeunload", e => {
-  if (isAdmin && isDirty) {
-    e.preventDefault();
-    e.returnValue = "";
+  await checkAdminAccess(data.user);
+  if (!isAdmin) {
+    authMsg.textContent = "Вход выполнен, но этот UID не добавлен в таблицу admin_users.";
+    return;
   }
-});
-
-function updateEditorHeading() {
-  const heading = document.getElementById("cms-form-heading");
-  heading.textContent = trackIdEl.value ? U[lang].cmsEditHeading : U[lang].cmsCreateHeading;
-}
-
-function renderParaInputs() {
-  const arr = draftStoryByLang[editorLang] || [""];
-  if (!arr.length) arr.push("");
-  paraRowsEl.innerHTML = "";
-
-  arr.forEach((text, idx) => {
-    const row = document.createElement("div");
-    row.className = "para-row";
-
-    const indexSpan = document.createElement("span");
-    indexSpan.className = "para-idx";
-    indexSpan.textContent = String(idx + 1) + ".";
-
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.placeholder = `Paragraph ${idx + 1}`;
-    ta.oninput = () => {
-      draftStoryByLang[editorLang][idx] = ta.value;
-      isDirty = true;
-      renderPreview();
-    };
-
-    const delBtn = document.createElement("button");
-    delBtn.type = "button";
-    delBtn.className = "btn-danger";
-    delBtn.textContent = U[lang].delPara;
-    delBtn.disabled = arr.length <= 1;
-    delBtn.onclick = () => {
-      if (draftStoryByLang[editorLang].length <= 1) return;
-      draftStoryByLang[editorLang].splice(idx, 1);
-      isDirty = true;
-      renderParaInputs();
-      renderPreview();
-    };
-
-    row.append(indexSpan, ta, delBtn);
-    paraRowsEl.append(row);
-  });
-
-  document.querySelectorAll("[data-ed-l]").forEach(btn => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.edL === editorLang));
-  });
-}
-
-function renderPreview() {
-  const titleVal = trackTitleEl.value.trim() || "Untitled Tape";
-  const urlVal = trackUrlEl.value.trim();
-  const paras = normalizeParagraphs(draftStoryByLang[lang] || draftStoryByLang.ru || []);
-
-  previewEl.innerHTML = "";
-  const spine = document.createElement("div");
-  spine.className = "face";
-  spine.textContent = titleVal;
-
-  const paper = document.createElement("div");
-  paper.className = "paper";
-
-  const p = document.createElement("p");
-  p.textContent = paras.length ? paras.join(" ") : "…";
-  paper.append(p);
-
-  if (urlVal && /^https?:\/\//i.test(urlVal)) {
-    const link = document.createElement("a");
-    link.href = urlVal;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = U[lang].w;
-    paper.append(link);
-  }
-
-  previewEl.append(spine, paper);
-}
-
-function resetEditorForm(checkDirty = true) {
-  if (checkDirty && !confirmUnsavedChanges()) return;
-  trackIdEl.value = "";
-  trackTitleEl.value = "";
-  trackUrlEl.value = "";
-  trackChapterEl.value = "1";
-  const nextOrder = adminTracks.length
-    ? Math.max(...adminTracks.map(t => t.sort_order)) + 1
-    : 1;
-  trackSortEl.value = String(nextOrder);
-  draftStoryByLang = { ru: [""], uk: [""], en: [""] };
-  isDirty = false;
-  showFormMsg("", "");
-  updateEditorHeading();
-  renderParaInputs();
-  renderPreview();
-}
-
-function fillEditorForTrack(item) {
-  if (!confirmUnsavedChanges()) return;
-  trackIdEl.value = item.id || "";
-  trackTitleEl.value = item.t;
-  trackUrlEl.value = item.u;
-  trackChapterEl.value = String(item.ch || 1);
-  trackSortEl.value = String(item.sort_order ?? 1);
-  draftStoryByLang = {
-    ru: item.ru.length ? [...item.ru] : [""],
-    uk: item.uk.length ? [...item.uk] : [""],
-    en: item.en.length ? [...item.en] : [""]
-  };
-  isDirty = false;
-  showFormMsg("", "");
-  updateEditorHeading();
-  renderParaInputs();
-  renderPreview();
-  trackTitleEl.focus();
-}
-
-[trackTitleEl, trackUrlEl, trackChapterEl, trackSortEl].forEach(el => {
-  el.addEventListener("input", () => {
-    isDirty = true;
-    renderPreview();
-  });
-  el.addEventListener("change", () => {
-    isDirty = true;
-    renderPreview();
-  });
-});
-
-document.querySelectorAll("[data-ed-l]").forEach(btn => {
-  btn.onclick = () => {
-    editorLang = btn.dataset.edL;
-    renderParaInputs();
-  };
-});
-
-document.getElementById("add-para-btn").onclick = () => {
-  draftStoryByLang[editorLang].push("");
-  isDirty = true;
-  renderParaInputs();
-  const inputs = paraRowsEl.querySelectorAll("textarea");
-  if (inputs.length) inputs[inputs.length - 1].focus();
+  authModal.hidden = true;
+  authForm.reset();
 };
 
-document.getElementById("cms-new-btn").onclick = () => resetEditorForm(true);
-document.getElementById("cancel-edit-btn").onclick = () => resetEditorForm(true);
-document.getElementById("cms-refresh-btn").onclick = () => loadAdminTracks();
+document.getElementById("cmsLogoutBtn").onclick = async () => {
+  if (sb) await sb.auth.signOut();
+  isAdmin = false;
+  currentUser = null;
+  cmsPanel.hidden = true;
+  await loadTracks();
+};
 
-async function loadAdminTracks() {
-  if (!sb || !isAdmin) return;
-  try {
-    const { data, error } = await sb
-      .from("tracks")
-      .select("id,title,youtube_url,description_ru,description_uk,description_en,chapter,sort_order,is_published,created_at,updated_at")
-      .order("chapter", { ascending: true })
-      .order("sort_order", { ascending: true })
-      .order("created_at", { ascending: true });
+document.getElementById("cmsNewBtn").onclick = resetCmsForm;
+document.getElementById("cmsResetBtn").onclick = resetCmsForm;
 
-    if (error) throw error;
-    adminTracks = (data || []).map((row, idx) => normalizeTrackRow(row, idx));
-    renderAdminList();
-    if (!trackIdEl.value && !isDirty) {
-      resetEditorForm(false);
-    }
-  } catch (err) {
-    console.error("Admin tracks load error:", err);
-    showGlobalMsg("err", U[lang].errLoad);
-  }
-}
-
-function renderAdminList() {
-  cmsListEl.innerHTML = "";
-  if (!adminTracks.length) {
-    const empty = document.createElement("div");
-    empty.className = "status-box";
-    empty.textContent = U[lang].empty;
-    cmsListEl.append(empty);
-    return;
-  }
-
-  adminTracks.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "cms-item";
-
-    const head = document.createElement("div");
-    head.className = "cms-item-head";
-
-    const title = document.createElement("div");
-    title.className = "cms-item-title";
-    title.textContent = item.t;
-    head.append(title);
-
-    const badges = document.createElement("div");
-    badges.className = "cms-badges";
-
-    const pubBadge = document.createElement("span");
-    pubBadge.className = "badge " + (item.is_published ? "pub" : "draft");
-    pubBadge.textContent = item.is_published ? U[lang].stPublished : U[lang].stDraft;
-
-    const chBadge = document.createElement("span");
-    chBadge.className = "badge";
-    chBadge.textContent = `${U[lang].stChapter} ${item.ch}`;
-
-    const ordBadge = document.createElement("span");
-    ordBadge.className = "badge";
-    ordBadge.textContent = `${U[lang].stOrder}: ${item.sort_order}`;
-
-    badges.append(pubBadge, chBadge, ordBadge);
-
-    const dates = document.createElement("div");
-    dates.className = "cms-dates";
-    dates.textContent = `${U[lang].createdAt}: ${formatDate(item.created_at)} · ${U[lang].updatedAt}: ${formatDate(item.updated_at)}`;
-
-    const actions = document.createElement("div");
-    actions.className = "cms-item-actions";
-
-    const editBtn = document.createElement("button");
-    editBtn.type = "button";
-    editBtn.textContent = U[lang].btnEdit;
-    editBtn.onclick = () => fillEditorForTrack(item);
-
-    const toggleBtn = document.createElement("button");
-    toggleBtn.type = "button";
-    toggleBtn.textContent = U[lang].btnTogglePub;
-    toggleBtn.onclick = () => togglePublishStatus(item);
-
-    const delBtn = document.createElement("button");
-    delBtn.type = "button";
-    delBtn.className = "btn-danger";
-    delBtn.textContent = U[lang].btnDelete;
-    delBtn.onclick = () => deleteTrackItem(item);
-
-    actions.append(editBtn, toggleBtn, delBtn);
-    card.append(head, badges, dates, actions);
-    cmsListEl.append(card);
-  });
-}
-
-async function saveTrack(publishFlag) {
-  if (!sb || !isAdmin || isBusy) return;
-
-  const titleVal = trackTitleEl.value.trim();
-  if (!titleVal) {
-    showFormMsg("err", U[lang].errTitleReq);
-    trackTitleEl.focus();
-    return;
-  }
-
-  const rawUrl = trackUrlEl.value.trim();
-  const safeUrl = rawUrl || `https://www.youtube.com/results?search_query=${encodeURIComponent(titleVal)}`;
-  const chapterVal = Math.max(1, Number.parseInt(trackChapterEl.value, 10) || 1);
-  const sortVal = Number.parseInt(trackSortEl.value, 10);
-  const finalSort = Number.isFinite(sortVal) ? sortVal : 1;
-
-  const payload = {
-    title: titleVal,
-    youtube_url: safeUrl,
-    description_ru: normalizeParagraphs(draftStoryByLang.ru),
-    description_uk: normalizeParagraphs(draftStoryByLang.uk),
-    description_en: normalizeParagraphs(draftStoryByLang.en),
-    chapter: chapterVal,
-    sort_order: finalSort,
-    is_published: Boolean(publishFlag)
-  };
-
-  const existingId = trackIdEl.value.trim();
-  isBusy = true;
-  showFormMsg("info", U[lang].saving);
-
-  try {
-    let res;
-    if (existingId) {
-      res = await sb
-        .from("tracks")
-        .update(payload)
-        .eq("id", existingId)
-        .select("id")
-        .single();
-    } else {
-      res = await sb
-        .from("tracks")
-        .insert(payload)
-        .select("id")
-        .single();
-    }
-
-    if (res.error) throw res.error;
-
-    isDirty = false;
-    showFormMsg("ok", publishFlag ? U[lang].savedPub : U[lang].savedDraft);
-    showGlobalMsg("ok", publishFlag ? U[lang].savedPub : U[lang].savedDraft);
-    resetEditorForm(false);
-    await Promise.all([loadAdminTracks(), loadPublicTracks()]);
-  } catch (err) {
-    console.error("Save track error:", err);
-    showFormMsg("err", U[lang].errSave);
-  } finally {
-    isBusy = false;
-  }
-}
-
-async function togglePublishStatus(item) {
-  if (!sb || !isAdmin || !item.id || isBusy) return;
-  isBusy = true;
-  try {
-    const { error } = await sb
-      .from("tracks")
-      .update({ is_published: !item.is_published })
-      .eq("id", item.id);
-    if (error) throw error;
-    showGlobalMsg("ok", U[lang].statusToggled);
-    await Promise.all([loadAdminTracks(), loadPublicTracks()]);
-  } catch (err) {
-    console.error("Toggle status error:", err);
-    showGlobalMsg("err", U[lang].errSave);
-  } finally {
-    isBusy = false;
-  }
-}
-
-async function deleteTrackItem(item) {
-  if (!sb || !isAdmin || !item.id || isBusy) return;
-  const msg = U[lang].confirmDelete.replace("{title}", item.t);
-  if (!window.confirm(msg)) return;
-
-  isBusy = true;
-  try {
-    const { error } = await sb
-      .from("tracks")
-      .delete()
-      .eq("id", item.id);
-    if (error) throw error;
-    if (trackIdEl.value === item.id) {
-      resetEditorForm(false);
-    }
-    showGlobalMsg("ok", U[lang].deletedOk);
-    await Promise.all([loadAdminTracks(), loadPublicTracks()]);
-  } catch (err) {
-    console.error("Delete error:", err);
-    showGlobalMsg("err", U[lang].errDelete);
-  } finally {
-    isBusy = false;
-  }
-}
-
-document.getElementById("save-draft-btn").onclick = () => saveTrack(false);
-cmsFormEl.onsubmit = e => {
+cmsForm.onsubmit = async e => {
   e.preventDefault();
-  saveTrack(true);
+  if (!sb || !isAdmin) return;
+  cmsMsg.textContent = "Сохранение...";
+
+  const idVal = document.getElementById("cmsId").value.trim();
+  const payload = {
+    title: document.getElementById("cmsTitle").value.trim(),
+    url: document.getElementById("cmsUrl").value.trim(),
+    chapter: Number(document.getElementById("cmsChapter").value) === 2 ? 2 : 1,
+    sort_order: Number(document.getElementById("cmsSort").value) || 100,
+    is_published: document.getElementById("cmsPub").checked,
+    body_ru: normalizeLines(document.getElementById("cmsRu").value),
+    body_uk: normalizeLines(document.getElementById("cmsUk").value),
+    body_en: normalizeLines(document.getElementById("cmsEn").value)
+  };
+
+  let res;
+  if (idVal) {
+    res = await sb.from("tracks").update(payload).eq("id", idVal).select().single();
+  } else {
+    res = await sb.from("tracks").insert(payload).select().single();
+  }
+
+  if (res.error) {
+    cmsMsg.textContent = "Ошибка сохранения: " + res.error.message;
+    return;
+  }
+
+  cmsMsg.textContent = "Сохранено в Supabase.";
+  resetCmsForm();
+  await loadTracks();
 };
 
-// ============================================================================
-// 8. СТАРТ ПРИЛОЖЕНИЯ
-// ============================================================================
 document.querySelectorAll("[data-l]").forEach(b => {
   b.onclick = () => setLang(b.dataset.l);
 });
 
 let savedLang;
-try {
-  savedLang = localStorage.getItem("lang");
-} catch (e) {}
-
-setLang(U[savedLang] ? savedLang : "ru");
-renderParaInputs();
-renderPreview();
-loadPublicTracks();
+try { savedLang = localStorage.getItem("lang"); } catch (e) {}
+lang = U[savedLang] ? savedLang : "ru";
+renderTapes();
 
 if (sb) {
   sb.auth.getSession().then(({ data }) => {
-    syncAuthState(data?.session || null);
+    checkAdminAccess(data?.session?.user || null).then(() => loadTracks());
   });
   sb.auth.onAuthStateChange((_event, session) => {
-    syncAuthState(session);
+    checkAdminAccess(session?.user || null);
   });
+} else {
+  loadTracks();
 }
-</script>
-</body>
-</html>
+</script></body></html>
