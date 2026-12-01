@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RETOYES</title>
+<style>
+:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{max-width:880px;margin:auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace}
+button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer}
+button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
+a{color:var(--rose);text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.hero{min-height:78vh;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:30px}
+h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em}
+h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
+.lead{color:var(--dim);font:italic 20px/1.6 Georgia,serif;margin-top:18px;max-width:28ch}
+.night{width:100%;max-width:300px;justify-self:center}
+.smoke{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:60 18;animation:rise 9s linear infinite}
+@keyframes rise{to{stroke-dashoffset:156}}
+section{padding:56px 0}
+h2{font:400 28px Georgia,serif;margin-bottom:22px}
+dl{background:var(--panel);padding:8px 26px;box-shadow:0 0 70px #501c3266}
+dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid #9a97ad26}
+dl div:last-child{border:0}
+dt{color:var(--dim)}
+.door{display:flex;gap:24px;align-items:center}
+.door i{flex:none;width:56px;height:96px;border:2px solid var(--wine);background:linear-gradient(90deg,var(--panel) 78%,#e8c9a8 78%);box-shadow:12px 0 36px #e8c9a833}
+.soon{color:var(--dim);font-size:14px}
+ul{list-style:none;border-left:1px solid var(--wine)}
+li{padding:0 0 24px 22px}
+time{display:block;color:var(--dim);font:13px ui-monospace,Consolas,monospace}
+footer{padding-top:50px;padding-bottom:40px;font-size:14px}
+footer a{color:var(--dim)}
+footer a:hover{color:var(--rose)}
+@media(max-width:620px){.hero{grid-template-columns:1fr;padding:50px 0;min-height:0}dl div{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){.smoke{animation:none}h1:hover{text-shadow:none}}
+.go{display:inline-block;margin-top:28px;padding:12px 24px;background:var(--wine);color:var(--text);border:1px solid var(--rose);text-decoration:none}
+.go:hover{background:#6b2842}
+</style>
+</head>
+<body>
+<header><span>retoyes://home</span><nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav></header>
+<main>
+<div class="hero">
+<div><h1>RETOYES</h1><p class="lead" data-t="lead"></p><a class="go" href="music.html" data-t="music"></a></div>
+<svg class="night" viewBox="0 -25 310 365" aria-hidden="true">
+<circle cx="205" cy="75" r="95" fill="#501C32" opacity=".22"/>
+<rect x="45" y="55" width="210" height="230" fill="#101B38"/>
+<rect x="164" y="125" width="62" height="160" fill="#501C32"/>
+<rect x="214" y="127" width="10" height="158" fill="#e8c9a8" opacity=".8"/>
+<rect x="177" y="104" width="36" height="5" fill="#e8c9a8"/>
+<path d="M214 285h10l38 40h-74z" fill="#e8c9a8" opacity=".1"/>
+<rect x="72" y="256" width="34" height="29" fill="#090D19"/><rect x="112" y="264" width="25" height="21" fill="#090D19"/>
+<path class="smoke" d="M105 250C80 215 130 195 103 158S125 100 108 68S120 30 112 12"/>
+<path d="M20 285h260" stroke="#9A97AD" opacity=".35"/>
+</svg>
+</div>
+<section><h2 data-t="now"></h2>
+<dl>
+<div><dt data-t="doing"></dt><dd data-t="dream"></dd></div>
+<div><dt data-t="listen"></dt><dd><a href="https://www.youtube.com/results?search_query=ABM+%E5%A5%BD%E3%81%8D%E3%81%AA%E9%9A%99%E9%96%93+My+Lovely+Nook" target="_blank" rel="noopener">ABM — 好きな隙間 (My Lovely Nook) feat. 音街ウナ ↗</a></dd></div>
+<div><dt data-t="play"></dt><dd data-t="games"></dd></div>
+<div><dt data-t="also"></dt><dd data-t="burn"></dd></div>
+</dl></section>
+<section class="door"><i aria-hidden="true"></i><div><h2>Discord</h2><p data-t="discord"></p><p class="soon" data-t="soon"></p></div></section>
+<section><h2 data-t="traces"></h2>
+<ul>
+<li><time datetime="2026-12-01">01.12.2026</time><span data-t="u1"></span></li>
+<li><time datetime="2026-12-01">01.12.2026</time><span data-t="u2"></span></li>
+<li><time datetime="2026-12-01">01.12.2026</time><span data-t="u3"></span></li>
+</ul></section>
+</main>
+<footer><a href="https://retoyes.github.io/Special/" data-t="floor"></a></footer>
+<script>
+const T={
+ru:{music:"♫ Музыка →",lead:"Тихий уголок, где остаётся то, что хочется помнить.",now:"Сейчас",doing:"Занимаюсь",dream:"сайтом мечты",listen:"Слушаю",play:"Играю",games:"прохожу Cyberpunk, играю в Dota",also:"А ещё",burn:"пытаюсь не выгореть",discord:"Дверь приоткрыта.",soon:"Приглашение скоро появится.",traces:"Последние следы",u1:"Появился первый макет новой главной.",u2:"Выбраны цвета ночи.",u3:"Старый сайт решено сохранить.",floor:"2-й этаж закрыт"},
+uk:{music:"♫ Музика →",lead:"Тихий куточок, де лишається те, що хочеться пам'ятати.",now:"Зараз",doing:"Займаюся",dream:"сайтом мрії",listen:"Слухаю",play:"Граю",games:"проходжу Cyberpunk, граю в Dota",also:"А ще",burn:"намагаюся не вигоріти",discord:"Двері прочинені.",soon:"Запрошення скоро з'явиться.",traces:"Останні сліди",u1:"З'явився перший макет нової головної.",u2:"Обрано кольори ночі.",u3:"Старий сайт вирішено зберегти.",floor:"2-й поверх зачинено"},
+en:{music:"♫ Music →",lead:"A quiet corner that keeps what we want to remember.",now:"Now",doing:"Working on",dream:"my dream website",listen:"Listening to",play:"Playing",games:"working through Cyberpunk, playing Dota",also:"Also",burn:"trying not to burn out",discord:"The door is ajar.",soon:"An invite is coming soon.",traces:"Latest traces",u1:"The first draft of the new home page appeared.",u2:"The colours of the night were chosen.",u3:"We decided to keep the old site.",floor:"2nd floor is closed"}};
+function setLang(l){
+document.documentElement.lang=l;
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
+document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+try{localStorage.setItem("lang",l)}catch(e){}
+}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved;try{saved=localStorage.getItem("lang")}catch(e){}
+setLang(T[saved]?saved:"ru");
+</script>
+</body>
+</html>

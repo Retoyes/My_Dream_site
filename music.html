@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RETOYES — Music</title>
+<style>
+:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{max-width:880px;margin:auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace}
+button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer}
+button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
+a{color:var(--rose);text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.hero{min-height:78vh;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:30px}
+h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em}
+h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
+.lead{color:var(--dim);font:italic 20px/1.6 Georgia,serif;margin-top:18px;max-width:28ch}
+.night{width:100%;max-width:300px;justify-self:center}
+.smoke{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:60 18;animation:rise 9s linear infinite}
+@keyframes rise{to{stroke-dashoffset:156}}
+section{padding:56px 0}
+h2{font:400 28px Georgia,serif;margin-bottom:22px}
+dl{background:var(--panel);padding:8px 26px;box-shadow:0 0 70px #501c3266}
+dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid #9a97ad26}
+dl div:last-child{border:0}
+dt{color:var(--dim)}
+.door{display:flex;gap:24px;align-items:center}
+.door i{flex:none;width:56px;height:96px;border:2px solid var(--wine);background:linear-gradient(90deg,var(--panel) 78%,#e8c9a8 78%);box-shadow:12px 0 36px #e8c9a833}
+.soon{color:var(--dim);font-size:14px}
+ul{list-style:none;border-left:1px solid var(--wine)}
+li{padding:0 0 24px 22px}
+time{display:block;color:var(--dim);font:13px ui-monospace,Consolas,monospace}
+footer{padding-top:50px;padding-bottom:40px;font-size:14px}
+footer a{color:var(--dim)}
+footer a:hover{color:var(--rose)}
+@media(max-width:620px){.hero{grid-template-columns:1fr;padding:50px 0;min-height:0}dl div{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){.smoke{animation:none}h1:hover{text-shadow:none}}
+
+main{padding-top:50px}
+.intro{color:var(--dim);margin:12px 0}
+.tape{margin-bottom:12px;perspective:900px}
+.spine{display:block;position:relative;width:100%;min-height:66px;padding:0;border:0;transform-style:preserve-3d;transition:transform .5s;text-align:left;color:var(--text);font-size:15px}
+.face{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 16px;background:var(--panel);border:1px solid #501c32;border-left:14px solid var(--wine);backface-visibility:hidden;overflow-wrap:anywhere}
+.back{position:absolute;inset:0;transform:rotateX(180deg);background:#d9cfc4;color:#241c24;font:italic 15px/1.4 Georgia,serif}
+.open .spine{transform:rotateX(180deg)}
+.paper{display:none;margin:0 12px;padding:20px 22px 62px;position:relative;background:#d9cfc4;color:#241c24;font:17px/1.7 Georgia,serif;box-shadow:0 12px 30px #0008}
+.open .paper{display:block}
+.paper a{color:#501C32;font:14px system-ui,sans-serif;display:inline-block;margin-top:12px}
+.fold{position:absolute;right:0;bottom:0;color:#241c24;font:13px system-ui,sans-serif;padding:20px 14px 8px 38px;background:linear-gradient(135deg,transparent 28%,#b8a998 29%);border:0}
+.fold:hover{padding-top:26px}
+@media(prefers-reduced-motion:reduce){.spine{transition:none}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-right:50px}
+.acts button{color:#241c24;border:1px solid #501c3280;font:13px system-ui,sans-serif}
+.fold[hidden],.acts button[hidden]{display:none}
+</style></head><body><header><span>retoyes://music</span><nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav></header>
+<main><a href="index.html" data-t="home"></a><section><h1 data-t="h"></h1></section>
+<h2 data-t="c"></h2><p class="intro" data-t="i"></p><div id="shelf"></div></main>
+<footer></footer><script>
+const D=[{"t": "[MV] ABM - '好きな隙間' (My Lovely Nook) feat. 音街ウナ", "ru": ["Приятно удивил клип, который просто божественно играет с субтитрами YouTube.", "Музыка отлично описывает картинку и настроение.", "Приятно послушать в любом настроении: даже в подавленном состоянии она радовала."], "uk": ["Приємно здивував кліп, який просто божественно грає із субтитрами YouTube.", "Музика чудово передає картинку й настрій.", "Приємно послухати в будь-якому настрої: навіть у пригніченому стані вона тішила."], "en": ["A lovely surprise: the video plays with YouTube subtitles in a simply divine way.", "The music captures the picture and the mood perfectly.", "It is nice to hear in any mood: even when I felt low, it made me glad."], "u": "https://www.youtube.com/results?search_query=%5BMV%5D%20ABM%20-%20%27%E5%A5%BD%E3%81%8D%E3%81%AA%E9%9A%99%E9%96%93%27%20%28My%20Lovely%20Nook%29%20feat.%20%E9%9F%B3%E8%A1%97%E3%82%A6%E3%83%8A"}, {"t": "【ゼンゼロ】モエチャッカファイア / エレン・ジョー（CV：若山詩音）cover", "ru": ["Именно этот кавер запал в душу: клип идентичен оригиналу, но голос подходит под персонажа.", "Анимация в клипе невероятная, звучание песни на высоте.", "Нравятся маленькие хореографические движения из клипа.", "Нарисовано на высоте, и чувствуется и трепет, и величие песни."], "uk": ["Саме цей кавер запав у душу: кліп ідентичний оригіналу, але голос пасує персонажу.", "Анімація в кліпі неймовірна, звучання пісні на висоті.", "Подобаються маленькі хореографічні рухи з кліпу.", "Намальовано на висоті, і відчуваються і трепет, і велич пісні."], "en": ["This is the cover that stayed with me: the video is identical to the original, but the voice suits the character.", "The animation is incredible and the song sounds superb.", "I like the little choreographic moves in the video.", "The art is superb, and you can feel both the thrill and the grandeur of the song."], "u": "https://www.youtube.com/results?search_query=%E3%80%90%E3%82%BC%E3%83%B3%E3%82%BC%E3%83%AD%E3%80%91%E3%83%A2%E3%82%A8%E3%83%81%E3%83%A3%E3%83%83%E3%82%AB%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%20/%20%E3%82%A8%E3%83%AC%E3%83%B3%E3%83%BB%E3%82%B8%E3%83%A7%E3%83%BC%EF%BC%88CV%EF%BC%9A%E8%8B%A5%E5%B1%B1%E8%A9%A9%E9%9F%B3%EF%BC%89cover"}, {"t": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]", "ru": ["Песня удивила тем, что по факту является вторым трейлером игры.", "Музыка подходит для более приподнятого состояния, чувствуется, что в песню вложили старания.", "Клип даёт дополнительный вайб «демонической» игры: есть разного рода искажения, рекурсии и помехи.", "Очень классно работает милая рисовка с тем «ужасом», который происходит в клипе."], "uk": ["Пісня здивувала тим, що фактично є другим трейлером гри.", "Музика пасує до піднесенішого настрою, відчувається, що в пісню вклали старання.", "Кліп додає вайбу «демонічної» гри: є різні спотворення, рекурсії та завади.", "Дуже класно працює мила малювка разом із тим «жахом», що відбувається в кліпі."], "en": ["The surprise is that the song is effectively the game's second trailer.", "The music suits a more upbeat mood, and you can feel the effort put into it.", "The video adds to the vibe of a “demonic” game with all kinds of distortion, recursion and glitches.", "The cute art style works really well against the “horror” happening in the video."], "u": "https://www.youtube.com/results?search_query=Aiobahn%20%2B81%20feat.%20DEMONDICE%20-%20DEMON%27S%20SHOT%20%28Official%20MV%29%20%5BTheme%20for%20PUKEY%20GODDESS%20SHOT%20TRICK%5D"}, {"t": "東京真中 - ドゥーマー feat. 重音テト", "ru": ["Музыкальная составляющая на высоте.", "Ощущается некий ретро-стиль как в рисовке, так и в качестве песни, что является огромным плюсом.", "Но сама тема песни пугающая: там куча аллегорий на запретное."], "uk": ["Музична складова на висоті.", "Відчувається певний ретростиль і в малюванні, і в якості пісні, що є величезним плюсом.", "Але сама тема пісні лячна: там купа алегорій на заборонене."], "en": ["Musically it is superb.", "There is a retro feel in both the art and the sound of the song, which is a huge plus.", "But the theme itself is frightening: it is full of allegories about forbidden things."], "u": "https://www.youtube.com/results?search_query=%E6%9D%B1%E4%BA%AC%E7%9C%9F%E4%B8%AD%20-%20%E3%83%89%E3%82%A5%E3%83%BC%E3%83%9E%E3%83%BC%20feat.%20%E9%87%8D%E9%9F%B3%E3%83%86%E3%83%88"}, {"t": "ヨルシカ - あぶく", "ru": ["Каждая нота подходит под видеоряд: приглушения, активность игры, лирика.", "Чувствуется одновременно и воодушевление, и страх перед неизбежным.", "Набор инструментов подобран на высшем уровне.", "Тяжело передать восхищение в полном спектре."], "uk": ["Кожна нота пасує до відеоряду: приглушення, активність гри, лірика.", "Водночас відчуваються і натхнення, і страх перед неминучим.", "Набір інструментів дібрано на найвищому рівні.", "Важко передати захоплення в повному спектрі."], "en": ["Every note fits the visuals: the muted moments, the energy of the playing, the lyrics.", "You feel both elation and fear of the inevitable at once.", "The choice of instruments is of the highest level.", "It is hard to convey the full range of my admiration."], "u": "https://www.youtube.com/results?search_query=%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20%E3%81%82%E3%81%B6%E3%81%8F"}],U={"ru": {"z": "закрыть кассету", "h": "Музыка", "c": "Глава 1. Недавние открытия", "i": "Наведи на кассету или нажми на неё.", "m": "ещё", "x": "свернуть", "b": "читать историю", "y": "найти на YouTube ↗", "home": "← на главную"}, "uk": {"z": "закрити касету", "h": "Музика", "c": "Розділ 1. Нещодавні відкриття", "i": "Наведи на касету або натисни на неї.", "m": "ще", "x": "згорнути", "b": "читати історію", "y": "знайти на YouTube ↗", "home": "← на головну"}, "en": {"z": "close tape", "h": "Music", "c": "Chapter 1. Recent discoveries", "i": "Hover over a tape or tap it.", "m": "more", "x": "fold back", "b": "read the story", "y": "find on YouTube ↗", "home": "← home"}},shelf=document.getElementById("shelf");let lang="ru";
+const tapes=D.map((d,i)=>{
+const el=document.createElement("article");el.className="tape";
+el.innerHTML='<button class="spine" aria-expanded="false" aria-controls="p'+i+'"><span class="face"></span><span class="face back" aria-hidden="true"></span></button><div class="paper" id="p'+i+'"><p></p><a target="_blank" rel="noopener"></a><div class="acts"><button class="less"></button><button class="shut"></button></div><button class="fold"></button></div>';
+shelf.append(el);const o={el,n:1},s=el.querySelector(".spine");let timer,hovered=0;
+el.querySelector(".face").textContent=d.t;el.querySelector("a").href=d.u;
+o.set=v=>{el.classList.toggle("open",v);s.setAttribute("aria-expanded",v)};
+s.onpointerenter=e=>{if(e.pointerType==="mouse")timer=setTimeout(()=>{o.set(true);hovered=Date.now()},300)};
+s.onpointerleave=()=>clearTimeout(timer);
+s.onclick=()=>{clearTimeout(timer);if(Date.now()-hovered<700)return;const v=!el.classList.contains("open");if(!v){o.n=1;draw(o,d)}o.set(v)};
+el.querySelector(".less").onclick=()=>{o.n=1;draw(o,d)};
+el.querySelector(".shut").onclick=()=>{o.n=1;draw(o,d);o.set(false);s.focus({preventScroll:true})};
+el.querySelector(".fold").onclick=()=>{o.n++;draw(o,d)};
+return o});
+function draw(o,d){const q=c=>o.el.querySelector(c),rest=o.n<d[lang].length;
+q("p").textContent=d[lang].slice(0,o.n).join(" ")+(rest?" …":"");
+q(".fold").textContent=U[lang].m;q(".fold").hidden=!rest;
+q(".less").textContent=U[lang].x;q(".less").hidden=o.n<2;
+q(".shut").textContent=U[lang].z}
+function setLang(l){lang=l;document.documentElement.lang=l;
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=U[l][e.dataset.t]);
+tapes.forEach((o,i)=>{o.el.querySelector(".back").textContent=D[i].t+" — "+U[l].b;o.el.querySelector("a").textContent=U[l].y;draw(o,D[i])});
+document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+try{localStorage.setItem("lang",l)}catch(e){}}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved;try{saved=localStorage.getItem("lang")}catch(e){}
+setLang(U[saved]?saved:"ru");
+</script></body></html>
