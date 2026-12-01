@@ -46,7 +46,8 @@ main{padding-top:50px}
 .open .spine{transform:rotateX(180deg)}
 .paper{display:none;margin:0 12px;padding:20px 22px 62px;position:relative;background:#d9cfc4;color:#241c24;font:17px/1.7 Georgia,serif;box-shadow:0 12px 30px #0008}
 .open .paper{display:block}
-.paper a{color:#501C32;font:14px system-ui,sans-serif;display:inline-block;margin-top:12px}
+.paper p+p{margin-top:12px}
+.paper a{color:#501C32;font:14px system-ui,sans-serif;display:inline-block;margin-top:14px}
 .fold{position:absolute;right:0;bottom:0;color:#241c24;font:13px system-ui,sans-serif;padding:20px 14px 8px 38px;background:linear-gradient(135deg,transparent 28%,#b8a998 29%);border:0}
 .fold:hover{padding-top:26px}
 @media(prefers-reduced-motion:reduce){.spine{transition:none}}
@@ -181,17 +182,17 @@ const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
 
 const FALLBACK_D = [
-  {"id": "fb-1", "t": "[MV] ABM - '好きな隙間' (My Lovely Nook) feat. 音街ウナ", "ru": ["Приятно удивил клип, который просто божественно играет с субтитрами YouTube.", "Музыка отлично описывает картинку и настроение.", "Приятно послушать в любом настроении: даже в подавленном состоянии она радовала."], "uk": ["Приємно здивував кліп, який просто божественно грає із субтитрами YouTube.", "Музика чудово передає картинку й настрій.", "Приємно послухати в будь-якому настрої: навіть у пригніченому стані вона тішила."], "en": ["A lovely surprise: the video plays with YouTube subtitles in a simply divine way.", "The music captures the picture and the mood perfectly.", "It is nice to hear in any mood: even when I felt low, it made me glad."], "u": "https://youtu.be/OlprURqnZw8", "ch": 1, "sort_order": 10, "is_published": true},
-  {"id": "fb-2", "t": "【ゼンゼロ】モエチャッカファイア / エレン・ジョー（CV：若山詩音）cover", "ru": ["Именно этот кавер запал в душу: клип идентичен оригиналу, но голос подходит под персонажа.", "Анимация в клипе невероятная, звучание песни на высоте.", "Нравятся маленькие хореографические движения из клипа.", "Нарисовано на высоте, и чувствуется и трепет, и величие песни."], "uk": ["Саме цей кавер запав у душу: кліп ідентичний оригіналу, але голос пасує персонажу.", "Анімація в кліпі неймовірна, звучання пісні на висоті.", "Подобаються маленькі хореографічні рухи з кліпу.", "Намальовано на висоті, і відчуваються і трепет, і велич пісні."], "en": ["This is the cover that stayed with me: the video is identical to the original, but the voice suits the character.", "The animation is incredible and the song sounds superb.", "I like the little choreographic moves in the video.", "The art is superb, and you can feel both the thrill and the grandeur of the song."], "u": "https://youtu.be/rTqYRWcA-Yw", "ch": 1, "sort_order": 20, "is_published": true},
-  {"id": "fb-3", "t": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]", "ru": ["Песня удивила тем, что по факту является вторым трейлером игры.", "Музыка подходит для более приподнятого состояния, чувствуется, что в песню вложили старания.", "Клип даёт дополнительный вайб «демонической» игры: есть разного рода искажения, рекурсии и помехи.", "Очень классно работает милая рисовка с тем «ужасом», который происходит в клипе."], "uk": ["Пісня здивувала тим, що фактично є другим трейлером гри.", "Музика пасує до піднесенішого настрою, відчувається, що в пісню вклали старання.", "Кліп додає вайбу «демонічної» гри: є різні спотворення, рекурсії та завади.", "Дуже класно працює мила малювка разом із тим «жахом», що відбувається в кліпі."], "en": ["The surprise is that the song is effectively the game's second trailer.", "The music suits a more upbeat mood, and you can feel the effort put into it.", "The video adds to the vibe of a “demonic” game with all kinds of distortion, recursion and glitches.", "The cute art style works really well against the “horror” happening in the video."], "u": "https://youtu.be/OWDcn7hl16A", "ch": 1, "sort_order": 30, "is_published": true},
-  {"id": "fb-4", "t": "東京真中 - ドゥーマー feat. 重音テト", "ru": ["Музыкальная составляющая на высоте.", "Ощущается некий ретро-стиль как в рисовке, так и в качестве песни, что является огромным плюсом.", "Но сама тема песни пугающая: там куча аллегорий на запретное."], "uk": ["Музична складова на висоті.", "Відчувається певний ретростиль і в малюванні, і в якості пісні, що є величезним плюсом.", "Але сама тема пісні лячна: там купа алегорій на заборонене."], "en": ["Musically it is superb.", "There is a retro feel in both the art and the sound of the song, which is a huge plus.", "But the theme itself is frightening: it is full of allegories about forbidden things."], "u": "https://youtu.be/YcO-MxPf_Vg", "ch": 1, "sort_order": 40, "is_published": true},
-  {"id": "fb-5", "t": "ヨルシカ - あぶく", "ru": ["Каждая нота подходит под видеоряд: приглушения, активность игры, лирика.", "Чувствуется одновременно и воодушевление, и страх перед неизбежным.", "Набор инструментов подобран на высшем уровне.", "Тяжело передать восхищение в полном спектре."], "uk": ["Кожна нота пасує до відеоряду: приглушення, активність гри, лірика.", "Водночас відчуваються і натхнення, і страх перед неминучим.", "Набір інструментів дібрано на найвищому рівні.", "Важко передати захоплення в повному спектрі."], "en": ["Every note fits the visuals: the muted moments, the energy of the playing, the lyrics.", "You feel both elation and fear of the inevitable at once.", "The choice of instruments is of the highest level.", "It is hard to convey the full range of my admiration."], "u": "https://youtu.be/OHAjc-ayhus", "ch": 1, "sort_order": 50, "is_published": true},
-  {"id": "fb-6", "t": "Tokyo Manaka - Brain Rot feat. Kasane Teto", "ru": ["Та самая dreamcore-песня, которая не пытается разным визуальным и музыкальным шумом доказать тебе, что она такая загадочная.", "Эта песня отлично смотрится, даже если не думать о том, что в каком-то плане она берёт начало из этой стилистики.", "Она спокойная и драйвовая, с ней не заскучать.", "Выбор для клипа, можно сказать, специфичный, но лучше будто и не придумаешь: песня отлично на этом играет."], "uk": ["Та сама dreamcore-пісня, яка не намагається різним візуальним і музичним шумом довести тобі, що вона така загадочна.", "Ця пісня чудово сприймається, навіть якщо не думати про те, що в певному сенсі вона бере початок із цієї стилістики.", "Вона спокійна й драйвова, з нею не занудьгуєш.", "Вибір для кліпу, можна сказати, специфічний, але кращого наче й не придумаєш: пісня чудово на цьому грає."], "en": ["This is that dreamcore song that doesn't try to prove how mysterious it is with all sorts of visual and musical noise.", "It works wonderfully even if you don't think about the fact that, in a way, it grew out of that style.", "It is calm yet driving, and you won't get bored with it.", "The choice for the video is, you could say, peculiar, but it's hard to imagine a better one: the song plays off it brilliantly."], "u": "https://www.youtube.com/results?search_query=Tokyo+Manaka+Brain+Rot+feat.+Kasane+Teto", "ch": 2, "sort_order": 60, "is_published": true}
+  {"id": "fb-1", "t": "[MV] ABM - '好きな隙間' (My Lovely Nook) feat. 音街ウナ", "ru": ["Приятно удивил клип, который просто божественно играет с субтитрами YouTube.", "Музыка отлично описывает картинку и настроение.", "Приятно послушать в любом настроении: даже в подавленном состоянии она радовала."], "uk": ["Приємно здивував кліп, який просто божественно грає із субтитрами YouTube.", "Музика чудово передає картинку й настрій.", "Приємно послухати в будь-якому настрої: навіть у пригніченому стані вона тішила."], "en": ["A lovely surprise: the video plays with YouTube subtitles in a simply divine way.", "The music captures the picture and the mood perfectly.", "It is nice to hear in any mood: even when I felt low, it made me glad."], "u": "https://youtu.be/OlprURqnZw8", "ch": 1, "sort_order": 1, "is_published": true},
+  {"id": "fb-2", "t": "【ゼンゼロ】モエチャッカファイア / エレン・ジョー（CV：若山詩音）cover", "ru": ["Именно этот кавер запал в душу: клип идентичен оригиналу, но голос подходит под персонажа.", "Анимация в клипе невероятная, звучание песни на высоте.", "Нравятся маленькие хореографические движения из клипа.", "Нарисовано на высоте, и чувствуется и трепет, и величие песни."], "uk": ["Саме цей кавер запав у душу: кліп ідентичний оригіналу, але голос пасує персонажу.", "Анімація в кліпі неймовірна, звучання пісні на висоті.", "Подобаються маленькі хореографічні рухи з кліпу.", "Намальовано на висоті, і відчуваються і трепет, і велич пісні."], "en": ["This is the cover that stayed with me: the video is identical to the original, but the voice suits the character.", "The animation is incredible and the song sounds superb.", "I like the little choreographic moves in the video.", "The art is superb, and you can feel both the thrill and the grandeur of the song."], "u": "https://youtu.be/rTqYRWcA-Yw", "ch": 1, "sort_order": 2, "is_published": true},
+  {"id": "fb-3", "t": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]", "ru": ["Песня удивила тем, что по факту является вторым трейлером игры.", "Музыка подходит для более приподнятого состояния, чувствуется, что в песню вложили старания.", "Клип даёт дополнительный вайб «демонической» игры: есть разного рода искажения, рекурсии и помехи.", "Очень классно работает милая рисовка с тем «ужасом», который происходит в клипе."], "uk": ["Пісня здивувала тим, що фактично є другим трейлером гри.", "Музика пасує до піднесенішого настрою, відчувається, що в пісню вклали старання.", "Кліп додає вайбу «демонічної» гри: є різні спотворення, рекурсії та завади.", "Дуже класно працює мила малювка разом із тим «жахом», що відбувається в кліпі."], "en": ["The surprise is that the song is effectively the game's second trailer.", "The music suits a more upbeat mood, and you can feel the effort put into it.", "The video adds to the vibe of a “demonic” game with all kinds of distortion, recursion and glitches.", "The cute art style works really well against the “horror” happening in the video."], "u": "https://youtu.be/OWDcn7hl16A", "ch": 1, "sort_order": 3, "is_published": true},
+  {"id": "fb-4", "t": "東京真中 - ドゥーマー feat. 重音テト", "ru": ["Музыкальная составляющая на высоте.", "Ощущается некий ретро-стиль как в рисовке, так и в качестве песни, что является огромным плюсом.", "Но сама тема песни пугающая: там куча аллегорий на запретное."], "uk": ["Музична складова на висоті.", "Відчувається певний ретростиль і в малюванні, і в якості пісні, що є величезним плюсом.", "Але сама тема пісні лячна: там купа алегорій на заборонене."], "en": ["Musically it is superb.", "There is a retro feel in both the art and the sound of the song, which is a huge plus.", "But the theme itself is frightening: it is full of allegories about forbidden things."], "u": "https://youtu.be/YcO-MxPf_Vg", "ch": 1, "sort_order": 4, "is_published": true},
+  {"id": "fb-5", "t": "ヨルシカ - あぶく", "ru": ["Каждая нота подходит под видеоряд: приглушения, активность игры, лирика.", "Чувствуется одновременно и воодушевление, и страх перед неизбежным.", "Набор инструментов подобран на высшем уровне.", "Тяжело передать восхищение в полном спектре."], "uk": ["Кожна нота пасує до відеоряду: приглушення, активність гри, лірика.", "Водночас відчуваються і натхнення, і страх перед неминучим.", "Набір інструментів дібрано на найвищому рівні.", "Важко передати захоплення в повному спектрі."], "en": ["Every note fits the visuals: the muted moments, the energy of the playing, the lyrics.", "You feel both elation and fear of the inevitable at once.", "The choice of instruments is of the highest level.", "It is hard to convey the full range of my admiration."], "u": "https://youtu.be/OHAjc-ayhus", "ch": 1, "sort_order": 5, "is_published": true},
+  {"id": "fb-6", "t": "Tokyo Manaka - Brain Rot feat. Kasane Teto", "ru": ["Та самая dreamcore-песня, которая не пытается разным визуальным и музыкальным шумом доказать тебе, что она такая загадочная.", "Эта песня отлично смотрится, даже если не думать о том, что в каком-то плане она берёт начало из этой стилистики.", "Она спокойная и драйвовая, с ней не заскучать.", "Выбор для клипа, можно сказать, специфичный, но лучше будто и не придумаешь: песня отлично на этом играет."], "uk": ["Та сама dreamcore-пісня, яка не намагається різним візуальним і музичним шумом довести тобі, що вона така загадочна.", "Ця пісня чудово сприймається, навіть якщо не думати про те, що в певному сенсі вона бере початок із цієї стилістики.", "Вона спокійна й драйвова, з нею не занудьгуєш.", "Вибір для кліпу, можна сказати, специфічний, але кращого наче й не придумаєш: пісня чудово на цьому грає."], "en": ["This is that dreamcore song that doesn't try to prove how mysterious it is with all sorts of visual and musical noise.", "It works wonderfully even if you don't think about the fact that, in a way, it grew out of that style.", "It is calm yet driving, and you won't get bored with it.", "The choice for the video is, you could say, peculiar, but it's hard to imagine a better one: the song plays off it brilliantly."], "u": "https://www.youtube.com/results?search_query=Tokyo+Manaka+Brain+Rot+feat.+Kasane+Teto", "ch": 2, "sort_order": 6, "is_published": true}
 ];
 
 const U = {
   "ru": {"z": "закрыть кассету", "h": "Музыка", "c": "Глава 1. Недавние открытия", "i": "Нажми на кассету, чтобы открыть.", "c2": "Глава 2. Проверенное временем искусство", "w": "смотреть на YouTube ↗", "m": "ещё", "x": "свернуть", "b": "читать историю", "y": "найти на YouTube ↗", "home": "← на главную"},
-  "uk": {"z": "закрити касету", "h": "Музика", "c": "Розділ 1. Нещодавні відкриття", "i": "Натисни на касету, щоб відкрити.", "c2": "Розділ 2. Перевірене часом мистецтво", "w": "дивитися на YouTube ↗", "m": "ще", "x": "згорнути", "b": "читати історію", "y": "знайти на YouTube ↗", "home": "← на головну"},
+  "uk": {"z": "закрити касету", "h": "Музика", "c": "Розділ 1. Нещодавні відкриття", "i": "Натисни на кассету, щоб відкрити.", "c2": "Розділ 2. Перевірене часом мистецтво", "w": "дивитися на YouTube ↗", "m": "ще", "x": "згорнути", "b": "читати історію", "y": "знайти на YouTube ↗", "home": "← на головну"},
   "en": {"z": "close tape", "h": "Music", "c": "Chapter 1. Recent discoveries", "i": "Click a tape to open it.", "c2": "Chapter 2. Art that stood the test of time", "w": "watch on YouTube ↗", "m": "more", "x": "fold back", "b": "read the story", "y": "find on YouTube ↗", "home": "← home"}
 };
 
@@ -224,13 +225,13 @@ function mapRowToTrack(row) {
   return {
     id: row.id,
     t: row.title || "",
-    u: row.url || "",
+    u: row.youtube_url || "",
     ch: Number(row.chapter) === 2 ? 2 : 1,
     sort_order: Number(row.sort_order ?? 100),
     is_published: Boolean(row.is_published ?? true),
-    ru: normalizeLines(row.body_ru),
-    uk: normalizeLines(row.body_uk),
-    en: normalizeLines(row.body_en)
+    ru: normalizeLines(row.description_ru),
+    uk: normalizeLines(row.description_uk),
+    en: normalizeLines(row.description_en)
   };
 }
 
@@ -267,7 +268,7 @@ function renderTapes() {
         '<span class="face back" aria-hidden="true"></span>' +
       '</button>' +
       '<div class="paper" id="p' + i + '">' +
-        '<p></p>' +
+        '<div class="body-wrap"></div>' +
         '<a target="_blank" rel="noopener"></a>' +
         '<div class="acts"><button class="less"></button><button class="shut"></button></div>' +
         '<button class="fold"></button>' +
@@ -299,7 +300,14 @@ function draw(o, d) {
   const q = c => o.el.querySelector(c);
   const lines = Array.isArray(d[lang]) && d[lang].length ? d[lang] : (d.ru || d.uk || d.en || []);
   const rest = o.n < lines.length;
-  q("p").textContent = lines.slice(0, o.n).join(" ") + (rest ? " …" : "");
+  const wrap = q(".body-wrap");
+  wrap.innerHTML = "";
+  const shown = lines.slice(0, o.n);
+  shown.forEach((line, idx) => {
+    const p = document.createElement("p");
+    p.textContent = line + (rest && idx === shown.length - 1 ? " …" : "");
+    wrap.appendChild(p);
+  });
   q(".fold").textContent = U[lang].m;
   q(".fold").hidden = !rest;
   q(".less").textContent = U[lang].x;
@@ -373,7 +381,7 @@ function resetCmsForm() {
   document.getElementById("cmsTitle").value = "";
   document.getElementById("cmsUrl").value = "";
   document.getElementById("cmsChapter").value = "1";
-  document.getElementById("cmsSort").value = String((allTracks.length + 1) * 10);
+  document.getElementById("cmsSort").value = String(allTracks.length + 1);
   document.getElementById("cmsPub").checked = true;
   document.getElementById("cmsRu").value = "";
   document.getElementById("cmsUk").value = "";
@@ -524,13 +532,13 @@ cmsForm.onsubmit = async e => {
   const idVal = document.getElementById("cmsId").value.trim();
   const payload = {
     title: document.getElementById("cmsTitle").value.trim(),
-    url: document.getElementById("cmsUrl").value.trim(),
+    youtube_url: document.getElementById("cmsUrl").value.trim(),
     chapter: Number(document.getElementById("cmsChapter").value) === 2 ? 2 : 1,
     sort_order: Number(document.getElementById("cmsSort").value) || 100,
     is_published: document.getElementById("cmsPub").checked,
-    body_ru: normalizeLines(document.getElementById("cmsRu").value),
-    body_uk: normalizeLines(document.getElementById("cmsUk").value),
-    body_en: normalizeLines(document.getElementById("cmsEn").value)
+    description_ru: normalizeLines(document.getElementById("cmsRu").value),
+    description_uk: normalizeLines(document.getElementById("cmsUk").value),
+    description_en: normalizeLines(document.getElementById("cmsEn").value)
   };
 
   let res;
