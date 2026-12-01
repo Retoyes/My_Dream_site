@@ -301,24 +301,37 @@ function renderTapes() {
   setLang(lang);
 }
 
-function draw(o, d) {
-  const q = c => o.el.querySelector(c);
-  const lines = Array.isArray(d[lang]) && d[lang].length ? d[lang] : (d.ru || d.uk || d.en || []);
-  const rest = o.n < lines.length;
-  const wrap = q(".body-wrap");
-  wrap.innerHTML = "";
-  const shown = lines.slice(0, o.n);
-  shown.forEach((line, idx) => {
-    const p = document.createElement("p");
-    p.textContent = line + (rest && idx === shown.length - 1 ? " …" : "");
-    wrap.appendChild(p);
+function bindTapeKeyboard() {
+  const spines = () => Array.from(document.querySelectorAll("#shelf .spine, #shelf2 .spine"));
+
+  document.addEventListener("keydown", (e) => {
+    const active = document.activeElement;
+    if (!active || !active.classList.contains("spine")) return;
+    if (active.closest("#cmsPanel") || active.closest("#authModal")) return;
+
+    const list = spines();
+    const idx = list.indexOf(active);
+    if (idx === -1) return;
+
+    let nextIdx = null;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      nextIdx = (idx + 1) % list.length;
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      nextIdx = (idx - 1 + list.length) % list.length;
+    } else if (e.key === "Home") {
+      nextIdx = 0;
+    } else if (e.key === "End") {
+      nextIdx = list.length - 1;
+    }
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      list[nextIdx].focus({ preventScroll: false });
+    }
   });
-  q(".fold").textContent = U[lang].m;
-  q(".fold").hidden = !rest;
-  q(".less").textContent = U[lang].x;
-  q(".less").hidden = o.n < 2;
-  q(".shut").textContent = U[lang].z;
 }
+
+bindTapeKeyboard();
 
 function setLang(l) {
   lang = U[l] ? l : "ru";
