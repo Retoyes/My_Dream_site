@@ -68,6 +68,9 @@ main{padding-top:50px}
 .cms-field label{font:12px ui-monospace,Consolas,monospace;color:var(--dim)}
 .cms-field input,.cms-field select,.cms-field textarea{width:100%;padding:9px 11px;background:#090D19;color:var(--text);border:1px solid #501c32;font:14px/1.5 system-ui,-apple-system,sans-serif}
 .cms-field textarea{min-height:84px;resize:vertical}
+.tr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;background:#090D19;border:1px solid #501c3270}
+.tr-bar select{width:auto;padding:5px 8px}
+.tr-bar button{border-color:var(--wine);color:var(--text)}
 .cms-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .cms-actions button{border-color:var(--wine);color:var(--text)}
 .cms-msg{margin-top:12px;font-size:13px;color:var(--rose);min-height:18px}
@@ -127,6 +130,18 @@ main{padding-top:50px}
         </label>
       </div>
       <div class="cms-field full">
+        <div class="tr-bar">
+          <span class="cms-row-meta">Исходный язык:</span>
+          <select id="trSourceLang">
+            <option value="ru">RU</option>
+            <option value="uk">UA</option>
+            <option value="en">EN</option>
+          </select>
+          <button type="button" id="trRunBtn">Автоперевод остальных</button>
+          <span id="trStatus" class="cms-row-meta"></span>
+        </div>
+      </div>
+      <div class="cms-field full">
         <label for="cmsRu">Абзацы RU (каждый абзац с новой строки)</label>
         <textarea id="cmsRu"></textarea>
       </div>
@@ -178,8 +193,9 @@ main{padding-top:50px}
 </div>
 
 <script>
-const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const TRANSLATE_FUNCTION_NAME = "translate-track";
 
 const FALLBACK_D = [
   {"id": "fb-1", "t": "[MV] ABM - '好きな隙間' (My Lovely Nook) feat. 音街ウナ", "ru": ["Приятно удивил клип, который просто божественно играет с субтитрами YouTube.", "Музыка отлично описывает картинку и настроение.", "Приятно послушать в любом настроении: даже в подавленном состоянии она радовала."], "uk": ["Приємно здивував кліп, який просто божественно грає із субтитрами YouTube.", "Музика чудово передає картинку й настрій.", "Приємно послухати в будь-якому настрої: навіть у пригніченому стані вона тішила."], "en": ["A lovely surprise: the video plays with YouTube subtitles in a simply divine way.", "The music captures the picture and the mood perfectly.", "It is nice to hear in any mood: even when I felt low, it made me glad."], "u": "https://youtu.be/OlprURqnZw8", "ch": 1, "sort_order": 1, "is_published": true},
@@ -192,7 +208,7 @@ const FALLBACK_D = [
 
 const U = {
   "ru": {"z": "закрыть кассету", "h": "Музыка", "c": "Глава 1. Недавние открытия", "i": "Нажми на кассету, чтобы открыть.", "c2": "Глава 2. Проверенное временем искусство", "w": "смотреть на YouTube ↗", "m": "ещё", "x": "свернуть", "b": "читать историю", "y": "найти на YouTube ↗", "home": "← на главную"},
-  "uk": {"z": "закрити касету", "h": "Музика", "c": "Розділ 1. Нещодавні відкриття", "i": "Натисни на кассету, щоб відкрити.", "c2": "Розділ 2. Перевірене часом мистецтво", "w": "дивитися на YouTube ↗", "m": "ще", "x": "згорнути", "b": "читати історію", "y": "знайти на YouTube ↗", "home": "← на головну"},
+  "uk": {"z": "закрити касету", "h": "Музика", "c": "Розділ 1. Нещодавні відкриття", "i": "Натисни на касету, щоб відкрити.", "c2": "Розділ 2. Перевірене часом мистецтво", "w": "дивитися на YouTube ↗", "m": "ще", "x": "згорнути", "b": "читати історію", "y": "знайти на YouTube ↗", "home": "← на головну"},
   "en": {"z": "close tape", "h": "Music", "c": "Chapter 1. Recent discoveries", "i": "Click a tape to open it.", "c2": "Chapter 2. Art that stood the test of time", "w": "watch on YouTube ↗", "m": "more", "x": "fold back", "b": "read the story", "y": "find on YouTube ↗", "home": "← home"}
 };
 
@@ -202,8 +218,8 @@ const statusEl = document.getElementById("status");
 
 const hasSupabaseConfig =
   window.supabase &&
-  SUPABASE_URL && !SUPABASE_URL.includes("YOUR_SUPABASE_URL") &&
-  SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+  SUPABASE_URL && !SUPABASE_URL.includes("https://xzqgikrzxvlmgqaiziag.supabase.co") &&
+  SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5");
 
 const sb = hasSupabaseConfig
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
@@ -375,6 +391,9 @@ const cmsList = document.getElementById("cmsList");
 const authModal = document.getElementById("authModal");
 const authForm = document.getElementById("authForm");
 const authMsg = document.getElementById("authMsg");
+const trSourceLang = document.getElementById("trSourceLang");
+const trRunBtn = document.getElementById("trRunBtn");
+const trStatus = document.getElementById("trStatus");
 
 function resetCmsForm() {
   document.getElementById("cmsId").value = "";
@@ -386,6 +405,7 @@ function resetCmsForm() {
   document.getElementById("cmsRu").value = "";
   document.getElementById("cmsUk").value = "";
   document.getElementById("cmsEn").value = "";
+  trStatus.textContent = "";
   cmsMsg.textContent = "";
 }
 
@@ -399,9 +419,50 @@ function fillCmsForm(track) {
   document.getElementById("cmsRu").value = (track.ru || []).join("\n");
   document.getElementById("cmsUk").value = (track.uk || []).join("\n");
   document.getElementById("cmsEn").value = (track.en || []).join("\n");
+  trStatus.textContent = "";
   cmsMsg.textContent = "Редактируется: " + (track.t || "");
   cmsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+trRunBtn.onclick = async () => {
+  if (!sb || !isAdmin) {
+    trStatus.textContent = "Нужен вход в CMS.";
+    return;
+  }
+  const src = trSourceLang.value;
+  const fieldMap = { ru: "cmsRu", uk: "cmsUk", en: "cmsEn" };
+  const sourceLines = normalizeLines(document.getElementById(fieldMap[src]).value);
+  if (!sourceLines.length) {
+    trStatus.textContent = "Сначала напиши текст на выбранном языке.";
+    return;
+  }
+
+  const targetLangs = ["ru", "uk", "en"].filter(l => l !== src);
+  trRunBtn.disabled = true;
+  trStatus.textContent = "Перевожу...";
+
+  try {
+    const { data, error } = await sb.functions.invoke(TRANSLATE_FUNCTION_NAME, {
+      body: { sourceLang: src, targetLangs, paragraphs: sourceLines }
+    });
+
+    if (error || !data?.translations) {
+      throw new Error(error?.message || "Функция перевода не ответила");
+    }
+
+    targetLangs.forEach(code => {
+      const lines = data.translations[code];
+      if (Array.isArray(lines) && lines.length) {
+        document.getElementById(fieldMap[code]).value = lines.join("\n");
+      }
+    });
+    trStatus.textContent = "Готово — проверь абзацы и жми сохранить.";
+  } catch (err) {
+    trStatus.textContent = "Ошибка автоперевода: " + (err?.message || err);
+  } finally {
+    trRunBtn.disabled = false;
+  }
+};
 
 function renderCmsList() {
   cmsList.innerHTML = "";
