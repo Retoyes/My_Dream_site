@@ -333,6 +333,25 @@ function bindTapeKeyboard() {
 
 bindTapeKeyboard();
 
+function draw(o, d) {
+  const q = c => o.el.querySelector(c);
+  const lines = Array.isArray(d[lang]) && d[lang].length ? d[lang] : (d.ru || d.uk || d.en || []);
+  const rest = o.n < lines.length;
+  const wrap = q(".body-wrap");
+  wrap.innerHTML = "";
+  const shown = lines.slice(0, o.n);
+  shown.forEach((line, idx) => {
+    const p = document.createElement("p");
+    p.textContent = line + (rest && idx === shown.length - 1 ? " …" : "");
+    wrap.appendChild(p);
+  });
+  q(".fold").textContent = U[lang].m;
+  q(".fold").hidden = !rest;
+  q(".less").textContent = U[lang].x;
+  q(".less").hidden = o.n < 2;
+  q(".shut").textContent = U[lang].z;
+}
+
 function setLang(l) {
   lang = U[l] ? l : "ru";
   document.documentElement.lang = lang;
