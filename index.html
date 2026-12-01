@@ -42,6 +42,7 @@ footer a:hover{color:var(--rose)}
 .go{display:inline-block;margin-top:28px;padding:12px 24px;background:var(--wine);color:var(--text);border:1px solid var(--rose);text-decoration:none}
 .go:hover{background:#6b2842}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <header><span>retoyes://home</span><nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav></header>
@@ -77,19 +78,122 @@ footer a:hover{color:var(--rose)}
 </main>
 <footer><a href="https://retoyes.github.io/Special/" data-t="floor"></a></footer>
 <script>
-const T={
-ru:{music:"♫ Музыка →",lead:"Тихий уголок, где остаётся то, что хочется помнить.",now:"Сейчас",doing:"Занимаюсь",dream:"сайтом мечты",listen:"Слушаю",play:"Играю",games:"прохожу Cyberpunk, играю в Dota",also:"А ещё",burn:"пытаюсь не выгореть",discord:"Дверь приоткрыта.",soon:"Приглашение скоро появится.",traces:"Последние следы",u1:"Появился первый макет новой главной.",u2:"Выбраны цвета ночи.",u3:"Старый сайт решено сохранить.",floor:"2-й этаж закрыт"},
-uk:{music:"♫ Музика →",lead:"Тихий куточок, де лишається те, що хочеться пам'ятати.",now:"Зараз",doing:"Займаюся",dream:"сайтом мрії",listen:"Слухаю",play:"Граю",games:"проходжу Cyberpunk, граю в Dota",also:"А ще",burn:"намагаюся не вигоріти",discord:"Двері прочинені.",soon:"Запрошення скоро з'явиться.",traces:"Останні сліди",u1:"З'явився перший макет нової головної.",u2:"Обрано кольори ночі.",u3:"Старий сайт вирішено зберегти.",floor:"2-й поверх зачинено"},
-en:{music:"♫ Music →",lead:"A quiet corner that keeps what we want to remember.",now:"Now",doing:"Working on",dream:"my dream website",listen:"Listening to",play:"Playing",games:"working through Cyberpunk, playing Dota",also:"Also",burn:"trying not to burn out",discord:"The door is ajar.",soon:"An invite is coming soon.",traces:"Latest traces",u1:"The first draft of the new home page appeared.",u2:"The colours of the night were chosen.",u3:"We decided to keep the old site.",floor:"2nd floor is closed"}};
-function setLang(l){
-document.documentElement.lang=l;
-document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
-document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
-try{localStorage.setItem("lang",l)}catch(e){}
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+const T = {
+  ru: {
+    music: "♫ Музыка →",
+    lead: "Тихий уголок, где остаётся то, что хочется помнить.",
+    now: "Сейчас",
+    doing: "Занимаюсь",
+    dream: "сайтом мечты",
+    listen: "Слушаю",
+    play: "Играю",
+    games: "прохожу Cyberpunk, играю в Dota",
+    also: "А ещё",
+    burn: "пытаюсь не выгореть",
+    discord: "Дверь приоткрыта.",
+    soon: "Приглашение скоро появится.",
+    traces: "Последние следы",
+    u1: "Появился первый макет новой главной.",
+    u2: "Выбраны цвета ночи.",
+    u3: "Старый сайт решено сохранить.",
+    floor: "2-й этаж закрыт"
+  },
+  uk: {
+    music: "♫ Музика →",
+    lead: "Тихий куточок, де лишається те, що хочеться пам'ятати.",
+    now: "Зараз",
+    doing: "Займаюся",
+    dream: "сайтом мрії",
+    listen: "Слухаю",
+    play: "Граю",
+    games: "проходжу Cyberpunk, граю в Dota",
+    also: "А ще",
+    burn: "намагаюся не вигоріти",
+    discord: "Двері прочинені.",
+    soon: "Запрошення скоро з'явиться.",
+    traces: "Останні сліди",
+    u1: "З'явився перший макет нової головної.",
+    u2: "Обрано кольори ночі.",
+    u3: "Старий сайт вирішено зберегти.",
+    floor: "2-й поверх зачинено"
+  },
+  en: {
+    music: "♫ Music →",
+    lead: "A quiet corner that keeps what we want to remember.",
+    now: "Now",
+    doing: "Working on",
+    dream: "my dream website",
+    listen: "Listening to",
+    play: "Playing",
+    games: "working through Cyberpunk, playing Dota",
+    also: "Also",
+    burn: "trying not to burn out",
+    discord: "The door is ajar.",
+    soon: "An invite is coming soon.",
+    traces: "Latest traces",
+    u1: "The first draft of the new home page appeared.",
+    u2: "The colours of the night were chosen.",
+    u3: "We decided to keep the old site.",
+    floor: "2nd floor is closed"
+  }
+};
+
+let currentLang = "ru";
+
+function getDict(l) {
+  return T[l] || T.ru;
 }
-document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-let saved;try{saved=localStorage.getItem("lang")}catch(e){}
-setLang(T[saved]?saved:"ru");
+
+function setLang(l) {
+  currentLang = T[l] ? l : "ru";
+  document.documentElement.lang = currentLang;
+  const dict = getDict(currentLang);
+  document.querySelectorAll("[data-t]").forEach(e => {
+    const k = e.dataset.t;
+    if (dict[k] !== undefined) e.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-l]").forEach(b => {
+    b.setAttribute("aria-pressed", b.dataset.l === currentLang);
+  });
+  try { localStorage.setItem("lang", currentLang); } catch (e) {}
+}
+
+document.querySelectorAll("[data-l]").forEach(b => {
+  b.onclick = () => setLang(b.dataset.l);
+});
+
+window.addEventListener("storage", e => {
+  if (e.key === "lang" && T[e.newValue]) setLang(e.newValue);
+});
+
+let saved;
+try { saved = localStorage.getItem("lang"); } catch (e) {}
+setLang(T[saved] ? saved : "ru");
+
+const hasSb =
+  window.supabase &&
+  SUPABASE_URL && !SUPABASE_URL.includes("YOUR_SUPABASE_URL") &&
+  SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+
+if (hasSb) {
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  sb.from("site_texts")
+    .select("key, text_ru, text_uk, text_en")
+    .eq("page", "home")
+    .then(({ data, error }) => {
+      if (error || !Array.isArray(data) || !data.length) return;
+      data.forEach(row => {
+        if (!row.key) return;
+        if (typeof row.text_ru === "string" && row.text_ru) T.ru[row.key] = row.text_ru;
+        if (typeof row.text_uk === "string" && row.text_uk) T.uk[row.key] = row.text_uk;
+        if (typeof row.text_en === "string" && row.text_en) T.en[row.key] = row.text_en;
+      });
+      setLang(currentLang);
+    });
+}
 </script>
 </body>
 </html>
