@@ -1,0 +1,1938 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RETOYES — Our Works</title>
+<style>
+:root{
+  --bg:#090D19;
+  --panel:#101B38;
+  --wine:#501C32;
+  --rose:#C9718F;
+  --text:#E8E1E6;
+  --dim:#9A97AD;
+  --note:#0d162e;
+  --note-alt:#131f3f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;
+  overflow-x:hidden;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main,header,footer{max-width:960px;margin:auto;padding:0 22px}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:22px;
+  gap:12px;
+  font-family:ui-monospace,Consolas,monospace;
+  flex-wrap:wrap;
+}
+.brand-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand-link{color:var(--text);text-decoration:none;letter-spacing:.04em}
+.brand-link:hover{color:var(--rose)}
+.route-tag{color:var(--dim);font-size:13px}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nav-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav-links a{font-size:13px;text-decoration:none;color:var(--dim)}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text)}
+.nav-links a[aria-current="page"]{border-bottom:1px solid var(--rose)}
+button{
+  font:inherit;
+  font-size:13px;
+  background:none;
+  color:var(--dim);
+  border:1px solid transparent;
+  padding:5px 9px;
+  cursor:pointer;
+}
+button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
+.user-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #501c3275;background:#101b3899;color:var(--text);padding:5px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.user-btn:hover{border-color:var(--rose)}
+.user-btn.signed-in{border-color:var(--rose);background:var(--panel)}
+.user-avatar-dot{width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid var(--rose);display:none}
+.user-btn.signed-in .user-avatar-dot.has-img{display:inline-block}
+a{color:var(--rose);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--rose);
+  outline-offset:3px;
+}
+main{padding-top:46px}
+.top-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.hero-head{padding:34px 0 24px}
+h1{font:400 clamp(42px,8.2vw,78px)/1.08 Georgia,serif;letter-spacing:.04em}
+h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
+.lead{color:var(--dim);font:italic 19px/1.6 Georgia,serif;margin-top:16px;max-width:50ch}
+
+.primary-action-btn{
+  border:1px solid var(--rose);
+  background:linear-gradient(180deg,#501c32aa,#101B38);
+  color:var(--text);
+  padding:8px 14px;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:13px;
+  letter-spacing:.03em;
+}
+.primary-action-btn:hover{background:#501c32;box-shadow:0 0 18px #c9718f33}
+
+/* Corkboard / Pinboard wrapper */
+.board-wrap{
+  position:relative;
+  padding:24px 20px 28px;
+  background:
+    radial-gradient(#9a97ad17 1px,transparent 1px),
+    linear-gradient(180deg,#0b1122,#080c17);
+  background-size:20px 20px,100% 100%;
+  border:1px solid #501c3275;
+  box-shadow:inset 0 0 60px #00000088,0 16px 40px #00000066;
+}
+.board-wrap::before{
+  content:"PINBOARD // ARCHIVE & CHAOS";
+  position:absolute;
+  top:-10px;
+  left:18px;
+  padding:1px 8px;
+  background:var(--bg);
+  border:1px solid #501c3275;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:10px;
+  letter-spacing:.12em;
+  color:var(--dim);
+}
+
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+  padding:12px 14px;
+  background:#090D19cc;
+  border:1px solid #501c3259;
+}
+.filter-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.filter-label{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--dim);margin-right:4px}
+.filter-chip{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  padding:4px 9px;
+  color:var(--dim);
+  background:#090D19;
+  border:1px solid #501c3255;
+}
+.filter-chip:hover{color:var(--text);border-color:var(--wine)}
+.filter-chip[aria-pressed="true"]{color:var(--text);background:var(--panel);border-color:var(--rose)}
+.search-input{
+  min-width:200px;
+  padding:6px 10px;
+  background:#090D19;
+  color:var(--text);
+  border:1px solid #501c3275;
+  font-size:13px;
+}
+
+.status-banner{
+  margin:14px 0 18px;
+  padding:13px 16px;
+  background:var(--panel);
+  border:1px solid #501c32;
+  color:var(--dim);
+  font-size:14px;
+}
+.status-banner.err{border-color:var(--rose);color:var(--text)}
+.status-banner button{margin-top:10px;border-color:var(--wine);color:var(--text)}
+
+/* Masonry-like chaotic pinboard grid */
+.works-board{
+  columns:2 340px;
+  column-gap:22px;
+}
+@keyframes pinDrop{
+  from{opacity:0;transform:translateY(10px) scale(.985)}
+  to{opacity:1;transform:translateY(0) rotate(var(--tilt,0deg))}
+}
+.work-card{
+  break-inside:avoid;
+  margin-bottom:24px;
+  position:relative;
+  padding:22px 20px 18px;
+  background:linear-gradient(180deg,rgba(16,27,56,.97),rgba(10,16,34,.98));
+  border:1px solid #501c327a;
+  border-top:3px solid var(--card-accent,var(--rose));
+  box-shadow:0 12px 28px #00000077;
+  transform:rotate(var(--tilt,0deg));
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  animation:pinDrop .35s ease both;
+}
+.work-card:hover{
+  transform:rotate(0deg) translateY(-3px);
+  border-color:var(--rose);
+  box-shadow:0 16px 36px #00000099;
+  z-index:2;
+}
+
+/* Decorative fasteners (like guestbook styles) */
+/* 1. Red Pushpin */
+.work-card.style-pin::before{
+  content:"";
+  position:absolute;
+  top:-8px;
+  left:50%;
+  transform:translateX(-50%);
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#ff9eb9,var(--card-accent,var(--rose)) 55%,#3a0d1f);
+  box-shadow:0 3px 6px #000000aa;
+}
+/* 2. Washi Tape */
+.work-card.style-tape::before{
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%) rotate(-2deg);
+  width:78px;
+  height:18px;
+  background:rgba(201,113,143,.28);
+  border-left:1px dashed rgba(232,225,230,.3);
+  border-right:1px dashed rgba(232,225,230,.3);
+  backdrop-filter:blur(2px);
+}
+/* 3. Corner Magnets */
+.work-card.style-magnet::before,
+.work-card.style-magnet::after{
+  content:"";
+  position:absolute;
+  top:9px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#cfd6ea,#434b63);
+  box-shadow:0 1px 3px #000;
+}
+.work-card.style-magnet::before{left:10px}
+.work-card.style-magnet::after{right:10px}
+/* 4. Sticker note */
+.work-card.style-sticker{
+  background:linear-gradient(165deg,#172347,#0d152d 70%,#2a1426);
+  border-style:dashed;
+}
+.work-card.style-sticker::before{
+  content:"✦";
+  position:absolute;
+  top:-11px;
+  right:14px;
+  font-size:16px;
+  color:var(--card-accent,var(--rose));
+  background:var(--bg);
+  padding:0 5px;
+}
+/* 5. Terminal window */
+.work-card.style-terminal{
+  background:#080d1a;
+  border:1px solid #4668b588;
+  border-top:20px solid #162344;
+}
+.work-card.style-terminal::before{
+  content:"● ● ●  ~/works";
+  position:absolute;
+  top:-18px;
+  left:10px;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:10px;
+  color:var(--dim);
+  letter-spacing:.05em;
+}
+
+.work-top-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.work-author{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:var(--text);
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+}
+.work-author:hover{color:var(--rose)}
+.work-author-av{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--card-accent,var(--rose));
+  background:#090D19;
+}
+.work-author-ph{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--card-accent,var(--rose));
+  background:#090D19;
+  font-size:11px;
+  color:var(--card-accent,var(--rose));
+}
+.work-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cat-badge{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  padding:2px 7px;
+  background:#090D19;
+  border:1px solid #501c3288;
+  color:var(--card-accent,var(--rose));
+}
+.pin-badge{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:10px;
+  padding:2px 6px;
+  background:#501c3266;
+  border:1px solid var(--rose);
+  color:var(--text);
+}
+
+.work-title{
+  font:400 21px/1.25 Georgia,serif;
+  color:var(--text);
+  margin-bottom:8px;
+  overflow-wrap:anywhere;
+}
+.work-img-wrap{
+  margin:10px 0;
+  border:1px solid #501c3266;
+  background:#070a14;
+  overflow:hidden;
+}
+.work-img{
+  display:block;
+  width:100%;
+  max-height:320px;
+  object-fit:cover;
+}
+.work-body{
+  font-size:15px;
+  line-height:1.6;
+  color:var(--text);
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  margin-bottom:10px;
+}
+.work-code{
+  margin:10px 0;
+  padding:10px 12px;
+  background:#060912;
+  border:1px solid #4668b555;
+  border-left:3px solid var(--card-accent,var(--rose));
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  line-height:1.5;
+  color:#d6def5;
+  overflow-x:auto;
+  white-space:pre;
+  max-height:210px;
+}
+.work-link-row{
+  margin:8px 0 12px;
+}
+.work-ext-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 10px;
+  background:#090D19;
+  border:1px solid #501c3288;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  text-decoration:none;
+}
+.work-ext-link:hover{border-color:var(--rose)}
+
+/* Reactions bar */
+.reactions-bar{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  padding-top:10px;
+  border-top:1px solid #9a97ad1f;
+}
+.react-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 8px;
+  border-radius:999px;
+  background:#090D19;
+  border:1px solid #501c3266;
+  color:var(--dim);
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+}
+.react-btn:hover{border-color:var(--rose);color:var(--text)}
+.react-btn.active{
+  background:#501c3277;
+  border-color:var(--rose);
+  color:var(--text);
+}
+.work-actions-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-top:10px;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--dim);
+}
+.work-admin-btns{display:flex;gap:6px}
+.mini-btn{
+  font-size:11px;
+  padding:3px 7px;
+  border:1px solid #501c3277;
+  background:#090D19;
+  color:var(--dim);
+}
+.mini-btn:hover{border-color:var(--rose);color:var(--text)}
+.mini-btn.danger:hover{border-color:#ff6b8b;color:#ff9eb5}
+
+/* Comments section inside card */
+.comments-box{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed #501c3266;
+}
+.comments-toggle{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  color:var(--dim);
+  padding:2px 0;
+}
+.comments-toggle:hover{color:var(--rose)}
+.comments-panel{margin-top:10px;display:grid;gap:8px}
+.comments-panel[hidden]{display:none}
+.comment-item{
+  padding:8px 10px;
+  background:#090D19cc;
+  border:1px solid #501c3245;
+  font-size:13px;
+}
+.comment-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--rose);
+  margin-bottom:3px;
+}
+.comment-date{color:var(--dim);font-size:10px}
+.comment-body{color:var(--text);white-space:pre-line;overflow-wrap:anywhere}
+.comment-form{
+  display:grid;
+  gap:6px;
+  margin-top:4px;
+}
+.comment-form-row{display:flex;gap:6px}
+.comment-input{
+  width:100%;
+  padding:6px 9px;
+  background:#090D19;
+  color:var(--text);
+  border:1px solid #501c3275;
+  font-size:12px;
+}
+.comment-submit{
+  border:1px solid var(--wine);
+  background:var(--panel);
+  color:var(--text);
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  padding:6px 10px;
+  white-space:nowrap;
+}
+.comment-submit:hover{border-color:var(--rose)}
+
+.empty-state{
+  padding:32px 22px;
+  background:var(--panel);
+  border:1px dashed #501c3288;
+  color:var(--dim);
+  text-align:center;
+  font-size:15px;
+}
+
+footer{
+  padding-top:56px;
+  padding-bottom:40px;
+  font-size:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+footer a{color:var(--dim)}
+footer a:hover{color:var(--rose)}
+
+/* Modals */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:#050811d9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:50;
+  overflow-y:auto;
+}
+.modal-backdrop[hidden]{display:none}
+.modal-card{
+  width:100%;
+  max-width:500px;
+  background:var(--panel);
+  border:1px solid var(--wine);
+  padding:22px;
+  box-shadow:0 18px 50px #000000b8;
+  max-height:92vh;
+  overflow-y:auto;
+}
+.modal-card h3{font:400 22px Georgia,serif;margin-bottom:14px}
+.form-grid{display:grid;gap:12px}
+.form-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
+.field input,.field textarea,.field select{
+  width:100%;
+  padding:9px 11px;
+  background:#090D19;
+  color:var(--text);
+  border:1px solid #501c3275;
+  font:14px/1.5 system-ui,-apple-system,sans-serif;
+}
+.field textarea{min-height:80px;resize:vertical}
+.field textarea.code-area{font-family:ui-monospace,Consolas,monospace;font-size:12px;min-height:90px}
+.check-row{display:flex;align-items:center;gap:8px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--text)}
+.modal-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.modal-actions button{border:1px solid var(--wine);color:var(--text)}
+.modal-msg{margin-top:10px;font-size:13px;color:var(--rose);min-height:18px;overflow-wrap:anywhere}
+.modal-msg.ok{color:#e7b8c9}
+
+.corner-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.corner-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--rose);background:#090D19;flex-shrink:0}
+.corner-avatar-ph{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#090D19;border:2px solid var(--rose);font-family:ui-monospace,Consolas,monospace;font-size:20px;color:var(--rose);flex-shrink:0}
+.corner-nick{font:400 20px Georgia,serif;color:var(--text);overflow-wrap:anywhere}
+.corner-role{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose);text-transform:uppercase;letter-spacing:.06em}
+.corner-into{font-size:13px;color:var(--dim);margin-top:4px;overflow-wrap:anywhere}
+.corner-lines{display:grid;gap:6px;padding:12px;background:#090D19;border:1px solid #501c3255;font-size:13px;color:var(--dim);margin-bottom:14px}
+.corner-lines strong{color:var(--text);font-weight:500}
+.corner-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.corner-links a{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 9px;border:1px solid #501c3275;background:#090D19;text-decoration:none}
+.corner-links a:hover{border-color:var(--rose)}
+
+@media(max-width:740px){
+  .works-board{columns:1}
+  .form-two{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  h1:hover,.work-card,.work-card:hover{animation:none;transition:none;transform:none}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header>
+  <div class="brand-group">
+    <a class="brand-link" href="index.html">RETOYES</a>
+    <span class="route-tag">retoyes://ourworks</span>
+  </div>
+  <div class="header-right">
+    <nav class="nav-links" aria-label="Sections">
+      <a href="memories.html" data-t="navMemories"></a>
+      <a href="guestbook.html" data-t="navGuestbook"></a>
+      <a href="friends.html" data-t="navFriends"></a>
+      <a href="works.html" aria-current="page" data-t="navWorks"></a>
+    </nav>
+    <button type="button" id="userCornerBtn" class="user-btn" aria-label="Account / Corner">
+      <img id="headerAvatarImg" class="user-avatar-dot" alt="">
+      <span aria-hidden="true">👤</span>
+      <span id="userCornerLabel" data-t="signInShort"></span>
+    </button>
+    <nav aria-label="Language">
+      <button type="button" data-l="ru">RU</button>
+      <button type="button" data-l="uk">UA</button>
+      <button type="button" data-l="en">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="top-nav">
+    <a href="index.html" data-t="home"></a>
+    <button type="button" id="openNewWorkBtn" class="primary-action-btn" hidden data-t="pinWorkBtn"></button>
+  </div>
+
+  <section class="hero-head">
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+  </section>
+
+  <section class="board-wrap" aria-label="Our Works Pinboard">
+    <div class="toolbar">
+      <div class="filter-group" role="group" aria-label="Filter by category">
+        <span class="filter-label" data-t="filterTag"></span>
+        <button type="button" class="filter-chip" data-cat-filter="all" aria-pressed="true" data-t="catAll"></button>
+        <button type="button" class="filter-chip" data-cat-filter="code" aria-pressed="false" data-t="catCode"></button>
+        <button type="button" class="filter-chip" data-cat-filter="art" aria-pressed="false" data-t="catArt"></button>
+        <button type="button" class="filter-chip" data-cat-filter="meme" aria-pressed="false" data-t="catMeme"></button>
+        <button type="button" class="filter-chip" data-cat-filter="idea" aria-pressed="false" data-t="catIdea"></button>
+        <button type="button" class="filter-chip" data-cat-filter="music" aria-pressed="false" data-t="catMusic"></button>
+        <button type="button" class="filter-chip" data-cat-filter="other" aria-pressed="false" data-t="catOther"></button>
+      </div>
+      <div class="filter-group">
+        <span id="worksCount" class="filter-label"></span>
+        <input id="workSearch" class="search-input" type="search" autocomplete="off">
+      </div>
+    </div>
+
+    <div id="worksStatus" class="status-banner" hidden></div>
+    <div id="worksBoard" class="works-board"></div>
+  </section>
+</main>
+
+<footer>
+  <span>retoyes</span>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <button type="button" id="footerCornerBtn" data-t="cornerBtn"></button>
+    <button type="button" id="openAuthBtn">key</button>
+  </div>
+</footer>
+
+<!-- Create / Edit Work Modal -->
+<div id="workModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="workModalHeading">
+  <div class="modal-card">
+    <h3 id="workModalHeading" data-t="newWorkTitle"></h3>
+    <form id="workForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="workTitleInput" data-t="lblWorkTitle"></label>
+          <input id="workTitleInput" type="text" maxlength="90" required>
+        </div>
+        <div class="form-two">
+          <div class="field">
+            <label for="workCategorySelect" data-t="lblWorkCategory"></label>
+            <select id="workCategorySelect">
+              <option value="code" data-t="catCode"></option>
+              <option value="art" data-t="catArt"></option>
+              <option value="meme" data-t="catMeme"></option>
+              <option value="idea" data-t="catIdea"></option>
+              <option value="music" data-t="catMusic"></option>
+              <option value="other" data-t="catOther"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="workStyleSelect" data-t="lblWorkStyle"></label>
+            <select id="workStyleSelect">
+              <option value="pin" data-t="stylePin"></option>
+              <option value="tape" data-t="styleTape"></option>
+              <option value="magnet" data-t="styleMagnet"></option>
+              <option value="sticker" data-t="styleSticker"></option>
+              <option value="terminal" data-t="styleTerminal"></option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="workBodyInput" data-t="lblWorkBody"></label>
+          <textarea id="workBodyInput" maxlength="1000"></textarea>
+        </div>
+        <div class="field">
+          <label for="workImageInput" data-t="lblWorkImage"></label>
+          <input id="workImageInput" type="url" placeholder="https://...">
+        </div>
+        <div class="form-two">
+          <div class="field">
+            <label for="workLinkInput" data-t="lblWorkLink"></label>
+            <input id="workLinkInput" type="url" placeholder="https://...">
+          </div>
+          <div class="field">
+            <label for="workLinkLabelInput" data-t="lblWorkLinkLabel"></label>
+            <input id="workLinkLabelInput" type="text" maxlength="40" placeholder="GitHub / Demo / File">
+          </div>
+        </div>
+        <div class="field">
+          <label for="workCodeInput" data-t="lblWorkCode"></label>
+          <textarea id="workCodeInput" class="code-area" maxlength="1800"></textarea>
+        </div>
+        <label class="check-row" id="pinCheckRow" hidden>
+          <input id="workPinnedInput" type="checkbox">
+          <span data-t="lblWorkPinned"></span>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" id="saveWorkBtn" data-t="publishBtn"></button>
+        <button type="button" id="closeWorkModalBtn" data-t="close"></button>
+      </div>
+      <div id="workModalMsg" class="modal-msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Corner Modal -->
+<div id="cornerModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cornerHeading">
+  <div class="modal-card">
+    <h3 id="cornerHeading" data-t="cornerHeading"></h3>
+    <div id="cornerBody"></div>
+    <div class="modal-actions">
+      <button type="button" id="cornerSignOutBtn" data-t="signOut"></button>
+      <button type="button" id="closeCornerBtn" data-t="close"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="authHeading">
+  <div class="modal-card">
+    <h3 id="authHeading" data-t="authTitle"></h3>
+    <form id="authForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="authPass" data-t="authPassLabel"></label>
+          <input id="authPass" type="password" required autocomplete="current-password">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" data-t="authSubmit"></button>
+        <button type="button" id="closeAuthBtn" data-t="close"></button>
+      </div>
+      <div id="authMsg" class="modal-msg" role="alert"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+
+const REACTION_EMOJIS = ["🔥", "❤️", "💀", "✨", "👀"];
+
+const I18N = {
+  ru: {
+    home: "← на главную",
+    navMemories: "Memories",
+    navGuestbook: "Guestbook",
+    navFriends: "Friends",
+    navWorks: "Our Works",
+    signInShort: "Войти",
+    signOut: "Выйти",
+    cornerBtn: "Личный уголок",
+    cornerHeading: "Личный уголок",
+    cornerRoleOwner: "OWNER / ADMIN",
+    cornerRoleFriend: "FRIEND",
+    cornerCurrentlyInto: "Сейчас увлекаюсь",
+    cornerGames: "Игры",
+    cornerMusic: "Музыка",
+    cornerInterests: "Интересы",
+    cornerOpenFriends: "Профиль в Friends",
+    cornerOpenWorks: "Our Works",
+    cornerOpenMemories: "Memories",
+    cornerOpenGuestbook: "Guestbook",
+    title: "Наши штуки.",
+    lead: "Программы, рисунки, мемы, наброски и всякий хаос, приколотый на общую доску.",
+    pinWorkBtn: "+ Прикрепить на доску",
+    filterTag: "Тег:",
+    catAll: "Всё",
+    catCode: "Программа",
+    catArt: "Творчество",
+    catMeme: "Мемы",
+    catIdea: "Идеи",
+    catMusic: "Музыка",
+    catOther: "Разное",
+    stylePin: "Красная кнопка",
+    styleTape: "Скотч",
+    styleMagnet: "Магниты",
+    styleSticker: "Стикер",
+    styleTerminal: "Терминал",
+    searchPlaceholder: "Поиск по названию, автору, коду...",
+    loading: "Собираем доску...",
+    empty: "На доске по этому фильтру пока пусто.",
+    dbUnavailable: "Supabase сейчас недоступен.",
+    loadError: "Не удалось загрузить публикации",
+    retry: "Повторить",
+    pinnedLabel: "ЗАКРЕПЛЕНО",
+    openLinkDefault: "Открыть ссылку ↗",
+    commentsBtn: "Комментарии",
+    commentNamePh: "Твоё имя",
+    commentBodyPh: "Написать комментарий...",
+    commentSend: "Отправить",
+    commentDelete: "×",
+    editBtn: "Править",
+    deleteBtn: "Убрать",
+    confirmDeleteWork: "Убрать эту карточку с доски?",
+    newWorkTitle: "Прикрепить на доску",
+    editWorkTitle: "Редактировать карточку",
+    lblWorkTitle: "Заголовок *",
+    lblWorkCategory: "Категория / тег",
+    lblWorkStyle: "Декор карточки",
+    lblWorkBody: "Описание / заметка",
+    lblWorkImage: "Картинка / скриншот (URL)",
+    lblWorkLink: "Ссылка на проект / файл (URL)",
+    lblWorkLinkLabel: "Подпись кнопки ссылки",
+    lblWorkCode: "Фрагмент кода / текста (опционально)",
+    lblWorkPinned: "Закрепить сверху доски",
+    publishBtn: "Прикрепить",
+    savingBtn: "Сохраняем...",
+    workSaved: "Готово!",
+    workSaveError: "Не удалось сохранить",
+    close: "Закрыть",
+    needConfig: "Не заданы параметры Supabase.",
+    authTitle: "Вход в аккаунт",
+    authPassLabel: "Пароль",
+    authSubmit: "Войти",
+    authErrorPrefix: "Ошибка входа",
+    noMemberAccess: "Аккаунт не найден в admin_users и не имеет активного профиля друга."
+  },
+  uk: {
+    home: "← на головну",
+    navMemories: "Memories",
+    navGuestbook: "Guestbook",
+    navFriends: "Friends",
+    navWorks: "Our Works",
+    signInShort: "Увійти",
+    signOut: "Вийти",
+    cornerBtn: "Особистий куточок",
+    cornerHeading: "Особистий куточок",
+    cornerRoleOwner: "OWNER / ADMIN",
+    cornerRoleFriend: "FRIEND",
+    cornerCurrentlyInto: "Зараз захоплююсь",
+    cornerGames: "Ігри",
+    cornerMusic: "Музика",
+    cornerInterests: "Інтереси",
+    cornerOpenFriends: "Профіль у Friends",
+    cornerOpenWorks: "Our Works",
+    cornerOpenMemories: "Memories",
+    cornerOpenGuestbook: "Guestbook",
+    title: "Наші штуки.",
+    lead: "Програми, малюнки, меми, начерки та всякий хаос, приколотий на спільну дошку.",
+    pinWorkBtn: "+ Прикріпити на дошку",
+    filterTag: "Тег:",
+    catAll: "Усе",
+    catCode: "Програма",
+    catArt: "Творчість",
+    catMeme: "Меми",
+    catIdea: "Ідеї",
+    catMusic: "Музика",
+    catOther: "Різне",
+    stylePin: "Червона кнопка",
+    styleTape: "Скотч",
+    styleMagnet: "Магніти",
+    styleSticker: "Стікер",
+    styleTerminal: "Термінал",
+    searchPlaceholder: "Пошук за назвою, автором, кодом...",
+    loading: "Збираємо дошку...",
+    empty: "На дошці за цим фільтром поки порожньо.",
+    dbUnavailable: "Supabase зараз недоступний.",
+    loadError: "Не вдалося завантажити публікації",
+    retry: "Повторити",
+    pinnedLabel: "ЗАКРІПЛЕНО",
+    openLinkDefault: "Відкрити посилання ↗",
+    commentsBtn: "Коментарі",
+    commentNamePh: "Твоє ім'я",
+    commentBodyPh: "Написати коментар...",
+    commentSend: "Надіслати",
+    commentDelete: "×",
+    editBtn: "Змінити",
+    deleteBtn: "Прибрати",
+    confirmDeleteWork: "Прибрати цю картку з дошки?",
+    newWorkTitle: "Прикріпити на дошку",
+    editWorkTitle: "Редагувати картку",
+    lblWorkTitle: "Заголовок *",
+    lblWorkCategory: "Категорія / тег",
+    lblWorkStyle: "Декор картки",
+    lblWorkBody: "Опис / нотатка",
+    lblWorkImage: "Картинка / скріншот (URL)",
+    lblWorkLink: "Посилання на проєкт / файл (URL)",
+    lblWorkLinkLabel: "Підпис кнопки посилання",
+    lblWorkCode: "Фрагмент коду / тексту (опційно)",
+    lblWorkPinned: "Закріпити зверху дошки",
+    publishBtn: "Прикріпити",
+    savingBtn: "Зберігаємо...",
+    workSaved: "Готово!",
+    workSaveError: "Не вдалося зберегти",
+    close: "Закрити",
+    needConfig: "Не вказано параметри Supabase.",
+    authTitle: "Вхід в акаунт",
+    authPassLabel: "Пароль",
+    authSubmit: "Увійти",
+    authErrorPrefix: "Помилка входу",
+    noMemberAccess: "Акаунт не знайдено в admin_users та не має активного профілю друга."
+  },
+  en: {
+    home: "← home",
+    navMemories: "Memories",
+    navGuestbook: "Guestbook",
+    navFriends: "Friends",
+    navWorks: "Our Works",
+    signInShort: "Sign in",
+    signOut: "Sign out",
+    cornerBtn: "Personal corner",
+    cornerHeading: "Personal corner",
+    cornerRoleOwner: "OWNER / ADMIN",
+    cornerRoleFriend: "FRIEND",
+    cornerCurrentlyInto: "Currently into",
+    cornerGames: "Games",
+    cornerMusic: "Music",
+    cornerInterests: "Interests",
+    cornerOpenFriends: "Profile in Friends",
+    cornerOpenWorks: "Our Works",
+    cornerOpenMemories: "Memories",
+    cornerOpenGuestbook: "Guestbook",
+    title: "Our works.",
+    lead: "Code, drawings, memes, drafts, and controlled chaos pinned onto one shared board.",
+    pinWorkBtn: "+ Pin to board",
+    filterTag: "Tag:",
+    catAll: "All",
+    catCode: "Code",
+    catArt: "Creative",
+    catMeme: "Memes",
+    catIdea: "Ideas",
+    catMusic: "Music",
+    catOther: "Other",
+    stylePin: "Red Pushpin",
+    styleTape: "Washi Tape",
+    styleMagnet: "Magnets",
+    styleSticker: "Sticker",
+    styleTerminal: "Terminal",
+    searchPlaceholder: "Search title, author, code...",
+    loading: "Loading board...",
+    empty: "Nothing pinned under this filter yet.",
+    dbUnavailable: "Supabase is currently unreachable.",
+    loadError: "Failed to load board items",
+    retry: "Retry",
+    pinnedLabel: "PINNED",
+    openLinkDefault: "Open link ↗",
+    commentsBtn: "Comments",
+    commentNamePh: "Your name",
+    commentBodyPh: "Write a comment...",
+    commentSend: "Post",
+    commentDelete: "×",
+    editBtn: "Edit",
+    deleteBtn: "Remove",
+    confirmDeleteWork: "Remove this card from the board?",
+    newWorkTitle: "Pin to board",
+    editWorkTitle: "Edit card",
+    lblWorkTitle: "Title *",
+    lblWorkCategory: "Category / tag",
+    lblWorkStyle: "Card decoration",
+    lblWorkBody: "Description / note",
+    lblWorkImage: "Image / screenshot (URL)",
+    lblWorkLink: "Project / file link (URL)",
+    lblWorkLinkLabel: "Link button label",
+    lblWorkCode: "Code / text snippet (optional)",
+    lblWorkPinned: "Pin to top of board",
+    publishBtn: "Pin it",
+    savingBtn: "Saving...",
+    workSaved: "Done!",
+    workSaveError: "Could not save",
+    close: "Close",
+    needConfig: "Supabase configuration is missing.",
+    authTitle: "Account Sign In",
+    authPassLabel: "Password",
+    authSubmit: "Sign in",
+    authErrorPrefix: "Sign-in error",
+    noMemberAccess: "Account is not in admin_users and has no active friend profile."
+  }
+};
+
+const cleanUrl = String(SUPABASE_URL || "").trim();
+const cleanKey = String(SUPABASE_ANON_KEY || "").trim();
+const hasSupabaseConfig =
+  Boolean(window.supabase) &&
+  /^https?:\/\//i.test(cleanUrl) &&
+  !cleanUrl.includes("YOUR_SUPABASE_URL") &&
+  cleanKey.length > 0 &&
+  !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
+const sb = hasSupabaseConfig ? window.supabase.createClient(cleanUrl, cleanKey) : null;
+
+function getVisitorKey() {
+  try {
+    let k = localStorage.getItem("retoyes_visitor_key");
+    if (!k || k.length < 12) {
+      k = "vk_" + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now());
+      localStorage.setItem("retoyes_visitor_key", k);
+    }
+    return k;
+  } catch (e) {
+    return "vk_session_" + Math.random().toString(36).slice(2);
+  }
+}
+const VISITOR_KEY = getVisitorKey();
+
+const worksBoard = document.getElementById("worksBoard");
+const worksStatus = document.getElementById("worksStatus");
+const worksCount = document.getElementById("worksCount");
+const workSearch = document.getElementById("workSearch");
+const openNewWorkBtn = document.getElementById("openNewWorkBtn");
+
+const userCornerBtn = document.getElementById("userCornerBtn");
+const userCornerLabel = document.getElementById("userCornerLabel");
+const headerAvatarImg = document.getElementById("headerAvatarImg");
+const openAuthBtn = document.getElementById("openAuthBtn");
+
+const workModal = document.getElementById("workModal");
+const workModalHeading = document.getElementById("workModalHeading");
+const workForm = document.getElementById("workForm");
+const workModalMsg = document.getElementById("workModalMsg");
+const saveWorkBtn = document.getElementById("saveWorkBtn");
+const closeWorkModalBtn = document.getElementById("closeWorkModalBtn");
+const pinCheckRow = document.getElementById("pinCheckRow");
+
+const cornerModal = document.getElementById("cornerModal");
+const cornerBody = document.getElementById("cornerBody");
+const cornerSignOutBtn = document.getElementById("cornerSignOutBtn");
+const closeCornerBtn = document.getElementById("closeCornerBtn");
+
+const authModal = document.getElementById("authModal");
+const authForm = document.getElementById("authForm");
+const authEmailInput = document.getElementById("authEmail");
+const authPassInput = document.getElementById("authPass");
+const closeAuthBtn = document.getElementById("closeAuthBtn");
+const authMsg = document.getElementById("authMsg");
+
+let lang = "ru";
+let catFilter = "all";
+let searchQuery = "";
+let works = [];
+let profilesMap = new Map();
+let reactionsList = [];
+let commentsList = [];
+let openCommentsSet = new Set();
+
+let currentUser = null;
+let currentProfile = null;
+let isAdmin = false;
+let isFriend = false;
+let editingWorkId = null;
+let lastFocusedBeforeModal = null;
+
+function t(key) {
+  const dict = I18N[lang] || I18N.ru;
+  return dict[key] !== undefined ? dict[key] : (I18N.ru[key] || key);
+}
+
+function cleanText(v) {
+  return String(v ?? "").trim();
+}
+
+function isSafeHttpUrl(url) {
+  return /^https?:\/\//i.test(cleanText(url));
+}
+
+function isSafeCssColor(color) {
+  const c = cleanText(color);
+  return /^#[0-9a-fA-F]{3,8}$/.test(c) || /^[a-zA-Z]{3,20}$/.test(c);
+}
+
+function formatShortDate(iso) {
+  if (!iso) return "";
+  try {
+    const d = new Date(iso);
+    return d.toLocaleDateString(lang === "uk" ? "uk-UA" : (lang === "en" ? "en-US" : "ru-RU"), {
+      day: "2-digit",
+      month: "short"
+    });
+  } catch (e) {
+    return "";
+  }
+}
+
+function categoryLabel(cat) {
+  const map = {
+    code: t("catCode"),
+    art: t("catArt"),
+    meme: t("catMeme"),
+    idea: t("catIdea"),
+    music: t("catMusic"),
+    other: t("catOther")
+  };
+  return map[cat] || cat || t("catOther");
+}
+
+function showStatus(msg, isErr = false, withRetry = false) {
+  worksStatus.hidden = false;
+  worksStatus.className = "status-banner" + (isErr ? " err" : "");
+  worksStatus.innerHTML = "";
+  const d = document.createElement("div");
+  d.textContent = msg;
+  worksStatus.appendChild(d);
+  if (withRetry) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = t("retry");
+    btn.onclick = () => loadBoard();
+    worksStatus.appendChild(btn);
+  }
+}
+
+function hideStatus() {
+  worksStatus.hidden = true;
+  worksStatus.textContent = "";
+}
+
+function updateHeaderAccountUi() {
+  const canPost = Boolean(currentUser && currentProfile && (isAdmin || isFriend));
+  openNewWorkBtn.hidden = !canPost;
+  pinCheckRow.hidden = !isAdmin;
+
+  if (currentUser && (isAdmin || isFriend)) {
+    userCornerBtn.classList.add("signed-in");
+    const nick = cleanText(currentProfile?.nickname) || (isAdmin ? "OWNER" : "FRIEND");
+    userCornerLabel.textContent = nick;
+    const av = cleanText(currentProfile?.avatar_url);
+    if (av && isSafeHttpUrl(av)) {
+      headerAvatarImg.src = av;
+      headerAvatarImg.alt = nick;
+      headerAvatarImg.referrerPolicy = "no-referrer";
+      headerAvatarImg.classList.add("has-img");
+    } else {
+      headerAvatarImg.removeAttribute("src");
+      headerAvatarImg.classList.remove("has-img");
+    }
+  } else {
+    userCornerBtn.classList.remove("signed-in");
+    userCornerLabel.textContent = t("signInShort");
+    headerAvatarImg.removeAttribute("src");
+    headerAvatarImg.classList.remove("has-img");
+  }
+}
+
+function getFilteredWorks() {
+  const q = searchQuery.trim().toLowerCase();
+  return works.filter(w => {
+    if (catFilter !== "all" && w.category !== catFilter) return false;
+    if (!q) return true;
+    const author = profilesMap.get(w.author_id);
+    const hay = [
+      w.title,
+      w.body,
+      w.code_snippet,
+      w.link_label,
+      author?.nickname
+    ].filter(Boolean).join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+async function toggleReaction(workId, emoji) {
+  if (!sb) return;
+  const existing = reactionsList.find(
+    r => r.work_id === workId && r.emoji === emoji && r.visitor_key === VISITOR_KEY
+  );
+
+  if (existing) {
+    reactionsList = reactionsList.filter(r => r.id !== existing.id);
+    renderBoard();
+    const { error } = await sb.from("work_reactions").delete().eq("id", existing.id);
+    if (error) {
+      console.error("Reaction delete error:", error);
+      await loadBoard();
+    }
+  } else {
+    const tempId = "temp_" + Date.now() + "_" + Math.random();
+    const optimistic = {
+      id: tempId,
+      work_id: workId,
+      emoji,
+      visitor_key: VISITOR_KEY,
+      user_id: currentUser?.id || null
+    };
+    reactionsList.push(optimistic);
+    renderBoard();
+
+    const { data, error } = await sb
+      .from("work_reactions")
+      .insert({
+        work_id: workId,
+        emoji,
+        visitor_key: VISITOR_KEY,
+        user_id: currentUser?.id || null
+      })
+      .select()
+      .single();
+
+    if (error) {
+      console.error("Reaction insert error:", error);
+      reactionsList = reactionsList.filter(r => r.id !== tempId);
+      renderBoard();
+    } else if (data) {
+      reactionsList = reactionsList.map(r => (r.id === tempId ? data : r));
+      renderBoard();
+    }
+  }
+}
+
+async function submitComment(workId, nameInput, bodyInput, submitBtn) {
+  if (!sb) return;
+  const defaultMemberName = cleanText(currentProfile?.nickname);
+  const authorName = cleanText(nameInput?.value || defaultMemberName).slice(0, 40);
+  const text = cleanText(bodyInput.value).slice(0, 600);
+  if (!authorName || !text) return;
+
+  submitBtn.disabled = true;
+  try {
+    const { data, error } = await sb
+      .from("work_comments")
+      .insert({
+        work_id: workId,
+        user_id: currentUser?.id || null,
+        author_name: authorName,
+        body: text
+      })
+      .select()
+      .single();
+
+    if (error) {
+      alert(`${t("workSaveError")}: ${error.message}`);
+      return;
+    }
+
+    if (data) {
+      commentsList.push(data);
+    }
+    openCommentsSet.add(workId);
+    renderBoard();
+  } finally {
+    submitBtn.disabled = false;
+  }
+}
+
+async function deleteComment(commentId) {
+  if (!sb || !currentUser) return;
+  const { error } = await sb.from("work_comments").delete().eq("id", commentId);
+  if (error) {
+    alert(error.message);
+    return;
+  }
+  commentsList = commentsList.filter(c => c.id !== commentId);
+  renderBoard();
+}
+
+async function deleteWork(workId) {
+  if (!sb || !currentUser) return;
+  if (!window.confirm(t("confirmDeleteWork"))) return;
+  const { error } = await sb.from("works").delete().eq("id", workId);
+  if (error) {
+    alert(error.message);
+    return;
+  }
+  works = works.filter(w => w.id !== workId);
+  renderBoard();
+}
+
+function buildWorkCard(w, idx) {
+  const card = document.createElement("article");
+  const validStyles = ["pin", "tape", "magnet", "sticker", "terminal"];
+  const styleName = validStyles.includes(w.card_style) ? w.card_style : "pin";
+  card.className = `work-card style-${styleName}`;
+  card.id = `work-${w.id}`;
+
+  const tilt = Number.isFinite(Number(w.tilt_deg)) ? Number(w.tilt_deg) : 0;
+  card.style.setProperty("--tilt", `${tilt}deg`);
+  card.style.animationDelay = `${Math.min(idx, 8) * 40}ms`;
+
+  const author = profilesMap.get(w.author_id);
+  const accent = author && isSafeCssColor(author.accent_color) ? cleanText(author.accent_color) : "#C9718F";
+  card.style.setProperty("--card-accent", accent);
+
+  // Top meta: Author + Category badge + Pinned
+  const topMeta = document.createElement("div");
+  topMeta.className = "work-top-meta";
+
+  const authorLink = document.createElement("a");
+  authorLink.className = "work-author";
+  authorLink.href = author ? `friends.html#friend-${author.id}` : "friends.html";
+
+  const nick = cleanText(author?.nickname) || "Member";
+  const avUrl = cleanText(author?.avatar_url);
+  if (avUrl && isSafeHttpUrl(avUrl)) {
+    const img = document.createElement("img");
+    img.className = "work-author-av";
+    img.referrerPolicy = "no-referrer";
+    img.src = avUrl;
+    img.alt = nick;
+    img.onerror = () => { img.style.display = "none"; };
+    authorLink.appendChild(img);
+  } else {
+    const ph = document.createElement("span");
+    ph.className = "work-author-ph";
+    ph.textContent = cleanText(author?.accent_symbol) || nick.slice(0, 1).toUpperCase();
+    authorLink.appendChild(ph);
+  }
+
+  const nickSpan = document.createElement("span");
+  nickSpan.textContent = `${nick} · ${formatShortDate(w.created_at)}`;
+  authorLink.appendChild(nickSpan);
+  topMeta.appendChild(authorLink);
+
+  const badges = document.createElement("div");
+  badges.className = "work-badges";
+  if (w.is_pinned) {
+    const pinB = document.createElement("span");
+    pinB.className = "pin-badge";
+    pinB.textContent = t("pinnedLabel");
+    badges.appendChild(pinB);
+  }
+  const catB = document.createElement("span");
+  catB.className = "cat-badge";
+  catB.textContent = categoryLabel(w.category);
+  badges.appendChild(catB);
+  topMeta.appendChild(badges);
+
+  card.appendChild(topMeta);
+
+  // Title
+  const titleEl = document.createElement("h2");
+  titleEl.className = "work-title";
+  titleEl.textContent = cleanText(w.title);
+  card.appendChild(titleEl);
+
+  // Optional Image
+  if (cleanText(w.image_url) && isSafeHttpUrl(w.image_url)) {
+    const imgWrap = document.createElement("div");
+    imgWrap.className = "work-img-wrap";
+    const img = document.createElement("img");
+    img.className = "work-img";
+    img.referrerPolicy = "no-referrer";
+    img.loading = "lazy";
+    img.src = cleanText(w.image_url);
+    img.alt = cleanText(w.title);
+    img.onerror = () => { imgWrap.style.display = "none"; };
+    imgWrap.appendChild(img);
+    card.appendChild(imgWrap);
+  }
+
+  // Body
+  if (cleanText(w.body)) {
+    const bodyEl = document.createElement("p");
+    bodyEl.className = "work-body";
+    bodyEl.textContent = cleanText(w.body);
+    card.appendChild(bodyEl);
+  }
+
+  // Optional Code / Text snippet
+  if (cleanText(w.code_snippet)) {
+    const pre = document.createElement("pre");
+    pre.className = "work-code";
+    pre.textContent = w.code_snippet;
+    card.appendChild(pre);
+  }
+
+  // Optional External Link
+  if (cleanText(w.link_url) && isSafeHttpUrl(w.link_url)) {
+    const lRow = document.createElement("div");
+    lRow.className = "work-link-row";
+    const a = document.createElement("a");
+    a.className = "work-ext-link";
+    a.href = cleanText(w.link_url);
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = cleanText(w.link_label) || t("openLinkDefault");
+    lRow.appendChild(a);
+    card.appendChild(lRow);
+  }
+
+  // Reactions bar (anyone can react)
+  const reactBar = document.createElement("div");
+  reactBar.className = "reactions-bar";
+  const workReacts = reactionsList.filter(r => r.work_id === w.id);
+
+  REACTION_EMOJIS.forEach(emoji => {
+    const count = workReacts.filter(r => r.emoji === emoji).length;
+    const isMine = workReacts.some(r => r.emoji === emoji && r.visitor_key === VISITOR_KEY);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "react-btn" + (isMine ? " active" : "");
+    btn.textContent = count > 0 ? `${emoji} ${count}` : emoji;
+    btn.onclick = () => toggleReaction(w.id, emoji);
+    reactBar.appendChild(btn);
+  });
+  card.appendChild(reactBar);
+
+  // Comments toggle & Admin/Author controls
+  const workComments = commentsList.filter(c => c.work_id === w.id);
+  const actionsRow = document.createElement("div");
+  actionsRow.className = "work-actions-row";
+
+  const comToggle = document.createElement("button");
+  comToggle.type = "button";
+  comToggle.className = "comments-toggle";
+  const isOpen = openCommentsSet.has(w.id);
+  comToggle.textContent = `${isOpen ? "▾" : "▸"} ${t("commentsBtn")} (${workComments.length})`;
+  comToggle.onclick = () => {
+    if (openCommentsSet.has(w.id)) openCommentsSet.delete(w.id);
+    else openCommentsSet.add(w.id);
+    renderBoard();
+  };
+  actionsRow.appendChild(comToggle);
+
+  if (currentUser && (currentUser.id === w.author_id || isAdmin)) {
+    const adminBtns = document.createElement("div");
+    adminBtns.className = "work-admin-btns";
+
+    const editB = document.createElement("button");
+    editB.type = "button";
+    editB.className = "mini-btn";
+    editB.textContent = t("editBtn");
+    editB.onclick = () => openWorkModal(w, editB);
+
+    const delB = document.createElement("button");
+    delB.type = "button";
+    delB.className = "mini-btn danger";
+    delB.textContent = t("deleteBtn");
+    delB.onclick = () => deleteWork(w.id);
+
+    adminBtns.append(editB, delB);
+    actionsRow.appendChild(adminBtns);
+  }
+  card.appendChild(actionsRow);
+
+  // Comments panel
+  const comBox = document.createElement("div");
+  comBox.className = "comments-panel";
+  comBox.hidden = !isOpen;
+
+  workComments.forEach(c => {
+    const item = document.createElement("div");
+    item.className = "comment-item";
+
+    const head = document.createElement("div");
+    head.className = "comment-head";
+
+    const left = document.createElement("span");
+    left.textContent = cleanText(c.author_name) || "Guest";
+
+    const right = document.createElement("span");
+    right.style.display = "inline-flex";
+    right.style.alignItems = "center";
+    right.style.gap = "6px";
+
+    const dt = document.createElement("span");
+    dt.className = "comment-date";
+    dt.textContent = formatShortDate(c.created_at);
+    right.appendChild(dt);
+
+    if (currentUser && (isAdmin || c.user_id === currentUser.id)) {
+      const delC = document.createElement("button");
+      delC.type = "button";
+      delC.className = "mini-btn danger";
+      delC.style.padding = "0 5px";
+      delC.textContent = t("commentDelete");
+      delC.onclick = () => deleteComment(c.id);
+      right.appendChild(delC);
+    }
+
+    head.append(left, right);
+
+    const body = document.createElement("div");
+    body.className = "comment-body";
+    body.textContent = cleanText(c.body);
+
+    item.append(head, body);
+    comBox.appendChild(item);
+  });
+
+  // Add comment form (open to anyone; pre-filled if signed in)
+  const cForm = document.createElement("form");
+  cForm.className = "comment-form";
+
+  let nameInput = null;
+  if (!currentProfile) {
+    nameInput = document.createElement("input");
+    nameInput.className = "comment-input";
+    nameInput.type = "text";
+    nameInput.maxLength = 40;
+    nameInput.required = true;
+    nameInput.placeholder = t("commentNamePh");
+    cForm.appendChild(nameInput);
+  }
+
+  const row = document.createElement("div");
+  row.className = "comment-form-row";
+
+  const bodyInput = document.createElement("input");
+  bodyInput.className = "comment-input";
+  bodyInput.type = "text";
+  bodyInput.maxLength = 600;
+  bodyInput.required = true;
+  bodyInput.placeholder = currentProfile
+    ? `${cleanText(currentProfile.nickname)}: ${t("commentBodyPh")}`
+    : t("commentBodyPh");
+
+  const subBtn = document.createElement("button");
+  subBtn.type = "submit";
+  subBtn.className = "comment-submit";
+  subBtn.textContent = t("commentSend");
+
+  row.append(bodyInput, subBtn);
+  cForm.appendChild(row);
+
+  cForm.onsubmit = e => {
+    e.preventDefault();
+    submitComment(w.id, nameInput, bodyInput, subBtn);
+  };
+
+  comBox.appendChild(cForm);
+  card.appendChild(comBox);
+
+  return card;
+}
+
+function renderBoard() {
+  worksBoard.innerHTML = "";
+  const list = getFilteredWorks();
+  worksCount.textContent = `${list.length} / ${works.length}`;
+
+  if (!list.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = t("empty");
+    worksBoard.appendChild(empty);
+    return;
+  }
+
+  list.forEach((w, idx) => {
+    worksBoard.appendChild(buildWorkCard(w, idx));
+  });
+}
+
+async function loadBoard() {
+  if (!sb) {
+    works = [];
+    renderBoard();
+    showStatus(t("dbUnavailable"), true, false);
+    return;
+  }
+
+  hideStatus();
+  worksCount.textContent = t("loading");
+
+  try {
+    const [worksRes, profRes, reactRes, commRes] = await Promise.all([
+      sb.from("works").select("*").order("is_pinned", { ascending: false }).order("created_at", { ascending: false }),
+      sb.from("profiles").select("id, nickname, avatar_url, accent_color, accent_symbol, role, is_active"),
+      sb.from("work_reactions").select("*"),
+      sb.from("work_comments").select("*").order("created_at", { ascending: true })
+    ]);
+
+    if (worksRes.error) {
+      console.error("Works load error:", worksRes.error);
+      works = [];
+      renderBoard();
+      showStatus(`${t("loadError")} (${worksRes.error.message}).`, true, true);
+      return;
+    }
+
+    works = Array.isArray(worksRes.data) ? worksRes.data : [];
+    profilesMap = new Map();
+    if (!profRes.error && Array.isArray(profRes.data)) {
+      profRes.data.forEach(p => profilesMap.set(p.id, p));
+    }
+    reactionsList = !reactRes.error && Array.isArray(reactRes.data) ? reactRes.data : [];
+    commentsList = !commRes.error && Array.isArray(commRes.data) ? commRes.data : [];
+
+    renderBoard();
+  } catch (err) {
+    console.error("Works unexpected error:", err);
+    works = [];
+    renderBoard();
+    showStatus(`${t("loadError")} (${err?.message || err}).`, true, true);
+  }
+}
+
+function randomBoardTilt() {
+  const angles = [-1.4, -0.9, -0.4, 0.5, 1.1, 1.5];
+  return angles[Math.floor(Math.random() * angles.length)];
+}
+
+function openWorkModal(workObj = null, triggerEl = null) {
+  if (!currentUser || !currentProfile) return;
+  editingWorkId = workObj ? workObj.id : null;
+  lastFocusedBeforeModal = triggerEl || document.activeElement;
+  workModalMsg.textContent = "";
+  workModalMsg.className = "modal-msg";
+  workModalHeading.textContent = workObj ? t("editWorkTitle") : t("newWorkTitle");
+
+  document.getElementById("workTitleInput").value = workObj?.title || "";
+  document.getElementById("workCategorySelect").value = workObj?.category || "code";
+  document.getElementById("workStyleSelect").value = workObj?.card_style || "pin";
+  document.getElementById("workBodyInput").value = workObj?.body || "";
+  document.getElementById("workImageInput").value = workObj?.image_url || "";
+  document.getElementById("workLinkInput").value = workObj?.link_url || "";
+  document.getElementById("workLinkLabelInput").value = workObj?.link_label || "";
+  document.getElementById("workCodeInput").value = workObj?.code_snippet || "";
+  document.getElementById("workPinnedInput").checked = Boolean(workObj?.is_pinned);
+
+  workModal.hidden = false;
+  document.getElementById("workTitleInput").focus();
+}
+
+function closeWorkModal() {
+  if (workModal.hidden) return;
+  workModal.hidden = true;
+  editingWorkId = null;
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus({ preventScroll: true });
+    lastFocusedBeforeModal = null;
+  }
+}
+
+workForm.onsubmit = async e => {
+  e.preventDefault();
+  if (!sb || !currentUser || !currentProfile) return;
+
+  const title = cleanText(document.getElementById("workTitleInput").value).slice(0, 90);
+  if (!title) return;
+
+  saveWorkBtn.disabled = true;
+  saveWorkBtn.textContent = t("savingBtn");
+  workModalMsg.textContent = "";
+  workModalMsg.className = "modal-msg";
+
+  const imgVal = cleanText(document.getElementById("workImageInput").value);
+  const linkVal = cleanText(document.getElementById("workLinkInput").value);
+
+  const payload = {
+    title,
+    category: document.getElementById("workCategorySelect").value || "code",
+    card_style: document.getElementById("workStyleSelect").value || "pin",
+    body: cleanText(document.getElementById("workBodyInput").value),
+    image_url: imgVal || null,
+    link_url: linkVal || null,
+    link_label: cleanText(document.getElementById("workLinkLabelInput").value),
+    code_snippet: document.getElementById("workCodeInput").value || "",
+    is_pinned: isAdmin ? document.getElementById("workPinnedInput").checked : false
+  };
+
+  try {
+    let err = null;
+    if (editingWorkId) {
+      const res = await sb.from("works").update(payload).eq("id", editingWorkId);
+      err = res.error;
+    } else {
+      const insertPayload = {
+        ...payload,
+        author_id: currentProfile.id,
+        tilt_deg: randomBoardTilt()
+      };
+      const res = await sb.from("works").insert(insertPayload);
+      err = res.error;
+    }
+
+    if (err) {
+      workModalMsg.textContent = `${t("workSaveError")}: ${err.message}${err.code ? ` [${err.code}]` : ""}`;
+      return;
+    }
+
+    await loadBoard();
+    workModalMsg.textContent = t("workSaved");
+    workModalMsg.className = "modal-msg ok";
+    setTimeout(() => closeWorkModal(), 400);
+  } catch (ex) {
+    workModalMsg.textContent = `${t("workSaveError")}: ${ex?.message || ex}`;
+  } finally {
+    saveWorkBtn.disabled = false;
+    saveWorkBtn.textContent = t("publishBtn");
+  }
+};
+
+function renderCornerModal() {
+  cornerBody.innerHTML = "";
+  const nick = cleanText(currentProfile?.nickname) || currentUser?.email || "Member";
+  const roleText = isAdmin ? t("cornerRoleOwner") : t("cornerRoleFriend");
+  const avUrl = cleanText(currentProfile?.avatar_url);
+
+  const top = document.createElement("div");
+  top.className = "corner-top";
+  if (avUrl && isSafeHttpUrl(avUrl)) {
+    const img = document.createElement("img");
+    img.className = "corner-avatar";
+    img.referrerPolicy = "no-referrer";
+    img.src = avUrl;
+    img.alt = nick;
+    img.onerror = () => { img.style.display = "none"; };
+    top.appendChild(img);
+  } else {
+    const ph = document.createElement("div");
+    ph.className = "corner-avatar-ph";
+    ph.textContent = cleanText(currentProfile?.accent_symbol) || nick.slice(0, 1).toUpperCase();
+    top.appendChild(ph);
+  }
+
+  const info = document.createElement("div");
+  const roleEl = document.createElement("div");
+  roleEl.className = "corner-role";
+  roleEl.textContent = roleText;
+  const nickEl = document.createElement("div");
+  nickEl.className = "corner-nick";
+  nickEl.textContent = nick;
+  const intoEl = document.createElement("div");
+  intoEl.className = "corner-into";
+  const intoVal = cleanText(currentProfile?.currently_into);
+  intoEl.textContent = intoVal ? `${t("cornerCurrentlyInto")}: ${intoVal}` : (currentUser?.email || "");
+  info.append(roleEl, nickEl, intoEl);
+  top.appendChild(info);
+  cornerBody.appendChild(top);
+
+  const links = document.createElement("div");
+  links.className = "corner-links";
+  [
+    ["friends.html", t("cornerOpenFriends")],
+    ["works.html", t("cornerOpenWorks")],
+    ["memories.html", t("cornerOpenMemories")],
+    ["guestbook.html", t("cornerOpenGuestbook")]
+  ].forEach(([href, label]) => {
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = label;
+    links.appendChild(a);
+  });
+  cornerBody.appendChild(links);
+}
+
+function openCornerModal(triggerEl) {
+  lastFocusedBeforeModal = triggerEl || document.activeElement;
+  renderCornerModal();
+  cornerModal.hidden = false;
+  closeCornerBtn.focus();
+}
+
+function closeCornerModal() {
+  if (cornerModal.hidden) return;
+  cornerModal.hidden = true;
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus({ preventScroll: true });
+    lastFocusedBeforeModal = null;
+  }
+}
+
+function openAuthModal(triggerEl) {
+  lastFocusedBeforeModal = triggerEl || document.activeElement;
+  authMsg.textContent = "";
+  authModal.hidden = false;
+  if (!sb) {
+    authMsg.textContent = t("needConfig");
+    closeAuthBtn.focus();
+    return;
+  }
+  authEmailInput.focus();
+}
+
+function closeAuthModal() {
+  if (authModal.hidden) return;
+  authModal.hidden = true;
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus({ preventScroll: true });
+    lastFocusedBeforeModal = null;
+  }
+}
+
+async function resolveMemberState(user) {
+  currentUser = user || null;
+  currentProfile = null;
+  isAdmin = false;
+  isFriend = false;
+
+  if (!sb || !currentUser) {
+    updateHeaderAccountUi();
+    renderBoard();
+    return false;
+  }
+
+  try {
+    const [adminRes, profRes] = await Promise.all([
+      sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle(),
+      sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle()
+    ]);
+
+    if (!adminRes.error && adminRes.data) isAdmin = true;
+    if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
+      currentProfile = profRes.data;
+      if (profRes.data.role === "friend" || !isAdmin) isFriend = true;
+    }
+  } catch (err) {
+    console.warn("Works member lookup error:", err);
+  }
+
+  if (!isAdmin && !isFriend) {
+    currentUser = null;
+    currentProfile = null;
+    try { await sb.auth.signOut(); } catch (e) {}
+    updateHeaderAccountUi();
+    renderBoard();
+    return false;
+  }
+
+  updateHeaderAccountUi();
+  renderBoard();
+  return true;
+}
+
+openNewWorkBtn.onclick = () => openWorkModal(null, openNewWorkBtn);
+closeWorkModalBtn.onclick = closeWorkModal;
+
+userCornerBtn.onclick = () => {
+  if (currentUser && (isAdmin || isFriend)) openCornerModal(userCornerBtn);
+  else openAuthModal(userCornerBtn);
+};
+document.getElementById("footerCornerBtn").onclick = () => {
+  if (currentUser && (isAdmin || isFriend)) openCornerModal(document.getElementById("footerCornerBtn"));
+  else openAuthModal(document.getElementById("footerCornerBtn"));
+};
+openAuthBtn.onclick = () => openAuthModal(openAuthBtn);
+closeCornerBtn.onclick = closeCornerModal;
+closeAuthBtn.onclick = closeAuthModal;
+
+workModal.addEventListener("click", e => { if (e.target === workModal) closeWorkModal(); });
+cornerModal.addEventListener("click", e => { if (e.target === cornerModal) closeCornerModal(); });
+authModal.addEventListener("click", e => { if (e.target === authModal) closeAuthModal(); });
+
+authForm.onsubmit = async e => {
+  e.preventDefault();
+  authMsg.textContent = "";
+  if (!sb) return;
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: authEmailInput.value.trim(),
+      password: authPassInput.value
+    });
+    if (error) {
+      authMsg.textContent = `${t("authErrorPrefix")}: ${error.message}`;
+      return;
+    }
+    const allowed = await resolveMemberState(data.user);
+    if (!allowed) {
+      authMsg.textContent = t("noMemberAccess");
+      return;
+    }
+    authModal.hidden = true;
+    authForm.reset();
+  } catch (err) {
+    authMsg.textContent = `${t("authErrorPrefix")}: ${err?.message || err}`;
+  }
+};
+
+cornerSignOutBtn.onclick = async () => {
+  if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
+  currentUser = null;
+  currentProfile = null;
+  isAdmin = false;
+  isFriend = false;
+  cornerModal.hidden = true;
+  workModal.hidden = true;
+  updateHeaderAccountUi();
+  renderBoard();
+};
+
+document.querySelectorAll("[data-cat-filter]").forEach(btn => {
+  btn.onclick = () => {
+    catFilter = btn.dataset.catFilter;
+    document.querySelectorAll("[data-cat-filter]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.catFilter === catFilter));
+    });
+    renderBoard();
+  };
+});
+
+workSearch.addEventListener("input", () => {
+  searchQuery = workSearch.value || "";
+  renderBoard();
+});
+
+function applyTranslations() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const key = el.dataset.t;
+    if (key) el.textContent = t(key);
+  });
+  workSearch.placeholder = t("searchPlaceholder");
+  document.querySelectorAll("[data-l]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
+  });
+  updateHeaderAccountUi();
+  renderBoard();
+  if (!cornerModal.hidden) renderCornerModal();
+}
+
+function setLang(l) {
+  lang = I18N[l] ? l : "ru";
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  applyTranslations();
+}
+
+document.querySelectorAll("[data-l]").forEach(btn => {
+  btn.onclick = () => setLang(btn.dataset.l);
+});
+
+let savedLang = null;
+try { savedLang = localStorage.getItem("lang"); } catch (e) {}
+lang = savedLang && I18N[savedLang] ? savedLang : "ru";
+applyTranslations();
+
+async function initWorks() {
+  await loadBoard();
+  if (!sb) return;
+  try {
+    const { data } = await sb.auth.getSession();
+    if (data?.session?.user) {
+      await resolveMemberState(data.session.user);
+    }
+    sb.auth.onAuthStateChange(async (event, session) => {
+      if (event === "SIGNED_OUT") {
+        currentUser = null;
+        currentProfile = null;
+        isAdmin = false;
+        isFriend = false;
+        updateHeaderAccountUi();
+        renderBoard();
+      } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+        if (session?.user) await resolveMemberState(session.user);
+      }
+    });
+  } catch (err) {
+    console.warn("Works session check skipped:", err);
+  }
+}
+
+initWorks();
+</script>
+</body>
+</html>
