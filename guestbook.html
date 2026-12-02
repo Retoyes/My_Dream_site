@@ -80,13 +80,14 @@ h1{font:400 clamp(42px,8.2vw,78px)/1.08 Georgia,serif;letter-spacing:.04em}
 h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 .lead{color:var(--dim);font:italic 19px/1.6 Georgia,serif;margin-top:16px;max-width:42ch}
 
-/* Компоновщик с загнутым уголком для скрытия бланка */
+/* Бланк написания записки в формате открытой книжечки + сворачивание за уголок */
 .guestbook-composer{
   position:relative;
   margin:10px 0 46px;
-  padding:22px 24px;
+  padding:20px 22px 22px;
   background:linear-gradient(180deg,rgba(16,27,56,.96),rgba(10,16,34,.98));
   border:1px solid #501c3288;
+  border-radius:10px;
   box-shadow:0 14px 42px #00000075;
   overflow:hidden;
   transition:padding .25s ease,border-color .25s ease,background .25s ease;
@@ -102,7 +103,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   background:linear-gradient(225deg,#c9718f 0%,#6b2842 48%,rgba(16,27,56,0) 52%);
   clip-path:polygon(0 0,100% 0,100% 100%);
   box-shadow:-3px 3px 10px rgba(0,0,0,.55);
-  z-index:3;
+  z-index:4;
   transition:width .22s ease,height .22s ease,filter .22s ease;
 }
 .corner-fold-btn:hover{
@@ -162,22 +163,132 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 .composer-title{font:400 22px Georgia,serif;color:var(--text)}
 .composer-hint{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
 
+.booklet-shell{
+  position:relative;
+  border:1px solid rgba(201,113,143,.42);
+  border-radius:8px;
+  background:linear-gradient(180deg,#111d3d 0%,#0b1328 100%);
+  box-shadow:inset 0 0 0 1px rgba(232,201,168,.09);
+  overflow:hidden;
+}
+.booklet-ribbon{
+  position:absolute;
+  top:0;
+  left:26px;
+  width:20px;
+  height:30px;
+  background:linear-gradient(180deg,var(--rose),var(--wine));
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
+  z-index:2;
+  pointer-events:none;
+}
+.booklet-spread{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+}
+.booklet-spread::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:24px;
+  transform:translateX(-50%);
+  background:linear-gradient(
+    90deg,
+    rgba(5,8,17,.62) 0%,
+    rgba(80,28,50,.45) 38%,
+    rgba(232,201,168,.14) 50%,
+    rgba(80,28,50,.45) 62%,
+    rgba(5,8,17,.62) 100%
+  );
+  pointer-events:none;
+  z-index:2;
+}
+.booklet-leaf{
+  padding:20px 22px 18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+  min-width:0;
+}
+.booklet-leaf.left-leaf{
+  background:linear-gradient(90deg,rgba(9,13,25,.2) 0%,rgba(16,27,56,.36) 88%,rgba(5,8,17,.32) 100%);
+  border-right:1px solid rgba(154,151,173,.14);
+}
+.booklet-leaf.right-leaf{
+  background:linear-gradient(270deg,rgba(9,13,25,.2) 0%,rgba(16,27,56,.36) 88%,rgba(5,8,17,.32) 100%);
+  border-left:1px solid rgba(154,151,173,.14);
+}
+.booklet-leaf-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding-bottom:8px;
+  padding-left:28px;
+  border-bottom:1px dashed rgba(154,151,173,.2);
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--dim);
+}
+.booklet-leaf.right-leaf .booklet-leaf-head{
+  padding-left:0;
+}
+.booklet-leaf-content{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.booklet-step-panel[hidden]{
+  display:none;
+}
+.booklet-leaf-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding-top:10px;
+  border-top:1px dashed rgba(154,151,173,.16);
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--dim);
+}
+.booklet-turn-btn{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  padding:5px 10px;
+  color:var(--text);
+  background:#090D19;
+  border:1px solid #501c3278;
+}
+.booklet-turn-btn:hover:not(:disabled){
+  border-color:var(--rose);
+  background:var(--panel);
+}
+.booklet-turn-btn:disabled{
+  opacity:.38;
+  cursor:not-allowed;
+}
+
 .mode-bar{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
+  gap:10px;
   flex-wrap:wrap;
-  margin-bottom:16px;
-  padding:10px 12px;
+  padding:9px 11px;
   background:#090D19;
   border:1px solid #501c3266;
 }
-.mode-switch{display:flex;gap:8px;flex-wrap:wrap}
+.mode-switch{display:flex;gap:6px;flex-wrap:wrap}
 .mode-btn{
   font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  padding:6px 12px;
+  font-size:11px;
+  padding:5px 10px;
   color:var(--dim);
   background:#0b1124;
   border:1px solid #501c3266;
@@ -192,23 +303,23 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 .member-identity-preview{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:8px;
   font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
+  font-size:11px;
   color:var(--dim);
 }
 .member-identity-preview[hidden]{display:none}
 .member-preview-avatar{
-  width:28px;
-  height:28px;
+  width:24px;
+  height:24px;
   border-radius:50%;
   object-fit:cover;
   border:1px solid var(--rose);
   background:#101B38;
 }
 .member-preview-badge{
-  width:28px;
-  height:28px;
+  width:24px;
+  height:24px;
   border-radius:50%;
   display:inline-flex;
   align-items:center;
@@ -216,12 +327,11 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   border:1px solid var(--rose);
   background:#101B38;
   color:var(--rose);
-  font-size:13px;
+  font-size:12px;
 }
 
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid{display:grid;grid-template-columns:1fr;gap:12px}
 .field{display:flex;flex-direction:column;gap:6px;position:relative}
-.field.full{grid-column:1 / -1}
 fieldset.field{border:0;padding:0;margin:0;min-width:0}
 .field-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .field label,.field legend{
@@ -233,7 +343,7 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 .char-count.near{color:var(--rose)}
 .field input,.field select,.field textarea{
   width:100%;
-  padding:10px 12px;
+  padding:9px 11px;
   background:#090D19;
   color:var(--text);
   border:1px solid #501c3275;
@@ -242,13 +352,13 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 }
 .field input:read-only{opacity:.82;background:#0d1428;border-style:dashed}
 .field input:hover,.field select:hover,.field textarea:hover{border-color:#501c32}
-.field textarea{min-height:112px;resize:vertical}
+.field textarea{min-height:116px;resize:vertical}
 
 .mood-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .mood-chip{
   font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  padding:5px 10px;
+  font-size:11px;
+  padding:4px 9px;
   color:var(--dim);
   background:#090D19;
   border:1px solid #501c3260;
@@ -263,17 +373,17 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 
 .style-grid{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
   margin-top:2px;
 }
 .style-option{
   display:flex;
   flex-direction:column;
   align-items:flex-start;
-  gap:6px;
+  gap:5px;
   text-align:left;
-  padding:10px 11px;
+  padding:8px 9px;
   background:#090D19;
   border:1px solid #501c3260;
   color:var(--dim);
@@ -288,11 +398,11 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 }
 .style-mini{
   width:100%;
-  height:32px;
+  height:24px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 8px;
+  padding:0 7px;
   font-family:ui-monospace,Consolas,monospace;
   font-size:10px;
   color:var(--dim);
@@ -340,12 +450,12 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 }
 .style-name{
   font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
+  font-size:11px;
   color:var(--text);
 }
 .style-sub{
   font-size:11px;
-  line-height:1.35;
+  line-height:1.3;
   color:var(--dim);
 }
 
@@ -355,7 +465,7 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   justify-content:space-between;
   gap:8px;
   flex-wrap:wrap;
-  margin-bottom:4px;
+  margin-bottom:3px;
 }
 .deco-limit{
   font-family:ui-monospace,Consolas,monospace;
@@ -363,11 +473,11 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   color:var(--dim);
 }
 .deco-limit.at-limit{color:var(--rose)}
-.deco-row{display:flex;flex-wrap:wrap;gap:6px}
+.deco-row{display:flex;flex-wrap:wrap;gap:5px}
 .deco-chip{
   font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  padding:5px 9px;
+  font-size:11px;
+  padding:4px 8px;
   color:var(--dim);
   background:#090D19;
   border:1px solid #501c3260;
@@ -386,7 +496,7 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   justify-content:space-between;
   align-items:center;
   gap:10px;
-  margin-top:4px;
+  margin-top:2px;
   flex-wrap:wrap;
 }
 .emoji-toggle-btn{
@@ -406,7 +516,7 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 }
 .emoji-picker{
   margin-top:8px;
-  padding:12px;
+  padding:10px;
   background:#0b1124;
   border:1px solid var(--wine);
   box-shadow:0 12px 32px #00000099;
@@ -414,37 +524,37 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 .emoji-picker[hidden]{display:none}
 .emoji-picker-top{
   display:flex;
-  gap:8px;
+  gap:6px;
   align-items:center;
-  margin-bottom:10px;
+  margin-bottom:8px;
 }
 .emoji-search{
   flex:1;
   min-width:0;
-  padding:7px 10px;
+  padding:6px 9px;
   background:#090D19;
   color:var(--text);
   border:1px solid #501c3275;
-  font-size:13px;
+  font-size:12px;
 }
 .emoji-close-btn{
   font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
+  font-size:11px;
   color:var(--dim);
   border:1px solid #501c3266;
-  padding:6px 10px;
+  padding:5px 8px;
 }
 .emoji-close-btn:hover{color:var(--text);border-color:var(--rose)}
 .emoji-cats{
   display:flex;
   gap:4px;
   flex-wrap:wrap;
-  margin-bottom:10px;
+  margin-bottom:8px;
 }
 .emoji-cat-btn{
   font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  padding:4px 8px;
+  font-size:10px;
+  padding:3px 7px;
   color:var(--dim);
   border:1px solid transparent;
 }
@@ -455,17 +565,17 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 }
 .emoji-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(36px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(32px,1fr));
   gap:4px;
-  max-height:164px;
+  max-height:136px;
   overflow-y:auto;
 }
 .emoji-item{
-  height:34px;
+  height:30px;
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:18px;
+  font-size:16px;
   line-height:1;
   padding:0;
   border:1px solid transparent;
@@ -477,7 +587,7 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 }
 .emoji-empty{
   grid-column:1 / -1;
-  padding:14px 8px;
+  padding:12px 8px;
   text-align:center;
   font-size:12px;
   color:var(--dim);
@@ -487,12 +597,12 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:14px;
-  margin-top:16px;
+  gap:12px;
+  margin-top:4px;
   flex-wrap:wrap;
 }
 .submit-btn{
-  padding:10px 20px;
+  padding:9px 18px;
   background:var(--wine);
   color:var(--text);
   border:1px solid var(--rose);
@@ -502,14 +612,15 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 .submit-btn:hover:not(:disabled){background:#682640;transform:translateY(-1px)}
 .submit-btn:disabled{opacity:.55;cursor:not-allowed}
 .feedback{
-  font-size:14px;
+  font-size:13px;
   color:var(--dim);
-  min-height:20px;
+  min-height:18px;
   overflow-wrap:anywhere;
 }
 .feedback.ok{color:#e7b8c9}
 .feedback.err{color:var(--rose)}
 
+/* Стена сообщений в привычном формате */
 .wall-section{padding:12px 0 28px}
 .wall-head{
   display:flex;
@@ -522,153 +633,7 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   flex-wrap:wrap;
 }
 .wall-head h2{font:400 28px Georgia,serif}
-.wall-head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .wall-meta{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
-.view-mode-switch{display:inline-flex;gap:4px}
-.view-mode-btn{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  padding:4px 9px;
-  color:var(--dim);
-  background:#090D19;
-  border:1px solid #501c3260;
-}
-.view-mode-btn[aria-pressed="true"]{
-  color:var(--text);
-  background:var(--panel);
-  border-color:var(--rose);
-}
-
-/* Формат открытой книги */
-.open-book-wrap{
-  position:relative;
-  padding-top:10px;
-}
-.book-ribbon{
-  position:absolute;
-  top:-2px;
-  right:34px;
-  width:22px;
-  height:34px;
-  background:linear-gradient(180deg,var(--rose),var(--wine));
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
-  box-shadow:0 4px 12px rgba(0,0,0,.55);
-  z-index:2;
-  pointer-events:none;
-}
-.open-book{
-  position:relative;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  background:linear-gradient(180deg,#121e3e 0%,#0b1329 100%);
-  border:2px solid #501c32;
-  border-radius:10px;
-  box-shadow:
-    0 18px 46px rgba(0,0,0,.78),
-    inset 0 0 0 1px rgba(232,201,168,.12);
-  overflow:hidden;
-}
-.open-book::before{
-  content:"";
-  position:absolute;
-  top:0;
-  bottom:0;
-  left:50%;
-  width:28px;
-  transform:translateX(-50%);
-  background:linear-gradient(
-    90deg,
-    rgba(5,8,17,.65) 0%,
-    rgba(80,28,50,.48) 38%,
-    rgba(232,201,168,.14) 50%,
-    rgba(80,28,50,.48) 62%,
-    rgba(5,8,17,.65) 100%
-  );
-  pointer-events:none;
-  z-index:2;
-}
-.book-page{
-  position:relative;
-  padding:24px 26px 22px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:16px;
-  min-height:360px;
-}
-.book-page.left-page{
-  background:linear-gradient(90deg,rgba(9,13,25,.22) 0%,rgba(16,27,56,.42) 88%,rgba(5,8,17,.38) 100%);
-  border-right:1px solid rgba(154,151,173,.14);
-}
-.book-page.right-page{
-  background:linear-gradient(270deg,rgba(9,13,25,.22) 0%,rgba(16,27,56,.42) 88%,rgba(5,8,17,.38) 100%);
-  border-left:1px solid rgba(154,151,173,.14);
-}
-.book-page-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  padding-bottom:8px;
-  border-bottom:1px dashed rgba(154,151,173,.22);
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  color:var(--dim);
-}
-.book-page-slot{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-}
-.book-page-slot .note-card{
-  flex:1;
-  margin-left:0 !important;
-  margin-right:0 !important;
-  transform:none !important;
-}
-.book-page-blank{
-  flex:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:28px 16px;
-  border:1px dashed rgba(154,151,173,.2);
-  color:var(--dim);
-  font:italic 15px/1.6 Georgia,serif;
-}
-.book-page-foot{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  color:var(--dim);
-  padding-top:6px;
-}
-.book-nav-bar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-top:14px;
-  flex-wrap:wrap;
-}
-.book-nav-btn{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  padding:7px 14px;
-  color:var(--text);
-  background:var(--panel);
-  border:1px solid #501c3288;
-}
-.book-nav-btn:hover:not(:disabled){border-color:var(--rose);background:#16254d}
-.book-nav-btn:disabled{opacity:.38;cursor:not-allowed}
-.book-spread-indicator{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  color:var(--dim);
-}
 
 .status-banner{
   margin:14px 0 18px;
@@ -924,8 +889,8 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 }
 
 .live-preview-box{
-  margin-top:18px;
-  padding:14px 16px;
+  margin-top:4px;
+  padding:12px 14px;
   background:#090D19;
   border:1px solid #501c3266;
 }
@@ -934,7 +899,7 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   justify-content:space-between;
   align-items:center;
   gap:8px;
-  margin-bottom:10px;
+  margin-bottom:8px;
   flex-wrap:wrap;
 }
 .live-preview-label{
@@ -951,6 +916,7 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 }
 .live-preview-box .note-card{
   animation:none;
+  padding:14px 16px;
 }
 .live-preview-box .note-card.inset-left,
 .live-preview-box .note-card.inset-right{
@@ -1175,17 +1141,17 @@ footer a:hover{color:var(--rose)}
 .corner-links a:hover{border-color:var(--rose)}
 
 @media(max-width:780px){
-  .open-book{grid-template-columns:1fr}
-  .open-book::before{display:none}
-  .book-page.left-page{
+  .booklet-spread{grid-template-columns:1fr}
+  .booklet-spread::before{display:none}
+  .booklet-leaf.left-leaf{
     border-right:0;
     border-bottom:1px dashed rgba(154,151,173,.25);
   }
-  .book-page.right-page{border-left:0}
-  .style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .booklet-leaf.right-leaf{
+    border-left:0;
+  }
 }
 @media(max-width:640px){
-  .form-grid{grid-template-columns:1fr}
   .style-grid{grid-template-columns:1fr}
   .note-card.inset-left,.note-card.inset-right{margin-left:0;margin-right:0}
   .note-card.style-sticky_note,.note-card.style-sticky_note:hover{transform:none}
@@ -1254,108 +1220,147 @@ footer a:hover{color:var(--rose)}
 
     <div id="composerBody" class="composer-body">
       <div class="composer-body-inner">
-        <div class="mode-bar">
-          <div class="mode-switch" role="group" aria-label="Posting mode">
-            <button type="button" id="modeGuestBtn" class="mode-btn" aria-pressed="true" data-t="modeGuest"></button>
-            <button type="button" id="modeMemberBtn" class="mode-btn" aria-pressed="false" data-t="modeMember"></button>
-          </div>
-          <div id="memberIdentityPreview" class="member-identity-preview" hidden>
-            <img id="memberPreviewAvatar" class="member-preview-avatar" alt="" hidden>
-            <span id="memberPreviewBadge" class="member-preview-badge" aria-hidden="true">✦</span>
-            <span id="memberPreviewText"></span>
-          </div>
-        </div>
-
         <form id="guestbookForm" novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <div class="field-head">
-                <label for="gbName" data-t="lblName"></label>
-                <span id="nameCounter" class="char-count">0 / 30</span>
-              </div>
-              <input id="gbName" name="name" type="text" maxlength="30" required autocomplete="nickname">
-            </div>
-
-            <div class="field">
-              <div class="field-head">
-                <label for="gbSignature" data-t="lblSignature"></label>
-                <span id="sigCounter" class="char-count">0 / 50</span>
-              </div>
-              <input id="gbSignature" name="signature" type="text" maxlength="50">
-            </div>
-
-            <fieldset class="field full">
-              <legend data-t="lblMood"></legend>
-              <div id="moodChips" class="mood-row"></div>
-            </fieldset>
-
-            <fieldset class="field full">
-              <legend data-t="lblStyle"></legend>
-              <div id="styleGrid" class="style-grid"></div>
-            </fieldset>
-
-            <fieldset class="field full">
-              <div class="deco-bar">
-                <legend data-t="lblDeco"></legend>
-                <span id="decoCounter" class="deco-limit"></span>
-              </div>
-              <div id="decoRow" class="deco-row"></div>
-            </fieldset>
-
-            <div class="field full">
-              <div class="field-head">
-                <label for="gbMessage" data-t="lblMessage"></label>
-                <span id="msgCounter" class="char-count">0 / 500</span>
-              </div>
-              <textarea id="gbMessage" name="message" maxlength="500" required></textarea>
-
-              <div class="textarea-tools">
-                <button
-                  type="button"
-                  id="emojiToggleBtn"
-                  class="emoji-toggle-btn"
-                  aria-expanded="false"
-                  aria-controls="emojiPicker"
-                >
-                  <span aria-hidden="true">☺</span>
-                  <span data-t="emojiBtn"></span>
-                </button>
-              </div>
-
-              <div
-                id="emojiPicker"
-                class="emoji-picker"
-                hidden
-                role="region"
-                aria-labelledby="emojiSearchLabel"
-              >
-                <div class="emoji-picker-top">
-                  <label id="emojiSearchLabel" for="emojiSearchInput" class="char-count" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-t="emojiSearchLabel"></label>
-                  <input
-                    id="emojiSearchInput"
-                    class="emoji-search"
-                    type="search"
-                    autocomplete="off"
-                  >
-                  <button type="button" id="emojiCloseBtn" class="emoji-close-btn" data-t="close"></button>
+          <div class="booklet-shell">
+            <span class="booklet-ribbon" aria-hidden="true"></span>
+            <div class="booklet-spread">
+              <!-- Левая страница книжечки-бланка -->
+              <div class="booklet-leaf left-leaf">
+                <div>
+                  <div class="booklet-leaf-head">
+                    <span data-t="bookletLeftTitle"></span>
+                    <span id="bookletLeftPageLabel">p. 1</span>
+                  </div>
                 </div>
-                <div id="emojiCats" class="emoji-cats" role="group"></div>
-                <div id="emojiGrid" class="emoji-grid" role="group"></div>
+
+                <div class="booklet-leaf-content">
+                  <div id="leftStep1" class="booklet-step-panel">
+                    <div class="mode-bar">
+                      <div class="mode-switch" role="group" aria-label="Posting mode">
+                        <button type="button" id="modeGuestBtn" class="mode-btn" aria-pressed="true" data-t="modeGuest"></button>
+                        <button type="button" id="modeMemberBtn" class="mode-btn" aria-pressed="false" data-t="modeMember"></button>
+                      </div>
+                      <div id="memberIdentityPreview" class="member-identity-preview" hidden>
+                        <img id="memberPreviewAvatar" class="member-preview-avatar" alt="" hidden>
+                        <span id="memberPreviewBadge" class="member-preview-badge" aria-hidden="true">✦</span>
+                        <span id="memberPreviewText"></span>
+                      </div>
+                    </div>
+
+                    <div class="form-grid" style="margin-top:10px">
+                      <div class="field">
+                        <div class="field-head">
+                          <label for="gbName" data-t="lblName"></label>
+                          <span id="nameCounter" class="char-count">0 / 30</span>
+                        </div>
+                        <input id="gbName" name="name" type="text" maxlength="30" required autocomplete="nickname">
+                      </div>
+
+                      <div class="field">
+                        <div class="field-head">
+                          <label for="gbSignature" data-t="lblSignature"></label>
+                          <span id="sigCounter" class="char-count">0 / 50</span>
+                        </div>
+                        <input id="gbSignature" name="signature" type="text" maxlength="50">
+                      </div>
+
+                      <fieldset class="field">
+                        <legend data-t="lblMood"></legend>
+                        <div id="moodChips" class="mood-row"></div>
+                      </fieldset>
+                    </div>
+                  </div>
+
+                  <div id="leftStep2" class="booklet-step-panel" hidden>
+                    <fieldset class="field">
+                      <legend data-t="lblStyle"></legend>
+                      <div id="styleGrid" class="style-grid"></div>
+                    </fieldset>
+
+                    <fieldset class="field">
+                      <div class="deco-bar">
+                        <legend data-t="lblDeco"></legend>
+                        <span id="decoCounter" class="deco-limit"></span>
+                      </div>
+                      <div id="decoRow" class="deco-row"></div>
+                    </fieldset>
+                  </div>
+                </div>
+
+                <div class="booklet-leaf-foot">
+                  <button type="button" id="bookletPrevBtn" class="booklet-turn-btn" data-t="bookletPrev"></button>
+                  <span id="bookletPageIndicator"></span>
+                  <button type="button" id="bookletNextBtn" class="booklet-turn-btn" data-t="bookletNext"></button>
+                </div>
+              </div>
+
+              <!-- Правая страница книжечки-бланка -->
+              <div class="booklet-leaf right-leaf">
+                <div>
+                  <div class="booklet-leaf-head">
+                    <span data-t="bookletRightTitle"></span>
+                    <span id="bookletRightPageLabel">p. 2</span>
+                  </div>
+                </div>
+
+                <div class="booklet-leaf-content">
+                  <div class="field">
+                    <div class="field-head">
+                      <label for="gbMessage" data-t="lblMessage"></label>
+                      <span id="msgCounter" class="char-count">0 / 500</span>
+                    </div>
+                    <textarea id="gbMessage" name="message" maxlength="500" required></textarea>
+
+                    <div class="textarea-tools">
+                      <button
+                        type="button"
+                        id="emojiToggleBtn"
+                        class="emoji-toggle-btn"
+                        aria-expanded="false"
+                        aria-controls="emojiPicker"
+                      >
+                        <span aria-hidden="true">☺</span>
+                        <span data-t="emojiBtn"></span>
+                      </button>
+                    </div>
+
+                    <div
+                      id="emojiPicker"
+                      class="emoji-picker"
+                      hidden
+                      role="region"
+                      aria-labelledby="emojiSearchLabel"
+                    >
+                      <div class="emoji-picker-top">
+                        <label id="emojiSearchLabel" for="emojiSearchInput" class="char-count" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-t="emojiSearchLabel"></label>
+                        <input
+                          id="emojiSearchInput"
+                          class="emoji-search"
+                          type="search"
+                          autocomplete="off"
+                        >
+                        <button type="button" id="emojiCloseBtn" class="emoji-close-btn" data-t="close"></button>
+                      </div>
+                      <div id="emojiCats" class="emoji-cats" role="group"></div>
+                      <div id="emojiGrid" class="emoji-grid" role="group"></div>
+                    </div>
+                  </div>
+
+                  <div class="live-preview-box" aria-labelledby="livePreviewTitle">
+                    <div class="live-preview-head">
+                      <span id="livePreviewTitle" class="live-preview-label" data-t="previewHeading"></span>
+                      <span class="live-preview-sub" data-t="previewHint"></span>
+                    </div>
+                    <div id="livePreviewCardWrap"></div>
+                  </div>
+                </div>
+
+                <div class="booklet-leaf-foot">
+                  <button type="submit" id="gbSubmitBtn" class="submit-btn" data-t="submitBtn"></button>
+                  <div id="gbFeedback" class="feedback" role="status" aria-live="polite"></div>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div class="live-preview-box" aria-labelledby="livePreviewTitle">
-            <div class="live-preview-head">
-              <span id="livePreviewTitle" class="live-preview-label" data-t="previewHeading"></span>
-              <span class="live-preview-sub" data-t="previewHint"></span>
-            </div>
-            <div id="livePreviewCardWrap"></div>
-          </div>
-
-          <div class="form-foot">
-            <button type="submit" id="gbSubmitBtn" class="submit-btn" data-t="submitBtn"></button>
-            <div id="gbFeedback" class="feedback" role="status" aria-live="polite"></div>
           </div>
         </form>
       </div>
@@ -1365,13 +1370,7 @@ footer a:hover{color:var(--rose)}
   <section class="wall-section" aria-labelledby="wallTitle">
     <div class="wall-head">
       <h2 id="wallTitle" data-t="wallHeading"></h2>
-      <div class="wall-head-right">
-        <div class="view-mode-switch" role="group" aria-label="Display mode">
-          <button type="button" id="viewBookBtn" class="view-mode-btn" aria-pressed="true" data-t="viewBook"></button>
-          <button type="button" id="viewStreamBtn" class="view-mode-btn" aria-pressed="false" data-t="viewStream"></button>
-        </div>
-        <span id="wallCount" class="wall-meta"></span>
-      </div>
+      <span id="wallCount" class="wall-meta"></span>
     </div>
 
     <div id="wallFilters" class="wall-filters" role="region" aria-label="Wall filters">
@@ -1384,41 +1383,7 @@ footer a:hover{color:var(--rose)}
     </div>
 
     <div id="wallStatus" class="status-banner" hidden></div>
-
-    <div id="openBookWrap" class="open-book-wrap">
-      <span class="book-ribbon" aria-hidden="true"></span>
-      <div id="openBook" class="open-book" role="region" aria-label="Open book">
-        <div class="book-page left-page">
-          <div class="book-page-head">
-            <span data-t="leftPage"></span>
-            <span id="leftPageNum">p. 1</span>
-          </div>
-          <div id="leftPageSlot" class="book-page-slot"></div>
-          <div class="book-page-foot">
-            <span>retoyes // folio</span>
-            <span id="leftPageMood"></span>
-          </div>
-        </div>
-        <div class="book-page right-page">
-          <div class="book-page-head">
-            <span data-t="rightPage"></span>
-            <span id="rightPageNum">p. 2</span>
-          </div>
-          <div id="rightPageSlot" class="book-page-slot"></div>
-          <div class="book-page-foot">
-            <span id="rightPageMood"></span>
-            <span>retoyes // folio</span>
-          </div>
-        </div>
-      </div>
-      <div id="bookNavBar" class="book-nav-bar">
-        <button type="button" id="bookPrevBtn" class="book-nav-btn" data-t="prevSpread"></button>
-        <span id="bookSpreadIndicator" class="book-spread-indicator"></span>
-        <button type="button" id="bookNextBtn" class="book-nav-btn" data-t="nextSpread"></button>
-      </div>
-    </div>
-
-    <div id="notesStream" class="notes-stream" tabindex="-1" hidden></div>
+    <div id="notesStream" class="notes-stream" tabindex="-1"></div>
 
     <div class="more-wrap">
       <button type="button" id="loadMoreBtn" class="more-btn" hidden data-t="loadMore"></button>
@@ -1586,19 +1551,17 @@ const I18N = {
     cornerOpenGuestbook: "Guestbook",
     title: "Оставь что-нибудь после себя.",
     lead: "Оставь здесь пару слов. Возможно, кто-то прочитает их спустя долгое время.",
-    composeHeading: "Оставить записку",
+    composeHeading: "Книжка для записки",
     moderationHint: "После проверки появится на стене • кликни уголок, чтобы скрыть бланк",
     collapsedHint: "Бланк свёрнут • нажми на уголок, чтобы открыть снова",
     foldAriaCollapse: "Свернуть бланк за уголок",
     foldAriaExpand: "Развернуть бланк за уголок",
-    viewBook: "Книга",
-    viewStream: "Лента",
-    leftPage: "Левая страница",
-    rightPage: "Правая страница",
-    blankPage: "Чистая страница...",
-    prevSpread: "← Назад",
-    nextSpread: "Вперёд →",
-    spreadInfo: "Разворот {cur} из {total}",
+    bookletLeftTitle: "Подпись и стиль",
+    bookletRightTitle: "Текст записки",
+    bookletPrev: "← Страница",
+    bookletNext: "Страница →",
+    bookletPage1: "Лист 1/2",
+    bookletPage2: "Лист 2/2",
     modeGuest: "Write as Guest",
     modeMember: "Write as Myself",
     memberPreviewText: "Как {nick} • аватар и ссылка на профиль",
@@ -1649,7 +1612,7 @@ const I18N = {
     catSymbols: "Символы",
     submitBtn: "Отправить записку",
     sendingBtn: "Отправка...",
-    wallHeading: "Открытая книга",
+    wallHeading: "Записки на стене",
     shownCount: "показано",
     ofCount: "из",
     loadingWall: "Загружаем записки...",
@@ -1692,7 +1655,7 @@ const I18N = {
     authErrorPrefix: "Ошибка входа",
     noMemberAccess: "Аккаунт не найден в admin_users и не имеет активного профиля друга.",
     previewHeading: 'Живой предпросмотр',
-    previewHint: 'Так записка будет выглядеть на странице',
+    previewHint: 'Так записка будет выглядеть на стене',
     previewPlaceholderName: 'Аноним',
     previewPlaceholderMsg: 'Здесь появится текст твоей записки, когда ты начнёшь писать...',
     previewNow: 'сейчас',
@@ -1735,19 +1698,17 @@ const I18N = {
     cornerOpenGuestbook: "Guestbook",
     title: "Залиш щось по собі.",
     lead: "Залиш тут кілька слів. Можливо, хтось прочитає їх через довгий час.",
-    composeHeading: "Залишити записку",
-    moderationHint: "Після перевірки з'явиться в книзі • клікни куточок, щоб сховати бланк",
+    composeHeading: "Книжечка для записки",
+    moderationHint: "Після перевірки з'явиться на стіні • клікни куточок, щоб сховати бланк",
     collapsedHint: "Бланк згорнуто • натисни на куточок, щоб відкрити знову",
     foldAriaCollapse: "Згорнути бланк за куточок",
     foldAriaExpand: "Розгорнути бланк за куточок",
-    viewBook: "Книга",
-    viewStream: "Стрічка",
-    leftPage: "Ліва сторінка",
-    rightPage: "Права сторінка",
-    blankPage: "Чиста сторінка...",
-    prevSpread: "← Назад",
-    nextSpread: "Вперед →",
-    spreadInfo: "Розворот {cur} з {total}",
+    bookletLeftTitle: "Підпис та стиль",
+    bookletRightTitle: "Текст записки",
+    bookletPrev: "← Сторінка",
+    bookletNext: "Сторінка →",
+    bookletPage1: "Аркуш 1/2",
+    bookletPage2: "Аркуш 2/2",
     modeGuest: "Write as Guest",
     modeMember: "Write as Myself",
     memberPreviewText: "Як {nick} • аватар та посилання на профіль",
@@ -1798,7 +1759,7 @@ const I18N = {
     catSymbols: "Символи",
     submitBtn: "Надіслати записку",
     sendingBtn: "Надсилання...",
-    wallHeading: "Відкрита книга",
+    wallHeading: "Записки на стіні",
     shownCount: "показано",
     ofCount: "з",
     loadingWall: "Завантажуємо записки...",
@@ -1841,7 +1802,7 @@ const I18N = {
     authErrorPrefix: "Помилка входу",
     noMemberAccess: "Акаунт не знайдено в admin_users та не має активного профілю друга.",
     previewHeading: 'Живий попередній перегляд',
-    previewHint: 'Так записка виглядатиме на сторінці',
+    previewHint: 'Так записка виглядатиме на стіні',
     previewPlaceholderName: 'Анонім',
     previewPlaceholderMsg: "Тут з'явиться текст твоєї записки, коли ти почнеш писати...",
     previewNow: 'зараз',
@@ -1884,19 +1845,17 @@ const I18N = {
     cornerOpenGuestbook: "Guestbook",
     title: "Leave something behind.",
     lead: "Leave a few words here. Maybe someone will read them a long time from now.",
-    composeHeading: "Leave a note",
-    moderationHint: "Appears in the book once approved • click the corner to hide the form",
+    composeHeading: "Note booklet",
+    moderationHint: "Appears on the wall once approved • click the corner to hide the form",
     collapsedHint: "Form folded • click the corner to open it again",
     foldAriaCollapse: "Fold form by corner",
     foldAriaExpand: "Unfold form by corner",
-    viewBook: "Open Book",
-    viewStream: "Stream",
-    leftPage: "Left page",
-    rightPage: "Right page",
-    blankPage: "Blank page...",
-    prevSpread: "← Previous",
-    nextSpread: "Next →",
-    spreadInfo: "Spread {cur} of {total}",
+    bookletLeftTitle: "Author & style",
+    bookletRightTitle: "Note page",
+    bookletPrev: "← Page",
+    bookletNext: "Page →",
+    bookletPage1: "Sheet 1/2",
+    bookletPage2: "Sheet 2/2",
     modeGuest: "Write as Guest",
     modeMember: "Write as Myself",
     memberPreviewText: "As {nick} • avatar & profile link",
@@ -1947,7 +1906,7 @@ const I18N = {
     catSymbols: "Symbols",
     submitBtn: "Send note",
     sendingBtn: "Sending...",
-    wallHeading: "Open Book",
+    wallHeading: "Notes on the wall",
     shownCount: "showing",
     ofCount: "of",
     loadingWall: "Loading notes...",
@@ -1990,7 +1949,7 @@ const I18N = {
     authErrorPrefix: "Sign-in error",
     noMemberAccess: "This account is not in admin_users and has no active friend profile.",
     previewHeading: 'Live preview',
-    previewHint: 'How your note will look on the page',
+    previewHint: 'How your note will look on the wall',
     previewPlaceholderName: 'Anonymous',
     previewPlaceholderMsg: 'Your note preview will appear here as you type...',
     previewNow: 'just now',
@@ -2030,6 +1989,14 @@ const cornerFoldBtn = document.getElementById("cornerFoldBtn");
 const cornerFoldGlyph = document.getElementById("cornerFoldGlyph");
 const composerHint = document.getElementById("composerHint");
 
+const leftStep1 = document.getElementById("leftStep1");
+const leftStep2 = document.getElementById("leftStep2");
+const bookletPrevBtn = document.getElementById("bookletPrevBtn");
+const bookletNextBtn = document.getElementById("bookletNextBtn");
+const bookletPageIndicator = document.getElementById("bookletPageIndicator");
+const bookletLeftPageLabel = document.getElementById("bookletLeftPageLabel");
+const bookletRightPageLabel = document.getElementById("bookletRightPageLabel");
+
 const gbForm = document.getElementById("guestbookForm");
 const gbName = document.getElementById("gbName");
 const gbSignature = document.getElementById("gbSignature");
@@ -2065,18 +2032,6 @@ const authorFilterRow = document.getElementById("authorFilterRow");
 const sortFilterRow = document.getElementById("sortFilterRow");
 const wallStatus = document.getElementById("wallStatus");
 const wallCount = document.getElementById("wallCount");
-const viewBookBtn = document.getElementById("viewBookBtn");
-const viewStreamBtn = document.getElementById("viewStreamBtn");
-const openBookWrap = document.getElementById("openBookWrap");
-const leftPageSlot = document.getElementById("leftPageSlot");
-const rightPageSlot = document.getElementById("rightPageSlot");
-const leftPageNum = document.getElementById("leftPageNum");
-const rightPageNum = document.getElementById("rightPageNum");
-const leftPageMood = document.getElementById("leftPageMood");
-const rightPageMood = document.getElementById("rightPageMood");
-const bookPrevBtn = document.getElementById("bookPrevBtn");
-const bookNextBtn = document.getElementById("bookNextBtn");
-const bookSpreadIndicator = document.getElementById("bookSpreadIndicator");
 const notesStream = document.getElementById("notesStream");
 const loadMoreBtn = document.getElementById("loadMoreBtn");
 
@@ -2100,8 +2055,7 @@ const authMsg = document.getElementById("authMsg");
 
 let lang = "ru";
 let isComposerCollapsed = false;
-let displayMode = "book";
-let currentSpreadIndex = 0;
+let bookletSheet = 1;
 let selectedMood = "";
 let selectedStyle = "classic";
 let selectedDecorations = [];
@@ -2143,6 +2097,17 @@ function syncComposerFoldUi() {
   composerHint.textContent = t(isComposerCollapsed ? "collapsedHint" : "moderationHint");
 }
 
+function syncBookletSheetUi() {
+  const isSecond = bookletSheet === 2;
+  leftStep1.hidden = isSecond;
+  leftStep2.hidden = !isSecond;
+  bookletPrevBtn.disabled = !isSecond;
+  bookletNextBtn.disabled = isSecond;
+  bookletLeftPageLabel.textContent = isSecond ? "p. 3" : "p. 1";
+  bookletRightPageLabel.textContent = isSecond ? "p. 4" : "p. 2";
+  bookletPageIndicator.textContent = t(isSecond ? "bookletPage2" : "bookletPage1");
+}
+
 cornerFoldBtn.onclick = () => {
   isComposerCollapsed = !isComposerCollapsed;
   if (isComposerCollapsed && !emojiPicker.hidden) {
@@ -2151,23 +2116,18 @@ cornerFoldBtn.onclick = () => {
   syncComposerFoldUi();
 };
 
-function syncDisplayModeUi() {
-  viewBookBtn.setAttribute("aria-pressed", String(displayMode === "book"));
-  viewStreamBtn.setAttribute("aria-pressed", String(displayMode === "stream"));
-  openBookWrap.hidden = displayMode !== "book";
-  notesStream.hidden = displayMode !== "stream";
-}
-
-viewBookBtn.onclick = () => {
-  displayMode = "book";
-  syncDisplayModeUi();
-  renderApprovedStream();
+bookletPrevBtn.onclick = () => {
+  if (bookletSheet > 1) {
+    bookletSheet -= 1;
+    syncBookletSheetUi();
+  }
 };
 
-viewStreamBtn.onclick = () => {
-  displayMode = "stream";
-  syncDisplayModeUi();
-  renderApprovedStream();
+bookletNextBtn.onclick = () => {
+  if (bookletSheet < 2) {
+    bookletSheet += 1;
+    syncBookletSheetUi();
+  }
 };
 
 function loadReactionsState() {
@@ -2640,7 +2600,7 @@ function renderDecoRow() {
 }
 
 function buildNoteCardElement(entry, idx = 0, options = {}) {
-  const { isPreview = false, inBook = false } = options;
+  const { isPreview = false } = options;
   const styleId = normalizeStyle(entry.card_style);
   const decos = normalizeDecorations(entry.decorations);
   const isMemberEntry = entry.author_mode === "member" && Boolean(entry.author_user_id);
@@ -2648,7 +2608,7 @@ function buildNoteCardElement(entry, idx = 0, options = {}) {
 
   const article = document.createElement("article");
   article.className = `note-card style-${styleId}`;
-  if (!isPreview && !inBook && styleId === "classic") {
+  if (!isPreview && styleId === "classic") {
     if (idx % 2 === 1) article.classList.add("tone-alt");
     if (idx % 4 === 1) article.classList.add("inset-left");
     if (idx % 4 === 3) article.classList.add("inset-right");
@@ -3031,7 +2991,6 @@ function renderWallFilters() {
     btn.textContent = opt.label;
     btn.onclick = () => {
       filterMood = opt.val;
-      currentSpreadIndex = 0;
       renderWallFilters();
       renderApprovedStream();
     };
@@ -3050,7 +3009,6 @@ function renderWallFilters() {
   allStyleBtn.textContent = t("filterAll");
   allStyleBtn.onclick = () => {
     filterStyle = "all";
-    currentSpreadIndex = 0;
     renderWallFilters();
     renderApprovedStream();
   };
@@ -3064,7 +3022,6 @@ function renderWallFilters() {
     btn.textContent = t(st.nameKey);
     btn.onclick = () => {
       filterStyle = st.id;
-      currentSpreadIndex = 0;
       renderWallFilters();
       renderApprovedStream();
     };
@@ -3088,7 +3045,6 @@ function renderWallFilters() {
     btn.textContent = opt.label;
     btn.onclick = () => {
       filterAuthor = opt.val;
-      currentSpreadIndex = 0;
       renderWallFilters();
       renderApprovedStream();
     };
@@ -3111,7 +3067,6 @@ function renderWallFilters() {
     btn.textContent = opt.label;
     btn.onclick = () => {
       sortOrder = opt.val;
-      currentSpreadIndex = 0;
       renderWallFilters();
       renderApprovedStream();
     };
@@ -3128,107 +3083,17 @@ function renderWallFilters() {
     filterStyle = "all";
     filterAuthor = "all";
     sortOrder = "newest";
-    currentSpreadIndex = 0;
     renderWallFilters();
     renderApprovedStream();
   };
   sortFilterRow.appendChild(resetBtn);
 }
 
-function renderBookSpread(visibleEntries) {
-  leftPageSlot.innerHTML = "";
-  rightPageSlot.innerHTML = "";
-  leftPageMood.textContent = "";
-  rightPageMood.textContent = "";
-
-  const totalSpreads = Math.max(1, Math.ceil(visibleEntries.length / 2));
-  if (currentSpreadIndex >= totalSpreads) {
-    currentSpreadIndex = totalSpreads - 1;
-  }
-  if (currentSpreadIndex < 0) {
-    currentSpreadIndex = 0;
-  }
-
-  const leftIdx = currentSpreadIndex * 2;
-  const rightIdx = leftIdx + 1;
-  leftPageNum.textContent = `p. ${leftIdx + 1}`;
-  rightPageNum.textContent = `p. ${rightIdx + 1}`;
-
-  const leftEntry = visibleEntries[leftIdx];
-  const rightEntry = visibleEntries[rightIdx];
-
-  if (leftEntry) {
-    leftPageSlot.appendChild(buildNoteCardElement(leftEntry, leftIdx, { inBook: true }));
-    if (leftEntry.mood && MOODS.includes(leftEntry.mood)) {
-      leftPageMood.textContent = moodLabel(leftEntry.mood);
-    }
-  } else {
-    const blankL = document.createElement("div");
-    blankL.className = "book-page-blank";
-    blankL.textContent = hasActiveWallFilters() && approvedEntries.length
-      ? t("emptyFilteredWall")
-      : t("emptyWall");
-    leftPageSlot.appendChild(blankL);
-  }
-
-  if (rightEntry) {
-    rightPageSlot.appendChild(buildNoteCardElement(rightEntry, rightIdx, { inBook: true }));
-    if (rightEntry.mood && MOODS.includes(rightEntry.mood)) {
-      rightPageMood.textContent = moodLabel(rightEntry.mood);
-    }
-  } else {
-    const blankR = document.createElement("div");
-    blankR.className = "book-page-blank";
-    blankR.textContent = t("blankPage");
-    rightPageSlot.appendChild(blankR);
-  }
-
-  bookPrevBtn.disabled = currentSpreadIndex <= 0;
-  const canGoNext = currentSpreadIndex < totalSpreads - 1 || approvedEntries.length < totalApprovedCount;
-  bookNextBtn.disabled = !canGoNext;
-  bookSpreadIndicator.textContent = t("spreadInfo")
-    .replace("{cur}", String(currentSpreadIndex + 1))
-    .replace("{total}", String(totalSpreads));
-}
-
-bookPrevBtn.onclick = () => {
-  if (currentSpreadIndex > 0) {
-    currentSpreadIndex -= 1;
-    renderApprovedStream();
-  }
-};
-
-bookNextBtn.onclick = async () => {
-  const visibleEntries = getFilteredApprovedEntries();
-  const totalSpreads = Math.max(1, Math.ceil(visibleEntries.length / 2));
-  if (currentSpreadIndex < totalSpreads - 1) {
-    currentSpreadIndex += 1;
-    renderApprovedStream();
-    return;
-  }
-  if (approvedEntries.length < totalApprovedCount && !isLoadingWall) {
-    const prevLen = approvedEntries.length;
-    await loadApprovedEntries(false);
-    const updatedVisible = getFilteredApprovedEntries();
-    const updatedSpreads = Math.max(1, Math.ceil(updatedVisible.length / 2));
-    if (updatedVisible.length > prevLen && currentSpreadIndex < updatedSpreads - 1) {
-      currentSpreadIndex += 1;
-      renderApprovedStream();
-    }
-  }
-};
-
 function renderApprovedStream() {
-  updateWallCountLabel();
-  const visibleEntries = getFilteredApprovedEntries();
-
-  if (displayMode === "book") {
-    renderBookSpread(visibleEntries);
-    loadMoreBtn.hidden = approvedEntries.length >= totalApprovedCount;
-    return;
-  }
-
   notesStream.innerHTML = "";
+  updateWallCountLabel();
+
+  const visibleEntries = getFilteredApprovedEntries();
   if (!visibleEntries.length) {
     const empty = document.createElement("div");
     empty.className = "empty-wall";
@@ -3241,7 +3106,7 @@ function renderApprovedStream() {
   }
 
   visibleEntries.forEach((entry, idx) => {
-    notesStream.appendChild(buildNoteCardElement(entry, idx, { isPreview: false, inBook: false }));
+    notesStream.appendChild(buildNoteCardElement(entry, idx, { isPreview: false }));
   });
 
   loadMoreBtn.hidden = approvedEntries.length >= totalApprovedCount;
@@ -3262,7 +3127,6 @@ async function loadApprovedEntries(reset = false) {
   if (reset) {
     approvedEntries = [];
     totalApprovedCount = 0;
-    currentSpreadIndex = 0;
     hideWallStatus();
     wallCount.textContent = t("loadingWall");
     notesStream.innerHTML = "";
@@ -3416,6 +3280,8 @@ gbForm.onsubmit = async e => {
     selectedMood = "";
     selectedStyle = "classic";
     selectedDecorations = [];
+    bookletSheet = 1;
+    syncBookletSheetUi();
     renderMoodChips();
     renderStyleGrid();
     renderDecoRow();
@@ -3831,7 +3697,7 @@ function applyTranslations() {
     btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
   });
   syncComposerFoldUi();
-  syncDisplayModeUi();
+  syncBookletSheetUi();
   updateHeaderAccountUi();
   syncAuthorModeUi();
   renderMoodChips();
@@ -3907,6 +3773,3 @@ initGuestbook();
 </script>
 </body>
 </html>
-```[cite: 5]
-
-Проверяй на сайте — кликаешь в правый верхний угол бланка, он плавно сворачивается/разворачивается, а ниже записи лежат на левой и правой страницах открытой книги с перелистыванием.
