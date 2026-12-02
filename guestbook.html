@@ -1806,21 +1806,22 @@ const REACTIONS = [
   { id: "moon", glyph: "🌙", labelKey: "reactionMoon" }
 ];
 const REACTION_IDS = new Set(REACTIONS.map(r => r.id));
-const REACTIONS_STORAGE_KEY = "retoyes_guestbook_reactions_v1";
+const REACTIONS_PICKED_STORAGE_KEY = "retoyes_guestbook_picked_reactions_v1";
 
 let filterMood = "";
 let filterStyle = "all";
 let filterAuthor = "all";
 let sortOrder = "newest";
 let reactionsState = loadReactionsState();
+let reactionSyncInFlight = new Set();
 
 function loadReactionsState() {
   try {
-    const raw = localStorage.getItem(REACTIONS_STORAGE_KEY);
+    const raw = localStorage.getItem(REACTIONS_PICKED_STORAGE_KEY);
     if (!raw) return { counts: {}, picked: {} };
     const parsed = JSON.parse(raw);
     return {
-      counts: parsed && typeof parsed.counts === "object" && parsed.counts ? parsed.counts : {},
+      counts: {},
       picked: parsed && typeof parsed.picked === "object" && parsed.picked ? parsed.picked : {}
     };
   } catch (e) {
@@ -1828,45 +1829,125 @@ function loadReactionsState() {
   }
 }
 
-function saveReactionsState() {
+function savePickedReactions() {
   try {
-    localStorage.setItem(REACTIONS_STORAGE_KEY, JSON.stringify(reactionsState));
+    localStorage.setItem(REACTIONS_PICKED_STORAGE_KEY, JSON.stringify({ picked: reactionsState.picked || {} }));
   } catch (e) {}
 }
 
 function getEntryReactionCount(entryKey, reactionId) {
-  const entryCounts = reactionsState.counts?.[entryKey];
+  const entryCounts = reactionsState.counts?.[String(entryKey)];
   const val = entryCounts && typeof entryCounts[reactionId] === "number" ? entryCounts[reactionId] : 0;
   return Math.max(0, val);
 }
 
 function hasUserPickedReaction(entryKey, reactionId) {
-  const list = reactionsState.picked?.[entryKey];
+  const list = reactionsState.picked?.[String(entryKey)];
   return Array.isArray(list) && list.includes(reactionId);
 }
 
-function toggleReaction(entryKey, reactionId, btnEl, countEl) {
-  if (!entryKey || !REACTION_IDS.has(reactionId)) return;
-  if (!reactionsState.counts[entryKey]) reactionsState.counts[entryKey] = {};
-  if (!Array.isArray(reactionsState.picked[entryKey])) reactionsState.picked[entryKey] = [];
-
-  const pickedList = reactionsState.picked[entryKey];
-  const already = pickedList.includes(reactionId);
-  const currentCount = getEntryReactionCount(entryKey, reactionId);
-
-  if (already) {
-    reactionsState.picked[entryKey] = pickedList.filter(x => x !== reactionId);
-    reactionsState.counts[entryKey][reactionId] = Math.max(0, currentCount - 1);
-  } else {
-    reactionsState.picked[entryKey] = [...pickedList, reactionId];
-    reactionsState.counts[entryKey][reactionId] = currentCount + 1;
-  }
-
-  saveReactionsState();
+function applyReactionUi(entryKey, reactionId, btnEl, countEl) {
   const nextCount = getEntryReactionCount(entryKey, reactionId);
-  const nextPressed = !already;
+  const nextPressed = hasUserPickedReaction(entryKey, reactionId);
   if (btnEl) btnEl.setAttribute("aria-pressed", String(nextPressed));
   if (countEl) countEl.textContent = nextCount > 0 ? String(nextCount) : "";
+}
+
+async function hydrateReactionsForEntries(rows) {
+  if (!sb || !Array.isArray(rows) || !rows.length) return;
+  const ids = Array.from(
+    new Set(
+      rows
+        .map(r => r.id)
+        .filter(id => id !== null && id !== undefined && String(id).trim() !== "")
+    )
+  );
+  if (!ids.length) return;
+
+  try {
+    const { data, error } = await sb
+      .from("guestbook_reactions")
+      .select("entry_id, reaction_id, count")
+      .in("entry_id", ids);
+
+    if (error) {
+      console.warn("Guestbook reactions load skipped:", error.message);
+      return;
+    }
+
+    ids.forEach(id => {
+      reactionsState.counts[String(id)] = {};
+    });
+
+    if (Array.isArray(data)) {
+      data.forEach(row => {
+        const k = String(row.entry_id);
+        const rx = String(row.reaction_id);
+        if (!REACTION_IDS.has(rx)) return;
+        if (!reactionsState.counts[k]) reactionsState.counts[k] = {};
+        reactionsState.counts[k][rx] = Math.max(0, Number(row.count) || 0);
+      });
+    }
+  } catch (err) {
+    console.warn("Guestbook reactions unexpected error:", err);
+  }
+}
+
+async function toggleReaction(entryKey, reactionId, btnEl, countEl) {
+  const key = String(entryKey || "");
+  if (!key || !REACTION_IDS.has(reactionId)) return;
+  const inflightKey = `${key}:${reactionId}`;
+  if (reactionSyncInFlight.has(inflightKey)) return;
+
+  if (!reactionsState.counts[key]) reactionsState.counts[key] = {};
+  if (!Array.isArray(reactionsState.picked[key])) reactionsState.picked[key] = [];
+
+  const pickedList = reactionsState.picked[key];
+  const already = pickedList.includes(reactionId);
+  const delta = already ? -1 : 1;
+  const prevCount = getEntryReactionCount(key, reactionId);
+  const optimisticCount = Math.max(0, prevCount + delta);
+
+  if (already) {
+    reactionsState.picked[key] = pickedList.filter(x => x !== reactionId);
+  } else {
+    reactionsState.picked[key] = [...pickedList, reactionId];
+  }
+  reactionsState.counts[key][reactionId] = optimisticCount;
+  savePickedReactions();
+  applyReactionUi(key, reactionId, btnEl, countEl);
+
+  if (!sb) return;
+
+  reactionSyncInFlight.add(inflightKey);
+  if (btnEl) btnEl.disabled = true;
+
+  try {
+    const numericId = /^\d+$/.test(key) ? Number(key) : key;
+    const { data, error } = await sb.rpc("toggle_guestbook_reaction", {
+      p_entry_id: numericId,
+      p_reaction_id: reactionId,
+      p_delta: delta
+    });
+
+    if (error) {
+      console.warn("Guestbook reaction RPC fallback/error:", error.message);
+      return;
+    }
+
+    if (typeof data === "number") {
+      reactionsState.counts[key][reactionId] = Math.max(0, data);
+      applyReactionUi(key, reactionId, btnEl, countEl);
+    } else if (data && typeof data.count === "number") {
+      reactionsState.counts[key][reactionId] = Math.max(0, data.count);
+      applyReactionUi(key, reactionId, btnEl, countEl);
+    }
+  } catch (err) {
+    console.warn("Guestbook reaction toggle failed:", err);
+  } finally {
+    reactionSyncInFlight.delete(inflightKey);
+    if (btnEl) btnEl.disabled = false;
+  }
 }
 let activeModTab = "pending";
 let modEntries = [];
@@ -2764,7 +2845,10 @@ async function loadApprovedEntries(reset = false) {
 
     hideWallStatus();
     const rows = Array.isArray(data) ? data : [];
-    await hydrateProfilesForEntries(rows);
+    await Promise.all([
+      hydrateProfilesForEntries(rows),
+      hydrateReactionsForEntries(rows)
+    ]);
 
     if (reset) {
       approvedEntries = rows;
