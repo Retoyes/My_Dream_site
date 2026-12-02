@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RETOYES — Memories</title>
+<style>
+:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD;--paper:#d9cfc4;--ink:#241c24}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{max-width:880px;margin:auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace;flex-wrap:wrap}
+button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer}
+button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
+a{color:var(--rose);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em}
+h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
+section{padding:44px 0 24px}
+h2{font:400 28px Georgia,serif;margin-bottom:18px}
+footer{padding-top:54px;padding-bottom:40px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer a{color:var(--dim)}
+footer a:hover{color:var(--rose)}
+@media(prefers-reduced-motion:reduce){h1:hover{text-shadow:none}}
+
+main{padding-top:46px}
+.top-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lead{color:var(--dim);margin:14px 0 0;max-width:62ch;font-size:17px;line-height:1.65}
+
+.archive-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 22px;padding-bottom:12px;border-bottom:1px solid #9a97ad24}
+.filter-group{display:flex;flex-wrap:wrap;gap:6px;role:group}
+.filter-btn{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 10px;color:var(--dim);border:1px solid #501c3266;background:#101b3880;transition:border-color .2s,color .2s,background-color .2s}
+.filter-btn:hover{color:var(--text);border-color:var(--wine)}
+.filter-btn[aria-pressed="true"]{color:var(--text);background:var(--panel);border-color:var(--rose)}
+.archive-count{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
+
+.album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.memory-card{background:var(--paper);color:var(--ink);padding:12px 12px 16px;border:1px solid #501c3240;box-shadow:0 12px 28px #0000007a;transition:transform .25s ease,box-shadow .25s ease}
+.memory-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #00000099}
+.memory-card.span-wide{grid-column:1 / -1}
+.memory-card.tilt-a{transform:rotate(-.35deg)}
+.memory-card.tilt-b{transform:rotate(.35deg)}
+.memory-card.tilt-a:hover,.memory-card.tilt-b:hover{transform:translateY(-3px) rotate(0deg)}
+
+.polaroid-btn{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.polaroid-frame{position:relative;width:100%;background:#181b28;overflow:hidden;border:1px solid #241c2426}
+.polaroid-frame.ratio-std{aspect-ratio:4 / 3}
+.polaroid-frame.ratio-wide{aspect-ratio:16 / 9}
+.polaroid-frame.ratio-tall{aspect-ratio:1 / 1}
+.polaroid-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease,filter .35s ease;filter:contrast(.98) saturate(.92)}
+.polaroid-btn:hover .polaroid-frame img{transform:scale(1.02)}
+
+.memory-placeholder{width:100%;height:100%;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:linear-gradient(155deg,#101B38 0%,#090D19 68%,#2a1222 100%);color:var(--text);border:1px solid #501c3270;font-family:ui-monospace,Consolas,monospace}
+.memory-placeholder-tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
+.memory-placeholder-title{font:400 16px/1.35 Georgia,serif;color:var(--text);margin:10px 0 6px;overflow-wrap:anywhere}
+.memory-placeholder-sub{font-size:12px;color:var(--dim)}
+
+.polaroid-caption{margin-top:11px;display:grid;gap:5px}
+.polaroid-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.polaroid-title{font:400 17px/1.35 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+.polaroid-stamp{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#501c32;letter-spacing:.04em;white-space:nowrap}
+.polaroid-subline{font:italic 14px/1.45 Georgia,serif;color:#3d2f36;overflow-wrap:anywhere}
+.polaroid-excerpt{font:14px/1.55 system-ui,-apple-system,sans-serif;color:#2c2228;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.polaroid-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;padding-top:7px;border-top:1px solid #241c2424;font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#4a3b42}
+.polaroid-people{overflow-wrap:anywhere}
+.polaroid-cat{color:#501c32}
+
+.status-box{margin:16px 0;padding:14px 18px;background:var(--panel);border:1px solid #501c32;color:var(--dim);font-size:14px}
+.status-box.err{border-color:var(--rose);color:var(--text)}
+.status-box button{margin-top:10px;border-color:var(--wine);color:var(--text)}
+.empty-box{padding:28px 20px;background:var(--panel);border:1px dashed #501c32;color:var(--dim);font-size:15px;text-align:center}
+
+.cms-panel{margin-top:52px;padding:22px;background:var(--panel);border:1px solid var(--wine);box-shadow:0 0 50px #501c3244}
+.cms-panel[hidden]{display:none}
+.cms-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cms-head h2{margin:0;font-size:22px}
+.cms-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cms-field{display:flex;flex-direction:column;gap:6px}
+.cms-field.full{grid-column:1 / -1}
+.cms-field label{font:12px ui-monospace,Consolas,monospace;color:var(--dim)}
+.cms-field input,.cms-field select,.cms-field textarea{width:100%;padding:9px 11px;background:#090D19;color:var(--text);border:1px solid #501c32;font:14px/1.5 system-ui,-apple-system,sans-serif}
+.cms-field textarea{min-height:84px;resize:vertical}
+.cms-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cms-actions button{border-color:var(--wine);color:var(--text)}
+.cms-msg{margin-top:12px;font-size:13px;color:var(--rose);min-height:18px;overflow-wrap:anywhere}
+.cms-list{margin-top:20px;border-top:1px solid #9a97ad26;padding-top:14px;display:grid;gap:8px}
+.cms-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;background:#090D19;border:1px solid #501c3255;font-size:14px}
+.cms-row-title{overflow-wrap:anywhere}
+.cms-row-meta{color:var(--dim);font-size:12px;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.cms-row-btns{display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0}
+.cms-row-btns button{border-color:#501c3280;color:var(--text);padding:4px 8px;font-size:12px}
+
+.modal-backdrop{position:fixed;inset:0;background:#050811d9;display:flex;align-items:center;justify-content:center;padding:18px;z-index:50;overflow-y:auto}
+.modal-backdrop[hidden]{display:none}
+.modal-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--wine);padding:22px;box-shadow:0 18px 50px #000a;max-height:92vh;overflow-y:auto}
+.modal-card h3{font:400 22px Georgia,serif;margin-bottom:14px}
+
+.viewer-card{width:100%;max-width:680px;background:var(--paper);color:var(--ink);border:1px solid var(--wine);padding:18px 20px 22px;box-shadow:0 22px 60px #000c;max-height:92vh;overflow-y:auto}
+.viewer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.viewer-title{font:400 22px/1.3 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+.viewer-close{color:var(--ink);border:1px solid #241c2444;background:#e6ddd3;flex-shrink:0}
+.viewer-close:hover{border-color:var(--wine)}
+.viewer-media{width:100%;max-height:420px;overflow:hidden;background:#101B38;border:1px solid #241c242e;margin-bottom:12px}
+.viewer-media img{display:block;width:100%;max-height:420px;object-fit:contain;margin:0 auto;background:#090D19}
+.viewer-meta{display:flex;flex-wrap:wrap;gap:12px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#501c32;padding-bottom:10px;border-bottom:1px solid #241c2426;margin-bottom:12px}
+.viewer-caption{font:italic 15px/1.5 Georgia,serif;color:#3d2f36;margin-bottom:10px;overflow-wrap:anywhere}
+.viewer-desc{font:16px/1.7 Georgia,serif;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+
+@media(max-width:720px){
+  .album-grid{grid-template-columns:1fr;gap:18px}
+  .memory-card.span-wide{grid-column:auto}
+  .memory-card.tilt-a,.memory-card.tilt-b{transform:none}
+}
+@media(max-width:620px){
+  .cms-grid{grid-template-columns:1fr}
+  .cms-row{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  .memory-card,.memory-card:hover,.memory-card.tilt-a,.memory-card.tilt-b,.polaroid-frame img,.polaroid-btn:hover .polaroid-frame img,.filter-btn{transition:none;transform:none}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body>
+<header>
+  <span>retoyes://memories</span>
+  <nav aria-label="Language">
+    <button type="button" data-l="ru">RU</button>
+    <button type="button" data-l="uk">UA</button>
+    <button type="button" data-l="en">EN</button>
+  </nav>
+</header>
+
+<main>
+  <div class="top-nav">
+    <a href="index.html" data-t="home"></a>
+  </div>
+
+  <section>
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+  </section>
+
+  <div class="archive-bar">
+    <div id="categoryFilters" class="filter-group" aria-label="Categories"></div>
+    <div id="archiveCount" class="archive-count"></div>
+  </div>
+
+  <div id="status" class="status-box" hidden></div>
+  <div id="archiveGrid" class="album-grid" tabindex="-1"></div>
+
+  <section id="cmsPanel" class="cms-panel" hidden>
+    <div class="cms-head">
+      <h2 data-t="cmsHeading"></h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span id="cmsUser" class="cms-row-meta"></span>
+        <button type="button" id="cmsNewBtn" data-t="cmsNew"></button>
+        <button type="button" id="cmsLogoutBtn" data-t="cmsLogout"></button>
+      </div>
+    </div>
+
+    <form id="cmsForm">
+      <input type="hidden" id="cmsId">
+      <div class="cms-grid">
+        <div class="cms-field full">
+          <label for="cmsTitle" data-t="lblTitle"></label>
+          <input id="cmsTitle" required>
+        </div>
+
+        <div class="cms-field">
+          <label for="cmsImageUrl" data-t="lblImageUrl"></label>
+          <input id="cmsImageUrl" type="url" placeholder="https://...">
+        </div>
+
+        <div class="cms-field">
+          <label for="cmsMemoryDate" data-t="lblMemoryDate"></label>
+          <input id="cmsMemoryDate" type="date">
+        </div>
+
+        <div class="cms-field">
+          <label for="cmsAuthor" data-t="lblAuthor"></label>
+          <input id="cmsAuthor">
+        </div>
+
+        <div class="cms-field">
+          <label for="cmsParticipants" data-t="lblParticipants"></label>
+          <input id="cmsParticipants">
+        </div>
+
+        <div class="cms-field">
+          <label for="cmsCategory" data-t="lblCategory"></label>
+          <select id="cmsCategory">
+            <option value="friends" data-t="catFriends"></option>
+            <option value="games" data-t="catGames"></option>
+            <option value="moments" data-t="catMoments"></option>
+            <option value="events" data-t="catEvents"></option>
+            <option value="other" data-t="catOther"></option>
+          </select>
+        </div>
+
+        <div class="cms-field">
+          <label for="cmsSortOrder" data-t="lblSortOrder"></label>
+          <input id="cmsSortOrder" type="number" value="100">
+        </div>
+
+        <div class="cms-field full">
+          <label for="cmsDescription" data-t="lblDescription"></label>
+          <textarea id="cmsDescription"></textarea>
+        </div>
+
+        <div class="cms-field">
+          <label for="cmsCaption" data-t="lblCaption"></label>
+          <input id="cmsCaption">
+        </div>
+
+        <div class="cms-field" style="justify-content:flex-end">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text)">
+            <input id="cmsPublished" type="checkbox" checked style="width:auto">
+            <span data-t="lblPublished"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cms-actions">
+        <button type="submit" id="cmsSaveBtn" data-t="cmsSave"></button>
+        <button type="button" id="cmsResetBtn" data-t="cmsReset"></button>
+      </div>
+      <div id="cmsMsg" class="cms-msg"></div>
+    </form>
+
+    <div id="cmsList" class="cms-list"></div>
+  </section>
+</main>
+
+<footer>
+  <span>retoyes</span>
+  <button type="button" id="openAuthBtn">key</button>
+</footer>
+
+<div id="memoryViewer" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+  <div class="viewer-card">
+    <div class="viewer-head">
+      <h3 id="viewerTitle" class="viewer-title"></h3>
+      <button type="button" id="closeViewerBtn" class="viewer-close" data-t="close"></button>
+    </div>
+    <div id="viewerMedia" class="viewer-media"></div>
+    <div id="viewerMeta" class="viewer-meta"></div>
+    <p id="viewerCaption" class="viewer-caption" hidden></p>
+    <div id="viewerDesc" class="viewer-desc"></div>
+  </div>
+</div>
+
+<div id="authModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="authHeading">
+  <div class="modal-card">
+    <h3 id="authHeading" data-t="authTitle"></h3>
+    <form id="authForm">
+      <div class="cms-grid" style="grid-template-columns:1fr">
+        <div class="cms-field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" required autocomplete="username">
+        </div>
+        <div class="cms-field">
+          <label for="authPass" data-t="authPassLabel"></label>
+          <input id="authPass" type="password" required autocomplete="current-password">
+        </div>
+      </div>
+      <div class="cms-actions">
+        <button type="submit" data-t="authSubmit"></button>
+        <button type="button" id="closeAuthBtn" data-t="close"></button>
+      </div>
+      <div id="authMsg" class="cms-msg"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+
+const CATEGORIES = ["all", "friends", "games", "moments", "events", "other"];
+
+const I18N = {
+  ru: {
+    home: "← на главную",
+    title: "Memories",
+    lead: "Некоторые моменты не хочется оставлять только в прошлом.",
+    catAll: "Все",
+    catFriends: "Friends — друзья",
+    catGames: "Games — игры",
+    catMoments: "Moments — повседневные моменты",
+    catEvents: "Events — события",
+    catOther: "Other — другое",
+    countOne: "записей в архиве",
+    empty: "В выбранной категории пока пусто.",
+    noImage: "Без фото",
+    noImageHint: "Архивная карточка без изображения",
+    authorLabel: "Автор",
+    participantsLabel: "Участники",
+    dateLabel: "Дата",
+    categoryLabel: "Категория",
+    close: "Закрыть",
+    retry: "Повторить загрузку",
+    fallbackNotice: "Показан резервный локальный список воспоминаний (тестовые записи).",
+    dbErrorPrefix: "Не удалось загрузить воспоминания из Supabase",
+    emptyDbNotice: "В таблице memories пока нет опубликованных записей — показан резервный список.",
+    cmsHeading: "CMS — Воспоминания",
+    cmsNew: "+ Новое воспоминание",
+    cmsLogout: "Выйти",
+    lblTitle: "Название",
+    lblImageUrl: "Изображение (URL)",
+    lblMemoryDate: "Дата воспоминания",
+    lblAuthor: "Автор",
+    lblParticipants: "Участники",
+    lblCategory: "Категория",
+    lblSortOrder: "Порядок отображения",
+    lblDescription: "Краткое описание",
+    lblCaption: "Подпись к изображению",
+    lblPublished: "Опубликовано",
+    cmsSave: "Сохранить в Supabase",
+    cmsReset: "Очистить форму",
+    authTitle: "Вход в CMS",
+    authPassLabel: "Пароль",
+    authSubmit: "Войти",
+    needConfig: "Сначала укажи SUPABASE_URL и SUPABASE_ANON_KEY в коде.",
+    authErrorPrefix: "Ошибка входа",
+    notAdmin: "Вход выполнен, но этот UID не добавлен в таблицу admin_users.",
+    saving: "Сохранение...",
+    saved: "Сохранено в Supabase.",
+    saveErrorPrefix: "Ошибка сохранения",
+    editingPrefix: "Редактируется",
+    deleteConfirm: "Удалить воспоминание",
+    deleteErrorPrefix: "Ошибка удаления",
+    deleted: "Удалено.",
+    pubState: "опубл.",
+    hiddenState: "скрыто",
+    orderShort: "порядок"
+  },
+  uk: {
+    home: "← на головну",
+    title: "Memories",
+    lead: "Деякі моменти не хочеться залишати лише в минулому.",
+    catAll: "Усі",
+    catFriends: "Friends — друзі",
+    catGames: "Games — ігри",
+    catMoments: "Moments — повсякденні моменти",
+    catEvents: "Events — події",
+    catOther: "Other — інше",
+    countOne: "записів в архіві",
+    empty: "У вибраній категорії поки порожньо.",
+    noImage: "Без фото",
+    noImageHint: "Архівна картка без зображення",
+    authorLabel: "Автор",
+    participantsLabel: "Учасники",
+    dateLabel: "Дата",
+    categoryLabel: "Категорія",
+    close: "Закрити",
+    retry: "Повторити завантаження",
+    fallbackNotice: "Показано резервний локальний список спогадів (тестові записи).",
+    dbErrorPrefix: "Не вдалося завантажити спогади із Supabase",
+    emptyDbNotice: "У таблиці memories поки немає опублікованих записів — показано резервний список.",
+    cmsHeading: "CMS — Спогади",
+    cmsNew: "+ Новий спогад",
+    cmsLogout: "Вийти",
+    lblTitle: "Назва",
+    lblImageUrl: "Зображення (URL)",
+    lblMemoryDate: "Дата спогаду",
+    lblAuthor: "Автор",
+    lblParticipants: "Учасники",
+    lblCategory: "Категорія",
+    lblSortOrder: "Порядок відображення",
+    lblDescription: "Короткий опис",
+    lblCaption: "Підпис до зображення",
+    lblPublished: "Опубліковано",
+    cmsSave: "Зберегти в Supabase",
+    cmsReset: "Очистити форму",
+    authTitle: "Вхід у CMS",
+    authPassLabel: "Пароль",
+    authSubmit: "Увійти",
+    needConfig: "Спочатку вкажи SUPABASE_URL та SUPABASE_ANON_KEY у коді.",
+    authErrorPrefix: "Помилка входу",
+    notAdmin: "Вхід виконано, але цей UID не додано до таблиці admin_users.",
+    saving: "Збереження...",
+    saved: "Збережено в Supabase.",
+    saveErrorPrefix: "Помилка збереження",
+    editingPrefix: "Редагується",
+    deleteConfirm: "Видалити спогад",
+    deleteErrorPrefix: "Помилка видалення",
+    deleted: "Видалено.",
+    pubState: "опубл.",
+    hiddenState: "приховано",
+    orderShort: "порядок"
+  },
+  en: {
+    home: "← home",
+    title: "Memories",
+    lead: "Some moments are not meant to stay only in the past.",
+    catAll: "All",
+    catFriends: "Friends",
+    catGames: "Games",
+    catMoments: "Moments",
+    catEvents: "Events",
+    catOther: "Other",
+    countOne: "entries in archive",
+    empty: "Nothing here in this category yet.",
+    noImage: "No photo",
+    noImageHint: "Archive frame without an image",
+    authorLabel: "Author",
+    participantsLabel: "Participants",
+    dateLabel: "Date",
+    categoryLabel: "Category",
+    close: "Close",
+    retry: "Retry loading",
+    fallbackNotice: "Showing local fallback memories (sample test entries).",
+    dbErrorPrefix: "Failed to load memories from Supabase",
+    emptyDbNotice: "No published rows in memories yet — showing fallback entries.",
+    cmsHeading: "CMS — Memories",
+    cmsNew: "+ New memory",
+    cmsLogout: "Sign out",
+    lblTitle: "Title",
+    lblImageUrl: "Image (URL)",
+    lblMemoryDate: "Memory date",
+    lblAuthor: "Author",
+    lblParticipants: "Participants",
+    lblCategory: "Category",
+    lblSortOrder: "Sort order",
+    lblDescription: "Short description",
+    lblCaption: "Image caption",
+    lblPublished: "Published",
+    cmsSave: "Save to Supabase",
+    cmsReset: "Clear form",
+    authTitle: "CMS Sign In",
+    authPassLabel: "Password",
+    authSubmit: "Sign in",
+    needConfig: "Set SUPABASE_URL and SUPABASE_ANON_KEY in the code first.",
+    authErrorPrefix: "Sign-in error",
+    notAdmin: "Signed in, but this UID is not in admin_users.",
+    saving: "Saving...",
+    saved: "Saved to Supabase.",
+    saveErrorPrefix: "Save error",
+    editingPrefix: "Editing",
+    deleteConfirm: "Delete memory",
+    deleteErrorPrefix: "Delete error",
+    deleted: "Deleted.",
+    pubState: "pub.",
+    hiddenState: "hidden",
+    orderShort: "order"
+  }
+};
+
+const FALLBACK_MEMORIES = [
+  {
+    id: "demo-1",
+    title: "[TEST] Вечерняя прогулка у старого моста",
+    image_url: "",
+    memory_date: "2026-08-14",
+    author: "Retoyes",
+    participants: "Retoyes, друзья",
+    category: "friends",
+    description: "Тестовая запись для проверки верстки альбома: фонари на воде, долгий разговор ни о чём и ощущение, что лето ещё не закончилось.",
+    caption: "Тестовая подпись — можно удалить после добавления реальных записей",
+    sort_order: 1,
+    is_published: true,
+    created_at: null,
+    updated_at: null
+  },
+  {
+    id: "demo-2",
+    title: "[TEST] Поздний кооп-рейд до рассвета",
+    image_url: "",
+    memory_date: "2026-09-21",
+    author: "Retoyes",
+    participants: "Команда в голосовом чате",
+    category: "games",
+    description: "Тестовая запись для категории Games: смех в три часа ночи, странные тактики и попытка пройти босса с последнего трая.",
+    caption: "",
+    sort_order: 2,
+    is_published: true,
+    created_at: null,
+    updated_at: null
+  },
+  {
+    id: "demo-3",
+    title: "[TEST] Тихий дождь за окном и чай",
+    image_url: "",
+    memory_date: "2026-10-05",
+    author: "",
+    participants: "",
+    category: "moments",
+    description: "Тестовая запись для проверки карточки без указания автора и участников: просто спокойный вечер дома.",
+    caption: "Капли по стеклу",
+    sort_order: 3,
+    is_published: true,
+    created_at: null,
+    updated_at: null
+  }
+];
+
+const cleanUrl = String(SUPABASE_URL || "").trim();
+const cleanKey = String(SUPABASE_ANON_KEY || "").trim();
+const hasSupabaseConfig =
+  Boolean(window.supabase) &&
+  /^https?:\/\//i.test(cleanUrl) &&
+  !cleanUrl.includes("YOUR_SUPABASE_URL") &&
+  cleanKey.length > 0 &&
+  !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
+
+const sb = hasSupabaseConfig ? window.supabase.createClient(cleanUrl, cleanKey) : null;
+
+const archiveGrid = document.getElementById("archiveGrid");
+const categoryFilters = document.getElementById("categoryFilters");
+const archiveCount = document.getElementById("archiveCount");
+const statusEl = document.getElementById("status");
+const cmsPanel = document.getElementById("cmsPanel");
+const cmsUser = document.getElementById("cmsUser");
+const cmsForm = document.getElementById("cmsForm");
+const cmsMsg = document.getElementById("cmsMsg");
+const cmsList = document.getElementById("cmsList");
+const authModal = document.getElementById("authModal");
+const authForm = document.getElementById("authForm");
+const authMsg = document.getElementById("authMsg");
+const memoryViewer = document.getElementById("memoryViewer");
+const viewerTitle = document.getElementById("viewerTitle");
+const viewerMedia = document.getElementById("viewerMedia");
+const viewerMeta = document.getElementById("viewerMeta");
+const viewerCaption = document.getElementById("viewerCaption");
+const viewerDesc = document.getElementById("viewerDesc");
+
+let lang = "ru";
+let activeCategory = "all";
+let allMemories = FALLBACK_MEMORIES.map(mapRowToMemory);
+let visibleMemories = [];
+let currentUser = null;
+let isAdmin = false;
+let lastFocusedBeforeModal = null;
+
+function t(key) {
+  const dict = I18N[lang] || I18N.ru;
+  return dict[key] !== undefined ? dict[key] : (I18N.ru[key] || key);
+}
+
+function normalizeCategory(val) {
+  const v = String(val || "other").trim().toLowerCase();
+  return ["friends", "games", "moments", "events", "other"].includes(v) ? v : "other";
+}
+
+function categoryLabel(cat) {
+  const map = {
+    all: "catAll",
+    friends: "catFriends",
+    games: "catGames",
+    moments: "catMoments",
+    events: "catEvents",
+    other: "catOther"
+  };
+  return t(map[normalizeCategory(cat)] || "catOther");
+}
+
+function cleanText(val) {
+  const s = String(val ?? "").trim();
+  return s || "";
+}
+
+function formatDateStamp(val) {
+  if (!val) return "";
+  const raw = String(val).trim();
+  const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (isoMatch) {
+    return `${isoMatch[3]}.${isoMatch[2]}.${isoMatch[1]}`;
+  }
+  const dmyMatch = raw.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  if (dmyMatch) {
+    return `${dmyMatch[1]}.${dmyMatch[2]}.${dmyMatch[3]}`;
+  }
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return raw;
+  const dd = String(parsed.getUTCDate()).padStart(2, "0");
+  const mm = String(parsed.getUTCMonth() + 1).padStart(2, "0");
+  const yyyy = String(parsed.getUTCFullYear()).padStart(4, "0");
+  return `${dd}.${mm}.${yyyy}`;
+}
+
+function formatDateInput(val) {
+  if (!val) return "";
+  const raw = String(val).trim();
+  const isoMatch = raw.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (isoMatch) return isoMatch[1];
+  const dmyMatch = raw.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  if (dmyMatch) return `${dmyMatch[3]}-${dmyMatch[2]}-${dmyMatch[1]}`;
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return "";
+  return parsed.toISOString().slice(0, 10);
+}
+
+function mapRowToMemory(row) {
+  return {
+    id: row.id,
+    title: cleanText(row.title),
+    image_url: cleanText(row.image_url),
+    memory_date: cleanText(row.memory_date),
+    author: cleanText(row.author),
+    participants: cleanText(row.participants),
+    category: normalizeCategory(row.category),
+    description: String(row.description ?? "").trim(),
+    caption: cleanText(row.caption),
+    sort_order: Number(row.sort_order ?? 100),
+    is_published: Boolean(row.is_published ?? true),
+    created_at: row.created_at || null,
+    updated_at: row.updated_at || null
+  };
+}
+
+function showStatus(msg, isErr = false, withRetry = false) {
+  statusEl.hidden = false;
+  statusEl.className = "status-box" + (isErr ? " err" : "");
+  statusEl.innerHTML = "";
+  const div = document.createElement("div");
+  div.textContent = msg;
+  statusEl.appendChild(div);
+  if (withRetry) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = t("retry");
+    btn.onclick = () => loadMemories();
+    statusEl.appendChild(btn);
+  }
+}
+
+function hideStatus() {
+  statusEl.hidden = true;
+  statusEl.textContent = "";
+}
+
+function renderCategoryFilters() {
+  categoryFilters.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-btn";
+    btn.dataset.category = cat;
+    btn.setAttribute("aria-pressed", String(activeCategory === cat));
+    btn.textContent = categoryLabel(cat);
+    btn.onclick = () => {
+      activeCategory = cat;
+      renderCategoryFilters();
+      renderArchive();
+    };
+    categoryFilters.appendChild(btn);
+  });
+}
+
+function buildPlaceholderElement(mem) {
+  const box = document.createElement("div");
+  box.className = "memory-placeholder";
+
+  const topRow = document.createElement("div");
+  const tag = document.createElement("div");
+  tag.className = "memory-placeholder-tag";
+  tag.textContent = t("noImage");
+  const phTitle = document.createElement("div");
+  phTitle.className = "memory-placeholder-title";
+  phTitle.textContent = mem.title || "—";
+  topRow.append(tag, phTitle);
+
+  const sub = document.createElement("div");
+  sub.className = "memory-placeholder-sub";
+  const dateText = formatDateStamp(mem.memory_date);
+  sub.textContent = dateText ? `${dateText} • ${t("noImageHint")}` : t("noImageHint");
+
+  box.append(topRow, sub);
+  return box;
+}
+
+function attachImageWithFallback(container, mem, isModal) {
+  container.innerHTML = "";
+  const url = cleanText(mem.image_url);
+  if (!url || !/^https?:\/\//i.test(url)) {
+    container.appendChild(buildPlaceholderElement(mem));
+    return;
+  }
+
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = mem.caption || mem.title || "";
+  if (!isModal) {
+    img.loading = "lazy";
+    img.decoding = "async";
+  }
+  img.onerror = () => {
+    container.innerHTML = "";
+    container.appendChild(buildPlaceholderElement(mem));
+  };
+  container.appendChild(img);
+}
+
+function openMemoryViewer(mem, triggerEl) {
+  lastFocusedBeforeModal = triggerEl || document.activeElement;
+  viewerTitle.textContent = mem.title || "—";
+  attachImageWithFallback(viewerMedia, mem, true);
+
+  viewerMeta.innerHTML = "";
+  const metaParts = [];
+  const dateStr = formatDateStamp(mem.memory_date);
+  if (dateStr) metaParts.push(`${t("dateLabel")}: ${dateStr}`);
+  if (mem.category) metaParts.push(`${t("categoryLabel")}: ${categoryLabel(mem.category)}`);
+  if (mem.author) metaParts.push(`${t("authorLabel")}: ${mem.author}`);
+  if (mem.participants) metaParts.push(`${t("participantsLabel")}: ${mem.participants}`);
+
+  metaParts.forEach(text => {
+    const span = document.createElement("span");
+    span.textContent = text;
+    viewerMeta.appendChild(span);
+  });
+  viewerMeta.hidden = metaParts.length === 0;
+
+  if (mem.caption) {
+    viewerCaption.hidden = false;
+    viewerCaption.textContent = mem.caption;
+  } else {
+    viewerCaption.hidden = true;
+    viewerCaption.textContent = "";
+  }
+
+  viewerDesc.textContent = mem.description || "";
+  viewerDesc.hidden = !mem.description;
+
+  memoryViewer.hidden = false;
+  document.getElementById("closeViewerBtn").focus();
+}
+
+function closeMemoryViewer() {
+  if (memoryViewer.hidden) return;
+  memoryViewer.hidden = true;
+  viewerMedia.innerHTML = "";
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus({ preventScroll: true });
+    lastFocusedBeforeModal = null;
+  }
+}
+
+function renderArchive() {
+  const source = allMemories.filter(m => m.is_published);
+  visibleMemories = activeCategory === "all"
+    ? source
+    : source.filter(m => m.category === activeCategory);
+
+  archiveCount.textContent = `${visibleMemories.length} ${t("countOne")}`;
+  archiveGrid.innerHTML = "";
+
+  if (!visibleMemories.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-box";
+    empty.style.gridColumn = "1 / -1";
+    empty.textContent = t("empty");
+    archiveGrid.appendChild(empty);
+    return;
+  }
+
+  const ratios = ["ratio-std", "ratio-tall", "ratio-wide", "ratio-std", "ratio-tall"];
+  const tilts = ["tilt-a", "", "tilt-b", "", "tilt-a"];
+
+  visibleMemories.forEach((mem, idx) => {
+    const article = document.createElement("article");
+    article.className = "memory-card";
+    if (idx === 0 && visibleMemories.length >= 3) {
+      article.classList.add("span-wide");
+    }
+    const tiltClass = tilts[idx % tilts.length];
+    if (tiltClass) article.classList.add(tiltClass);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "polaroid-btn";
+    btn.setAttribute("aria-label", mem.title || t("title"));
+    btn.onclick = () => openMemoryViewer(mem, btn);
+
+    const frame = document.createElement("div");
+    const isWide = article.classList.contains("span-wide");
+    frame.className = "polaroid-frame " + (isWide ? "ratio-wide" : ratios[idx % ratios.length]);
+    attachImageWithFallback(frame, mem, false);
+
+    const captionBox = document.createElement("div");
+    captionBox.className = "polaroid-caption";
+
+    const topRow = document.createElement("div");
+    topRow.className = "polaroid-top";
+
+    const titleEl = document.createElement("div");
+    titleEl.className = "polaroid-title";
+    titleEl.textContent = mem.title || "—";
+
+    const stampEl = document.createElement("span");
+    stampEl.className = "polaroid-stamp";
+    stampEl.textContent = formatDateStamp(mem.memory_date);
+    stampEl.hidden = !stampEl.textContent;
+
+    topRow.append(titleEl, stampEl);
+    captionBox.appendChild(topRow);
+
+    if (mem.caption) {
+      const capEl = document.createElement("div");
+      capEl.className = "polaroid-subline";
+      capEl.textContent = mem.caption;
+      captionBox.appendChild(capEl);
+    }
+
+    if (mem.description) {
+      const descEl = document.createElement("div");
+      descEl.className = "polaroid-excerpt";
+      descEl.textContent = mem.description;
+      captionBox.appendChild(descEl);
+    }
+
+    const foot = document.createElement("div");
+    foot.className = "polaroid-foot";
+
+    const peopleList = [];
+    if (mem.author) peopleList.push(`${t("authorLabel")}: ${mem.author}`);
+    if (mem.participants) peopleList.push(`${t("participantsLabel")}: ${mem.participants}`);
+
+    const peopleEl = document.createElement("span");
+    peopleEl.className = "polaroid-people";
+    peopleEl.textContent = peopleList.join(" • ");
+
+    const catEl = document.createElement("span");
+    catEl.className = "polaroid-cat";
+    catEl.textContent = categoryLabel(mem.category);
+
+    foot.append(peopleEl, catEl);
+    captionBox.appendChild(foot);
+
+    btn.append(frame, captionBox);
+    article.appendChild(btn);
+    archiveGrid.appendChild(article);
+  });
+}
+
+function bindArchiveKeyboard() {
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      if (!memoryViewer.hidden) {
+        e.preventDefault();
+        closeMemoryViewer();
+        return;
+      }
+      if (!authModal.hidden) {
+        e.preventDefault();
+        authModal.hidden = true;
+        return;
+      }
+    }
+
+    if (!memoryViewer.hidden || !authModal.hidden) return;
+    const active = document.activeElement;
+    if (!active || !active.classList.contains("polaroid-btn")) return;
+
+    const cards = Array.from(archiveGrid.querySelectorAll(".polaroid-btn"));
+    const idx = cards.indexOf(active);
+    if (idx === -1) return;
+
+    let nextIdx = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      nextIdx = (idx + 1) % cards.length;
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      nextIdx = (idx - 1 + cards.length) % cards.length;
+    } else if (e.key === "Home") {
+      nextIdx = 0;
+    } else if (e.key === "End") {
+      nextIdx = cards.length - 1;
+    }
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      cards[nextIdx].focus({ preventScroll: false });
+    }
+  });
+}
+
+bindArchiveKeyboard();
+
+async function loadMemories() {
+  if (!sb) {
+    allMemories = FALLBACK_MEMORIES.map(mapRowToMemory);
+    renderArchive();
+    showStatus(t("fallbackNotice"), false, false);
+    if (isAdmin) renderCmsList();
+    return;
+  }
+
+  hideStatus();
+  const { data, error } = await sb
+    .from("memories")
+    .select("*")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Supabase loadMemories error:", error);
+    allMemories = FALLBACK_MEMORIES.map(mapRowToMemory);
+    renderArchive();
+    showStatus(`${t("dbErrorPrefix")} (${error.message}). ${t("fallbackNotice")}`, true, true);
+    if (isAdmin) renderCmsList();
+    return;
+  }
+
+  const rows = (data || []).map(mapRowToMemory);
+  if (!rows.length && !isAdmin) {
+    allMemories = FALLBACK_MEMORIES.map(mapRowToMemory);
+    renderArchive();
+    showStatus(t("emptyDbNotice"), false, true);
+    return;
+  }
+
+  allMemories = rows;
+  renderArchive();
+  if (isAdmin) renderCmsList();
+}
+
+function resetCmsForm() {
+  document.getElementById("cmsId").value = "";
+  document.getElementById("cmsTitle").value = "";
+  document.getElementById("cmsImageUrl").value = "";
+  document.getElementById("cmsMemoryDate").value = "";
+  document.getElementById("cmsAuthor").value = "";
+  document.getElementById("cmsParticipants").value = "";
+  document.getElementById("cmsCategory").value = "friends";
+  document.getElementById("cmsSortOrder").value = String(allMemories.length + 1);
+  document.getElementById("cmsDescription").value = "";
+  document.getElementById("cmsCaption").value = "";
+  document.getElementById("cmsPublished").checked = true;
+  cmsMsg.textContent = "";
+}
+
+function fillCmsForm(mem) {
+  document.getElementById("cmsId").value = mem.id || "";
+  document.getElementById("cmsTitle").value = mem.title || "";
+  document.getElementById("cmsImageUrl").value = mem.image_url || "";
+  document.getElementById("cmsMemoryDate").value = formatDateInput(mem.memory_date);
+  document.getElementById("cmsAuthor").value = mem.author || "";
+  document.getElementById("cmsParticipants").value = mem.participants || "";
+  document.getElementById("cmsCategory").value = normalizeCategory(mem.category);
+  document.getElementById("cmsSortOrder").value = String(mem.sort_order ?? 100);
+  document.getElementById("cmsDescription").value = mem.description || "";
+  document.getElementById("cmsCaption").value = mem.caption || "";
+  document.getElementById("cmsPublished").checked = Boolean(mem.is_published);
+  cmsMsg.textContent = `${t("editingPrefix")}: ${mem.title || ""}`;
+  cmsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderCmsList() {
+  cmsList.innerHTML = "";
+  allMemories.forEach(mem => {
+    const row = document.createElement("div");
+    row.className = "cms-row";
+
+    const info = document.createElement("div");
+    const title = document.createElement("div");
+    title.className = "cms-row-title";
+    title.textContent = mem.title || "—";
+
+    const meta = document.createElement("div");
+    meta.className = "cms-row-meta";
+    const dateStr = formatDateStamp(mem.memory_date);
+    const parts = [
+      mem.category,
+      `${t("orderShort")}:${mem.sort_order}`,
+      mem.is_published ? t("pubState") : t("hiddenState")
+    ];
+    if (dateStr) parts.push(dateStr);
+    if (mem.author) parts.push(mem.author);
+    meta.textContent = parts.join(" • ");
+
+    info.append(title, meta);
+
+    const btns = document.createElement("div");
+    btns.className = "cms-row-btns";
+
+    const togglePubBtn = document.createElement("button");
+    togglePubBtn.type = "button";
+    togglePubBtn.textContent = mem.is_published ? t("hiddenState") : t("pubState");
+    togglePubBtn.onclick = async () => {
+      if (!sb || !mem.id) return;
+      const { error } = await sb
+        .from("memories")
+        .update({ is_published: !mem.is_published })
+        .eq("id", mem.id);
+      if (error) {
+        cmsMsg.textContent = `${t("saveErrorPrefix")}: ${error.message}`;
+      } else {
+        cmsMsg.textContent = t("saved");
+        await loadMemories();
+      }
+    };
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.textContent = "Edit";
+    editBtn.onclick = () => fillCmsForm(mem);
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.textContent = "Del";
+    delBtn.onclick = async () => {
+      if (!sb || !mem.id) return;
+      if (!confirm(`${t("deleteConfirm")} «${mem.title}»?`)) return;
+      const { error } = await sb.from("memories").delete().eq("id", mem.id);
+      if (error) {
+        cmsMsg.textContent = `${t("deleteErrorPrefix")}: ${error.message}`;
+      } else {
+        cmsMsg.textContent = t("deleted");
+        if (document.getElementById("cmsId").value === String(mem.id)) resetCmsForm();
+        await loadMemories();
+      }
+    };
+
+    btns.append(togglePubBtn, editBtn, delBtn);
+    row.append(info, btns);
+    cmsList.appendChild(row);
+  });
+}
+
+async function checkAdminAccess(user) {
+  currentUser = user || null;
+  isAdmin = false;
+  if (!sb || !currentUser) {
+    cmsPanel.hidden = true;
+    return;
+  }
+
+  const { data, error } = await sb
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (!error && data) {
+    isAdmin = true;
+    cmsPanel.hidden = false;
+    cmsUser.textContent = currentUser.email || currentUser.id;
+    resetCmsForm();
+    await loadMemories();
+  } else {
+    isAdmin = false;
+    cmsPanel.hidden = true;
+  }
+}
+
+document.getElementById("openAuthBtn").onclick = () => {
+  authMsg.textContent = "";
+  if (!sb) {
+    authModal.hidden = false;
+    authMsg.textContent = t("needConfig");
+    return;
+  }
+  if (isAdmin) {
+    cmsPanel.hidden = false;
+    cmsPanel.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  authModal.hidden = false;
+  document.getElementById("authEmail").focus();
+};
+
+document.getElementById("closeAuthBtn").onclick = () => {
+  authModal.hidden = true;
+};
+
+document.getElementById("closeViewerBtn").onclick = closeMemoryViewer;
+
+memoryViewer.addEventListener("click", e => {
+  if (e.target === memoryViewer) closeMemoryViewer();
+});
+
+authModal.addEventListener("click", e => {
+  if (e.target === authModal) authModal.hidden = true;
+});
+
+authForm.onsubmit = async e => {
+  e.preventDefault();
+  authMsg.textContent = "";
+  if (!sb) return;
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPass").value;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) {
+    authMsg.textContent = `${t("authErrorPrefix")}: ${error.message}`;
+    return;
+  }
+  await checkAdminAccess(data.user);
+  if (!isAdmin) {
+    authMsg.textContent = t("notAdmin");
+    return;
+  }
+  authModal.hidden = true;
+  authForm.reset();
+};
+
+document.getElementById("cmsLogoutBtn").onclick = async () => {
+  if (sb) await sb.auth.signOut();
+  isAdmin = false;
+  currentUser = null;
+  cmsPanel.hidden = true;
+  await loadMemories();
+};
+
+document.getElementById("cmsNewBtn").onclick = resetCmsForm;
+document.getElementById("cmsResetBtn").onclick = resetCmsForm;
+
+cmsForm.onsubmit = async e => {
+  e.preventDefault();
+  if (!sb || !isAdmin) return;
+  cmsMsg.textContent = t("saving");
+
+  const idVal = document.getElementById("cmsId").value.trim();
+  const dateRaw = document.getElementById("cmsMemoryDate").value.trim();
+  const imgRaw = document.getElementById("cmsImageUrl").value.trim();
+  const authorRaw = document.getElementById("cmsAuthor").value.trim();
+  const participantsRaw = document.getElementById("cmsParticipants").value.trim();
+  const captionRaw = document.getElementById("cmsCaption").value.trim();
+  const descRaw = document.getElementById("cmsDescription").value.trim();
+
+  const payload = {
+    title: document.getElementById("cmsTitle").value.trim(),
+    image_url: imgRaw || null,
+    memory_date: dateRaw || null,
+    author: authorRaw || null,
+    participants: participantsRaw || null,
+    category: normalizeCategory(document.getElementById("cmsCategory").value),
+    description: descRaw || "",
+    caption: captionRaw || null,
+    sort_order: Number(document.getElementById("cmsSortOrder").value) || 100,
+    is_published: document.getElementById("cmsPublished").checked
+  };
+
+  let res;
+  if (idVal) {
+    res = await sb.from("memories").update(payload).eq("id", idVal).select().single();
+  } else {
+    res = await sb.from("memories").insert(payload).select().single();
+  }
+
+  if (res.error) {
+    cmsMsg.textContent = `${t("saveErrorPrefix")}: ${res.error.message}`;
+    return;
+  }
+
+  cmsMsg.textContent = t("saved");
+  resetCmsForm();
+  await loadMemories();
+};
+
+function applyTranslations() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const key = el.dataset.t;
+    if (key) el.textContent = t(key);
+  });
+  document.querySelectorAll("[data-l]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
+  });
+  renderCategoryFilters();
+  renderArchive();
+  if (isAdmin) renderCmsList();
+}
+
+function setLang(l) {
+  lang = I18N[l] ? l : "ru";
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  applyTranslations();
+}
+
+document.querySelectorAll("[data-l]").forEach(btn => {
+  btn.onclick = () => setLang(btn.dataset.l);
+});
+
+window.addEventListener("storage", e => {
+  if (e.key === "lang" && I18N[e.newValue]) {
+    lang = e.newValue;
+    applyTranslations();
+  }
+});
+
+let savedLang = null;
+try {
+  savedLang = localStorage.getItem("lang");
+} catch (e) {}
+lang = savedLang && I18N[savedLang] ? savedLang : "ru";
+applyTranslations();
+
+async function initPage() {
+  if (!sb) {
+    await loadMemories();
+    return;
+  }
+  try {
+    const { data } = await sb.auth.getSession();
+    if (data?.session?.user) {
+      await checkAdminAccess(data.session.user);
+      if (!isAdmin) {
+        await loadMemories();
+      }
+      return;
+    }
+  } catch (e) {
+    console.warn("Session check skipped:", e);
+  }
+  await loadMemories();
+}
+
+initPage();
+</script>
+</body></html>
