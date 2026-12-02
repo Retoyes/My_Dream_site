@@ -14,10 +14,10 @@
   --dim:#9A97AD;
   --note:#0d162e;
   --note-alt:#131f3f;
-  --sticky:#2d192b;
-  --postcard:#122042;
-  --ticket:#141a33;
-  --archive:#0b1122;
+  --sticky:#3a1b34;
+  --postcard:#112247;
+  --ticket:#171834;
+  --archive:#091022;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -157,7 +157,7 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 }
 .style-mini{
   width:100%;
-  height:28px;
+  height:32px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -166,36 +166,46 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   font-size:10px;
   color:var(--dim);
   background:var(--note);
-  border:1px solid #9a97ad29;
-  border-left:2px solid var(--wine);
+  border:1px solid #9a97ad2e;
+  border-left:3px solid var(--wine);
 }
 .style-mini.s-sticky_note{
-  background:var(--sticky);
-  border-color:#c9718f66;
-  border-left-width:2px;
-  color:#e8c9a8;
+  background:linear-gradient(135deg,#47213d,#291529);
+  border:1px solid #c9718f99;
+  border-left:3px solid var(--rose);
+  border-bottom-right-radius:10px;
+  color:#f5d5e1;
 }
 .style-mini.s-postcard{
-  background:var(--postcard);
-  border:1px double #c9718f88;
-  border-left-style:double;
+  background:linear-gradient(180deg,#152852,#0d1833);
+  border:2px double #c9718faa;
+  color:#e8e1e6;
 }
 .style-mini.s-torn_paper{
-  background:#121d3b;
-  border:1px dashed #9a97ad66;
-  border-top:2px solid #c9718f88;
-  border-left-width:1px;
+  background:linear-gradient(180deg,#18264c,#0e172f);
+  border:1px dashed #c9718f88;
+  border-top:2px solid var(--rose);
+  border-bottom:2px solid var(--wine);
+  color:#e8e1e6;
 }
 .style-mini.s-ticket{
-  background:var(--ticket);
-  border:1px dashed #c9718f77;
-  border-radius:4px;
-  border-left-style:dashed;
+  background:#191b3b;
+  border:1px dashed var(--rose);
+  border-left:4px solid var(--rose);
+  border-radius:6px;
+  color:#f2c6d6;
 }
 .style-mini.s-old_message{
-  background:var(--archive);
-  border:1px solid #4668b566;
-  color:#9fb4e0;
+  background:repeating-linear-gradient(
+    0deg,
+    rgba(70,104,181,.11) 0px,
+    rgba(70,104,181,.11) 1px,
+    rgba(9,16,34,.95) 1px,
+    rgba(9,16,34,.95) 4px
+  );
+  border:1px solid #5982d988;
+  border-left:3px solid #6f98eb;
+  color:#b6cbf7;
 }
 .style-name{
   font-family:ui-monospace,Consolas,monospace;
@@ -396,23 +406,23 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 .status-banner.err{border-color:var(--rose);color:var(--text)}
 .status-banner button{margin-top:10px;border-color:var(--wine);color:var(--text)}
 
-.notes-stream{display:grid;gap:16px}
+.notes-stream{display:grid;gap:18px}
 
 @keyframes noteAppear{
   from{opacity:0;transform:translateY(8px)}
   to{opacity:1;transform:translateY(0)}
 }
 
-/* Базовая карточка и стили пресетов */
+/* Базовая карточка и заметные стили пресетов */
 .note-card{
   position:relative;
   padding:18px 20px;
   background:var(--note);
-  border:1px solid #501c325e;
-  border-left:3px solid var(--wine);
+  border:1px solid #501c3266;
+  border-left:4px solid var(--wine);
   box-shadow:0 8px 24px #00000055;
   animation:noteAppear .35s ease both;
-  transition:border-color .22s ease,background-color .22s ease,transform .22s ease;
+  transition:border-color .22s ease,background-color .22s ease,transform .22s ease,box-shadow .22s ease;
 }
 .note-card.tone-alt{
   background:var(--note-alt);
@@ -427,70 +437,126 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 }
 
 .note-card.style-sticky_note{
-  background:linear-gradient(160deg,#341c32,#241427);
-  border:1px solid #c9718f66;
-  border-left:3px solid var(--rose);
-  box-shadow:0 10px 26px #00000066;
+  background:linear-gradient(155deg,#43203b 0%,#281428 100%);
+  border:1px solid #c9718f99;
+  border-left:4px solid var(--rose);
+  border-bottom-right-radius:16px;
+  box-shadow:0 12px 30px #0000007a, inset 0 1px 0 #f3c4d533;
+  transform:rotate(-.45deg);
 }
+.note-card.style-sticky_note:hover{
+  transform:rotate(0deg) translateY(-2px);
+  box-shadow:0 14px 34px #501c3266;
+}
+
 .note-card.style-postcard{
-  background:linear-gradient(180deg,#122144,#0d1730);
-  border:2px double #c9718f75;
+  background:
+    linear-gradient(180deg,rgba(20,38,78,.96),rgba(12,22,46,.98));
+  border:2px double #c9718f99;
   border-left:4px double var(--rose);
   padding:20px 22px;
+  box-shadow:0 10px 28px #0000006e, inset 0 0 0 1px rgba(154,151,173,.14);
 }
+.note-card.style-postcard .note-top{
+  padding-bottom:10px;
+  border-bottom:1px dashed rgba(201,113,143,.32);
+}
+
 .note-card.style-torn_paper{
-  background:#111c39;
-  border:1px dashed #9a97ad66;
-  border-top:2px solid #c9718f88;
+  background:
+    linear-gradient(180deg,#182548 0%,#0f1830 100%);
+  border-top:3px dashed rgba(232,201,168,.55);
+  border-bottom:3px dashed rgba(201,113,143,.55);
   border-left:2px dashed var(--wine);
+  border-right:1px solid rgba(154,151,173,.22);
+  padding:20px;
 }
+
 .note-card.style-ticket{
-  background:#121933;
-  border:1px dashed #c9718f77;
-  border-left:4px solid var(--rose);
-  border-radius:5px;
+  background:linear-gradient(90deg,#191a38 0%,#121933 82%,#1b1530 100%);
+  border:1px dashed var(--rose);
+  border-left:5px solid var(--rose);
+  border-radius:8px;
+  box-shadow:0 10px 26px #00000066;
 }
+.note-card.style-ticket .note-signature{
+  border-top-style:dashed;
+  border-top-color:rgba(201,113,143,.35);
+}
+
 .note-card.style-old_message{
-  background:#0a1020;
-  border:1px solid #4668b559;
-  border-left:3px solid #4668b5;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(111,152,235,.07) 0px,
+      rgba(111,152,235,.07) 1px,
+      rgba(9,16,34,.96) 1px,
+      rgba(9,16,34,.96) 4px
+    );
+  border:1px solid rgba(111,152,235,.48);
+  border-left:4px solid #6f98eb;
   font-family:ui-monospace,Consolas,monospace;
+  box-shadow:0 10px 28px #00000075, inset 0 0 24px rgba(70,104,181,.12);
 }
+.note-card.style-old_message .note-author{color:#c9dafc}
 .note-card.style-old_message .note-body{
   font-family:ui-monospace,Consolas,monospace;
   font-size:15px;
-  line-height:1.62;
-  color:#dce3f2;
+  line-height:1.65;
+  color:#e2e9fa;
+}
+.note-card.style-old_message .note-signature{
+  font-family:ui-monospace,Consolas,monospace;
+  font-style:normal;
+  font-size:13px;
+  color:#9bb2e0;
 }
 
-/* Аккуратный ряд декораций вверху карточки, не перекрывающий текст */
+/* Выразительная полоса декораций без перекрытия текста */
 .note-deco-strip{
   display:flex;
   align-items:center;
   gap:8px;
   flex-wrap:wrap;
-  margin-bottom:8px;
+  margin-bottom:10px;
 }
 .note-deco-badge{
   display:inline-flex;
   align-items:center;
-  gap:4px;
+  gap:5px;
   font-family:ui-monospace,Consolas,monospace;
   font-size:11px;
-  line-height:1.2;
-  padding:2px 7px;
-  border-radius:2px;
+  line-height:1.25;
+  padding:3px 9px;
+  border-radius:3px;
+  color:#f5d5e1;
+  background:rgba(80,28,50,.48);
+  border:1px solid rgba(201,113,143,.58);
+}
+.note-deco-badge.deco-tape{
+  background:rgba(232,201,168,.16);
+  border:1px dashed rgba(232,201,168,.65);
+  color:#f2dec4;
+  border-radius:1px;
+}
+.note-deco-badge.deco-star,.note-deco-badge.deco-heart{
+  background:rgba(201,113,143,.18);
+  border-color:rgba(201,113,143,.75);
+  color:#ffd6e5;
+}
+.note-deco-badge.deco-stamp{
+  border-style:double;
+  border-width:2px;
   color:#e8c9a8;
-  background:#501c3238;
-  border:1px solid #c9718f4d;
+}
+.note-deco-badge.deco-clip,.note-deco-badge.deco-sticker,.note-deco-badge.deco-note_mark{
+  background:rgba(16,27,56,.9);
+  border-color:rgba(154,151,173,.48);
 }
 .note-card.style-old_message .note-deco-badge{
-  color:#9fb4e0;
-  background:#4668b524;
-  border-color:#4668b555;
-}
-.note-card.style-ticket .note-deco-badge{
-  border-style:dashed;
+  color:#b6cbf7;
+  background:rgba(70,104,181,.2);
+  border-color:rgba(111,152,235,.55);
 }
 
 .note-top{
@@ -517,9 +583,9 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   font-family:ui-monospace,Consolas,monospace;
   font-size:11px;
   color:var(--rose);
-  padding:2px 7px;
-  border:1px solid #c9718f55;
-  background:#501c3224;
+  padding:2px 8px;
+  border:1px solid #c9718f66;
+  background:#501c3238;
 }
 .note-date{
   font-family:ui-monospace,Consolas,monospace;
@@ -658,9 +724,10 @@ footer a:hover{color:var(--rose)}
   .form-grid{grid-template-columns:1fr}
   .style-grid{grid-template-columns:1fr}
   .note-card.inset-left,.note-card.inset-right{margin-left:0;margin-right:0}
+  .note-card.style-sticky_note,.note-card.style-sticky_note:hover{transform:none}
 }
 @media(prefers-reduced-motion:reduce){
-  h1:hover,.note-card,.note-card:hover,.submit-btn,.field input,.field select,.field textarea,.mood-chip,.style-option,.deco-chip{
+  h1:hover,.note-card,.note-card:hover,.note-card.style-sticky_note,.note-card.style-sticky_note:hover,.submit-btn,.field input,.field select,.field textarea,.mood-chip,.style-option,.deco-chip{
     animation:none;
     transition:none;
     transform:none;
@@ -902,7 +969,6 @@ const EMOJI_CATALOG = [
   { e: "🧸", cat: "objects", kw: ["teddy", "bear", "мишка", "ведмедик"] },
   { e: "☕", cat: "food", kw: ["coffee", "tea", "warm", "кофе", "чай", "кава", "чай"] },
   { e: "🍵", cat: "food", kw: ["tea", "matcha", "чай", "чай"] },
-  { e: "🌙", cat: "emotions", kw: ["sleepy", "night", "сонный", "сонний"] },
   { e: "🙂", cat: "emotions", kw: ["smile", "calm", "улыбка", "спокойно", "посмішка", "спокійно"] },
   { e: "😌", cat: "emotions", kw: ["relieved", "calm", "peace", "спокойствие", "уют", "спокій", "затишок"] },
   { e: "🥺", cat: "emotions", kw: ["pleading", "soft", "нежно", "грустно", "ніжно", "сумно"] },
@@ -912,20 +978,17 @@ const EMOJI_CATALOG = [
   { e: "🤍", cat: "hearts", kw: ["white heart", "pure", "белое сердце", "біле серце"] },
   { e: "🩷", cat: "hearts", kw: ["pink heart", "rose", "розовое сердце", "рожеве серце"] },
   { e: "💜", cat: "hearts", kw: ["purple heart", "night", "фиолетовое сердце", "фіолетове серце"] },
-  { e: "🖤", cat: "hearts", kw: "black heart".split(" ").concat(["черное сердце", "чорне серце"]) },
+  { e: "🖤", cat: "hearts", kw: ["black heart", "черное сердце", "чорне серце"] },
   { e: "💌", cat: "hearts", kw: ["love letter", "note", "валентинка", "лист"] },
   { e: "🐈‍⬛", cat: "animals", kw: ["black cat", "cat", "черный кот", "кот", "чорний кіт", "кіт"] },
   { e: "🐱", cat: "animals", kw: ["cat", "kitten", "кот", "кошка", "кіт", "кішка"] },
-  { e: " moths", cat: "animals", kw: ["moth"] },
   { e: "🦉", cat: "animals", kw: ["owl", "night", "сова", "сова"] },
   { e: "🦋", cat: "animals", kw: ["butterfly", "бабочка", "метелик"] },
   { e: "🍰", cat: "food", kw: ["cake", "sweet", "торт", "пирожное", "торт", "тістечко"] },
   { e: "🍜", cat: "food", kw: ["noodles", "warm", "лапша", "рамен", "локшина"] },
-  { e: "🌙", cat: "symbols", kw: ["crescent", "полумесяц", "півмісяць"] },
-  { e: "🕯️", cat: "symbols", kw: ["flame", "огонь", "вогонь"] },
   { e: "✦", cat: "symbols", kw: ["four point star", "star", "звезда", "зірка"] },
   { e: "♡", cat: "symbols", kw: ["heart", "outline", "сердце", "серце"] }
-].filter(item => item.e.trim().length > 0);
+];
 
 const I18N = {
   ru: {
@@ -1585,7 +1648,7 @@ function renderApprovedStream() {
         const meta = ALLOWED_DECORATIONS.get(dId);
         if (!meta) return;
         const badge = document.createElement("span");
-        badge.className = "note-deco-badge";
+        badge.className = `note-deco-badge deco-${dId}`;
 
         const g = document.createElement("span");
         g.setAttribute("aria-hidden", "true");
