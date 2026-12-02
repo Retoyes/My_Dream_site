@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RETOYES — Music</title>
 <style>
-:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD}
+:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD;--cassette:#121d3d;--cassette-dark:#0b1227;--label:#1a2952}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -18,17 +18,156 @@ h2{font:400 28px Georgia,serif;margin-bottom:22px}
 footer{padding-top:50px;padding-bottom:40px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer a{color:var(--dim)}
 footer a:hover{color:var(--rose)}
-@media(prefers-reduced-motion:reduce){h1:hover{text-shadow:none}}
+
+@keyframes reelSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  h1:hover{text-shadow:none}
+  .spine{transition:none}
+  .open .reel{animation:none!important}
+}
 
 main{padding-top:50px}
 .next{margin-top:54px}
-.intro{color:var(--dim);margin:12px 0}
-.tape{margin-bottom:12px;perspective:900px}
-.spine{display:block;position:relative;width:100%;min-height:66px;padding:0;border:0;transform-style:preserve-3d;transition:transform .5s;text-align:left;color:var(--text);font-size:15px}
-.face{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 16px;background:var(--panel);border:1px solid #501c32;border-left:14px solid var(--wine);backface-visibility:hidden;overflow-wrap:anywhere}
-.back{position:absolute;inset:0;transform:rotateX(180deg);background:#d9cfc4;color:#241c24;font:italic 15px/1.4 Georgia,serif}
+.intro{color:var(--dim);margin:12px 0 18px}
+
+/* Корпус аудиокассеты */
+.tape{margin-bottom:16px;perspective:950px}
+.spine{
+  display:block;
+  position:relative;
+  width:100%;
+  padding:0;
+  border:0;
+  transform-style:preserve-3d;
+  transition:transform .5s ease;
+  text-align:left;
+  color:var(--text);
+  font-size:15px;
+}
+.face{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:12px 16px 18px;
+  background:linear-gradient(180deg,var(--cassette),var(--cassette-dark));
+  border:1px solid #6a2844;
+  border-radius:10px 10px 6px 6px;
+  box-shadow:0 8px 22px #0008, inset 0 1px 0 #ffffff14;
+  backface-visibility:hidden;
+  overflow:hidden;
+}
+.face::before,.face::after{
+  content:"";
+  position:absolute;
+  top:7px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#090d19;
+  border:1px solid #9a97ad55;
+  box-shadow:inset 0 0 2px #000;
+}
+.face::before{left:8px}
+.face::after{right:8px}
+
+.spine:hover .face{
+  border-color:var(--rose);
+  box-shadow:0 10px 26px #000a, 0 0 18px #501c3255;
+}
+
+/* Этикетка с названием трека */
+.cassette-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:6px 10px;
+  background:linear-gradient(90deg,var(--label),#231636 75%,var(--label));
+  border:1px solid #c9718f44;
+  border-left:4px solid var(--rose);
+  border-radius:4px;
+}
+.cassette-title{
+  font-weight:500;
+  color:var(--text);
+  overflow-wrap:anywhere;
+}
+.cassette-side{
+  flex-shrink:0;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--rose);
+  letter-spacing:.06em;
+  padding:2px 6px;
+  border:1px solid #501c32;
+  background:#090d19aa;
+  border-radius:3px;
+}
+
+/* Центральное окошко с катушками и плёнкой */
+.cassette-window{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 18px;
+  margin:0 14px;
+  background:#070b15;
+  border:1px solid #9a97ad38;
+  border-radius:6px;
+  box-shadow:inset 0 2px 8px #000c;
+}
+.tape-ribbon{
+  flex:1;
+  height:5px;
+  background:linear-gradient(90deg,#c9718f88 0%,#3a2238 22%,#1a233d 50%,#3a2238 78%,#c9718f88 100%);
+  border-radius:999px;
+  position:relative;
+}
+.reel{
+  width:28px;
+  height:28px;
+  flex-shrink:0;
+  color:var(--dim);
+  transition:color .25s ease;
+}
+.spine:hover .reel,.open .reel{
+  color:var(--rose);
+}
+.open .reel{
+  animation:reelSpin 4.5s linear infinite;
+}
+
+/* Нижний вырез под головку кассеты */
+.cassette-skirt{
+  align-self:center;
+  width:min(220px,64%);
+  height:8px;
+  margin-top:-6px;
+  background:#090d19;
+  border:1px solid #501c3288;
+  border-bottom:0;
+  border-radius:6px 6px 0 0;
+}
+
+.back{
+  position:absolute;
+  inset:0;
+  justify-content:center;
+  transform:rotateX(180deg);
+  background:#d9cfc4;
+  color:#241c24;
+  font:italic 15px/1.45 Georgia,serif;
+  border-color:#b8a998;
+}
 .open .spine{transform:rotateX(180deg)}
-.paper{display:none;margin:0 12px;padding:20px 22px 62px;position:relative;background:#d9cfc4;color:#241c24;font:17px/1.7 Georgia,serif;box-shadow:0 12px 30px #0008}
+
+.paper{display:none;margin:0 12px;padding:20px 22px 62px;position:relative;background:#d9cfc4;color:#241c24;font:17px/1.7 Georgia,serif;box-shadow:0 12px 30px #0008;border-radius:0 0 6px 6px}
 .open .paper{display:block}
 .paper p+p{margin-top:12px}
 .paper a{color:#501C32;font:14px system-ui,sans-serif;display:inline-block;margin-top:14px}
@@ -37,10 +176,15 @@ main{padding-top:50px}
 .tape-meta-val{overflow-wrap:anywhere}
 .fold{position:absolute;right:0;bottom:0;color:#241c24;font:13px system-ui,sans-serif;padding:20px 14px 8px 38px;background:linear-gradient(135deg,transparent 28%,#b8a998 29%);border:0}
 .fold:hover{padding-top:26px}
-@media(prefers-reduced-motion:reduce){.spine{transition:none}}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-right:50px}
 .acts button{color:#241c24;border:1px solid #501c3280;font:13px system-ui,sans-serif}
 .fold[hidden],.acts button[hidden]{display:none}
+
+@media(max-width:540px){
+  .cassette-window{margin:0 4px;padding:7px 10px;gap:8px}
+  .reel{width:22px;height:22px}
+  .cassette-top{flex-direction:column;align-items:flex-start;gap:4px}
+}
 
 .status-box{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px solid #501c32;color:var(--dim);font-size:14px}
 .status-box.err{border-color:var(--rose);color:var(--text)}
@@ -249,6 +393,13 @@ const U = {
   }
 };
 
+const REEL_SVG =
+  '<svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">' +
+    '<circle cx="16" cy="16" r="12.5" stroke-dasharray="5 3"/>' +
+    '<circle cx="16" cy="16" r="6.5"/>' +
+    '<circle cx="16" cy="16" r="2.2" fill="currentColor"/>' +
+  '</svg>';
+
 const cleanUrl = String(SUPABASE_URL || "").trim();
 const cleanKey = String(SUPABASE_ANON_KEY || "").trim();
 
@@ -396,27 +547,39 @@ function renderTapes() {
   tapes = D.map((d, i) => {
     const el = document.createElement("article");
     el.className = "tape";
+    const sideLabel = `SIDE ${d.ch === 2 ? "B" : "A"} · #${String(i + 1).padStart(2, "0")}`;
     el.innerHTML =
-      '<button class="spine" aria-expanded="false" aria-controls="p' + i + '">' +
-        '<span class="face"></span>' +
+      '<button type="button" class="spine" aria-expanded="false" aria-controls="p' + i + '">' +
+        '<span class="face">' +
+          '<span class="cassette-top">' +
+            '<span class="cassette-title"></span>' +
+            '<span class="cassette-side">' + sideLabel + '</span>' +
+          '</span>' +
+          '<span class="cassette-window" aria-hidden="true">' +
+            '<span class="reel">' + REEL_SVG + '</span>' +
+            '<span class="tape-ribbon"></span>' +
+            '<span class="reel">' + REEL_SVG + '</span>' +
+          '</span>' +
+          '<span class="cassette-skirt" aria-hidden="true"></span>' +
+        '</span>' +
         '<span class="face back" aria-hidden="true"></span>' +
       '</button>' +
       '<div class="paper" id="p' + i + '">' +
         '<div class="body-wrap"></div>' +
         '<div class="tape-meta" hidden></div>' +
         '<a target="_blank" rel="noopener"></a>' +
-        '<div class="acts"><button class="less"></button><button class="shut"></button></div>' +
-        '<button class="fold"></button>' +
+        '<div class="acts"><button type="button" class="less"></button><button type="button" class="shut"></button></div>' +
+        '<button type="button" class="fold"></button>' +
       '</div>';
     (d.ch === 2 ? shelf2 : shelf).append(el);
 
     const o = { el, n: 1 };
     const s = el.querySelector(".spine");
-    el.querySelector(".face").textContent = d.t;
+    el.querySelector(".cassette-title").textContent = d.t;
     el.querySelector("a").href = d.u;
     o.set = v => {
       el.classList.toggle("open", v);
-      s.setAttribute("aria-expanded", v);
+      s.setAttribute("aria-expanded", String(v));
     };
     s.onclick = () => {
       const v = !el.classList.contains("open");
@@ -496,7 +659,7 @@ function setLang(l) {
     o.el.querySelector("a").textContent = U[lang][(item.u || "").includes("results?") ? "y" : "w"];
     draw(o, item);
   });
-  document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
   try { localStorage.setItem("lang", lang); } catch (e) {}
 }
 
@@ -647,16 +810,15 @@ function renderCmsList() {
     delBtn.type = "button";
     delBtn.textContent = "Уд.";
     delBtn.onclick = async () => {
-      if (!sb || !track.id) return;
+      if (!sb || !isAdmin || !track.id || String(track.id).startsWith("fb-")) return;
       if (!confirm("Удалить кассету «" + track.t + "»?")) return;
       const { error } = await sb.from("tracks").delete().eq("id", track.id);
       if (error) {
         cmsMsg.textContent = "Ошибка удаления: " + error.message;
-      } else {
-        cmsMsg.textContent = "Удалено.";
-        if (document.getElementById("cmsId").value === String(track.id)) resetCmsForm();
-        await loadTracks();
+        return;
       }
+      cmsMsg.textContent = "Кассета удалена.";
+      await loadTracks();
     };
 
     btns.append(editBtn, delBtn);
@@ -665,14 +827,48 @@ function renderCmsList() {
   });
 }
 
-async function checkAdminAccess(user) {
+cmsForm.onsubmit = async (e) => {
+  e.preventDefault();
+  if (!sb || !isAdmin) return;
+  cmsMsg.textContent = "";
+
+  const idVal = document.getElementById("cmsId").value.trim();
+  const payload = {
+    title: document.getElementById("cmsTitle").value.trim(),
+    youtube_url: document.getElementById("cmsUrl").value.trim(),
+    chapter: Number(document.getElementById("cmsChapter").value) === 2 ? 2 : 1,
+    recommended_by: normalizeRecommender(document.getElementById("cmsRecommendedBy").value),
+    sort_order: Number(document.getElementById("cmsSort").value) || 100,
+    is_published: document.getElementById("cmsPub").checked,
+    description_ru: normalizeLines(document.getElementById("cmsRu").value),
+    description_uk: normalizeLines(document.getElementById("cmsUk").value),
+    description_en: normalizeLines(document.getElementById("cmsEn").value)
+  };
+
+  const query = idVal && !idVal.startsWith("fb-")
+    ? sb.from("tracks").update(payload).eq("id", idVal)
+    : sb.from("tracks").insert(payload);
+
+  const { error } = await query;
+  if (error) {
+    cmsMsg.textContent = "Ошибка сохранения: " + error.message;
+    return;
+  }
+  cmsMsg.textContent = "Сохранено в Supabase.";
+  resetCmsForm();
+  await loadTracks();
+};
+
+document.getElementById("cmsNewBtn").onclick = resetCmsForm;
+document.getElementById("cmsResetBtn").onclick = resetCmsForm;
+
+async function checkAdmin(user) {
   currentUser = user || null;
   isAdmin = false;
   if (!sb || !currentUser) {
     cmsPanel.hidden = true;
     return;
   }
-
   const { data, error } = await sb
     .from("admin_users")
     .select("user_id")
@@ -683,21 +879,14 @@ async function checkAdminAccess(user) {
     isAdmin = true;
     cmsPanel.hidden = false;
     cmsUser.textContent = currentUser.email || currentUser.id;
-    resetCmsForm();
-    await loadTracks();
+    renderCmsList();
   } else {
-    isAdmin = false;
     cmsPanel.hidden = true;
   }
 }
 
 document.getElementById("openAuthBtn").onclick = () => {
   authMsg.textContent = "";
-  if (!sb) {
-    authModal.hidden = false;
-    authMsg.textContent = "Сначала укажи SUPABASE_URL и SUPABASE_ANON_KEY в коде.";
-    return;
-  }
   if (isAdmin) {
     cmsPanel.hidden = false;
     cmsPanel.scrollIntoView({ behavior: "smooth" });
@@ -711,7 +900,7 @@ document.getElementById("closeAuthBtn").onclick = () => {
   authModal.hidden = true;
 };
 
-authForm.onsubmit = async e => {
+authForm.onsubmit = async (e) => {
   e.preventDefault();
   authMsg.textContent = "";
   if (!sb) return;
@@ -722,95 +911,45 @@ authForm.onsubmit = async e => {
     authMsg.textContent = "Ошибка входа: " + error.message;
     return;
   }
-  await checkAdminAccess(data.user);
-  if (!isAdmin) {
-    authMsg.textContent = "Вход выполнен, но этот UID не добавлен в таблицу admin_users.";
-    return;
+  await checkAdmin(data.user);
+  if (isAdmin) {
+    authModal.hidden = true;
+    authForm.reset();
+    await loadTracks();
+  } else {
+    authMsg.textContent = "Нет прав администратора.";
   }
-  authModal.hidden = true;
-  authForm.reset();
 };
 
 document.getElementById("cmsLogoutBtn").onclick = async () => {
-  if (sb) await sb.auth.signOut();
+  if (sb) {
+    try { await sb.auth.signOut(); } catch (e) {}
+  }
   isAdmin = false;
   currentUser = null;
   cmsPanel.hidden = true;
   await loadTracks();
 };
 
-document.getElementById("cmsNewBtn").onclick = resetCmsForm;
-document.getElementById("cmsResetBtn").onclick = resetCmsForm;
-
-cmsForm.onsubmit = async e => {
-  e.preventDefault();
-  if (!sb || !isAdmin) return;
-  cmsMsg.textContent = "Сохранение...";
-
-  const idVal = document.getElementById("cmsId").value.trim();
-  const payload = {
-    title: document.getElementById("cmsTitle").value.trim(),
-    youtube_url: document.getElementById("cmsUrl").value.trim(),
-    chapter: Number(document.getElementById("cmsChapter").value) === 2 ? 2 : 1,
-    sort_order: Number(document.getElementById("cmsSort").value) || 100,
-    is_published: document.getElementById("cmsPub").checked,
-    recommended_by: normalizeRecommender(document.getElementById("cmsRecommendedBy").value),
-    description_ru: normalizeLines(document.getElementById("cmsRu").value),
-    description_uk: normalizeLines(document.getElementById("cmsUk").value),
-    description_en: normalizeLines(document.getElementById("cmsEn").value)
-  };
-
-  let res;
-  if (idVal) {
-    res = await sb.from("tracks").update(payload).eq("id", idVal).select().single();
-  } else {
-    res = await sb.from("tracks").insert(payload).select().single();
-  }
-
-  if (res.error) {
-    cmsMsg.textContent = "Ошибка сохранения: " + res.error.message;
-    return;
-  }
-
-  cmsMsg.textContent = "Сохранено в Supabase.";
-  resetCmsForm();
-  await loadTracks();
-};
-
-document.querySelectorAll("[data-l]").forEach(b => {
-  b.onclick = () => setLang(b.dataset.l);
-});
-
-window.addEventListener("storage", e => {
-  if (e.key === "lang" && U[e.newValue]) setLang(e.newValue);
+document.querySelectorAll("[data-l]").forEach(btn => {
+  btn.onclick = () => setLang(btn.dataset.l);
 });
 
 let savedLang = null;
-try {
-  savedLang = localStorage.getItem("lang");
-} catch (e) {}
-setLang(savedLang && U[savedLang] ? savedLang : "ru");
+try { savedLang = localStorage.getItem("lang"); } catch (e) {}
+lang = savedLang && U[savedLang] ? savedLang : "ru";
+setLang(lang);
 
-async function initPage() {
-  if (!sb) {
-    await loadTracks();
-    return;
-  }
+(async () => {
+  await loadTracks();
+  if (!sb) return;
   try {
     const { data } = await sb.auth.getSession();
     if (data?.session?.user) {
-      await checkAdminAccess(data.session.user);
-      if (!isAdmin) {
-        await loadTracks();
-      }
-      return;
+      await checkAdmin(data.session.user);
+      if (isAdmin) await loadTracks();
     }
-  } catch (e) {
-    console.warn("Session check skipped:", e);
-  }
-  await loadTracks();
-}
-
-initPage();
+  } catch (e) {}
+})();
 </script>
 </body></html>
