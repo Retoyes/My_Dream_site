@@ -799,6 +799,60 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 .filter-reset-btn[hidden]{display:none}
 .filter-reset-btn:hover{background:var(--panel);border-color:var(--rose)}
 
+.wall-filter-meta-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding-top:4px;
+  border-top:1px dashed rgba(154,151,173,.16);
+}
+.wall-sort-wrap{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.note-reactions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid rgba(154,151,173,.14);
+}
+.reaction-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  line-height:1;
+  padding:4px 8px;
+  color:var(--dim);
+  background:#090D19;
+  border:1px solid rgba(80,28,50,.65);
+  border-radius:3px;
+  transition:color .18s ease,border-color .18s ease,background-color .18s ease,transform .18s ease;
+}
+.reaction-btn:hover{
+  color:var(--text);
+  border-color:var(--rose);
+  transform:translateY(-1px);
+}
+.reaction-btn[aria-pressed="true"]{
+  color:#ffd6e5;
+  background:rgba(80,28,50,.55);
+  border-color:var(--rose);
+}
+.reaction-count{
+  font-size:11px;
+  color:inherit;
+}
+
 .more-wrap{margin-top:20px;display:flex;justify-content:center}
 .more-btn{
   padding:8px 18px;
@@ -1091,6 +1145,10 @@ footer a:hover{color:var(--rose)}
     <div id="wallFilters" class="wall-filters" role="region" aria-label="Wall filters">
       <div id="moodFilterRow" class="wall-filter-row"></div>
       <div id="styleFilterRow" class="wall-filter-row"></div>
+      <div class="wall-filter-meta-row">
+        <div id="authorFilterRow" class="wall-filter-row"></div>
+        <div id="sortFilterRow" class="wall-sort-wrap"></div>
+      </div>
     </div>
 
     <div id="wallStatus" class="status-banner" hidden></div>
@@ -1366,7 +1424,18 @@ const I18N = {
     filterAll: 'Все',
     filterReset: 'Сбросить фильтры',
     emptyFilteredWall: 'По выбранным фильтрам записок не найдено.',
-    errPermissionHint: 'Нет доступа к таблице в Supabase (проверь GRANT и политики RLS).'
+    errPermissionHint: 'Нет доступа к таблице в Supabase (проверь GRANT и политики RLS).',
+    filterAuthorLabel: 'Автор:',
+    filterAuthorAll: 'Все',
+    filterAuthorMember: 'Участники',
+    filterAuthorGuest: 'Гости',
+    sortLabel: 'Сортировка:',
+    sortNewest: 'Сначала новые',
+    sortOldest: 'Сначала старые',
+    reactionHeart: 'Сердце',
+    reactionStar: 'Звезда',
+    reactionSparkle: 'Искры',
+    reactionMoon: 'Ночь'
   },
   uk: {
     home: "← на головну",
@@ -1493,7 +1562,18 @@ const I18N = {
     filterAll: 'Усі',
     filterReset: 'Скинути фільтри',
     emptyFilteredWall: 'За обраними фільтрами записок не знайдено.',
-    errPermissionHint: 'Немає доступу до таблиці в Supabase (перевір GRANT та політики RLS).'
+    errPermissionHint: 'Немає доступу до таблиці в Supabase (перевір GRANT та політики RLS).',
+    filterAuthorLabel: 'Автор:',
+    filterAuthorAll: 'Усі',
+    filterAuthorMember: 'Учасники',
+    filterAuthorGuest: 'Гості',
+    sortLabel: 'Сортування:',
+    sortNewest: 'Спочатку нові',
+    sortOldest: 'Спочатку старі',
+    reactionHeart: 'Серце',
+    reactionStar: 'Зірка',
+    reactionSparkle: 'Іскри',
+    reactionMoon: 'Ніч'
   },
   en: {
     home: "← home",
@@ -1620,7 +1700,18 @@ const I18N = {
     filterAll: 'All',
     filterReset: 'Reset filters',
     emptyFilteredWall: 'No notes match the selected filters.',
-    errPermissionHint: 'Permission denied on the Supabase table (check GRANTs and RLS policies).'
+    errPermissionHint: 'Permission denied on the Supabase table (check GRANTs and RLS policies).',
+    filterAuthorLabel: 'Author:',
+    filterAuthorAll: 'All',
+    filterAuthorMember: 'Members',
+    filterAuthorGuest: 'Guests',
+    sortLabel: 'Sort:',
+    sortNewest: 'Newest first',
+    sortOldest: 'Oldest first',
+    reactionHeart: 'Heart',
+    reactionStar: 'Star',
+    reactionSparkle: 'Sparkle',
+    reactionMoon: 'Night'
   }
 };
 
@@ -1666,6 +1757,8 @@ const emojiGrid = document.getElementById("emojiGrid");
 const livePreviewCardWrap = document.getElementById("livePreviewCardWrap");
 const moodFilterRow = document.getElementById("moodFilterRow");
 const styleFilterRow = document.getElementById("styleFilterRow");
+const authorFilterRow = document.getElementById("authorFilterRow");
+const sortFilterRow = document.getElementById("sortFilterRow");
 const wallStatus = document.getElementById("wallStatus");
 const wallCount = document.getElementById("wallCount");
 const notesStream = document.getElementById("notesStream");
@@ -1706,8 +1799,75 @@ let currentUser = null;
 let currentProfile = null;
 let isAdmin = false;
 let isFriend = false;
+const REACTIONS = [
+  { id: "heart", glyph: "♡", labelKey: "reactionHeart" },
+  { id: "star", glyph: "✦", labelKey: "reactionStar" },
+  { id: "sparkle", glyph: "✨", labelKey: "reactionSparkle" },
+  { id: "moon", glyph: "🌙", labelKey: "reactionMoon" }
+];
+const REACTION_IDS = new Set(REACTIONS.map(r => r.id));
+const REACTIONS_STORAGE_KEY = "retoyes_guestbook_reactions_v1";
+
 let filterMood = "";
 let filterStyle = "all";
+let filterAuthor = "all";
+let sortOrder = "newest";
+let reactionsState = loadReactionsState();
+
+function loadReactionsState() {
+  try {
+    const raw = localStorage.getItem(REACTIONS_STORAGE_KEY);
+    if (!raw) return { counts: {}, picked: {} };
+    const parsed = JSON.parse(raw);
+    return {
+      counts: parsed && typeof parsed.counts === "object" && parsed.counts ? parsed.counts : {},
+      picked: parsed && typeof parsed.picked === "object" && parsed.picked ? parsed.picked : {}
+    };
+  } catch (e) {
+    return { counts: {}, picked: {} };
+  }
+}
+
+function saveReactionsState() {
+  try {
+    localStorage.setItem(REACTIONS_STORAGE_KEY, JSON.stringify(reactionsState));
+  } catch (e) {}
+}
+
+function getEntryReactionCount(entryKey, reactionId) {
+  const entryCounts = reactionsState.counts?.[entryKey];
+  const val = entryCounts && typeof entryCounts[reactionId] === "number" ? entryCounts[reactionId] : 0;
+  return Math.max(0, val);
+}
+
+function hasUserPickedReaction(entryKey, reactionId) {
+  const list = reactionsState.picked?.[entryKey];
+  return Array.isArray(list) && list.includes(reactionId);
+}
+
+function toggleReaction(entryKey, reactionId, btnEl, countEl) {
+  if (!entryKey || !REACTION_IDS.has(reactionId)) return;
+  if (!reactionsState.counts[entryKey]) reactionsState.counts[entryKey] = {};
+  if (!Array.isArray(reactionsState.picked[entryKey])) reactionsState.picked[entryKey] = [];
+
+  const pickedList = reactionsState.picked[entryKey];
+  const already = pickedList.includes(reactionId);
+  const currentCount = getEntryReactionCount(entryKey, reactionId);
+
+  if (already) {
+    reactionsState.picked[entryKey] = pickedList.filter(x => x !== reactionId);
+    reactionsState.counts[entryKey][reactionId] = Math.max(0, currentCount - 1);
+  } else {
+    reactionsState.picked[entryKey] = [...pickedList, reactionId];
+    reactionsState.counts[entryKey][reactionId] = currentCount + 1;
+  }
+
+  saveReactionsState();
+  const nextCount = getEntryReactionCount(entryKey, reactionId);
+  const nextPressed = !already;
+  if (btnEl) btnEl.setAttribute("aria-pressed", String(nextPressed));
+  if (countEl) countEl.textContent = nextCount > 0 ? String(nextCount) : "";
+}
 let activeModTab = "pending";
 let modEntries = [];
 let lastFocusedBeforeModal = null;
@@ -2165,6 +2325,39 @@ function buildNoteCardElement(entry, idx = 0, options = {}) {
     article.appendChild(sig);
   }
 
+  if (!isPreview) {
+    const entryKey = String(entry.id ?? `${entry.created_at || ""}_${entry.name || ""}`);
+    const reactBar = document.createElement("div");
+    reactBar.className = "note-reactions";
+    reactBar.setAttribute("role", "group");
+    reactBar.setAttribute("aria-label", "Reactions");
+
+    REACTIONS.forEach(rx => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "reaction-btn";
+      const pressed = hasUserPickedReaction(entryKey, rx.id);
+      const cnt = getEntryReactionCount(entryKey, rx.id);
+      btn.setAttribute("aria-pressed", String(pressed));
+      btn.setAttribute("title", t(rx.labelKey));
+      btn.setAttribute("aria-label", `${t(rx.labelKey)} ${rx.glyph}`);
+
+      const glyph = document.createElement("span");
+      glyph.setAttribute("aria-hidden", "true");
+      glyph.textContent = rx.glyph;
+
+      const countSpan = document.createElement("span");
+      countSpan.className = "reaction-count";
+      countSpan.textContent = cnt > 0 ? String(cnt) : "";
+
+      btn.append(glyph, countSpan);
+      btn.onclick = () => toggleReaction(entryKey, rx.id, btn, countSpan);
+      reactBar.appendChild(btn);
+    });
+
+    article.appendChild(reactBar);
+  }
+
   return article;
 }
 
@@ -2348,21 +2541,42 @@ async function hydrateProfilesForEntries(rows) {
 }
 
 function hasActiveWallFilters() {
-  return Boolean(filterMood) || filterStyle !== "all";
+  return Boolean(filterMood) || filterStyle !== "all" || filterAuthor !== "all" || sortOrder !== "newest";
+}
+
+function getEntryTimestamp(entry) {
+  const raw = entry.published_at || entry.created_at;
+  const ts = raw ? Date.parse(raw) : NaN;
+  return Number.isNaN(ts) ? 0 : ts;
 }
 
 function getFilteredApprovedEntries() {
-  return approvedEntries.filter(entry => {
+  const filtered = approvedEntries.filter(entry => {
     if (filterMood && (entry.mood || "") !== filterMood) return false;
     if (filterStyle !== "all" && normalizeStyle(entry.card_style) !== filterStyle) return false;
+    const isMemberEntry = entry.author_mode === "member" && Boolean(entry.author_user_id);
+    if (filterAuthor === "member" && !isMemberEntry) return false;
+    if (filterAuthor === "guest" && isMemberEntry) return false;
     return true;
+  });
+
+  return filtered.sort((a, b) => {
+    const diff = getEntryTimestamp(b) - getEntryTimestamp(a);
+    if (diff !== 0) {
+      return sortOrder === "oldest" ? -diff : diff;
+    }
+    return sortOrder === "oldest"
+      ? String(a.id || "").localeCompare(String(b.id || ""))
+      : String(b.id || "").localeCompare(String(a.id || ""));
   });
 }
 
 function renderWallFilters() {
-  if (!moodFilterRow || !styleFilterRow) return;
+  if (!moodFilterRow || !styleFilterRow || !authorFilterRow || !sortFilterRow) return;
   moodFilterRow.innerHTML = "";
   styleFilterRow.innerHTML = "";
+  authorFilterRow.innerHTML = "";
+  sortFilterRow.innerHTML = "";
 
   const moodCap = document.createElement("span");
   moodCap.className = "wall-filter-caption";
@@ -2418,6 +2632,51 @@ function renderWallFilters() {
     styleFilterRow.appendChild(btn);
   });
 
+  const authorCap = document.createElement("span");
+  authorCap.className = "wall-filter-caption";
+  authorCap.textContent = t("filterAuthorLabel");
+  authorFilterRow.appendChild(authorCap);
+
+  [
+    { val: "all", label: t("filterAuthorAll") },
+    { val: "member", label: t("filterAuthorMember") },
+    { val: "guest", label: t("filterAuthorGuest") }
+  ].forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-chip";
+    btn.setAttribute("aria-pressed", String(filterAuthor === opt.val));
+    btn.textContent = opt.label;
+    btn.onclick = () => {
+      filterAuthor = opt.val;
+      renderWallFilters();
+      renderApprovedStream();
+    };
+    authorFilterRow.appendChild(btn);
+  });
+
+  const sortCap = document.createElement("span");
+  sortCap.className = "wall-filter-caption";
+  sortCap.textContent = t("sortLabel");
+  sortFilterRow.appendChild(sortCap);
+
+  [
+    { val: "newest", label: t("sortNewest") },
+    { val: "oldest", label: t("sortOldest") }
+  ].forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-chip";
+    btn.setAttribute("aria-pressed", String(sortOrder === opt.val));
+    btn.textContent = opt.label;
+    btn.onclick = () => {
+      sortOrder = opt.val;
+      renderWallFilters();
+      renderApprovedStream();
+    };
+    sortFilterRow.appendChild(btn);
+  });
+
   const resetBtn = document.createElement("button");
   resetBtn.type = "button";
   resetBtn.className = "filter-reset-btn";
@@ -2426,10 +2685,12 @@ function renderWallFilters() {
   resetBtn.onclick = () => {
     filterMood = "";
     filterStyle = "all";
+    filterAuthor = "all";
+    sortOrder = "newest";
     renderWallFilters();
     renderApprovedStream();
   };
-  styleFilterRow.appendChild(resetBtn);
+  sortFilterRow.appendChild(resetBtn);
 }
 
 function renderApprovedStream() {
