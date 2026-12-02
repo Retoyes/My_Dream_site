@@ -718,6 +718,87 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   font-size:15px;
 }
 
+.live-preview-box{
+  margin-top:18px;
+  padding:14px 16px;
+  background:#090D19;
+  border:1px solid #501c3266;
+}
+.live-preview-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+  flex-wrap:wrap;
+}
+.live-preview-label{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--rose);
+}
+.live-preview-sub{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--dim);
+}
+.live-preview-box .note-card{
+  animation:none;
+}
+.live-preview-box .note-card.inset-left,
+.live-preview-box .note-card.inset-right{
+  margin-left:0;
+  margin-right:0;
+}
+
+.wall-filters{
+  display:grid;
+  gap:10px;
+  margin-bottom:18px;
+  padding:12px 14px;
+  background:#0b1124;
+  border:1px solid #501c3259;
+}
+.wall-filter-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.wall-filter-caption{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--dim);
+  margin-right:4px;
+}
+.filter-chip{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  padding:4px 9px;
+  color:var(--dim);
+  background:#090D19;
+  border:1px solid #501c3255;
+  transition:color .2s ease,border-color .2s ease,background-color .2s ease;
+}
+.filter-chip:hover{color:var(--text);border-color:var(--wine)}
+.filter-chip[aria-pressed="true"]{
+  color:var(--text);
+  background:var(--panel);
+  border-color:var(--rose);
+}
+.filter-reset-btn{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  padding:4px 9px;
+  color:var(--rose);
+  border:1px solid rgba(201,113,143,.45);
+  margin-left:auto;
+}
+.filter-reset-btn[hidden]{display:none}
+.filter-reset-btn:hover{background:var(--panel);border-color:var(--rose)}
+
 .more-wrap{margin-top:20px;display:flex;justify-content:center}
 .more-btn{
   padding:8px 18px;
@@ -986,6 +1067,14 @@ footer a:hover{color:var(--rose)}
         </div>
       </div>
 
+      <div class="live-preview-box" aria-labelledby="livePreviewTitle">
+        <div class="live-preview-head">
+          <span id="livePreviewTitle" class="live-preview-label" data-t="previewHeading"></span>
+          <span class="live-preview-sub" data-t="previewHint"></span>
+        </div>
+        <div id="livePreviewCardWrap"></div>
+      </div>
+
       <div class="form-foot">
         <button type="submit" id="gbSubmitBtn" class="submit-btn" data-t="submitBtn"></button>
         <div id="gbFeedback" class="feedback" role="status" aria-live="polite"></div>
@@ -997,6 +1086,11 @@ footer a:hover{color:var(--rose)}
     <div class="wall-head">
       <h2 id="wallTitle" data-t="wallHeading"></h2>
       <span id="wallCount" class="wall-meta"></span>
+    </div>
+
+    <div id="wallFilters" class="wall-filters" role="region" aria-label="Wall filters">
+      <div id="moodFilterRow" class="wall-filter-row"></div>
+      <div id="styleFilterRow" class="wall-filter-row"></div>
     </div>
 
     <div id="wallStatus" class="status-banner" hidden></div>
@@ -1261,7 +1355,18 @@ const I18N = {
     close: "Закрыть",
     needConfig: "Не заданы параметры подключения Supabase.",
     authErrorPrefix: "Ошибка входа",
-    noMemberAccess: "Аккаунт не найден в admin_users и не имеет активного профиля друга."
+    noMemberAccess: "Аккаунт не найден в admin_users и не имеет активного профиля друга.",
+    previewHeading: 'Живой предпросмотр',
+    previewHint: 'Так записка будет выглядеть на стене',
+    previewPlaceholderName: 'Аноним',
+    previewPlaceholderMsg: 'Здесь появится текст твоей записки, когда ты начнёшь писать...',
+    previewNow: 'сейчас',
+    filterMoodLabel: 'Настроение:',
+    filterStyleLabel: 'Стиль:',
+    filterAll: 'Все',
+    filterReset: 'Сбросить фильтры',
+    emptyFilteredWall: 'По выбранным фильтрам записок не найдено.',
+    errPermissionHint: 'Нет доступа к таблице в Supabase (проверь GRANT и политики RLS).'
   },
   uk: {
     home: "← на головну",
@@ -1377,7 +1482,18 @@ const I18N = {
     close: "Закрити",
     needConfig: "Не вказано параметри підключення Supabase.",
     authErrorPrefix: "Помилка входу",
-    noMemberAccess: "Акаунт не знайдено в admin_users та не має активного профілю друга."
+    noMemberAccess: "Акаунт не знайдено в admin_users та не має активного профілю друга.",
+    previewHeading: 'Живий попередній перегляд',
+    previewHint: 'Так записка виглядатиме на стіні',
+    previewPlaceholderName: 'Анонім',
+    previewPlaceholderMsg: "Тут з'явиться текст твоєї записки, коли ти почнеш писати...",
+    previewNow: 'зараз',
+    filterMoodLabel: 'Настрій:',
+    filterStyleLabel: 'Стиль:',
+    filterAll: 'Усі',
+    filterReset: 'Скинути фільтри',
+    emptyFilteredWall: 'За обраними фільтрами записок не знайдено.',
+    errPermissionHint: 'Немає доступу до таблиці в Supabase (перевір GRANT та політики RLS).'
   },
   en: {
     home: "← home",
@@ -1493,7 +1609,18 @@ const I18N = {
     close: "Close",
     needConfig: "Supabase connection settings are missing.",
     authErrorPrefix: "Sign-in error",
-    noMemberAccess: "This account is not in admin_users and has no active friend profile."
+    noMemberAccess: "This account is not in admin_users and has no active friend profile.",
+    previewHeading: 'Live preview',
+    previewHint: 'How your note will look on the wall',
+    previewPlaceholderName: 'Anonymous',
+    previewPlaceholderMsg: 'Your note preview will appear here as you type...',
+    previewNow: 'just now',
+    filterMoodLabel: 'Mood:',
+    filterStyleLabel: 'Style:',
+    filterAll: 'All',
+    filterReset: 'Reset filters',
+    emptyFilteredWall: 'No notes match the selected filters.',
+    errPermissionHint: 'Permission denied on the Supabase table (check GRANTs and RLS policies).'
   }
 };
 
@@ -1536,6 +1663,9 @@ const emojiCloseBtn = document.getElementById("emojiCloseBtn");
 const emojiCats = document.getElementById("emojiCats");
 const emojiGrid = document.getElementById("emojiGrid");
 
+const livePreviewCardWrap = document.getElementById("livePreviewCardWrap");
+const moodFilterRow = document.getElementById("moodFilterRow");
+const styleFilterRow = document.getElementById("styleFilterRow");
 const wallStatus = document.getElementById("wallStatus");
 const wallCount = document.getElementById("wallCount");
 const notesStream = document.getElementById("notesStream");
@@ -1576,6 +1706,8 @@ let currentUser = null;
 let currentProfile = null;
 let isAdmin = false;
 let isFriend = false;
+let filterMood = "";
+let filterStyle = "all";
 let activeModTab = "pending";
 let modEntries = [];
 let lastFocusedBeforeModal = null;
@@ -1652,6 +1784,7 @@ function syncCounters() {
   updateCounter(gbName, nameCounter, 30);
   updateCounter(gbSignature, sigCounter, 50);
   updateCounter(gbMessage, msgCounter, 500);
+  renderLivePreview();
 }
 
 function syncAuthorModeUi() {
@@ -1834,6 +1967,7 @@ function renderMoodChips() {
     btn.onclick = () => {
       selectedMood = m;
       renderMoodChips();
+      renderLivePreview();
     };
     moodChips.appendChild(btn);
   });
@@ -1864,6 +1998,7 @@ function renderStyleGrid() {
     btn.onclick = () => {
       selectedStyle = st.id;
       renderStyleGrid();
+      renderLivePreview();
     };
     styleGrid.appendChild(btn);
   });
@@ -1902,9 +2037,159 @@ function renderDecoRow() {
         selectedDecorations = [...selectedDecorations, dec.id];
       }
       renderDecoRow();
+      renderLivePreview();
     };
     decoRow.appendChild(btn);
   });
+}
+
+function buildNoteCardElement(entry, idx = 0, options = {}) {
+  const { isPreview = false } = options;
+  const styleId = normalizeStyle(entry.card_style);
+  const decos = normalizeDecorations(entry.decorations);
+  const isMemberEntry = entry.author_mode === "member" && Boolean(entry.author_user_id);
+  const linkedProfile = isMemberEntry ? profilesById.get(entry.author_user_id) : null;
+
+  const article = document.createElement("article");
+  article.className = `note-card style-${styleId}`;
+  if (!isPreview && styleId === "classic") {
+    if (idx % 2 === 1) article.classList.add("tone-alt");
+    if (idx % 4 === 1) article.classList.add("inset-left");
+    if (idx % 4 === 3) article.classList.add("inset-right");
+  }
+  if (!isPreview) {
+    article.style.animationDelay = `${Math.min(idx, 6) * 45}ms`;
+  }
+
+  if (decos.length) {
+    const strip = document.createElement("div");
+    strip.className = "note-deco-strip";
+    decos.forEach(dId => {
+      const meta = ALLOWED_DECORATIONS.get(dId);
+      if (!meta) return;
+      const badge = document.createElement("span");
+      badge.className = `note-deco-badge deco-${dId}`;
+
+      const g = document.createElement("span");
+      g.setAttribute("aria-hidden", "true");
+      g.textContent = meta.glyph;
+
+      const lbl = document.createElement("span");
+      lbl.textContent = t(meta.labelKey);
+
+      badge.append(g, lbl);
+      strip.appendChild(badge);
+    });
+    article.appendChild(strip);
+  }
+
+  const top = document.createElement("div");
+  top.className = "note-top";
+
+  const authorWrap = document.createElement("div");
+  authorWrap.className = "note-author-wrap";
+
+  if (isMemberEntry) {
+    const displayNick = cleanText(linkedProfile?.nickname) || entry.name;
+    const avUrl = cleanText(linkedProfile?.avatar_url);
+    if (avUrl && isSafeHttpUrl(avUrl)) {
+      const avImg = document.createElement("img");
+      avImg.className = "note-member-avatar";
+      avImg.src = avUrl;
+      avImg.alt = displayNick;
+      avImg.onerror = () => { avImg.style.display = "none"; };
+      authorWrap.appendChild(avImg);
+    }
+
+    if (isPreview) {
+      const nickSpan = document.createElement("span");
+      nickSpan.className = "note-member-link";
+      nickSpan.textContent = displayNick;
+      authorWrap.appendChild(nickSpan);
+    } else {
+      const link = document.createElement("a");
+      link.className = "note-member-link";
+      link.href = `friends.html#friend-${encodeURIComponent(entry.author_user_id)}`;
+      link.textContent = displayNick;
+      authorWrap.appendChild(link);
+    }
+
+    const pill = document.createElement("span");
+    pill.className = "note-member-pill";
+    pill.textContent = linkedProfile?.role === "owner" ? t("cornerRoleOwner") : t("cornerRoleFriend");
+    authorWrap.appendChild(pill);
+  } else {
+    const author = document.createElement("span");
+    author.className = "note-author";
+    author.textContent = entry.name;
+    authorWrap.appendChild(author);
+  }
+
+  const right = document.createElement("div");
+  right.className = "note-top-right";
+
+  if (entry.mood && MOODS.includes(entry.mood)) {
+    const moodBadge = document.createElement("span");
+    moodBadge.className = "note-mood";
+    moodBadge.textContent = moodLabel(entry.mood);
+    right.appendChild(moodBadge);
+  }
+
+  const dtText = isPreview ? t("previewNow") : formatEntryDate(entry.published_at || entry.created_at);
+  if (dtText) {
+    const timeEl = document.createElement("time");
+    timeEl.className = "note-date";
+    if (!isPreview && (entry.published_at || entry.created_at)) {
+      timeEl.dateTime = entry.published_at || entry.created_at;
+    }
+    timeEl.textContent = dtText;
+    right.appendChild(timeEl);
+  }
+
+  top.append(authorWrap, right);
+  article.appendChild(top);
+
+  const body = document.createElement("div");
+  body.className = "note-body";
+  body.textContent = entry.message;
+  if (isPreview && !cleanText(gbMessage.value)) {
+    body.style.color = "var(--dim)";
+    body.style.fontStyle = "italic";
+  }
+  article.appendChild(body);
+
+  if (entry.signature) {
+    const sig = document.createElement("div");
+    sig.className = "note-signature";
+    sig.textContent = `\u2014 ${entry.signature}`;
+    article.appendChild(sig);
+  }
+
+  return article;
+}
+
+function renderLivePreview() {
+  if (!livePreviewCardWrap) return;
+  const isMember = authorMode === "member" && canUseMemberMode();
+  const rawName = isMember
+    ? cleanText(currentProfile.nickname).slice(0, 30)
+    : cleanText(gbName.value).slice(0, 30);
+  const rawMsg = (gbMessage.value || "").trim();
+  const rawSig = cleanText(gbSignature.value).slice(0, 50);
+
+  const previewEntry = {
+    name: rawName || t("previewPlaceholderName"),
+    message: rawMsg || t("previewPlaceholderMsg"),
+    signature: rawSig || null,
+    mood: selectedMood || null,
+    card_style: selectedStyle,
+    decorations: [...selectedDecorations],
+    author_mode: isMember ? "member" : "guest",
+    author_user_id: isMember ? currentUser.id : null
+  };
+
+  livePreviewCardWrap.innerHTML = "";
+  livePreviewCardWrap.appendChild(buildNoteCardElement(previewEntry, 0, { isPreview: true }));
 }
 
 function insertEmojiAtCursor(emojiChar) {
@@ -2062,126 +2347,109 @@ async function hydrateProfilesForEntries(rows) {
   }
 }
 
+function hasActiveWallFilters() {
+  return Boolean(filterMood) || filterStyle !== "all";
+}
+
+function getFilteredApprovedEntries() {
+  return approvedEntries.filter(entry => {
+    if (filterMood && (entry.mood || "") !== filterMood) return false;
+    if (filterStyle !== "all" && normalizeStyle(entry.card_style) !== filterStyle) return false;
+    return true;
+  });
+}
+
+function renderWallFilters() {
+  if (!moodFilterRow || !styleFilterRow) return;
+  moodFilterRow.innerHTML = "";
+  styleFilterRow.innerHTML = "";
+
+  const moodCap = document.createElement("span");
+  moodCap.className = "wall-filter-caption";
+  moodCap.textContent = t("filterMoodLabel");
+  moodFilterRow.appendChild(moodCap);
+
+  const moodOptions = [
+    { val: "", label: t("filterAll") },
+    ...MOODS.filter(Boolean).map(m => ({ val: m, label: moodLabel(m) }))
+  ];
+  moodOptions.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-chip";
+    btn.setAttribute("aria-pressed", String(filterMood === opt.val));
+    btn.textContent = opt.label;
+    btn.onclick = () => {
+      filterMood = opt.val;
+      renderWallFilters();
+      renderApprovedStream();
+    };
+    moodFilterRow.appendChild(btn);
+  });
+
+  const styleCap = document.createElement("span");
+  styleCap.className = "wall-filter-caption";
+  styleCap.textContent = t("filterStyleLabel");
+  styleFilterRow.appendChild(styleCap);
+
+  const allStyleBtn = document.createElement("button");
+  allStyleBtn.type = "button";
+  allStyleBtn.className = "filter-chip";
+  allStyleBtn.setAttribute("aria-pressed", String(filterStyle === "all"));
+  allStyleBtn.textContent = t("filterAll");
+  allStyleBtn.onclick = () => {
+    filterStyle = "all";
+    renderWallFilters();
+    renderApprovedStream();
+  };
+  styleFilterRow.appendChild(allStyleBtn);
+
+  CARD_STYLES.forEach(st => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-chip";
+    btn.setAttribute("aria-pressed", String(filterStyle === st.id));
+    btn.textContent = t(st.nameKey);
+    btn.onclick = () => {
+      filterStyle = st.id;
+      renderWallFilters();
+      renderApprovedStream();
+    };
+    styleFilterRow.appendChild(btn);
+  });
+
+  const resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "filter-reset-btn";
+  resetBtn.textContent = t("filterReset");
+  resetBtn.hidden = !hasActiveWallFilters();
+  resetBtn.onclick = () => {
+    filterMood = "";
+    filterStyle = "all";
+    renderWallFilters();
+    renderApprovedStream();
+  };
+  styleFilterRow.appendChild(resetBtn);
+}
+
 function renderApprovedStream() {
   notesStream.innerHTML = "";
   updateWallCountLabel();
 
-  if (!approvedEntries.length) {
+  const visibleEntries = getFilteredApprovedEntries();
+  if (!visibleEntries.length) {
     const empty = document.createElement("div");
     empty.className = "empty-wall";
-    empty.textContent = t("emptyWall");
+    empty.textContent = hasActiveWallFilters() && approvedEntries.length
+      ? t("emptyFilteredWall")
+      : t("emptyWall");
     notesStream.appendChild(empty);
-    loadMoreBtn.hidden = true;
+    loadMoreBtn.hidden = approvedEntries.length >= totalApprovedCount;
     return;
   }
 
-  approvedEntries.forEach((entry, idx) => {
-    const styleId = normalizeStyle(entry.card_style);
-    const decos = normalizeDecorations(entry.decorations);
-    const isMemberEntry = entry.author_mode === "member" && Boolean(entry.author_user_id);
-    const linkedProfile = isMemberEntry ? profilesById.get(entry.author_user_id) : null;
-
-    const article = document.createElement("article");
-    article.className = `note-card style-${styleId}`;
-    if (styleId === "classic") {
-      if (idx % 2 === 1) article.classList.add("tone-alt");
-      if (idx % 4 === 1) article.classList.add("inset-left");
-      if (idx % 4 === 3) article.classList.add("inset-right");
-    }
-    article.style.animationDelay = `${Math.min(idx, 6) * 45}ms`;
-
-    if (decos.length) {
-      const strip = document.createElement("div");
-      strip.className = "note-deco-strip";
-      decos.forEach(dId => {
-        const meta = ALLOWED_DECORATIONS.get(dId);
-        if (!meta) return;
-        const badge = document.createElement("span");
-        badge.className = `note-deco-badge deco-${dId}`;
-
-        const g = document.createElement("span");
-        g.setAttribute("aria-hidden", "true");
-        g.textContent = meta.glyph;
-
-        const lbl = document.createElement("span");
-        lbl.textContent = t(meta.labelKey);
-
-        badge.append(g, lbl);
-        strip.appendChild(badge);
-      });
-      article.appendChild(strip);
-    }
-
-    const top = document.createElement("div");
-    top.className = "note-top";
-
-    const authorWrap = document.createElement("div");
-    authorWrap.className = "note-author-wrap";
-
-    if (isMemberEntry) {
-      const displayNick = cleanText(linkedProfile?.nickname) || entry.name;
-      const avUrl = cleanText(linkedProfile?.avatar_url);
-      if (avUrl && isSafeHttpUrl(avUrl)) {
-        const avImg = document.createElement("img");
-        avImg.className = "note-member-avatar";
-        avImg.src = avUrl;
-        avImg.alt = displayNick;
-        avImg.onerror = () => { avImg.style.display = "none"; };
-        authorWrap.appendChild(avImg);
-      }
-
-      const link = document.createElement("a");
-      link.className = "note-member-link";
-      link.href = `friends.html#friend-${encodeURIComponent(entry.author_user_id)}`;
-      link.textContent = displayNick;
-      authorWrap.appendChild(link);
-
-      const pill = document.createElement("span");
-      pill.className = "note-member-pill";
-      pill.textContent = linkedProfile?.role === "owner" ? t("cornerRoleOwner") : t("cornerRoleFriend");
-      authorWrap.appendChild(pill);
-    } else {
-      const author = document.createElement("span");
-      author.className = "note-author";
-      author.textContent = entry.name;
-      authorWrap.appendChild(author);
-    }
-
-    const right = document.createElement("div");
-    right.className = "note-top-right";
-
-    if (entry.mood && MOODS.includes(entry.mood)) {
-      const moodBadge = document.createElement("span");
-      moodBadge.className = "note-mood";
-      moodBadge.textContent = moodLabel(entry.mood);
-      right.appendChild(moodBadge);
-    }
-
-    const dtText = formatEntryDate(entry.published_at || entry.created_at);
-    if (dtText) {
-      const timeEl = document.createElement("time");
-      timeEl.className = "note-date";
-      timeEl.dateTime = entry.published_at || entry.created_at;
-      timeEl.textContent = dtText;
-      right.appendChild(timeEl);
-    }
-
-    top.append(authorWrap, right);
-    article.appendChild(top);
-
-    const body = document.createElement("div");
-    body.className = "note-body";
-    body.textContent = entry.message;
-    article.appendChild(body);
-
-    if (entry.signature) {
-      const sig = document.createElement("div");
-      sig.className = "note-signature";
-      sig.textContent = `— ${entry.signature}`;
-      article.appendChild(sig);
-    }
-
-    notesStream.appendChild(article);
+  visibleEntries.forEach((entry, idx) => {
+    notesStream.appendChild(buildNoteCardElement(entry, idx, { isPreview: false }));
   });
 
   loadMoreBtn.hidden = approvedEntries.length >= totalApprovedCount;
@@ -2227,7 +2495,9 @@ async function loadApprovedEntries(reset = false) {
         totalApprovedCount = 0;
         renderApprovedStream();
       }
-      showWallStatus(`${t("dbLoadError")} (${error.message}).`, true, true);
+      const low = String(error.message || "").toLowerCase();
+      const hint = (low.includes("permission denied") || low.includes("row-level security")) ? " \u2014 " + t("errPermissionHint") : "";
+      showWallStatus(`${t("dbLoadError")} (${error.message})${hint}.`, true, true);
       return;
     }
 
@@ -2336,7 +2606,9 @@ gbForm.onsubmit = async e => {
 
     if (error) {
       console.error("Guestbook insert error:", error);
-      setFeedback(gbFeedback, `${t("sendErrorPrefix")}: ${error.message}`, "err");
+      const low = String(error.message || "").toLowerCase();
+      const hint = (low.includes("permission denied") || low.includes("row-level security")) ? " \u2014 " + t("errPermissionHint") : "";
+      setFeedback(gbFeedback, `${t("sendErrorPrefix")}: ${error.message}${hint}`, "err");
       return;
     }
 
@@ -2373,9 +2645,16 @@ gbName.addEventListener("input", () => {
     savedGuestName = gbName.value;
   }
   updateCounter(gbName, nameCounter, 30);
+  renderLivePreview();
 });
-gbSignature.addEventListener("input", () => updateCounter(gbSignature, sigCounter, 50));
-gbMessage.addEventListener("input", () => updateCounter(gbMessage, msgCounter, 500));
+gbSignature.addEventListener("input", () => {
+  updateCounter(gbSignature, sigCounter, 50);
+  renderLivePreview();
+});
+gbMessage.addEventListener("input", () => {
+  updateCounter(gbMessage, msgCounter, 500);
+  renderLivePreview();
+});
 
 loadMoreBtn.onclick = () => loadApprovedEntries(false);
 
@@ -2392,7 +2671,9 @@ async function loadModerationEntries() {
 
     if (error) {
       console.error("Moderation load error:", error);
-      setFeedback(modFeedback, `${t("modErrorPrefix")}: ${error.message}`, "err");
+      const low = String(error.message || "").toLowerCase();
+      const hint = (low.includes("permission denied") || low.includes("row-level security")) ? " \u2014 " + t("errPermissionHint") : "";
+      setFeedback(modFeedback, `${t("modErrorPrefix")}: ${error.message}${hint}`, "err");
       return;
     }
 
@@ -2606,6 +2887,7 @@ async function resolveMemberState(user) {
 
   updateHeaderAccountUi();
   syncAuthorModeUi();
+  renderLivePreview();
   renderApprovedStream();
   return true;
 }
@@ -2757,6 +3039,8 @@ function applyTranslations() {
   renderMoodChips();
   renderStyleGrid();
   renderDecoRow();
+  renderLivePreview();
+  renderWallFilters();
   if (!emojiPicker.hidden) {
     renderEmojiCategories();
     renderEmojiGrid();
@@ -2799,6 +3083,23 @@ async function initGuestbook() {
     if (data?.session?.user) {
       await resolveMemberState(data.session.user);
     }
+    sb.auth.onAuthStateChange(async (event, session) => {
+      if (event === "SIGNED_OUT") {
+        isAdmin = false;
+        isFriend = false;
+        currentUser = null;
+        currentProfile = null;
+        modPanel.hidden = true;
+        updateHeaderAccountUi();
+        syncAuthorModeUi();
+        renderLivePreview();
+        renderApprovedStream();
+      } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") {
+        if (session?.user && session.user.id !== currentUser?.id) {
+          await resolveMemberState(session.user);
+        }
+      }
+    });
   } catch (err) {
     console.warn("Session check skipped:", err);
   }
