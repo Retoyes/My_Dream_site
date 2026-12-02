@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RETOYES — Friends</title>
+<style>
+:root{
+  --bg:#090D19;
+  --panel:#101B38;
+  --wine:#501C32;
+  --rose:#C9718F;
+  --text:#E8E1E6;
+  --dim:#9A97AD;
+  --note:#0d162e;
+  --note-alt:#131f3f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;
+  overflow-x:hidden;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main,header,footer{max-width:880px;margin:auto;padding:0 22px}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:22px;
+  gap:12px;
+  font-family:ui-monospace,Consolas,monospace;
+  flex-wrap:wrap;
+}
+.brand-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand-link{color:var(--text);text-decoration:none;letter-spacing:.04em}
+.brand-link:hover{color:var(--rose)}
+.route-tag{color:var(--dim);font-size:13px}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nav-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav-links a{font-size:13px;text-decoration:none;color:var(--dim)}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text)}
+.nav-links a[aria-current="page"]{border-bottom:1px solid var(--rose)}
+button{
+  font:inherit;
+  font-size:13px;
+  background:none;
+  color:var(--dim);
+  border:1px solid transparent;
+  padding:5px 9px;
+  cursor:pointer;
+}
+button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
+.user-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #501c3275;background:#101b3899;color:var(--text);padding:5px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.user-btn:hover{border-color:var(--rose)}
+.user-btn.signed-in{border-color:var(--rose);background:var(--panel)}
+.user-avatar-dot{width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid var(--rose);display:none}
+.user-btn.signed-in .user-avatar-dot.has-img{display:inline-block}
+a{color:var(--rose);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--rose);
+  outline-offset:3px;
+}
+main{padding-top:46px}
+.top-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero-head{padding:36px 0 28px}
+h1{font:400 clamp(42px,8.2vw,78px)/1.08 Georgia,serif;letter-spacing:.04em}
+h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
+.lead{color:var(--dim);font:italic 19px/1.6 Georgia,serif;margin-top:16px;max-width:44ch}
+
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+  padding:12px 14px;
+  background:#0b1124;
+  border:1px solid #501c3259;
+}
+.filter-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.filter-label{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--dim);margin-right:4px}
+.filter-chip{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  padding:4px 9px;
+  color:var(--dim);
+  background:#090D19;
+  border:1px solid #501c3255;
+}
+.filter-chip:hover{color:var(--text);border-color:var(--wine)}
+.filter-chip[aria-pressed="true"]{color:var(--text);background:var(--panel);border-color:var(--rose)}
+.search-input{
+  min-width:210px;
+  padding:6px 10px;
+  background:#090D19;
+  color:var(--text);
+  border:1px solid #501c3275;
+  font-size:13px;
+}
+
+.status-banner{
+  margin:14px 0 18px;
+  padding:13px 16px;
+  background:var(--panel);
+  border:1px solid #501c32;
+  color:var(--dim);
+  font-size:14px;
+}
+.status-banner.err{border-color:var(--rose);color:var(--text)}
+.status-banner button{margin-top:10px;border-color:var(--wine);color:var(--text)}
+
+.friends-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+@keyframes cardAppear{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.friend-card{
+  position:relative;
+  padding:20px 22px;
+  background:linear-gradient(180deg,rgba(16,27,56,.95),rgba(10,16,34,.97));
+  border:1px solid #501c3270;
+  border-left:4px solid var(--friend-accent,var(--wine));
+  box-shadow:0 10px 28px #00000066;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  animation:cardAppear .35s ease both;
+  transition:border-color .2s ease,transform .2s ease;
+}
+.friend-card:hover{border-color:var(--rose);transform:translateY(-2px)}
+.friend-card:target{
+  border-color:var(--rose);
+  box-shadow:0 0 0 1px var(--rose),0 14px 36px #501c3266;
+}
+.friend-head{display:flex;gap:14px;align-items:center}
+.friend-avatar{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--friend-accent,var(--rose));
+  background:#090D19;
+  flex-shrink:0;
+}
+.friend-avatar-ph{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#090D19;
+  border:2px solid var(--friend-accent,var(--rose));
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:20px;
+  color:var(--friend-accent,var(--rose));
+  flex-shrink:0;
+}
+.friend-meta-col{min-width:0;flex:1}
+.friend-role{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  letter-spacing:.05em;
+  color:var(--friend-accent,var(--rose));
+  text-transform:uppercase;
+}
+.friend-nick{
+  font:400 22px/1.2 Georgia,serif;
+  color:var(--text);
+  overflow-wrap:anywhere;
+}
+.friend-into{
+  font-size:13px;
+  color:var(--dim);
+  margin-top:2px;
+  overflow-wrap:anywhere;
+}
+.friend-bio{
+  font:400 15px/1.6 Georgia,serif;
+  color:var(--text);
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+}
+.friend-details{
+  display:grid;
+  gap:6px;
+  padding:10px 12px;
+  background:#090D19b8;
+  border:1px solid #501c3245;
+  font-size:13px;
+  color:var(--dim);
+}
+.friend-details strong{color:var(--text);font-weight:500}
+.friend-foot{
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px solid #9a97ad1f;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+}
+.edit-profile-btn{
+  border:1px solid #501c3288;
+  color:var(--text);
+  background:#101B38;
+  font-size:11px;
+  padding:4px 9px;
+}
+.edit-profile-btn:hover{border-color:var(--rose)}
+
+.empty-state{
+  grid-column:1 / -1;
+  padding:32px 22px;
+  background:var(--panel);
+  border:1px dashed #501c3288;
+  color:var(--dim);
+  text-align:center;
+  font-size:15px;
+}
+
+footer{
+  padding-top:56px;
+  padding-bottom:40px;
+  font-size:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+footer a{color:var(--dim)}
+footer a:hover{color:var(--rose)}
+
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:#050811d9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:50;
+  overflow-y:auto;
+}
+.modal-backdrop[hidden]{display:none}
+.modal-card{
+  width:100%;
+  max-width:460px;
+  background:var(--panel);
+  border:1px solid var(--wine);
+  padding:22px;
+  box-shadow:0 18px 50px #000000b8;
+  max-height:92vh;
+  overflow-y:auto;
+}
+.modal-card h3{font:400 22px Georgia,serif;margin-bottom:14px}
+.form-grid{display:grid;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
+.field input,.field textarea{
+  width:100%;
+  padding:9px 11px;
+  background:#090D19;
+  color:var(--text);
+  border:1px solid #501c3275;
+  font:14px/1.5 system-ui,-apple-system,sans-serif;
+}
+.field textarea{min-height:84px;resize:vertical}
+.modal-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.modal-actions button{border:1px solid var(--wine);color:var(--text)}
+.modal-msg{margin-top:10px;font-size:13px;color:var(--rose);min-height:18px;overflow-wrap:anywhere}
+.modal-msg.ok{color:#e7b8c9}
+
+.corner-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.corner-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--rose);background:#090D19;flex-shrink:0}
+.corner-avatar-ph{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#090D19;border:2px solid var(--rose);font-family:ui-monospace,Consolas,monospace;font-size:20px;color:var(--rose);flex-shrink:0}
+.corner-nick{font:400 20px Georgia,serif;color:var(--text);overflow-wrap:anywhere}
+.corner-role{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose);text-transform:uppercase;letter-spacing:.06em}
+.corner-into{font-size:13px;color:var(--dim);margin-top:4px;overflow-wrap:anywhere}
+.corner-lines{display:grid;gap:6px;padding:12px;background:#090D19;border:1px solid #501c3255;font-size:13px;color:var(--dim);margin-bottom:14px}
+.corner-lines strong{color:var(--text);font-weight:500}
+.corner-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.corner-links a{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 9px;border:1px solid #501c3275;background:#090D19;text-decoration:none}
+.corner-links a:hover{border-color:var(--rose)}
+
+@media(max-width:680px){
+  .friends-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  h1:hover,.friend-card,.friend-card:hover{animation:none;transition:none;transform:none}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header>
+  <div class="brand-group">
+    <a class="brand-link" href="index.html">RETOYES</a>
+    <span class="route-tag">retoyes://friends</span>
+  </div>
+  <div class="header-right">
+    <nav class="nav-links" aria-label="Sections">
+      <a href="memories.html" data-t="navMemories"></a>
+      <a href="guestbook.html" data-t="navGuestbook"></a>
+      <a href="friends.html" aria-current="page" data-t="navFriends"></a>
+      <a href="works.html" data-t="navWorks"></a>
+    </nav>
+    <button type="button" id="userCornerBtn" class="user-btn" aria-label="Account / Corner">
+      <img id="headerAvatarImg" class="user-avatar-dot" alt="">
+      <span aria-hidden="true">👤</span>
+      <span id="userCornerLabel" data-t="signInShort"></span>
+    </button>
+    <nav aria-label="Language">
+      <button type="button" data-l="ru">RU</button>
+      <button type="button" data-l="uk">UA</button>
+      <button type="button" data-l="en">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="top-nav">
+    <a href="index.html" data-t="home"></a>
+  </div>
+
+  <section class="hero-head">
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+  </section>
+
+  <section aria-labelledby="friendsHeading">
+    <div class="toolbar">
+      <div class="filter-group" role="group" aria-label="Filter by role">
+        <span class="filter-label" data-t="filterRole"></span>
+        <button type="button" class="filter-chip" data-role-filter="all" aria-pressed="true" data-t="roleAll"></button>
+        <button type="button" class="filter-chip" data-role-filter="owner" aria-pressed="false" data-t="roleOwner"></button>
+        <button type="button" class="filter-chip" data-role-filter="friend" aria-pressed="false" data-t="roleFriend"></button>
+      </div>
+      <div class="filter-group">
+        <span id="friendsCount" class="filter-label"></span>
+        <input id="friendSearch" class="search-input" type="search" autocomplete="off">
+      </div>
+    </div>
+
+    <div id="friendsStatus" class="status-banner" hidden></div>
+    <div id="friendsGrid" class="friends-grid" tabindex="-1"></div>
+  </section>
+</main>
+
+<footer>
+  <span>retoyes</span>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <button type="button" id="footerCornerBtn" data-t="cornerBtn"></button>
+    <button type="button" id="openAuthBtn">key</button>
+  </div>
+</footer>
+
+<div id="editProfileModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="editProfileHeading">
+  <div class="modal-card">
+    <h3 id="editProfileHeading" data-t="editProfileTitle"></h3>
+    <form id="editProfileForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="profNickname" data-t="lblNickname"></label>
+          <input id="profNickname" type="text" maxlength="30" required>
+        </div>
+        <div class="field">
+          <label for="profAvatarUrl" data-t="lblAvatarUrl"></label>
+          <input id="profAvatarUrl" type="url">
+        </div>
+        <div class="field">
+          <label for="profSymbol" data-t="lblSymbol"></label>
+          <input id="profSymbol" type="text" maxlength="4">
+        </div>
+        <div class="field">
+          <label for="profAccent" data-t="lblAccent"></label>
+          <input id="profAccent" type="text" maxlength="20" placeholder="#C9718F">
+        </div>
+        <div class="field">
+          <label for="profInto" data-t="lblInto"></label>
+          <input id="profInto" type="text" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="profGames" data-t="lblGames"></label>
+          <input id="profGames" type="text" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="profMusic" data-t="lblMusic"></label>
+          <input id="profMusic" type="text" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="profInterests" data-t="lblInterests"></label>
+          <input id="profInterests" type="text" maxlength="140">
+        </div>
+        <div class="field">
+          <label for="profBio" data-t="lblBio"></label>
+          <textarea id="profBio" maxlength="400"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" id="saveProfileBtn" data-t="saveBtn"></button>
+        <button type="button" id="closeEditProfileBtn" data-t="close"></button>
+      </div>
+      <div id="editProfileMsg" class="modal-msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
+<div id="cornerModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cornerHeading">
+  <div class="modal-card">
+    <h3 id="cornerHeading" data-t="cornerHeading"></h3>
+    <div id="cornerBody"></div>
+    <div class="modal-actions">
+      <button type="button" id="cornerEditBtn" data-t="editProfileBtn"></button>
+      <button type="button" id="cornerSignOutBtn" data-t="signOut"></button>
+      <button type="button" id="closeCornerBtn" data-t="close"></button>
+    </div>
+  </div>
+</div>
+
+<div id="authModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="authHeading">
+  <div class="modal-card">
+    <h3 id="authHeading" data-t="authTitle"></h3>
+    <form id="authForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="authPass" data-t="authPassLabel"></label>
+          <input id="authPass" type="password" required autocomplete="current-password">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" data-t="authSubmit"></button>
+        <button type="button" id="closeAuthBtn" data-t="close"></button>
+      </div>
+      <div id="authMsg" class="modal-msg" role="alert"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+
+const I18N = {
+  ru: {
+    home: "← на главную",
+    navMemories: "Memories",
+    navGuestbook: "Guestbook",
+    navFriends: "Friends",
+    navWorks: "Our Works",
+    signInShort: "Войти",
+    signOut: "Выйти",
+    cornerBtn: "Личный уголок",
+    cornerHeading: "Личный уголок",
+    cornerRoleOwner: "OWNER / ADMIN",
+    cornerRoleFriend: "FRIEND",
+    cornerCurrentlyInto: "Сейчас увлекаюсь",
+    cornerGames: "Игры",
+    cornerMusic: "Музыка",
+    cornerInterests: "Интересы",
+    cornerOpenFriends: "Профиль в Friends",
+    cornerOpenWorks: "Our Works",
+    cornerOpenMemories: "Memories",
+    cornerOpenGuestbook: "Guestbook",
+    title: "Свои люди.",
+    lead: "Те, кто рядом в этом уголке — профили, вкусы и ссылки на записки в гостевой.",
+    filterRole: "Роль:",
+    roleAll: "Все",
+    roleOwner: "Owner",
+    roleFriend: "Friends",
+    searchPlaceholder: "Поиск по нику, играм, музыке...",
+    loading: "Загружаем профили...",
+    empty: "Профилей по текущему фильтру пока нет.",
+    dbUnavailable: "Supabase сейчас недоступен.",
+    loadError: "Не удалось загрузить профили из Supabase",
+    retry: "Повторить",
+    viewGuestbookNotes: "Записки в Guestbook →",
+    editProfileBtn: "Редактировать профиль",
+    editProfileTitle: "Мой профиль",
+    lblNickname: "Никнейм *",
+    lblAvatarUrl: "Ссылка на аватар (https://...)",
+    lblSymbol: "Символ-акцент",
+    lblAccent: "Цвет акцента (HEX/CSS)",
+    lblInto: "Сейчас увлекаюсь",
+    lblGames: "Игры",
+    lblMusic: "Музыка",
+    lblInterests: "Интересы",
+    lblBio: "О себе",
+    saveBtn: "Сохранить",
+    savingBtn: "Сохранение...",
+    profileSaved: "Профиль обновлён.",
+    profileSaveError: "Не удалось сохранить профиль",
+    close: "Закрыть",
+    needConfig: "Не заданы параметры подключения Supabase.",
+    authTitle: "Вход в аккаунт",
+    authPassLabel: "Пароль",
+    authSubmit: "Войти",
+    authErrorPrefix: "Ошибка входа",
+    noMemberAccess: "Аккаунт не найден в admin_users и не имеет активного профиля друга."
+  },
+  uk: {
+    home: "← на головну",
+    navMemories: "Memories",
+    navGuestbook: "Guestbook",
+    navFriends: "Friends",
+    navWorks: "Our Works",
+    signInShort: "Увійти",
+    signOut: "Вийти",
+    cornerBtn: "Особистий куточок",
+    cornerHeading: "Особистий куточок",
+    cornerRoleOwner: "OWNER / ADMIN",
+    cornerRoleFriend: "FRIEND",
+    cornerCurrentlyInto: "Зараз захоплююсь",
+    cornerGames: "Ігри",
+    cornerMusic: "Музика",
+    cornerInterests: "Інтереси",
+    cornerOpenFriends: "Профіль у Friends",
+    cornerOpenWorks: "Our Works",
+    cornerOpenMemories: "Memories",
+    cornerOpenGuestbook: "Guestbook",
+    title: "Свої люди.",
+    lead: "Ті, хто поруч у цьому куточку — профілі, вподобання та записки в гостьовій.",
+    filterRole: "Роль:",
+    roleAll: "Усі",
+    roleOwner: "Owner",
+    roleFriend: "Friends",
+    searchPlaceholder: "Пошук за ніком, іграми, музикою...",
+    loading: "Завантажуємо профілі...",
+    empty: "Профілів за поточним фільтром поки немає.",
+    dbUnavailable: "Supabase зараз недоступний.",
+    loadError: "Не вдалося завантажити профілі із Supabase",
+    retry: "Повторити",
+    viewGuestbookNotes: "Записки в Guestbook →",
+    editProfileBtn: "Редагувати профіль",
+    editProfileTitle: "Мій профіль",
+    lblNickname: "Нікнейм *",
+    lblAvatarUrl: "Посилання на аватар (https://...)",
+    lblSymbol: "Символ-акцент",
+    lblAccent: "Колір акценту (HEX/CSS)",
+    lblInto: "Зараз захоплююсь",
+    lblGames: "Ігри",
+    lblMusic: "Музика",
+    lblInterests: "Інтереси",
+    lblBio: "Про себе",
+    saveBtn: "Зберегти",
+    savingBtn: "Збереження...",
+    profileSaved: "Профіль оновлено.",
+    profileSaveError: "Не вдалося зберегти профіль",
+    close: "Закрити",
+    needConfig: "Не вказано параметри підключення Supabase.",
+    authTitle: "Вхід в акаунт",
+    authPassLabel: "Пароль",
+    authSubmit: "Увійти",
+    authErrorPrefix: "Помилка входу",
+    noMemberAccess: "Акаунт не знайдено в admin_users та не має активного профілю друга."
+  },
+  en: {
+    home: "← home",
+    navMemories: "Memories",
+    navGuestbook: "Guestbook",
+    navFriends: "Friends",
+    navWorks: "Our Works",
+    signInShort: "Sign in",
+    signOut: "Sign out",
+    cornerBtn: "Personal corner",
+    cornerHeading: "Personal corner",
+    cornerRoleOwner: "OWNER / ADMIN",
+    cornerRoleFriend: "FRIEND",
+    cornerCurrentlyInto: "Currently into",
+    cornerGames: "Games",
+    cornerMusic: "Music",
+    cornerInterests: "Interests",
+    cornerOpenFriends: "Profile in Friends",
+    cornerOpenWorks: "Our Works",
+    cornerOpenMemories: "Memories",
+    cornerOpenGuestbook: "Guestbook",
+    title: "Inner circle.",
+    lead: "The people around this corner — profiles, favorites, and links to their guestbook notes.",
+    filterRole: "Role:",
+    roleAll: "All",
+    roleOwner: "Owner",
+    roleFriend: "Friends",
+    searchPlaceholder: "Search handle, games, music...",
+    loading: "Loading profiles...",
+    empty: "No profiles match the current filter yet.",
+    dbUnavailable: "Supabase is currently unreachable.",
+    loadError: "Failed to load profiles from Supabase",
+    retry: "Retry",
+    viewGuestbookNotes: "Notes in Guestbook →",
+    editProfileBtn: "Edit profile",
+    editProfileTitle: "My profile",
+    lblNickname: "Nickname *",
+    lblAvatarUrl: "Avatar URL (https://...)",
+    lblSymbol: "Accent symbol",
+    lblAccent: "Accent color (HEX/CSS)",
+    lblInto: "Currently into",
+    lblGames: "Games",
+    lblMusic: "Music",
+    lblInterests: "Interests",
+    lblBio: "Bio",
+    saveBtn: "Save",
+    savingBtn: "Saving...",
+    profileSaved: "Profile updated.",
+    profileSaveError: "Could not save profile",
+    close: "Close",
+    needConfig: "Supabase connection settings are missing.",
+    authTitle: "Account Sign In",
+    authPassLabel: "Password",
+    authSubmit: "Sign in",
+    authErrorPrefix: "Sign-in error",
+    noMemberAccess: "This account is not in admin_users and has no active friend profile."
+  }
+};
+
+const cleanUrl = String(SUPABASE_URL || "").trim();
+const cleanKey = String(SUPABASE_ANON_KEY || "").trim();
+const hasSupabaseConfig =
+  Boolean(window.supabase) &&
+  /^https?:\/\//i.test(cleanUrl) &&
+  !cleanUrl.includes("YOUR_SUPABASE_URL") &&
+  cleanKey.length > 0 &&
+  !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
+const sb = hasSupabaseConfig ? window.supabase.createClient(cleanUrl, cleanKey) : null;
+
+const friendsGrid = document.getElementById("friendsGrid");
+const friendsStatus = document.getElementById("friendsStatus");
+const friendsCount = document.getElementById("friendsCount");
+const friendSearch = document.getElementById("friendSearch");
+
+const userCornerBtn = document.getElementById("userCornerBtn");
+const userCornerLabel = document.getElementById("userCornerLabel");
+const headerAvatarImg = document.getElementById("headerAvatarImg");
+const openAuthBtn = document.getElementById("openAuthBtn");
+
+const cornerModal = document.getElementById("cornerModal");
+const cornerBody = document.getElementById("cornerBody");
+const cornerEditBtn = document.getElementById("cornerEditBtn");
+const cornerSignOutBtn = document.getElementById("cornerSignOutBtn");
+const closeCornerBtn = document.getElementById("closeCornerBtn");
+
+const authModal = document.getElementById("authModal");
+const authForm = document.getElementById("authForm");
+const authEmailInput = document.getElementById("authEmail");
+const authPassInput = document.getElementById("authPass");
+const closeAuthBtn = document.getElementById("closeAuthBtn");
+const authMsg = document.getElementById("authMsg");
+
+const editProfileModal = document.getElementById("editProfileModal");
+const editProfileForm = document.getElementById("editProfileForm");
+const editProfileMsg = document.getElementById("editProfileMsg");
+const saveProfileBtn = document.getElementById("saveProfileBtn");
+const closeEditProfileBtn = document.getElementById("closeEditProfileBtn");
+
+let lang = "ru";
+let roleFilter = "all";
+let searchQuery = "";
+let profiles = [];
+let currentUser = null;
+let currentProfile = null;
+let isAdmin = false;
+let isFriend = false;
+let lastFocusedBeforeModal = null;
+
+function t(key) {
+  const dict = I18N[lang] || I18N.ru;
+  return dict[key] !== undefined ? dict[key] : (I18N.ru[key] || key);
+}
+
+function cleanText(v) {
+  return String(v ?? "").trim();
+}
+
+function isSafeHttpUrl(url) {
+  return /^https?:\/\//i.test(cleanText(url));
+}
+
+function isSafeCssColor(color) {
+  const c = cleanText(color);
+  return /^#[0-9a-fA-F]{3,8}$/.test(c) || /^[a-zA-Z]{3,20}$/.test(c);
+}
+
+function showStatus(msg, isErr = false, withRetry = false) {
+  friendsStatus.hidden = false;
+  friendsStatus.className = "status-banner" + (isErr ? " err" : "");
+  friendsStatus.innerHTML = "";
+  const d = document.createElement("div");
+  d.textContent = msg;
+  friendsStatus.appendChild(d);
+  if (withRetry) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = t("retry");
+    btn.onclick = () => loadProfiles();
+    friendsStatus.appendChild(btn);
+  }
+}
+
+function hideStatus() {
+  friendsStatus.hidden = true;
+  friendsStatus.textContent = "";
+}
+
+function updateHeaderAccountUi() {
+  if (currentUser && (isAdmin || isFriend)) {
+    userCornerBtn.classList.add("signed-in");
+    const nick = cleanText(currentProfile?.nickname) || (isAdmin ? "OWNER" : "FRIEND");
+    userCornerLabel.textContent = nick;
+    const av = cleanText(currentProfile?.avatar_url);
+    if (av && isSafeHttpUrl(av)) {
+      headerAvatarImg.src = av;
+      headerAvatarImg.alt = nick;
+      headerAvatarImg.classList.add("has-img");
+    } else {
+      headerAvatarImg.removeAttribute("src");
+      headerAvatarImg.classList.remove("has-img");
+    }
+    cornerEditBtn.hidden = !currentProfile;
+  } else {
+    userCornerBtn.classList.remove("signed-in");
+    userCornerLabel.textContent = t("signInShort");
+    headerAvatarImg.removeAttribute("src");
+    headerAvatarImg.classList.remove("has-img");
+    cornerEditBtn.hidden = true;
+  }
+}
+
+function getFilteredProfiles() {
+  const q = searchQuery.trim().toLowerCase();
+  return profiles.filter(p => {
+    const r = p.role === "owner" ? "owner" : "friend";
+    if (roleFilter !== "all" && r !== roleFilter) return false;
+    if (!q) return true;
+    const hay = [
+      p.nickname,
+      p.bio,
+      p.currently_into,
+      p.favorite_games,
+      p.favorite_music,
+      p.interests
+    ].filter(Boolean).join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+function buildFriendCard(p) {
+  const card = document.createElement("article");
+  card.className = "friend-card";
+  card.id = `friend-${p.id}`;
+  if (isSafeCssColor(p.accent_color)) {
+    card.style.setProperty("--friend-accent", cleanText(p.accent_color));
+  }
+
+  const nick = cleanText(p.nickname) || "Friend";
+  const head = document.createElement("div");
+  head.className = "friend-head";
+
+  const avUrl = cleanText(p.avatar_url);
+  if (avUrl && isSafeHttpUrl(avUrl)) {
+    const img = document.createElement("img");
+    img.className = "friend-avatar";
+    img.src = avUrl;
+    img.alt = nick;
+    img.onerror = () => { img.style.display = "none"; };
+    head.appendChild(img);
+  } else {
+    const ph = document.createElement("div");
+    ph.className = "friend-avatar-ph";
+    ph.textContent = cleanText(p.accent_symbol) || nick.slice(0, 1).toUpperCase();
+    head.appendChild(ph);
+  }
+
+  const metaCol = document.createElement("div");
+  metaCol.className = "friend-meta-col";
+
+  const roleEl = document.createElement("div");
+  roleEl.className = "friend-role";
+  roleEl.textContent = p.role === "owner" ? t("cornerRoleOwner") : t("cornerRoleFriend");
+
+  const nickEl = document.createElement("h2");
+  nickEl.className = "friend-nick";
+  nickEl.textContent = nick;
+
+  metaCol.append(roleEl, nickEl);
+
+  if (cleanText(p.currently_into)) {
+    const intoEl = document.createElement("div");
+    intoEl.className = "friend-into";
+    intoEl.textContent = `${t("cornerCurrentlyInto")}: ${cleanText(p.currently_into)}`;
+    metaCol.appendChild(intoEl);
+  }
+
+  head.appendChild(metaCol);
+  card.appendChild(head);
+
+  if (cleanText(p.bio)) {
+    const bioEl = document.createElement("p");
+    bioEl.className = "friend-bio";
+    bioEl.textContent = cleanText(p.bio);
+    card.appendChild(bioEl);
+  }
+
+  const detailPairs = [
+    [t("cornerGames"), cleanText(p.favorite_games)],
+    [t("cornerMusic"), cleanText(p.favorite_music)],
+    [t("cornerInterests"), cleanText(p.interests)]
+  ].filter(([, val]) => Boolean(val));
+
+  if (detailPairs.length) {
+    const box = document.createElement("div");
+    box.className = "friend-details";
+    detailPairs.forEach(([k, v]) => {
+      const row = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = `${k}: `;
+      row.append(strong, document.createTextNode(v));
+      box.appendChild(row);
+    });
+    card.appendChild(box);
+  }
+
+  const foot = document.createElement("div");
+  foot.className = "friend-foot";
+
+  const gbLink = document.createElement("a");
+  gbLink.href = `guestbook.html`;
+  gbLink.textContent = t("viewGuestbookNotes");
+  foot.appendChild(gbLink);
+
+  if (currentUser && (currentUser.id === p.id || isAdmin)) {
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "edit-profile-btn";
+    editBtn.textContent = t("editProfileBtn");
+    editBtn.onclick = () => openEditProfileModal(p, editBtn);
+    foot.appendChild(editBtn);
+  }
+
+  card.appendChild(foot);
+  return card;
+}
+
+function renderFriendsGrid() {
+  friendsGrid.innerHTML = "";
+  const list = getFilteredProfiles();
+  friendsCount.textContent = `${list.length} / ${profiles.length}`;
+
+  if (!list.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = t("empty");
+    friendsGrid.appendChild(empty);
+    return;
+  }
+
+  list.forEach((p, idx) => {
+    const el = buildFriendCard(p);
+    el.style.animationDelay = `${Math.min(idx, 6) * 45}ms`;
+    friendsGrid.appendChild(el);
+  });
+
+  if (window.location.hash && window.location.hash.startsWith("#friend-")) {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+async function loadProfiles() {
+  if (!sb) {
+    profiles = [];
+    renderFriendsGrid();
+    showStatus(t("dbUnavailable"), true, false);
+    return;
+  }
+
+  hideStatus();
+  friendsCount.textContent = t("loading");
+
+  try {
+    const { data, error } = await sb
+      .from("profiles")
+      .select("id, nickname, avatar_url, accent_color, accent_symbol, bio, currently_into, favorite_games, favorite_music, interests, role, is_active, created_at")
+      .eq("is_active", true)
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      console.error("Friends load error:", error);
+      profiles = [];
+      renderFriendsGrid();
+      showStatus(`${t("loadError")} (${error.message}).`, true, true);
+      return;
+    }
+
+    profiles = Array.isArray(data) ? data : [];
+    renderFriendsGrid();
+  } catch (err) {
+    console.error("Friends unexpected error:", err);
+    profiles = [];
+    renderFriendsGrid();
+    showStatus(`${t("loadError")} (${err?.message || err}).`, true, true);
+  }
+}
+
+function renderCornerModal() {
+  cornerBody.innerHTML = "";
+  const nick = cleanText(currentProfile?.nickname) || currentUser?.email || "Member";
+  const roleText = isAdmin ? t("cornerRoleOwner") : t("cornerRoleFriend");
+  const avUrl = cleanText(currentProfile?.avatar_url);
+
+  const top = document.createElement("div");
+  top.className = "corner-top";
+  if (avUrl && isSafeHttpUrl(avUrl)) {
+    const img = document.createElement("img");
+    img.className = "corner-avatar";
+    img.src = avUrl;
+    img.alt = nick;
+    img.onerror = () => { img.style.display = "none"; };
+    top.appendChild(img);
+  } else {
+    const ph = document.createElement("div");
+    ph.className = "corner-avatar-ph";
+    ph.textContent = cleanText(currentProfile?.accent_symbol) || nick.slice(0, 1).toUpperCase();
+    top.appendChild(ph);
+  }
+
+  const info = document.createElement("div");
+  const roleEl = document.createElement("div");
+  roleEl.className = "corner-role";
+  roleEl.textContent = roleText;
+  const nickEl = document.createElement("div");
+  nickEl.className = "corner-nick";
+  nickEl.textContent = nick;
+  const intoEl = document.createElement("div");
+  intoEl.className = "corner-into";
+  const intoVal = cleanText(currentProfile?.currently_into);
+  intoEl.textContent = intoVal ? `${t("cornerCurrentlyInto")}: ${intoVal}` : (currentUser?.email || "");
+  info.append(roleEl, nickEl, intoEl);
+  top.appendChild(info);
+  cornerBody.appendChild(top);
+
+  const rows = [];
+  if (cleanText(currentProfile?.favorite_games)) rows.push([t("cornerGames"), currentProfile.favorite_games]);
+  if (cleanText(currentProfile?.favorite_music)) rows.push([t("cornerMusic"), currentProfile.favorite_music]);
+  if (cleanText(currentProfile?.interests)) rows.push([t("cornerInterests"), currentProfile.interests]);
+  if (rows.length) {
+    const box = document.createElement("div");
+    box.className = "corner-lines";
+    rows.forEach(([k, v]) => {
+      const line = document.createElement("div");
+      const s = document.createElement("strong");
+      s.textContent = `${k}: `;
+      line.append(s, document.createTextNode(v));
+      box.appendChild(line);
+    });
+    cornerBody.appendChild(box);
+  }
+
+  const links = document.createElement("div");
+  links.className = "corner-links";
+  [
+    ["friends.html", t("cornerOpenFriends")],
+    ["works.html", t("cornerOpenWorks")],
+    ["memories.html", t("cornerOpenMemories")],
+    ["guestbook.html", t("cornerOpenGuestbook")]
+  ].forEach(([href, label]) => {
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = label;
+    links.appendChild(a);
+  });
+  cornerBody.appendChild(links);
+}
+
+function openCornerModal(triggerEl) {
+  lastFocusedBeforeModal = triggerEl || document.activeElement;
+  renderCornerModal();
+  cornerModal.hidden = false;
+  closeCornerBtn.focus();
+}
+
+function closeCornerModal() {
+  if (cornerModal.hidden) return;
+  cornerModal.hidden = true;
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus({ preventScroll: true });
+    lastFocusedBeforeModal = null;
+  }
+}
+
+function openAuthModal(triggerEl) {
+  lastFocusedBeforeModal = triggerEl || document.activeElement;
+  authMsg.textContent = "";
+  authModal.hidden = false;
+  if (!sb) {
+    authMsg.textContent = t("needConfig");
+    closeAuthBtn.focus();
+    return;
+  }
+  authEmailInput.focus();
+}
+
+function closeAuthModal() {
+  if (authModal.hidden) return;
+  authModal.hidden = true;
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus({ preventScroll: true });
+    lastFocusedBeforeModal = null;
+  }
+}
+
+let editingProfileId = null;
+
+function openEditProfileModal(profileObj, triggerEl) {
+  const target = profileObj || currentProfile;
+  if (!target || !currentUser) return;
+  editingProfileId = target.id;
+  lastFocusedBeforeModal = triggerEl || document.activeElement;
+  editProfileMsg.textContent = "";
+  editProfileMsg.className = "modal-msg";
+
+  document.getElementById("profNickname").value = target.nickname || "";
+  document.getElementById("profAvatarUrl").value = target.avatar_url || "";
+  document.getElementById("profSymbol").value = target.accent_symbol || "";
+  document.getElementById("profAccent").value = target.accent_color || "";
+  document.getElementById("profInto").value = target.currently_into || "";
+  document.getElementById("profGames").value = target.favorite_games || "";
+  document.getElementById("profMusic").value = target.favorite_music || "";
+  document.getElementById("profInterests").value = target.interests || "";
+  document.getElementById("profBio").value = target.bio || "";
+
+  editProfileModal.hidden = false;
+  document.getElementById("profNickname").focus();
+}
+
+function closeEditProfileModal() {
+  if (editProfileModal.hidden) return;
+  editProfileModal.hidden = true;
+  editingProfileId = null;
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus({ preventScroll: true });
+    lastFocusedBeforeModal = null;
+  }
+}
+
+editProfileForm.onsubmit = async e => {
+  e.preventDefault();
+  if (!sb || !currentUser || !editingProfileId) return;
+
+  const nick = cleanText(document.getElementById("profNickname").value).slice(0, 30);
+  if (!nick) return;
+
+  saveProfileBtn.disabled = true;
+  saveProfileBtn.textContent = t("savingBtn");
+  editProfileMsg.textContent = "";
+  editProfileMsg.className = "modal-msg";
+
+  const payload = {
+    nickname: nick,
+    avatar_url: cleanText(document.getElementById("profAvatarUrl").value) || null,
+    accent_symbol: cleanText(document.getElementById("profSymbol").value) || null,
+    accent_color: cleanText(document.getElementById("profAccent").value) || null,
+    currently_into: cleanText(document.getElementById("profInto").value) || null,
+    favorite_games: cleanText(document.getElementById("profGames").value) || null,
+    favorite_music: cleanText(document.getElementById("profMusic").value) || null,
+    interests: cleanText(document.getElementById("profInterests").value) || null,
+    bio: cleanText(document.getElementById("profBio").value) || null
+  };
+
+  try {
+    const { error } = await sb
+      .from("profiles")
+      .update(payload)
+      .eq("id", editingProfileId);
+
+    if (error) {
+      editProfileMsg.textContent = `${t("profileSaveError")}: ${error.message}`;
+      return;
+    }
+
+    if (currentProfile && currentProfile.id === editingProfileId) {
+      currentProfile = { ...currentProfile, ...payload };
+    }
+    await loadProfiles();
+    updateHeaderAccountUi();
+    editProfileMsg.textContent = t("profileSaved");
+    editProfileMsg.className = "modal-msg ok";
+    setTimeout(() => closeEditProfileModal(), 450);
+  } catch (err) {
+    editProfileMsg.textContent = `${t("profileSaveError")}: ${err?.message || err}`;
+  } finally {
+    saveProfileBtn.disabled = false;
+    saveProfileBtn.textContent = t("saveBtn");
+  }
+};
+
+async function resolveMemberState(user) {
+  currentUser = user || null;
+  currentProfile = null;
+  isAdmin = false;
+  isFriend = false;
+
+  if (!sb || !currentUser) {
+    updateHeaderAccountUi();
+    renderFriendsGrid();
+    return false;
+  }
+
+  try {
+    const [adminRes, profRes] = await Promise.all([
+      sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle(),
+      sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle()
+    ]);
+
+    if (!adminRes.error && adminRes.data) isAdmin = true;
+    if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
+      currentProfile = profRes.data;
+      if (profRes.data.role === "friend" || !isAdmin) isFriend = true;
+    }
+  } catch (err) {
+    console.warn("Friends member lookup error:", err);
+  }
+
+  if (!isAdmin && !isFriend) {
+    currentUser = null;
+    currentProfile = null;
+    try { await sb.auth.signOut(); } catch (e) {}
+    updateHeaderAccountUi();
+    renderFriendsGrid();
+    return false;
+  }
+
+  updateHeaderAccountUi();
+  renderFriendsGrid();
+  return true;
+}
+
+userCornerBtn.onclick = () => {
+  if (currentUser && (isAdmin || isFriend)) openCornerModal(userCornerBtn);
+  else openAuthModal(userCornerBtn);
+};
+document.getElementById("footerCornerBtn").onclick = () => {
+  if (currentUser && (isAdmin || isFriend)) openCornerModal(document.getElementById("footerCornerBtn"));
+  else openAuthModal(document.getElementById("footerCornerBtn"));
+};
+openAuthBtn.onclick = () => openAuthModal(openAuthBtn);
+closeCornerBtn.onclick = closeCornerModal;
+closeAuthBtn.onclick = closeAuthModal;
+closeEditProfileBtn.onclick = closeEditProfileModal;
+cornerEditBtn.onclick = () => {
+  closeCornerModal();
+  openEditProfileModal(currentProfile, userCornerBtn);
+};
+
+cornerModal.addEventListener("click", e => { if (e.target === cornerModal) closeCornerModal(); });
+authModal.addEventListener("click", e => { if (e.target === authModal) closeAuthModal(); });
+editProfileModal.addEventListener("click", e => { if (e.target === editProfileModal) closeEditProfileModal(); });
+
+authForm.onsubmit = async e => {
+  e.preventDefault();
+  authMsg.textContent = "";
+  if (!sb) return;
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: authEmailInput.value.trim(),
+      password: authPassInput.value
+    });
+    if (error) {
+      authMsg.textContent = `${t("authErrorPrefix")}: ${error.message}`;
+      return;
+    }
+    const allowed = await resolveMemberState(data.user);
+    if (!allowed) {
+      authMsg.textContent = t("noMemberAccess");
+      return;
+    }
+    authModal.hidden = true;
+    authForm.reset();
+  } catch (err) {
+    authMsg.textContent = `${t("authErrorPrefix")}: ${err?.message || err}`;
+  }
+};
+
+async function handleSignOut() {
+  if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
+  currentUser = null;
+  currentProfile = null;
+  isAdmin = false;
+  isFriend = false;
+  cornerModal.hidden = true;
+  editProfileModal.hidden = true;
+  updateHeaderAccountUi();
+  renderFriendsGrid();
+}
+
+cornerSignOutBtn.onclick = handleSignOut;
+
+document.querySelectorAll("[data-role-filter]").forEach(btn => {
+  btn.onclick = () => {
+    roleFilter = btn.dataset.roleFilter;
+    document.querySelectorAll("[data-role-filter]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.roleFilter === roleFilter));
+    });
+    renderFriendsGrid();
+  };
+});
+
+friendSearch.addEventListener("input", () => {
+  searchQuery = friendSearch.value || "";
+  renderFriendsGrid();
+});
+
+function applyTranslations() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const key = el.dataset.t;
+    if (key) el.textContent = t(key);
+  });
+  friendSearch.placeholder = t("searchPlaceholder");
+  document.querySelectorAll("[data-l]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
+  });
+  updateHeaderAccountUi();
+  renderFriendsGrid();
+  if (!cornerModal.hidden) renderCornerModal();
+}
+
+function setLang(l) {
+  lang = I18N[l] ? l : "ru";
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  applyTranslations();
+}
+
+document.querySelectorAll("[data-l]").forEach(btn => {
+  btn.onclick = () => setLang(btn.dataset.l);
+});
+
+let savedLang = null;
+try { savedLang = localStorage.getItem("lang"); } catch (e) {}
+lang = savedLang && I18N[savedLang] ? savedLang : "ru";
+applyTranslations();
+
+async function initFriends() {
+  await loadProfiles();
+  if (!sb) return;
+  try {
+    const { data } = await sb.auth.getSession();
+    if (data?.session?.user) {
+      await resolveMemberState(data.session.user);
+    }
+    sb.auth.onAuthStateChange(async (event, session) => {
+      if (event === "SIGNED_OUT") {
+        currentUser = null;
+        currentProfile = null;
+        isAdmin = false;
+        isFriend = false;
+        updateHeaderAccountUi();
+        renderFriendsGrid();
+      } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+        if (session?.user) await resolveMemberState(session.user);
+      }
+    });
+  } catch (err) {
+    console.warn("Friends session check skipped:", err);
+  }
+}
+
+initFriends();
+</script>
+</body>
+</html>
