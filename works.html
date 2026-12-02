@@ -608,10 +608,10 @@ footer a:hover{color:var(--rose)}
       <div class="filter-group" role="group" aria-label="Filter by category">
         <span class="filter-label" data-t="filterTag"></span>
         <button type="button" class="filter-chip" data-cat-filter="all" aria-pressed="true" data-t="catAll"></button>
-        <button type="button" class="filter-chip" data-cat-filter="code" aria-pressed="false" data-t="catCode"></button>
+        <button type="button" class="filter-chip" data-cat-filter="programs" aria-pressed="false" data-t="catCode"></button>
         <button type="button" class="filter-chip" data-cat-filter="art" aria-pressed="false" data-t="catArt"></button>
-        <button type="button" class="filter-chip" data-cat-filter="meme" aria-pressed="false" data-t="catMeme"></button>
-        <button type="button" class="filter-chip" data-cat-filter="idea" aria-pressed="false" data-t="catIdea"></button>
+        <button type="button" class="filter-chip" data-cat-filter="memes" aria-pressed="false" data-t="catMeme"></button>
+        <button type="button" class="filter-chip" data-cat-filter="ideas" aria-pressed="false" data-t="catIdea"></button>
         <button type="button" class="filter-chip" data-cat-filter="music" aria-pressed="false" data-t="catMusic"></button>
         <button type="button" class="filter-chip" data-cat-filter="other" aria-pressed="false" data-t="catOther"></button>
       </div>
@@ -648,10 +648,10 @@ footer a:hover{color:var(--rose)}
           <div class="field">
             <label for="workCategorySelect" data-t="lblWorkCategory"></label>
             <select id="workCategorySelect">
-              <option value="code" data-t="catCode"></option>
+              <option value="programs" data-t="catCode"></option>
               <option value="art" data-t="catArt"></option>
-              <option value="meme" data-t="catMeme"></option>
-              <option value="idea" data-t="catIdea"></option>
+              <option value="memes" data-t="catMeme"></option>
+              <option value="ideas" data-t="catIdea"></option>
               <option value="music" data-t="catMusic"></option>
               <option value="other" data-t="catOther"></option>
             </select>
@@ -744,6 +744,26 @@ const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
 
 const REACTION_EMOJIS = ["🔥", "❤️", "💀", "✨", "👀"];
+
+const ALLOWED_DB_CATEGORIES = new Set([
+  "games", "mods", "websites", "art", "3d_models", "music", "programs", "experiments", "other"
+]);
+
+function normalizeDbCategory(val) {
+  const v = String(val || "").trim().toLowerCase();
+  if (ALLOWED_DB_CATEGORIES.has(v)) return v;
+  if (v === "code") return "programs";
+  if (v === "meme" || v === "memes" || v === "idea" || v === "ideas") return "other";
+  return "other";
+}
+
+function uiCategoryKey(dbCat) {
+  const v = String(dbCat || "").trim().toLowerCase();
+  if (v === "programs" || v === "code") return "programs";
+  if (v === "art") return "art";
+  if (v === "music") return "music";
+  return "other";
+}
 
 const I18N = {
   ru: {
@@ -1076,15 +1096,14 @@ function formatShortDate(iso) {
 }
 
 function categoryLabel(cat) {
+  const key = uiCategoryKey(cat);
   const map = {
-    code: t("catCode"),
+    programs: t("catCode"),
     art: t("catArt"),
-    meme: t("catMeme"),
-    idea: t("catIdea"),
     music: t("catMusic"),
     other: t("catOther")
   };
-  return map[cat] || cat || t("catOther");
+  return map[key] || t("catOther");
 }
 
 function showStatus(msg, isErr = false, withRetry = false) {
@@ -1138,7 +1157,7 @@ function updateHeaderAccountUi() {
 function getFilteredWorks() {
   const q = searchQuery.trim().toLowerCase();
   return works.filter(w => {
-    if (catFilter !== "all" && w.category !== catFilter) return false;
+    if (catFilter !== "all" && uiCategoryKey(w.category) !== uiCategoryKey(catFilter)) return false;
     if (!q) return true;
     const author = profilesMap.get(w.author_id);
     const hay = [
@@ -1592,7 +1611,7 @@ function openWorkModal(workObj = null, triggerEl = null) {
   workModalHeading.textContent = workObj ? t("editWorkTitle") : t("newWorkTitle");
 
   document.getElementById("workTitleInput").value = workObj?.title || "";
-  document.getElementById("workCategorySelect").value = workObj?.category || "code";
+  document.getElementById("workCategorySelect").value = workObj ? uiCategoryKey(workObj.category) : "programs";
   document.getElementById("workStyleSelect").value = workObj?.card_style || "pin";
   document.getElementById("workBodyInput").value = workObj?.body || "";
   document.getElementById("workImageInput").value = workObj?.image_url || "";
@@ -1632,7 +1651,7 @@ workForm.onsubmit = async e => {
 
   const payload = {
     title,
-    category: document.getElementById("workCategorySelect").value || "code",
+    category: normalizeDbCategory(document.getElementById("workCategorySelect").value),
     card_style: document.getElementById("workStyleSelect").value || "pin",
     body: cleanText(document.getElementById("workBodyInput").value),
     image_url: imgVal || null,
