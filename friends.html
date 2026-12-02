@@ -731,6 +731,7 @@ function updateHeaderAccountUi() {
     if (av && isSafeHttpUrl(av)) {
       headerAvatarImg.src = av;
       headerAvatarImg.alt = nick;
+      headerAvatarImg.referrerPolicy = "no-referrer";
       headerAvatarImg.classList.add("has-img");
     } else {
       headerAvatarImg.removeAttribute("src");
@@ -780,6 +781,7 @@ function buildFriendCard(p) {
   if (avUrl && isSafeHttpUrl(avUrl)) {
     const img = document.createElement("img");
     img.className = "friend-avatar";
+    img.referrerPolicy = "no-referrer";
     img.src = avUrl;
     img.alt = nick;
     img.onerror = () => { img.style.display = "none"; };
@@ -933,6 +935,7 @@ function renderCornerModal() {
   if (avUrl && isSafeHttpUrl(avUrl)) {
     const img = document.createElement("img");
     img.className = "corner-avatar";
+    img.referrerPolicy = "no-referrer";
     img.src = avUrl;
     img.alt = nick;
     img.onerror = () => { img.style.display = "none"; };
@@ -1094,7 +1097,7 @@ editProfileForm.onsubmit = async e => {
       .eq("id", editingProfileId);
 
     if (error) {
-      editProfileMsg.textContent = `${t("profileSaveError")}: ${error.message}`;
+      editProfileMsg.textContent = `${t("profileSaveError")}: ${error.message}${error.code ? ` [${error.code}]` : ""}`;
       return;
     }
 
