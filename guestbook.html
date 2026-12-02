@@ -499,4 +499,1674 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   align-items:baseline;
   gap:12px;
   flex-wrap:wrap;
-  margin-bottom:10
+  margin-bottom:10px;
+}
+.note-author{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:14px;
+  color:var(--text);
+  overflow-wrap:anywhere;
+}
+.note-top-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.note-mood{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--rose);
+  padding:2px 7px;
+  border:1px solid #c9718f55;
+  background:#501c3224;
+}
+.note-date{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  color:var(--dim);
+}
+.note-body{
+  font:400 17px/1.68 Georgia,serif;
+  color:var(--text);
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+}
+.note-signature{
+  margin-top:11px;
+  padding-top:9px;
+  border-top:1px solid #9a97ad1f;
+  font:italic 14px/1.5 Georgia,serif;
+  color:var(--dim);
+  overflow-wrap:anywhere;
+}
+
+.empty-wall{
+  padding:32px 22px;
+  background:var(--panel);
+  border:1px dashed #501c3288;
+  color:var(--dim);
+  text-align:center;
+  font-size:15px;
+}
+
+.more-wrap{margin-top:20px;display:flex;justify-content:center}
+.more-btn{
+  padding:8px 18px;
+  border:1px solid var(--wine);
+  background:var(--panel);
+  color:var(--text);
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+}
+.more-btn:hover:not(:disabled){border-color:var(--rose)}
+.more-btn[hidden]{display:none}
+
+.mod-panel{
+  margin-top:52px;
+  padding:22px 24px;
+  background:var(--panel);
+  border:1px solid var(--wine);
+  box-shadow:0 0 50px #501c323d;
+}
+.mod-panel[hidden]{display:none}
+.mod-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.mod-head h2{font:400 22px Georgia,serif}
+.mod-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mod-tab{border:1px solid #501c3270;color:var(--dim);font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.mod-tab[aria-pressed="true"]{color:var(--text);border-color:var(--rose);background:#090D19}
+.mod-list{display:grid;gap:10px}
+.mod-item{
+  padding:12px 14px;
+  background:#090D19;
+  border:1px solid #501c3260;
+  display:grid;
+  gap:8px;
+}
+.mod-item-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.mod-item-meta{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  color:var(--dim);
+  overflow-wrap:anywhere;
+}
+.mod-item-msg{
+  font-size:14px;
+  color:var(--text);
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+}
+.mod-item-actions{display:flex;gap:8px;flex-wrap:wrap}
+.mod-item-actions button{border:1px solid #501c3288;color:var(--text);font-size:12px;padding:4px 10px}
+.mod-item-actions button.approve-btn:hover{border-color:#78b896}
+.mod-item-actions button.reject-btn:hover,.mod-item-actions button.del-btn:hover{border-color:var(--rose)}
+
+footer{
+  padding-top:56px;
+  padding-bottom:40px;
+  font-size:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+footer a{color:var(--dim)}
+footer a:hover{color:var(--rose)}
+
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:#050811d9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:50;
+}
+.modal-backdrop[hidden]{display:none}
+.modal-card{
+  width:100%;
+  max-width:410px;
+  background:var(--panel);
+  border:1px solid var(--wine);
+  padding:22px;
+  box-shadow:0 18px 50px #000000b8;
+}
+.modal-card h3{font:400 22px Georgia,serif;margin-bottom:14px}
+.modal-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.modal-actions button{border:1px solid var(--wine);color:var(--text)}
+.modal-msg{margin-top:10px;font-size:13px;color:var(--rose);min-height:18px;overflow-wrap:anywhere}
+
+@media(max-width:720px){
+  .style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .form-grid{grid-template-columns:1fr}
+  .style-grid{grid-template-columns:1fr}
+  .note-card.inset-left,.note-card.inset-right{margin-left:0;margin-right:0}
+}
+@media(prefers-reduced-motion:reduce){
+  h1:hover,.note-card,.note-card:hover,.submit-btn,.field input,.field select,.field textarea,.mood-chip,.style-option,.deco-chip{
+    animation:none;
+    transition:none;
+    transform:none;
+  }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header>
+  <div class="brand-group">
+    <a class="brand-link" href="index.html">RETOYES</a>
+    <span class="route-tag">retoyes://guestbook</span>
+  </div>
+  <nav aria-label="Language">
+    <button type="button" data-l="ru">RU</button>
+    <button type="button" data-l="uk">UA</button>
+    <button type="button" data-l="en">EN</button>
+  </nav>
+</header>
+
+<main>
+  <div class="top-nav">
+    <a href="index.html" data-t="home"></a>
+  </div>
+
+  <section class="hero-head">
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+  </section>
+
+  <section class="guestbook-composer" aria-labelledby="composerTitle">
+    <div class="composer-top">
+      <h2 id="composerTitle" class="composer-title" data-t="composeHeading"></h2>
+      <span class="composer-hint" data-t="moderationHint"></span>
+    </div>
+
+    <form id="guestbookForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <div class="field-head">
+            <label for="gbName" data-t="lblName"></label>
+            <span id="nameCounter" class="char-count">0 / 30</span>
+          </div>
+          <input id="gbName" name="name" type="text" maxlength="30" required autocomplete="nickname">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="gbSignature" data-t="lblSignature"></label>
+            <span id="sigCounter" class="char-count">0 / 50</span>
+          </div>
+          <input id="gbSignature" name="signature" type="text" maxlength="50">
+        </div>
+
+        <fieldset class="field full">
+          <legend data-t="lblMood"></legend>
+          <div id="moodChips" class="mood-row"></div>
+        </fieldset>
+
+        <fieldset class="field full">
+          <legend data-t="lblStyle"></legend>
+          <div id="styleGrid" class="style-grid"></div>
+        </fieldset>
+
+        <fieldset class="field full">
+          <div class="deco-bar">
+            <legend data-t="lblDeco"></legend>
+            <span id="decoCounter" class="deco-limit"></span>
+          </div>
+          <div id="decoRow" class="deco-row"></div>
+        </fieldset>
+
+        <div class="field full">
+          <div class="field-head">
+            <label for="gbMessage" data-t="lblMessage"></label>
+            <span id="msgCounter" class="char-count">0 / 500</span>
+          </div>
+          <textarea id="gbMessage" name="message" maxlength="500" required></textarea>
+
+          <div class="textarea-tools">
+            <button
+              type="button"
+              id="emojiToggleBtn"
+              class="emoji-toggle-btn"
+              aria-expanded="false"
+              aria-controls="emojiPicker"
+            >
+              <span aria-hidden="true">☺</span>
+              <span data-t="emojiBtn"></span>
+            </button>
+          </div>
+
+          <div
+            id="emojiPicker"
+            class="emoji-picker"
+            hidden
+            role="region"
+            aria-labelledby="emojiSearchLabel"
+          >
+            <div class="emoji-picker-top">
+              <label id="emojiSearchLabel" for="emojiSearchInput" class="char-count" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-t="emojiSearchLabel"></label>
+              <input
+                id="emojiSearchInput"
+                class="emoji-search"
+                type="search"
+                autocomplete="off"
+              >
+              <button type="button" id="emojiCloseBtn" class="emoji-close-btn" data-t="close"></button>
+            </div>
+            <div id="emojiCats" class="emoji-cats" role="group"></div>
+            <div id="emojiGrid" class="emoji-grid" role="group"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-foot">
+        <button type="submit" id="gbSubmitBtn" class="submit-btn" data-t="submitBtn"></button>
+        <div id="gbFeedback" class="feedback" role="status" aria-live="polite"></div>
+      </div>
+    </form>
+  </section>
+
+  <section class="wall-section" aria-labelledby="wallTitle">
+    <div class="wall-head">
+      <h2 id="wallTitle" data-t="wallHeading"></h2>
+      <span id="wallCount" class="wall-meta"></span>
+    </div>
+
+    <div id="wallStatus" class="status-banner" hidden></div>
+    <div id="notesStream" class="notes-stream" tabindex="-1"></div>
+
+    <div class="more-wrap">
+      <button type="button" id="loadMoreBtn" class="more-btn" hidden data-t="loadMore"></button>
+    </div>
+  </section>
+
+  <section id="modPanel" class="mod-panel" hidden aria-labelledby="modTitle">
+    <div class="mod-head">
+      <h2 id="modTitle" data-t="modHeading"></h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span id="modUser" class="mod-item-meta"></span>
+        <button type="button" id="modRefreshBtn" data-t="modRefresh"></button>
+        <button type="button" id="modLogoutBtn" data-t="modLogout"></button>
+      </div>
+    </div>
+
+    <div class="mod-tabs">
+      <button type="button" class="mod-tab" data-mod-tab="pending" aria-pressed="true" data-t="tabPending"></button>
+      <button type="button" class="mod-tab" data-mod-tab="approved" aria-pressed="false" data-t="tabApproved"></button>
+      <button type="button" class="mod-tab" data-mod-tab="rejected" aria-pressed="false" data-t="tabRejected"></button>
+    </div>
+
+    <div id="modFeedback" class="feedback" style="margin-bottom:10px"></div>
+    <div id="modList" class="mod-list"></div>
+  </section>
+</main>
+
+<footer>
+  <span>retoyes</span>
+  <button type="button" id="openAuthBtn">key</button>
+</footer>
+
+<div id="authModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="authHeading">
+  <div class="modal-card">
+    <h3 id="authHeading" data-t="authTitle"></h3>
+    <form id="authForm">
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="authPass" data-t="authPassLabel"></label>
+          <input id="authPass" type="password" required autocomplete="current-password">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" id="authSubmitBtn" data-t="authSubmit"></button>
+        <button type="button" id="closeAuthBtn" data-t="close"></button>
+      </div>
+      <div id="authMsg" class="modal-msg" role="alert"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+
+const PAGE_SIZE = 10;
+const MAX_DECORATIONS = 2;
+const MOODS = ["", "Calm", "Nostalgic", "Happy", "Tired", "Random"];
+
+const CARD_STYLES = [
+  { id: "classic", nameKey: "styleClassic", descKey: "styleClassicDesc", preview: "NOTE" },
+  { id: "sticky_note", nameKey: "styleSticky", descKey: "styleStickyDesc", preview: "STICKY" },
+  { id: "postcard", nameKey: "stylePostcard", descKey: "stylePostcardDesc", preview: "CARD" },
+  { id: "torn_paper", nameKey: "styleTorn", descKey: "styleTornDesc", preview: "PAPER" },
+  { id: "ticket", nameKey: "styleTicket", descKey: "styleTicketDesc", preview: "PASS" },
+  { id: "old_message", nameKey: "styleArchive", descKey: "styleArchiveDesc", preview: "LOG.TXT" }
+];
+const ALLOWED_STYLES = new Set(CARD_STYLES.map(s => s.id));
+
+const DECORATIONS = [
+  { id: "tape", glyph: "▭", labelKey: "decoTape" },
+  { id: "star", glyph: "✦", labelKey: "decoStar" },
+  { id: "clip", glyph: "📎", labelKey: "decoClip" },
+  { id: "sticker", glyph: "✺", labelKey: "decoSticker" },
+  { id: "stamp", glyph: "◈", labelKey: "decoStamp" },
+  { id: "heart", glyph: "♡", labelKey: "decoHeart" },
+  { id: "note_mark", glyph: "✎", labelKey: "decoNoteMark" }
+];
+const ALLOWED_DECORATIONS = new Map(DECORATIONS.map(d => [d.id, d]));
+
+const EMOJI_CATEGORIES = [
+  { id: "all", labelKey: "catAll" },
+  { id: "emotions", labelKey: "catEmotions" },
+  { id: "hearts", labelKey: "catHearts" },
+  { id: "animals", labelKey: "catAnimals" },
+  { id: "food", labelKey: "catFood" },
+  { id: "nature", labelKey: "catNature" },
+  { id: "objects", labelKey: "catObjects" },
+  { id: "symbols", labelKey: "catSymbols" }
+];
+
+const EMOJI_CATALOG = [
+  { e: "🌙", cat: "nature", kw: ["moon", "night", "луна", "ночь", "місяць", "ніч"] },
+  { e: "✨", cat: "symbols", kw: ["sparkle", "stars", "shine", "искры", "звезды", "іскри", "зірки"] },
+  { e: "💫", cat: "symbols", kw: ["dizzy", "star", "звезда", "зірка"] },
+  { e: "🌃", cat: "nature", kw: ["city", "night", "город", "ночь", "місто", "ніч"] },
+  { e: "🌧️", cat: "nature", kw: ["rain", "cloud", "дождь", "облако", "дощ", "хмара"] },
+  { e: "☁️", cat: "nature", kw: ["cloud", "sky", "облако", "небо", "хмара", "небо"] },
+  { e: "🕯️", cat: "objects", kw: ["candle", "light", "свеча", "свет", "свічка", "світло"] },
+  { e: "📼", cat: "objects", kw: ["vhs", "tape", "retro", "кассета", "ретро", "касета"] },
+  { e: "💿", cat: "objects", kw: ["cd", "disc", "диск", "диск"] },
+  { e: "🎧", cat: "objects", kw: ["headphones", "music", "наушники", "музыка", "навушники", "музика"] },
+  { e: "✉️", cat: "objects", kw: ["letter", "mail", "note", "письмо", "записка", "лист", "записка"] },
+  { e: "🧸", cat: "objects", kw: ["teddy", "bear", "мишка", "ведмедик"] },
+  { e: "☕", cat: "food", kw: ["coffee", "tea", "warm", "кофе", "чай", "кава", "чай"] },
+  { e: "🍵", cat: "food", kw: ["tea", "matcha", "чай", "чай"] },
+  { e: "🌙", cat: "emotions", kw: ["sleepy", "night", "сонный", "сонний"] },
+  { e: "🙂", cat: "emotions", kw: ["smile", "calm", "улыбка", "спокойно", "посмішка", "спокійно"] },
+  { e: "😌", cat: "emotions", kw: ["relieved", "calm", "peace", "спокойствие", "уют", "спокій", "затишок"] },
+  { e: "🥺", cat: "emotions", kw: ["pleading", "soft", "нежно", "грустно", "ніжно", "сумно"] },
+  { e: "😔", cat: "emotions", kw: ["pensive", "sad", "melancholy", "меланхолия", "грусть", "меланхолія", "сум"] },
+  { e: "🫠", cat: "emotions", kw: ["melting", "tired", "устал", "втомився"] },
+  { e: "😴", cat: "emotions", kw: ["sleep", "tired", "сон", "усталость", "сон", "втома"] },
+  { e: "🤍", cat: "hearts", kw: ["white heart", "pure", "белое сердце", "біле серце"] },
+  { e: "🩷", cat: "hearts", kw: ["pink heart", "rose", "розовое сердце", "рожеве серце"] },
+  { e: "💜", cat: "hearts", kw: ["purple heart", "night", "фиолетовое сердце", "фіолетове серце"] },
+  { e: "🖤", cat: "hearts", kw: "black heart".split(" ").concat(["черное сердце", "чорне серце"]) },
+  { e: "💌", cat: "hearts", kw: ["love letter", "note", "валентинка", "лист"] },
+  { e: "🐈‍⬛", cat: "animals", kw: ["black cat", "cat", "черный кот", "кот", "чорний кіт", "кіт"] },
+  { e: "🐱", cat: "animals", kw: ["cat", "kitten", "кот", "кошка", "кіт", "кішка"] },
+  { e: " moths", cat: "animals", kw: ["moth"] },
+  { e: "🦉", cat: "animals", kw: ["owl", "night", "сова", "сова"] },
+  { e: "🦋", cat: "animals", kw: ["butterfly", "бабочка", "метелик"] },
+  { e: "🍰", cat: "food", kw: ["cake", "sweet", "торт", "пирожное", "торт", "тістечко"] },
+  { e: "🍜", cat: "food", kw: ["noodles", "warm", "лапша", "рамен", "локшина"] },
+  { e: "🌙", cat: "symbols", kw: ["crescent", "полумесяц", "півмісяць"] },
+  { e: "🕯️", cat: "symbols", kw: ["flame", "огонь", "вогонь"] },
+  { e: "✦", cat: "symbols", kw: ["four point star", "star", "звезда", "зірка"] },
+  { e: "♡", cat: "symbols", kw: ["heart", "outline", "сердце", "серце"] }
+].filter(item => item.e.trim().length > 0);
+
+const I18N = {
+  ru: {
+    home: "← на главную",
+    title: "Leave something behind.",
+    lead: "Оставь здесь пару слов. Возможно, кто-то прочитает их спустя долгое время.",
+    composeHeading: "Оставить записку",
+    moderationHint: "После проверки появится на стене",
+    lblName: "Имя или псевдоним *",
+    lblMessage: "Сообщение *",
+    lblSignature: "Подпись / статус (необязательно)",
+    lblMood: "Настроение (необязательно)",
+    lblStyle: "Оформление карточки",
+    lblDeco: "Украшения карточки (необязательно)",
+    decoLimit: "выбрано {n} из {max}",
+    moodNone: "Без настроения",
+    moodCalm: "Спокойное",
+    moodNostalgic: "Ностальгия",
+    moodHappy: "Светлое",
+    moodTired: "Усталость",
+    moodRandom: "Случайное",
+    styleClassic: "Classic",
+    styleClassicDesc: "Аккуратная ночная карточка.",
+    styleSticky: "Sticky Note",
+    styleStickyDesc: "Тёплый стикер с мягким откликом.",
+    stylePostcard: "Postcard",
+    stylePostcardDesc: "Открытка с двойной рамкой.",
+    styleTorn: "Torn Paper",
+    styleTornDesc: "Бумага с неровным краем.",
+    styleTicket: "Ticket",
+    styleTicketDesc: "Небольшой ночной пропуск.",
+    styleArchive: "Old Message",
+    styleArchiveDesc: "Архивная запись в моноширинном шрифте.",
+    decoTape: "Скотч",
+    decoStar: "Звезда",
+    decoClip: "Скрепка",
+    decoSticker: "Наклейка",
+    decoStamp: "Штамп",
+    decoHeart: "Сердечко",
+    decoNoteMark: "Пометка",
+    emojiBtn: "Эмодзи",
+    emojiSearchLabel: "Поиск эмодзи",
+    emojiSearchPlaceholder: "Поиск: луна, кот, сердце, ночь...",
+    emojiEmpty: "Ничего не найдено по запросу.",
+    catAll: "Все",
+    catEmotions: "Эмоции",
+    catHearts: "Сердца",
+    catAnimals: "Животные",
+    catFood: "Еда",
+    catNature: "Природа",
+    catObjects: "Предметы",
+    catSymbols: "Символы",
+    submitBtn: "Отправить записку",
+    sendingBtn: "Отправка...",
+    wallHeading: "Записки на стене",
+    shownCount: "показано",
+    ofCount: "из",
+    loadingWall: "Загружаем записки...",
+    emptyWall: "Пока здесь тихо — опубликованных записок ещё нет.",
+    loadMore: "Загрузить ещё",
+    retry: "Повторить",
+    dbUnavailable: "Supabase сейчас недоступен. Отправка записей временно невозможна.",
+    dbLoadError: "Не удалось загрузить записки из Supabase",
+    errNameRequired: "Укажи имя или псевдоним.",
+    errNameMax: "Имя не должно превышать 30 символов.",
+    errMessageRequired: "Напиши текст сообщения.",
+    errMessageMax: "Сообщение не должно превышать 500 символов.",
+    errSignatureMax: "Подпись не должна превышать 50 символов.",
+    errInvalidMood: "Выбрано недопустимое настроение.",
+    errInvalidStyle: "Выбрано недопустимое оформление карточки.",
+    errTooManyDeco: "Можно выбрать не более 2 декоративных элементов.",
+    errInvalidDeco: "Выбран недопустимый декоративный элемент.",
+    sentPending: "Записка отправлена и ждёт модерации перед публикацией.",
+    sendErrorPrefix: "Не удалось сохранить записку",
+    modHeading: "Модерация гостевой книги",
+    modRefresh: "Обновить",
+    modLogout: "Выйти",
+    tabPending: "Ожидают",
+    tabApproved: "Опубликованы",
+    tabRejected: "Отклонены",
+    btnApprove: "Approve",
+    btnReject: "Reject",
+    btnDelete: "Удалить",
+    confirmDelete: "Удалить эту записку безвозвратно?",
+    modEmpty: "В этом разделе пока нет записей.",
+    modUpdated: "Статус обновлён.",
+    modDeleted: "Запись удалена.",
+    modErrorPrefix: "Ошибка модерации",
+    authTitle: "Вход модератора",
+    authPassLabel: "Пароль",
+    authSubmit: "Войти",
+    close: "Закрыть",
+    needConfig: "Не заданы параметры подключения Supabase.",
+    authErrorPrefix: "Ошибка входа",
+    notAdmin: "Этот аккаунт не найден в admin_users. Сессия завершена."
+  },
+  uk: {
+    home: "← на головну",
+    title: "Leave something behind.",
+    lead: "Залиш тут кілька слів. Можливо, хтось прочитає їх через довгий час.",
+    composeHeading: "Залишити записку",
+    moderationHint: "Після перевірки з'явиться на стіні",
+    lblName: "Ім'я або псевдонім *",
+    lblMessage: "Повідомлення *",
+    lblSignature: "Підпис / статус (необов'язково)",
+    lblMood: "Настрій (необов'язково)",
+    lblStyle: "Оформлення картки",
+    lblDeco: "Прикраси картки (необов'язково)",
+    decoLimit: "обрано {n} з {max}",
+    moodNone: "Без настрою",
+    moodCalm: "Спокійний",
+    moodNostalgic: "Ностальгія",
+    moodHappy: "Світлий",
+    moodTired: "Втома",
+    moodRandom: "Випадковий",
+    styleClassic: "Classic",
+    styleClassicDesc: "Акуратна нічна картка.",
+    styleSticky: "Sticky Note",
+    styleStickyDesc: "Теплий стікер із м'яким відгуком.",
+    stylePostcard: "Postcard",
+    stylePostcardDesc: "Листівка з подвійною рамкою.",
+    styleTorn: "Torn Paper",
+    styleTornDesc: "Папір із нерівним краєм.",
+    styleTicket: "Ticket",
+    styleTicketDesc: "Невеликий нічний квиток.",
+    styleArchive: "Old Message",
+    styleArchiveDesc: "Архівний запис у моноширинному шрифті.",
+    decoTape: "Скотч",
+    decoStar: "Зірка",
+    decoClip: "Скріпка",
+    decoSticker: "Наліпка",
+    decoStamp: "Штамп",
+    decoHeart: "Сердечко",
+    decoNoteMark: "Позначка",
+    emojiBtn: "Емодзі",
+    emojiSearchLabel: "Пошук емодзі",
+    emojiSearchPlaceholder: "Пошук: місяць, кіт, серце, ніч...",
+    emojiEmpty: "За запитом нічого не знайдено.",
+    catAll: "Усі",
+    catEmotions: "Емоції",
+    catHearts: "Серця",
+    catAnimals: "Тварини",
+    catFood: "Їжа",
+    catNature: "Природа",
+    catObjects: "Речі",
+    catSymbols: "Символи",
+    submitBtn: "Надіслати записку",
+    sendingBtn: "Надсилання...",
+    wallHeading: "Записки на стіні",
+    shownCount: "показано",
+    ofCount: "з",
+    loadingWall: "Завантажуємо записки...",
+    emptyWall: "Поки тут тихо — опублікованих записок ще немає.",
+    loadMore: "Завантажити ще",
+    retry: "Повторити",
+    dbUnavailable: "Supabase зараз недоступний. Надсилання записів тимчасово неможливе.",
+    dbLoadError: "Не вдалося завантажити записки із Supabase",
+    errNameRequired: "Вкажи ім'я або псевдонім.",
+    errNameMax: "Ім'я не має перевищувати 30 символів.",
+    errMessageRequired: "Напиши текст повідомлення.",
+    errMessageMax: "Повідомлення не має перевищувати 500 символів.",
+    errSignatureMax: "Підпис не має перевищувати 50 символів.",
+    errInvalidMood: "Обрано неприпустимий настрій.",
+    errInvalidStyle: "Обрано неприпустиме оформлення картки.",
+    errTooManyDeco: "Можна обрати не більше 2 декоративних елементів.",
+    errInvalidDeco: "Обрано неприпустимий декоративний елемент.",
+    sentPending: "Записку надіслано й вона очікує на модерацію перед публікацією.",
+    sendErrorPrefix: "Не вдалося зберегти записку",
+    modHeading: "Модерація гостьової книги",
+    modRefresh: "Оновити",
+    modLogout: "Вийти",
+    tabPending: "Очікують",
+    tabApproved: "Опубліковані",
+    tabRejected: "Відхилені",
+    btnApprove: "Approve",
+    btnReject: "Reject",
+    btnDelete: "Видалити",
+    confirmDelete: "Видалити цей запис назавжди?",
+    modEmpty: "У цьому розділі поки немає записів.",
+    modUpdated: "Статус оновлено.",
+    modDeleted: "Запис видалено.",
+    modErrorPrefix: "Помилка модерації",
+    authTitle: "Вхід модератора",
+    authPassLabel: "Пароль",
+    authSubmit: "Увійти",
+    close: "Закрити",
+    needConfig: "Не вказано параметри підключення Supabase.",
+    authErrorPrefix: "Помилка входу",
+    notAdmin: "Цей акаунт не знайдено в admin_users. Сесію завершено."
+  },
+  en: {
+    home: "← home",
+    title: "Leave something behind.",
+    lead: "Leave a few words here. Maybe someone will read them a long time from now.",
+    composeHeading: "Leave a note",
+    moderationHint: "Appears on the wall once approved",
+    lblName: "Name or handle *",
+    lblMessage: "Message *",
+    lblSignature: "Signature / status (optional)",
+    lblMood: "Mood (optional)",
+    lblStyle: "Card preset",
+    lblDeco: "Card decorations (optional)",
+    decoLimit: "{n} of {max} selected",
+    moodNone: "No mood",
+    moodCalm: "Calm",
+    moodNostalgic: "Nostalgic",
+    moodHappy: "Happy",
+    moodTired: "Tired",
+    moodRandom: "Random",
+    styleClassic: "Classic",
+    styleClassicDesc: "Clean night-wall card.",
+    styleSticky: "Sticky Note",
+    styleStickyDesc: "Warm sticker note with soft tint.",
+    stylePostcard: "Postcard",
+    stylePostcardDesc: "Double-framed keepsake card.",
+    styleTorn: "Torn Paper",
+    styleTornDesc: "Rough-edged paper note.",
+    styleTicket: "Ticket",
+    styleTicketDesc: "Small late-night pass.",
+    styleArchive: "Old Message",
+    styleArchiveDesc: "Archived monospace log note.",
+    decoTape: "Tape",
+    decoStar: "Star",
+    decoClip: "Paperclip",
+    decoSticker: "Sticker",
+    decoStamp: "Stamp",
+    decoHeart: "Heart",
+    decoNoteMark: "Note mark",
+    emojiBtn: "Emoji",
+    emojiSearchLabel: "Search emoji",
+    emojiSearchPlaceholder: "Search: moon, cat, heart, night...",
+    emojiEmpty: "No matching emoji found.",
+    catAll: "All",
+    catEmotions: "Emotions",
+    catHearts: "Hearts",
+    catAnimals: "Animals",
+    catFood: "Food",
+    catNature: "Nature",
+    catObjects: "Objects",
+    catSymbols: "Symbols",
+    submitBtn: "Send note",
+    sendingBtn: "Sending...",
+    wallHeading: "Notes on the wall",
+    shownCount: "showing",
+    ofCount: "of",
+    loadingWall: "Loading notes...",
+    emptyWall: "Quiet here for now — no approved notes yet.",
+    loadMore: "Load more",
+    retry: "Retry",
+    dbUnavailable: "Supabase is currently unreachable. Sending notes is temporarily unavailable.",
+    dbLoadError: "Failed to load notes from Supabase",
+    errNameRequired: "Please enter a name or handle.",
+    errNameMax: "Name must be 30 characters or fewer.",
+    errMessageRequired: "Please write a message.",
+    errMessageMax: "Message must be 500 characters or fewer.",
+    errSignatureMax: "Signature must be 50 characters or fewer.",
+    errInvalidMood: "Selected mood is not allowed.",
+    errInvalidStyle: "Selected card style is not allowed.",
+    errTooManyDeco: "You can pick at most 2 decorations.",
+    errInvalidDeco: "Selected decoration is not allowed.",
+    sentPending: "Your note has been sent and is waiting for moderation before publishing.",
+    sendErrorPrefix: "Could not save note",
+    modHeading: "Guestbook Moderation",
+    modRefresh: "Refresh",
+    modLogout: "Sign out",
+    tabPending: "Pending",
+    tabApproved: "Approved",
+    tabRejected: "Rejected",
+    btnApprove: "Approve",
+    btnReject: "Reject",
+    btnDelete: "Delete",
+    confirmDelete: "Permanently delete this entry?",
+    modEmpty: "No entries in this tab.",
+    modUpdated: "Status updated.",
+    modDeleted: "Entry deleted.",
+    modErrorPrefix: "Moderation error",
+    authTitle: "Moderator Sign In",
+    authPassLabel: "Password",
+    authSubmit: "Sign in",
+    close: "Close",
+    needConfig: "Supabase connection settings are missing.",
+    authErrorPrefix: "Sign-in error",
+    notAdmin: "This account is not in admin_users. Session signed out."
+  }
+};
+
+const cleanUrl = String(SUPABASE_URL || "").trim();
+const cleanKey = String(SUPABASE_ANON_KEY || "").trim();
+const hasSupabaseConfig =
+  Boolean(window.supabase) &&
+  /^https?:\/\//i.test(cleanUrl) &&
+  !cleanUrl.includes("YOUR_SUPABASE_URL") &&
+  cleanKey.length > 0 &&
+  !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
+
+const sb = hasSupabaseConfig ? window.supabase.createClient(cleanUrl, cleanKey) : null;
+
+const gbForm = document.getElementById("guestbookForm");
+const gbName = document.getElementById("gbName");
+const gbSignature = document.getElementById("gbSignature");
+const gbMessage = document.getElementById("gbMessage");
+const gbSubmitBtn = document.getElementById("gbSubmitBtn");
+const gbFeedback = document.getElementById("gbFeedback");
+const nameCounter = document.getElementById("nameCounter");
+const sigCounter = document.getElementById("sigCounter");
+const msgCounter = document.getElementById("msgCounter");
+const moodChips = document.getElementById("moodChips");
+const styleGrid = document.getElementById("styleGrid");
+const decoRow = document.getElementById("decoRow");
+const decoCounter = document.getElementById("decoCounter");
+
+const emojiToggleBtn = document.getElementById("emojiToggleBtn");
+const emojiPicker = document.getElementById("emojiPicker");
+const emojiSearchInput = document.getElementById("emojiSearchInput");
+const emojiCloseBtn = document.getElementById("emojiCloseBtn");
+const emojiCats = document.getElementById("emojiCats");
+const emojiGrid = document.getElementById("emojiGrid");
+
+const wallStatus = document.getElementById("wallStatus");
+const wallCount = document.getElementById("wallCount");
+const notesStream = document.getElementById("notesStream");
+const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+const modPanel = document.getElementById("modPanel");
+const modUser = document.getElementById("modUser");
+const modFeedback = document.getElementById("modFeedback");
+const modList = document.getElementById("modList");
+
+const openAuthBtn = document.getElementById("openAuthBtn");
+const authModal = document.getElementById("authModal");
+const authForm = document.getElementById("authForm");
+const authEmailInput = document.getElementById("authEmail");
+const authPassInput = document.getElementById("authPass");
+const closeAuthBtn = document.getElementById("closeAuthBtn");
+const authMsg = document.getElementById("authMsg");
+
+let lang = "ru";
+let selectedMood = "";
+let selectedStyle = "classic";
+let selectedDecorations = [];
+let emojiActiveCat = "all";
+let emojiSearchQuery = "";
+let isSubmitting = false;
+let approvedEntries = [];
+let totalApprovedCount = 0;
+let isLoadingWall = false;
+let currentUser = null;
+let isAdmin = false;
+let activeModTab = "pending";
+let modEntries = [];
+
+function t(key) {
+  const dict = I18N[lang] || I18N.ru;
+  return dict[key] !== undefined ? dict[key] : (I18N.ru[key] || key);
+}
+
+function moodLabel(mood) {
+  const map = {
+    "": "moodNone",
+    Calm: "moodCalm",
+    Nostalgic: "moodNostalgic",
+    Happy: "moodHappy",
+    Tired: "moodTired",
+    Random: "moodRandom"
+  };
+  return t(map[mood] || "moodNone");
+}
+
+function normalizeStyle(styleVal) {
+  return ALLOWED_STYLES.has(styleVal) ? styleVal : "classic";
+}
+
+function normalizeDecorations(rawDecos) {
+  if (!Array.isArray(rawDecos)) return [];
+  const out = [];
+  for (const item of rawDecos) {
+    if (typeof item === "string" && ALLOWED_DECORATIONS.has(item) && !out.includes(item)) {
+      out.push(item);
+      if (out.length >= MAX_DECORATIONS) break;
+    }
+  }
+  return out;
+}
+
+function formatEntryDate(val) {
+  if (!val) return "";
+  const d = new Date(val);
+  if (Number.isNaN(d.getTime())) return "";
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yyyy = String(d.getFullYear()).padStart(4, "0");
+  const hh = String(d.getHours()).padStart(2, "0");
+  const min = String(d.getMinutes()).padStart(2, "0");
+  return `${dd}.${mm}.${yyyy} ${hh}:${min}`;
+}
+
+function setFeedback(el, text, type = "") {
+  el.textContent = text || "";
+  el.className = "feedback" + (type ? ` ${type}` : "");
+}
+
+function updateCounter(inputEl, counterEl, max) {
+  const len = (inputEl.value || "").length;
+  counterEl.textContent = `${len} / ${max}`;
+  counterEl.classList.toggle("near", len >= Math.floor(max * 0.9));
+}
+
+function syncCounters() {
+  updateCounter(gbName, nameCounter, 30);
+  updateCounter(gbSignature, sigCounter, 50);
+  updateCounter(gbMessage, msgCounter, 500);
+}
+
+function renderMoodChips() {
+  moodChips.innerHTML = "";
+  MOODS.forEach(m => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mood-chip";
+    btn.setAttribute("aria-pressed", String(selectedMood === m));
+    btn.textContent = moodLabel(m);
+    btn.onclick = () => {
+      selectedMood = m;
+      renderMoodChips();
+    };
+    moodChips.appendChild(btn);
+  });
+}
+
+function renderStyleGrid() {
+  styleGrid.innerHTML = "";
+  CARD_STYLES.forEach(st => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "style-option";
+    btn.setAttribute("aria-pressed", String(selectedStyle === st.id));
+
+    const mini = document.createElement("div");
+    mini.className = `style-mini s-${st.id}`;
+    mini.setAttribute("aria-hidden", "true");
+    mini.textContent = st.preview;
+
+    const titleEl = document.createElement("span");
+    titleEl.className = "style-name";
+    titleEl.textContent = t(st.nameKey);
+
+    const descEl = document.createElement("span");
+    descEl.className = "style-sub";
+    descEl.textContent = t(st.descKey);
+
+    btn.append(mini, titleEl, descEl);
+    btn.onclick = () => {
+      selectedStyle = st.id;
+      renderStyleGrid();
+    };
+    styleGrid.appendChild(btn);
+  });
+}
+
+function renderDecoRow() {
+  decoRow.innerHTML = "";
+  const count = selectedDecorations.length;
+  decoCounter.textContent = t("decoLimit")
+    .replace("{n}", String(count))
+    .replace("{max}", String(MAX_DECORATIONS));
+  decoCounter.classList.toggle("at-limit", count >= MAX_DECORATIONS);
+
+  DECORATIONS.forEach(dec => {
+    const isSelected = selectedDecorations.includes(dec.id);
+    const isBlocked = !isSelected && count >= MAX_DECORATIONS;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "deco-chip";
+    btn.disabled = isBlocked;
+    btn.setAttribute("aria-pressed", String(isSelected));
+
+    const glyphSpan = document.createElement("span");
+    glyphSpan.setAttribute("aria-hidden", "true");
+    glyphSpan.textContent = dec.glyph;
+
+    const labelSpan = document.createElement("span");
+    labelSpan.textContent = t(dec.labelKey);
+
+    btn.append(glyphSpan, labelSpan);
+    btn.onclick = () => {
+      if (isSelected) {
+        selectedDecorations = selectedDecorations.filter(x => x !== dec.id);
+      } else if (selectedDecorations.length < MAX_DECORATIONS) {
+        selectedDecorations = [...selectedDecorations, dec.id];
+      }
+      renderDecoRow();
+    };
+    decoRow.appendChild(btn);
+  });
+}
+
+function insertEmojiAtCursor(emojiChar) {
+  const start = typeof gbMessage.selectionStart === "number" ? gbMessage.selectionStart : gbMessage.value.length;
+  const end = typeof gbMessage.selectionEnd === "number" ? gbMessage.selectionEnd : gbMessage.value.length;
+  const current = gbMessage.value || "";
+
+  if (current.length + emojiChar.length > 500) {
+    setFeedback(gbFeedback, t("errMessageMax"), "err");
+    gbMessage.focus();
+    return;
+  }
+
+  gbMessage.value = current.slice(0, start) + emojiChar + current.slice(end);
+  const nextPos = start + emojiChar.length;
+  gbMessage.focus();
+  gbMessage.setSelectionRange(nextPos, nextPos);
+  updateCounter(gbMessage, msgCounter, 500);
+}
+
+function renderEmojiCategories() {
+  emojiCats.innerHTML = "";
+  EMOJI_CATEGORIES.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "emoji-cat-btn";
+    btn.setAttribute("aria-pressed", String(emojiActiveCat === cat.id));
+    btn.textContent = t(cat.labelKey);
+    btn.onclick = () => {
+      emojiActiveCat = cat.id;
+      renderEmojiCategories();
+      renderEmojiGrid();
+    };
+    emojiCats.appendChild(btn);
+  });
+}
+
+function renderEmojiGrid() {
+  emojiGrid.innerHTML = "";
+  const q = emojiSearchQuery.trim().toLowerCase();
+
+  const filtered = EMOJI_CATALOG.filter(item => {
+    const matchesCat = emojiActiveCat === "all" || item.cat === emojiActiveCat;
+    if (!matchesCat) return false;
+    if (!q) return true;
+    if (item.e.includes(q)) return true;
+    return item.kw.some(k => k.toLowerCase().includes(q));
+  });
+
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "emoji-empty";
+    empty.textContent = t("emojiEmpty");
+    emojiGrid.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(item => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "emoji-item";
+    btn.textContent = item.e;
+    btn.setAttribute("aria-label", `${item.e} ${item.kw[0] || ""}`.trim());
+    btn.onclick = () => insertEmojiAtCursor(item.e);
+    emojiGrid.appendChild(btn);
+  });
+}
+
+function setEmojiPickerOpen(open) {
+  emojiPicker.hidden = !open;
+  emojiToggleBtn.setAttribute("aria-expanded", String(open));
+  if (open) {
+    renderEmojiCategories();
+    renderEmojiGrid();
+    emojiSearchInput.focus();
+  }
+}
+
+emojiToggleBtn.onclick = () => {
+  setEmojiPickerOpen(emojiPicker.hidden);
+};
+
+emojiCloseBtn.onclick = () => {
+  setEmojiPickerOpen(false);
+  emojiToggleBtn.focus();
+};
+
+emojiSearchInput.oninput = () => {
+  emojiSearchQuery = emojiSearchInput.value || "";
+  renderEmojiGrid();
+};
+
+emojiPicker.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    e.stopPropagation();
+    setEmojiPickerOpen(false);
+    emojiToggleBtn.focus();
+  }
+});
+
+function showWallStatus(msg, isErr = false, withRetry = false) {
+  wallStatus.hidden = false;
+  wallStatus.className = "status-banner" + (isErr ? " err" : "");
+  wallStatus.innerHTML = "";
+  const div = document.createElement("div");
+  div.textContent = msg;
+  wallStatus.appendChild(div);
+  if (withRetry) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = t("retry");
+    btn.onclick = () => loadApprovedEntries(true);
+    wallStatus.appendChild(btn);
+  }
+}
+
+function hideWallStatus() {
+  wallStatus.hidden = true;
+  wallStatus.textContent = "";
+}
+
+function updateWallCountLabel() {
+  if (!totalApprovedCount && !approvedEntries.length) {
+    wallCount.textContent = "";
+    return;
+  }
+  const shown = approvedEntries.length;
+  const total = Math.max(totalApprovedCount, shown);
+  wallCount.textContent = `${t("shownCount")} ${shown} ${t("ofCount")} ${total}`;
+}
+
+function renderApprovedStream() {
+  notesStream.innerHTML = "";
+  updateWallCountLabel();
+
+  if (!approvedEntries.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-wall";
+    empty.textContent = t("emptyWall");
+    notesStream.appendChild(empty);
+    loadMoreBtn.hidden = true;
+    return;
+  }
+
+  approvedEntries.forEach((entry, idx) => {
+    const styleId = normalizeStyle(entry.card_style);
+    const decos = normalizeDecorations(entry.decorations);
+
+    const article = document.createElement("article");
+    article.className = `note-card style-${styleId}`;
+    if (styleId === "classic") {
+      if (idx % 2 === 1) article.classList.add("tone-alt");
+      if (idx % 4 === 1) article.classList.add("inset-left");
+      if (idx % 4 === 3) article.classList.add("inset-right");
+    }
+    article.style.animationDelay = `${Math.min(idx, 6) * 45}ms`;
+
+    if (decos.length) {
+      const strip = document.createElement("div");
+      strip.className = "note-deco-strip";
+      decos.forEach(dId => {
+        const meta = ALLOWED_DECORATIONS.get(dId);
+        if (!meta) return;
+        const badge = document.createElement("span");
+        badge.className = "note-deco-badge";
+
+        const g = document.createElement("span");
+        g.setAttribute("aria-hidden", "true");
+        g.textContent = meta.glyph;
+
+        const lbl = document.createElement("span");
+        lbl.textContent = t(meta.labelKey);
+
+        badge.append(g, lbl);
+        strip.appendChild(badge);
+      });
+      article.appendChild(strip);
+    }
+
+    const top = document.createElement("div");
+    top.className = "note-top";
+
+    const author = document.createElement("span");
+    author.className = "note-author";
+    author.textContent = entry.name;
+
+    const right = document.createElement("div");
+    right.className = "note-top-right";
+
+    if (entry.mood && MOODS.includes(entry.mood)) {
+      const moodBadge = document.createElement("span");
+      moodBadge.className = "note-mood";
+      moodBadge.textContent = moodLabel(entry.mood);
+      right.appendChild(moodBadge);
+    }
+
+    const dtText = formatEntryDate(entry.published_at || entry.created_at);
+    if (dtText) {
+      const timeEl = document.createElement("time");
+      timeEl.className = "note-date";
+      timeEl.dateTime = entry.published_at || entry.created_at;
+      timeEl.textContent = dtText;
+      right.appendChild(timeEl);
+    }
+
+    top.append(author, right);
+    article.appendChild(top);
+
+    const body = document.createElement("div");
+    body.className = "note-body";
+    body.textContent = entry.message;
+    article.appendChild(body);
+
+    if (entry.signature) {
+      const sig = document.createElement("div");
+      sig.className = "note-signature";
+      sig.textContent = `— ${entry.signature}`;
+      article.appendChild(sig);
+    }
+
+    notesStream.appendChild(article);
+  });
+
+  loadMoreBtn.hidden = approvedEntries.length >= totalApprovedCount;
+}
+
+async function loadApprovedEntries(reset = false) {
+  if (isLoadingWall) return;
+
+  if (!sb) {
+    approvedEntries = [];
+    totalApprovedCount = 0;
+    renderApprovedStream();
+    showWallStatus(t("dbUnavailable"), true, false);
+    return;
+  }
+
+  isLoadingWall = true;
+  if (reset) {
+    approvedEntries = [];
+    totalApprovedCount = 0;
+    hideWallStatus();
+    wallCount.textContent = t("loadingWall");
+    notesStream.innerHTML = "";
+    loadMoreBtn.hidden = true;
+  }
+
+  try {
+    const from = reset ? 0 : approvedEntries.length;
+    const to = from + PAGE_SIZE - 1;
+
+    const { data, error, count } = await sb
+      .from("guestbook_entries")
+      .select("id, name, message, signature, mood, card_style, decorations, status, created_at, published_at", { count: "exact" })
+      .eq("status", "approved")
+      .order("published_at", { ascending: false, nullsFirst: false })
+      .order("created_at", { ascending: false })
+      .range(from, to);
+
+    if (error) {
+      console.error("Supabase loadApprovedEntries error:", error);
+      if (reset) {
+        approvedEntries = [];
+        totalApprovedCount = 0;
+        renderApprovedStream();
+      }
+      showWallStatus(`${t("dbLoadError")} (${error.message}).`, true, true);
+      return;
+    }
+
+    hideWallStatus();
+    const rows = Array.isArray(data) ? data : [];
+    if (reset) {
+      approvedEntries = rows;
+    } else {
+      const existingIds = new Set(approvedEntries.map(r => r.id));
+      rows.forEach(r => {
+        if (!existingIds.has(r.id)) approvedEntries.push(r);
+      });
+    }
+    totalApprovedCount = typeof count === "number" ? count : approvedEntries.length;
+    renderApprovedStream();
+  } catch (err) {
+    console.error("Supabase loadApprovedEntries unexpected error:", err);
+    if (reset) {
+      approvedEntries = [];
+      totalApprovedCount = 0;
+      renderApprovedStream();
+    }
+    showWallStatus(`${t("dbLoadError")} (${err?.message || err}).`, true, true);
+  } finally {
+    isLoadingWall = false;
+  }
+}
+
+function validateFormInput() {
+  const nameVal = (gbName.value || "").trim();
+  const msgVal = (gbMessage.value || "").trim();
+  const sigVal = (gbSignature.value || "").trim();
+
+  if (!nameVal) return { ok: false, error: t("errNameRequired") };
+  if (nameVal.length > 30) return { ok: false, error: t("errNameMax") };
+  if (!msgVal) return { ok: false, error: t("errMessageRequired") };
+  if (msgVal.length > 500) return { ok: false, error: t("errMessageMax") };
+  if (sigVal.length > 50) return { ok: false, error: t("errSignatureMax") };
+  if (selectedMood && !MOODS.includes(selectedMood)) {
+    return { ok: false, error: t("errInvalidMood") };
+  }
+  if (!ALLOWED_STYLES.has(selectedStyle)) {
+    return { ok: false, error: t("errInvalidStyle") };
+  }
+  if (!Array.isArray(selectedDecorations) || selectedDecorations.length > MAX_DECORATIONS) {
+    return { ok: false, error: t("errTooManyDeco") };
+  }
+  if (selectedDecorations.some(d => !ALLOWED_DECORATIONS.has(d))) {
+    return { ok: false, error: t("errInvalidDeco") };
+  }
+
+  return {
+    ok: true,
+    payload: {
+      name: nameVal,
+      message: msgVal,
+      signature: sigVal || null,
+      mood: selectedMood || null,
+      card_style: selectedStyle,
+      decorations: [...selectedDecorations],
+      status: "pending"
+    }
+  };
+}
+
+gbForm.onsubmit = async e => {
+  e.preventDefault();
+  if (isSubmitting) return;
+
+  setFeedback(gbFeedback, "");
+
+  if (!sb) {
+    setFeedback(gbFeedback, t("dbUnavailable"), "err");
+    return;
+  }
+
+  const check = validateFormInput();
+  if (!check.ok) {
+    setFeedback(gbFeedback, check.error, "err");
+    return;
+  }
+
+  isSubmitting = true;
+  gbSubmitBtn.disabled = true;
+  gbSubmitBtn.textContent = t("sendingBtn");
+
+  try {
+    const { error } = await sb
+      .from("guestbook_entries")
+      .insert(check.payload);
+
+    if (error) {
+      console.error("Guestbook insert error:", error);
+      setFeedback(gbFeedback, `${t("sendErrorPrefix")}: ${error.message}`, "err");
+      return;
+    }
+
+    gbForm.reset();
+    selectedMood = "";
+    selectedStyle = "classic";
+    selectedDecorations = [];
+    renderMoodChips();
+    renderStyleGrid();
+    renderDecoRow();
+    syncCounters();
+    setFeedback(gbFeedback, t("sentPending"), "ok");
+
+    if (isAdmin) {
+      await loadModerationEntries();
+    }
+  } catch (err) {
+    console.error("Guestbook unexpected error:", err);
+    setFeedback(gbFeedback, `${t("sendErrorPrefix")}: ${err?.message || err}`, "err");
+  } finally {
+    isSubmitting = false;
+    gbSubmitBtn.disabled = false;
+    gbSubmitBtn.textContent = t("submitBtn");
+  }
+};
+
+gbName.addEventListener("input", () => updateCounter(gbName, nameCounter, 30));
+gbSignature.addEventListener("input", () => updateCounter(gbSignature, sigCounter, 50));
+gbMessage.addEventListener("input", () => updateCounter(gbMessage, msgCounter, 500));
+
+loadMoreBtn.onclick = () => loadApprovedEntries(false);
+
+async function loadModerationEntries() {
+  if (!sb || !isAdmin) return;
+  setFeedback(modFeedback, "");
+
+  try {
+    const { data, error } = await sb
+      .from("guestbook_entries")
+      .select("id, name, message, signature, mood, card_style, decorations, status, created_at, published_at")
+      .eq("status", activeModTab)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Moderation load error:", error);
+      setFeedback(modFeedback, `${t("modErrorPrefix")}: ${error.message}`, "err");
+      return;
+    }
+
+    modEntries = Array.isArray(data) ? data : [];
+    renderModerationList();
+  } catch (err) {
+    console.error("Moderation load unexpected error:", err);
+    setFeedback(modFeedback, `${t("modErrorPrefix")}: ${err?.message || err}`, "err");
+  }
+}
+
+function renderModerationList() {
+  modList.innerHTML = "";
+  if (!modEntries.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-wall";
+    empty.textContent = t("modEmpty");
+    modList.appendChild(empty);
+    return;
+  }
+
+  modEntries.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "mod-item";
+
+    const top = document.createElement("div");
+    top.className = "mod-item-top";
+
+    const author = document.createElement("strong");
+    author.style.fontWeight = "500";
+    author.style.fontSize = "14px";
+    author.textContent = item.name;
+
+    const meta = document.createElement("span");
+    meta.className = "mod-item-meta";
+    const parts = [item.status, normalizeStyle(item.card_style)];
+    const decs = normalizeDecorations(item.decorations);
+    if (decs.length) parts.push(`deco:${decs.length}`);
+    if (item.mood) parts.push(moodLabel(item.mood));
+    const dt = formatEntryDate(item.created_at);
+    if (dt) parts.push(dt);
+    meta.textContent = parts.join(" • ");
+
+    top.append(author, meta);
+    card.appendChild(top);
+
+    const msg = document.createElement("div");
+    msg.className = "mod-item-msg";
+    msg.textContent = item.message;
+    card.appendChild(msg);
+
+    if (item.signature) {
+      const sig = document.createElement("div");
+      sig.className = "mod-item-meta";
+      sig.textContent = `— ${item.signature}`;
+      card.appendChild(sig);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "mod-item-actions";
+
+    if (item.status !== "approved") {
+      const approveBtn = document.createElement("button");
+      approveBtn.type = "button";
+      approveBtn.className = "approve-btn";
+      approveBtn.textContent = t("btnApprove");
+      approveBtn.onclick = () => moderateStatus(item.id, "approved");
+      actions.appendChild(approveBtn);
+    }
+
+    if (item.status !== "rejected") {
+      const rejectBtn = document.createElement("button");
+      rejectBtn.type = "button";
+      rejectBtn.className = "reject-btn";
+      rejectBtn.textContent = t("btnReject");
+      rejectBtn.onclick = () => moderateStatus(item.id, "rejected");
+      actions.appendChild(rejectBtn);
+    }
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "del-btn";
+    delBtn.textContent = t("btnDelete");
+    delBtn.onclick = () => deleteEntry(item.id);
+    actions.appendChild(delBtn);
+
+    card.appendChild(actions);
+    modList.appendChild(card);
+  });
+}
+
+async function moderateStatus(id, nextStatus) {
+  if (!sb || !isAdmin || !id) return;
+  const updatePayload = {
+    status: nextStatus,
+    published_at: nextStatus === "approved" ? new Date().toISOString() : null
+  };
+
+  try {
+    const { error } = await sb
+      .from("guestbook_entries")
+      .update(updatePayload)
+      .eq("id", id);
+
+    if (error) {
+      setFeedback(modFeedback, `${t("modErrorPrefix")}: ${error.message}`, "err");
+      return;
+    }
+
+    setFeedback(modFeedback, t("modUpdated"), "ok");
+    await Promise.all([loadModerationEntries(), loadApprovedEntries(true)]);
+  } catch (err) {
+    setFeedback(modFeedback, `${t("modErrorPrefix")}: ${err?.message || err}`, "err");
+  }
+}
+
+async function deleteEntry(id) {
+  if (!sb || !isAdmin || !id) return;
+  if (!confirm(t("confirmDelete"))) return;
+
+  try {
+    const { error } = await sb
+      .from("guestbook_entries")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      setFeedback(modFeedback, `${t("modErrorPrefix")}: ${error.message}`, "err");
+      return;
+    }
+
+    setFeedback(modFeedback, t("modDeleted"), "ok");
+    await Promise.all([loadModerationEntries(), loadApprovedEntries(true)]);
+  } catch (err) {
+    setFeedback(modFeedback, `${t("modErrorPrefix")}: ${err?.message || err}`, "err");
+  }
+}
+
+document.querySelectorAll("[data-mod-tab]").forEach(btn => {
+  btn.onclick = async () => {
+    activeModTab = btn.dataset.modTab;
+    document.querySelectorAll("[data-mod-tab]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.modTab === activeModTab));
+    });
+    await loadModerationEntries();
+  };
+});
+
+document.getElementById("modRefreshBtn").onclick = () => loadModerationEntries();
+
+async function checkAdminAccess(user) {
+  currentUser = user || null;
+  isAdmin = false;
+  if (!sb || !currentUser) {
+    modPanel.hidden = true;
+    return false;
+  }
+
+  try {
+    const { data, error } = await sb
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
+
+    if (!error && data) {
+      isAdmin = true;
+      modPanel.hidden = false;
+      modUser.textContent = currentUser.email || currentUser.id;
+      await loadModerationEntries();
+      return true;
+    }
+  } catch (err) {
+    console.warn("Admin check error:", err);
+  }
+
+  isAdmin = false;
+  currentUser = null;
+  modPanel.hidden = true;
+  try {
+    await sb.auth.signOut();
+  } catch (e) {}
+  return false;
+}
+
+function openAuthModal() {
+  authMsg.textContent = "";
+  if (!sb) {
+    authModal.hidden = false;
+    authMsg.textContent = t("needConfig");
+    closeAuthBtn.focus();
+    return;
+  }
+  if (isAdmin) {
+    modPanel.hidden = false;
+    modPanel.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  authModal.hidden = false;
+  authEmailInput.focus();
+}
+
+function closeAuthModal() {
+  if (authModal.hidden) return;
+  authModal.hidden = true;
+  openAuthBtn.focus();
+}
+
+openAuthBtn.onclick = openAuthModal;
+closeAuthBtn.onclick = closeAuthModal;
+
+authModal.addEventListener("click", e => {
+  if (e.target === authModal) closeAuthModal();
+});
+
+authModal.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeAuthModal();
+    return;
+  }
+  if (e.key === "Tab") {
+    const focusables = Array.from(
+      authModal.querySelectorAll('button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])')
+    );
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+authForm.onsubmit = async e => {
+  e.preventDefault();
+  authMsg.textContent = "";
+  if (!sb) return;
+
+  const email = authEmailInput.value.trim();
+  const password = authPassInput.value;
+
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+
+    if (error) {
+      authMsg.textContent = `${t("authErrorPrefix")}: ${error.message}`;
+      return;
+    }
+
+    const allowed = await checkAdminAccess(data.user);
+    if (!allowed) {
+      authMsg.textContent = t("notAdmin");
+      return;
+    }
+
+    authModal.hidden = true;
+    authForm.reset();
+    openAuthBtn.focus();
+  } catch (err) {
+    authMsg.textContent = `${t("authErrorPrefix")}: ${err?.message || err}`;
+  }
+};
+
+document.getElementById("modLogoutBtn").onclick = async () => {
+  if (sb) {
+    try { await sb.auth.signOut(); } catch (e) {}
+  }
+  isAdmin = false;
+  currentUser = null;
+  modPanel.hidden = true;
+};
+
+function applyTranslations() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const key = el.dataset.t;
+    if (key && !(key === "submitBtn" && isSubmitting)) {
+      el.textContent = t(key);
+    }
+  });
+  emojiSearchInput.placeholder = t("emojiSearchPlaceholder");
+  document.querySelectorAll("[data-l]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
+  });
+  renderMoodChips();
+  renderStyleGrid();
+  renderDecoRow();
+  if (!emojiPicker.hidden) {
+    renderEmojiCategories();
+    renderEmojiGrid();
+  }
+  renderApprovedStream();
+  if (isAdmin) renderModerationList();
+}
+
+function setLang(l) {
+  lang = I18N[l] ? l : "ru";
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  applyTranslations();
+}
+
+document.querySelectorAll("[data-l]").forEach(btn => {
+  btn.onclick = () => setLang(btn.dataset.l);
+});
+
+window.addEventListener("storage", e => {
+  if (e.key === "lang" && I18N[e.newValue]) {
+    lang = e.newValue;
+    applyTranslations();
+  }
+});
+
+let savedLang = null;
+try {
+  savedLang = localStorage.getItem("lang");
+} catch (e) {}
+lang = savedLang && I18N[savedLang] ? savedLang : "ru";
+syncCounters();
+applyTranslations();
+
+async function initGuestbook() {
+  await loadApprovedEntries(true);
+  if (!sb) return;
+  try {
+    const { data } = await sb.auth.getSession();
+    if (data?.session?.user) {
+      await checkAdminAccess(data.session.user);
+    }
+  } catch (err) {
+    console.warn("Session check skipped:", err);
+  }
+}
+
+initGuestbook();
+</script>
+</body>
+</html>
