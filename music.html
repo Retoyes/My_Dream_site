@@ -8,9 +8,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;ba
 main,header,footer{max-width:940px;margin:auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace;flex-wrap:wrap}
 .header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.account-chip{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;background:rgba(16,27,56,.88);border:1px solid rgba(201,113,143,.45);border-radius:999px;font-size:12px;color:var(--text)}
-.account-dot{width:7px;height:7px;border-radius:50%;background:var(--dim)}
-.account-chip.is-auth .account-dot{background:#6ee7b7;box-shadow:0 0 8px #6ee7b788}
+.account-chip{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 5px;background:rgba(16,27,56,.92);border:1px solid rgba(201,113,143,.45);border-radius:999px;font-size:12px;color:var(--text)}
+.mini-ava{width:22px;height:22px;border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;background:#1a2952;color:var(--rose);border:1px solid rgba(201,113,143,.5);font-size:11px;font-weight:700;flex-shrink:0;overflow:hidden}
 .account-chip button{padding:2px 7px;font-size:11px;border-radius:999px;border:1px solid rgba(154,151,173,.3);color:var(--dim)}
 .account-chip button:hover{color:var(--text);border-color:var(--rose)}
 button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer}
@@ -24,10 +23,7 @@ footer{padding-top:50px;padding-bottom:40px;font-size:14px;display:flex;justify-
 footer a{color:var(--dim)}
 footer a:hover{color:var(--rose)}
 
-@keyframes reelSpin{
-  from{transform:rotate(0deg)}
-  to{transform:rotate(360deg)}
-}
+@keyframes reelSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes paperUnfold{
   0%{opacity:0;transform:translateY(-14px) rotate(-1.6deg) scaleX(.92) scaleY(.55)}
   65%{opacity:1;transform:translateY(2px) rotate(.35deg) scaleX(1.01) scaleY(1.02)}
@@ -47,323 +43,60 @@ footer a:hover{color:var(--rose)}
 main{padding-top:50px}
 .intro{color:var(--dim);margin:0 0 22px}
 
-/* Шкафчик с полками по 2 кассеты и заголовком главы сверху */
 .cabinet-section{margin-bottom:44px}
-.cabinet{
-  position:relative;
-  background:linear-gradient(180deg,var(--cabinet),var(--cabinet-deep));
-  border:1px solid #6a284499;
-  border-radius:14px 14px 10px 10px;
-  padding:28px 20px 22px;
-  box-shadow:0 18px 44px #000a, inset 0 1px 0 #ffffff12, inset 0 0 36px #040711aa;
-}
-.cabinet::before,.cabinet::after{
-  content:"";
-  position:absolute;
-  top:10px;
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#090d19;
-  border:1px solid #c9718f66;
-}
+.cabinet{position:relative;background:linear-gradient(180deg,var(--cabinet),var(--cabinet-deep));border:1px solid #6a284499;border-radius:14px 14px 10px 10px;padding:28px 20px 22px;box-shadow:0 18px 44px #000a, inset 0 1px 0 #ffffff12, inset 0 0 36px #040711aa}
+.cabinet::before,.cabinet::after{content:"";position:absolute;top:10px;width:7px;height:7px;border-radius:50%;background:#090d19;border:1px solid #c9718f66}
 .cabinet::before{left:12px}
 .cabinet::after{right:12px}
 
-.cabinet-header{
-  position:relative;
-  margin:-42px auto 22px;
-  padding:8px 18px;
-  max-width:fit-content;
-  background:linear-gradient(90deg,#16244b,#241535 50%,#16244b);
-  border:1px solid var(--rose);
-  border-radius:7px;
-  box-shadow:0 8px 20px #0009, 0 0 16px #501c3266;
-  display:flex;
-  align-items:baseline;
-  gap:12px;
-  flex-wrap:wrap;
-  justify-content:center;
-}
-.cabinet-header h2{
-  font:400 clamp(20px,3vw,26px)/1.25 Georgia,serif;
-  color:var(--text);
-  margin:0;
-}
-.cabinet-count{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  color:var(--rose);
-  letter-spacing:.06em;
-  padding:2px 7px;
-  border:1px solid #c9718f55;
-  border-radius:999px;
-  background:#090d19bb;
-}
+.cabinet-header{position:relative;margin:-42px auto 22px;padding:8px 18px;max-width:fit-content;background:linear-gradient(90deg,#16244b,#241535 50%,#16244b);border:1px solid var(--rose);border-radius:7px;box-shadow:0 8px 20px #0009, 0 0 16px #501c3266;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;justify-content:center}
+.cabinet-header h2{font:400 clamp(20px,3vw,26px)/1.25 Georgia,serif;color:var(--text);margin:0}
+.cabinet-count{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose);letter-spacing:.06em;padding:2px 7px;border:1px solid #c9718f55;border-radius:999px;background:#090d19bb}
 
-.cabinet-shelves{
-  display:flex;
-  flex-direction:column;
-  gap:24px;
-}
-.cabinet-shelf{
-  position:relative;
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px 20px;
-  padding:6px 10px 18px;
-  align-items:start;
-}
-.cabinet-shelf::after{
-  content:"";
-  position:absolute;
-  left:-6px;
-  right:-6px;
-  bottom:0;
-  height:10px;
-  background:linear-gradient(180deg,#3d2038,#1c1124);
-  border:1px solid #8f476588;
-  border-radius:3px;
-  box-shadow:0 7px 14px #000b, inset 0 1px 0 #ffffff1c;
-}
-.shelf-slot-empty{
-  min-height:1px;
-}
+.cabinet-shelves{display:flex;flex-direction:column;gap:24px}
+.cabinet-shelf{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;padding:6px 10px 18px;align-items:start}
+.cabinet-shelf::after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:10px;background:linear-gradient(180deg,#3d2038,#1c1124);border:1px solid #8f476588;border-radius:3px;box-shadow:0 7px 14px #000b, inset 0 1px 0 #ffffff1c}
+.shelf-slot-empty{min-height:1px}
 
-/* Корпус аудиокассеты внутри полки */
 .tape{width:100%;margin:0;position:relative}
-.spine{
-  display:block;
-  position:relative;
-  width:100%;
-  padding:0;
-  border:0;
-  text-align:left;
-  color:var(--text);
-  font-size:15px;
-  z-index:2;
-}
-.face{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  padding:12px 14px 16px;
-  background:linear-gradient(180deg,var(--cassette),var(--cassette-dark));
-  border:1px solid #6a2844;
-  border-radius:10px 10px 6px 6px;
-  box-shadow:0 8px 20px #0008, inset 0 1px 0 #ffffff14;
-  transition:border-color .25s ease,box-shadow .3s ease,transform .35s cubic-bezier(.22,1,.36,1);
-}
-.face::before,.face::after{
-  content:"";
-  position:absolute;
-  top:7px;
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:#090d19;
-  border:1px solid #9a97ad55;
-  box-shadow:inset 0 0 2px #000;
-}
+.spine{display:block;position:relative;width:100%;padding:0;border:0;text-align:left;color:var(--text);font-size:15px;z-index:2}
+.face{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px 14px 16px;background:linear-gradient(180deg,var(--cassette),var(--cassette-dark));border:1px solid #6a2844;border-radius:10px 10px 6px 6px;box-shadow:0 8px 20px #0008, inset 0 1px 0 #ffffff14;transition:border-color .25s ease,box-shadow .3s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+.face::before,.face::after{content:"";position:absolute;top:7px;width:6px;height:6px;border-radius:50%;background:#090d19;border:1px solid #9a97ad55;box-shadow:inset 0 0 2px #000}
 .face::before{left:8px}
 .face::after{right:8px}
+.spine:hover .face,.open .face,.deck-loaded .face{border-color:var(--rose);transform:translateY(-2px);box-shadow:0 12px 28px #000b, 0 0 22px #501c3266}
+.deck-loaded .cassette-side{color:var(--text);border-color:var(--rose);background:#501c32aa}
 
-.spine:hover .face{
-  border-color:var(--rose);
-  transform:translateY(-2px);
-  box-shadow:0 10px 24px #000a, 0 0 18px #501c3255;
-}
-.open .face,.deck-loaded .face{
-  border-color:var(--rose);
-  transform:translateY(-2px);
-  box-shadow:0 12px 28px #000b, 0 0 22px #501c3266;
-}
-.deck-loaded .cassette-side{
-  color:var(--text);
-  border-color:var(--rose);
-  background:#501c32aa;
-}
-
-/* Приклеенная сложенная бумажка (в закрытом состоянии) */
-.folded-note{
-  margin:2px 0 -4px auto;
-  width:min(200px,84%);
-  padding:6px 10px 7px;
-  background:linear-gradient(155deg,var(--note-paper),var(--note-fold));
-  color:#241c24;
-  border:1px solid #8f7e6c;
-  border-top:2px solid var(--rose);
-  border-radius:2px 2px 8px 2px;
-  box-shadow:0 6px 14px #0009;
-  transform:translateX(8px) rotate(-2.2deg);
-  transform-origin:top right;
-  transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease,box-shadow .35s ease;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-  pointer-events:none;
-}
-.folded-crease{
-  height:1px;
-  width:100%;
-  background:repeating-linear-gradient(90deg,#241c2444 0 4px,transparent 4px 8px);
-}
-.folded-lines{
-  display:grid;
-  gap:3px;
-}
-.folded-lines span{
-  display:block;
-  height:2px;
-  border-radius:2px;
-  background:#241c2438;
-}
+.folded-note{margin:2px 0 -4px auto;width:min(200px,84%);padding:6px 10px 7px;background:linear-gradient(155deg,var(--note-paper),var(--note-fold));color:#241c24;border:1px solid #8f7e6c;border-top:2px solid var(--rose);border-radius:2px 2px 8px 2px;box-shadow:0 6px 14px #0009;transform:translateX(8px) rotate(-2.2deg);transform-origin:top right;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease,box-shadow .35s ease;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.folded-crease{height:1px;width:100%;background:repeating-linear-gradient(90deg,#241c2444 0 4px,transparent 4px 8px)}
+.folded-lines{display:grid;gap:3px}
+.folded-lines span{display:block;height:2px;border-radius:2px;background:#241c2438}
 .folded-lines span:nth-child(1){width:88%}
 .folded-lines span:nth-child(2){width:64%}
-.folded-caption{
-  font:italic 11px/1.2 Georgia,serif;
-  color:#43323a;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
+.folded-caption{font:italic 11px/1.2 Georgia,serif;color:#43323a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spine:hover .folded-note{transform:translateX(11px) translateY(2px) rotate(-1.1deg);box-shadow:0 9px 18px #000b}
+.open .folded-note{opacity:0;transform:translateY(8px) scale(1.06) rotate(0deg);height:0;padding-top:0;padding-bottom:0;margin:0;border:0;overflow:hidden}
 
-.spine:hover .folded-note{
-  transform:translateX(11px) translateY(2px) rotate(-1.1deg);
-  box-shadow:0 9px 18px #000b;
-}
+.cassette-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:6px 10px;background:linear-gradient(90deg,var(--label),#231636 75%,var(--label));border:1px solid #c9718f44;border-left:4px solid var(--rose);border-radius:4px}
+.cassette-title{font-weight:500;font-size:14px;line-height:1.35;color:var(--text);overflow-wrap:anywhere}
+.cassette-side{flex-shrink:0;font-family:ui-monospace,Consolas,monospace;font-size:10px;color:var(--rose);letter-spacing:.05em;padding:2px 6px;border:1px solid #501c32;background:#090d19aa;border-radius:3px}
 
-.open .folded-note{
-  opacity:0;
-  transform:translateY(8px) scale(1.06) rotate(0deg);
-  height:0;
-  padding-top:0;
-  padding-bottom:0;
-  margin:0;
-  border:0;
-  overflow:hidden;
-}
-
-/* Этикетка с названием трека */
-.cassette-top{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:8px;
-  padding:6px 10px;
-  background:linear-gradient(90deg,var(--label),#231636 75%,var(--label));
-  border:1px solid #c9718f44;
-  border-left:4px solid var(--rose);
-  border-radius:4px;
-}
-.cassette-title{
-  font-weight:500;
-  font-size:14px;
-  line-height:1.35;
-  color:var(--text);
-  overflow-wrap:anywhere;
-}
-.cassette-side{
-  flex-shrink:0;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:10px;
-  color:var(--rose);
-  letter-spacing:.05em;
-  padding:2px 6px;
-  border:1px solid #501c32;
-  background:#090d19aa;
-  border-radius:3px;
-}
-
-/* Центральное окошко с катушками и плёнкой */
-.cassette-window{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:7px 14px;
-  margin:0 8px;
-  background:#070b15;
-  border:1px solid #9a97ad38;
-  border-radius:6px;
-  box-shadow:inset 0 2px 8px #000c;
-}
-.tape-ribbon{
-  flex:1;
-  height:5px;
-  background:linear-gradient(90deg,#c9718f88 0%,#3a2238 22%,#1a233d 50%,#3a2238 78%,#c9718f88 100%);
-  border-radius:999px;
-}
-.reel{
-  width:24px;
-  height:24px;
-  flex-shrink:0;
-  color:var(--dim);
-  transition:color .25s ease;
-}
+.cassette-window{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;margin:0 8px;background:#070b15;border:1px solid #9a97ad38;border-radius:6px;box-shadow:inset 0 2px 8px #000c}
+.tape-ribbon{flex:1;height:5px;background:linear-gradient(90deg,#c9718f88 0%,#3a2238 22%,#1a233d 50%,#3a2238 78%,#c9718f88 100%);border-radius:999px}
+.reel{width:24px;height:24px;flex-shrink:0;color:var(--dim);transition:color .25s ease}
 .spine:hover .reel,.open .reel,.deck-loaded .reel{color:var(--rose)}
 .open .reel{animation:reelSpin 4.5s linear infinite}
 .deck-playing .reel{animation:reelSpin 1.6s linear infinite}
 
-.cassette-skirt{
-  align-self:center;
-  width:min(165px,62%);
-  height:7px;
-  margin-top:-6px;
-  background:#090d19;
-  border:1px solid #501c3288;
-  border-bottom:0;
-  border-radius:6px 6px 0 0;
-}
+.cassette-skirt{align-self:center;width:min(165px,62%);height:7px;margin-top:-6px;background:#090d19;border:1px solid #501c3288;border-bottom:0;border-radius:6px 6px 0 0}
 
-/* Развёрнутый бумажный лист */
-.paper{
-  display:none;
-  position:relative;
-  z-index:12;
-  margin:8px -6px 0;
-  padding:20px 22px 58px;
-  background:
-    linear-gradient(180deg,transparent 0 48%, #241c2414 49%, transparent 51%),
-    linear-gradient(180deg,#e7dfd4,var(--note-paper) 20%,var(--note-fold));
-  color:#241c24;
-  font:16px/1.68 Georgia,serif;
-  box-shadow:0 16px 36px #000c;
-  border:1px solid #8f7e6c;
-  border-top:3px solid var(--rose);
-  border-radius:3px 3px 10px 10px;
-  transform-origin:top center;
-}
-.paper::before{
-  content:"";
-  position:absolute;
-  top:-7px;
-  left:50%;
-  transform:translateX(-50%) rotate(-1.5deg);
-  width:70px;
-  height:12px;
-  background:#c9718fcc;
-  border:1px solid #501c3288;
-  border-radius:2px;
-  box-shadow:0 2px 5px #0005;
-}
-.open .paper{
-  display:block;
-  animation:paperUnfold .46s cubic-bezier(.22,1,.36,1) both;
-}
+.paper{display:none;position:relative;z-index:12;margin:8px -6px 0;padding:20px 22px 58px;background:linear-gradient(180deg,transparent 0 48%, #241c2414 49%, transparent 51%),linear-gradient(180deg,#e7dfd4,var(--note-paper) 20%,var(--note-fold));color:#241c24;font:16px/1.68 Georgia,serif;box-shadow:0 16px 36px #000c;border:1px solid #8f7e6c;border-top:3px solid var(--rose);border-radius:3px 3px 10px 10px;transform-origin:top center}
+.paper::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:70px;height:12px;background:#c9718fcc;border:1px solid #501c3288;border-radius:2px;box-shadow:0 2px 5px #0005}
+.open .paper{display:block;animation:paperUnfold .46s cubic-bezier(.22,1,.36,1) both}
 .paper p+p{margin-top:11px}
 .paper-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 .paper a{color:#501C32;font:13px system-ui,sans-serif;display:inline-block}
-.deck-trigger,.branch-toggle-btn{
-  color:#241c24!important;
-  border:1px solid #501c3299!important;
-  background:#e8dfd4!important;
-  border-radius:4px;
-  padding:4px 10px!important;
-  font-size:12px!important;
-}
+.deck-trigger,.branch-toggle-btn{color:#241c24!important;border:1px solid #501c3299!important;background:#e8dfd4!important;border-radius:4px;padding:4px 10px!important;font-size:12px!important}
 .deck-trigger:hover,.branch-toggle-btn:hover,.branch-toggle-btn[aria-expanded="true"]{background:#501c32!important;color:var(--text)!important}
 .tape-meta{margin-top:14px;padding-top:10px;border-top:1px solid #241c242e;color:#4a3b42;font:13px/1.55 system-ui,-apple-system,sans-serif}
 .tape-meta-line+.tape-meta-line{margin-top:2px}
@@ -374,164 +107,41 @@ main{padding-top:50px}
 .acts button{color:#241c24;border:1px solid #501c3280;font:13px system-ui,sans-serif}
 .fold[hidden],.acts button[hidden]{display:none}
 
-/* Отдельный разворачивающийся листочек-ветка */
 .branch-wrap{margin-top:14px}
-.branch-sheet{
-  position:relative;
-  margin-top:10px;
-  margin-left:8px;
-  padding:14px 16px 16px;
-  background:linear-gradient(162deg,#f1e9de,var(--branch-paper) 58%,var(--branch-fold));
-  color:#241c24;
-  border:1px solid #8c7a67;
-  border-left:3px solid var(--rose);
-  border-radius:2px 8px 10px 4px;
-  box-shadow:0 12px 24px #0008;
-  transform:rotate(.4deg);
-  transform-origin:top left;
-  animation:branchUnfold .36s cubic-bezier(.22,1,.36,1) both;
-}
+.branch-sheet{position:relative;margin-top:10px;margin-left:8px;padding:14px 16px 16px;background:linear-gradient(162deg,#f1e9de,var(--branch-paper) 58%,var(--branch-fold));color:#241c24;border:1px solid #8c7a67;border-left:3px solid var(--rose);border-radius:2px 8px 10px 4px;box-shadow:0 12px 24px #0008;transform:rotate(.4deg);transform-origin:top left;animation:branchUnfold .36s cubic-bezier(.22,1,.36,1) both}
 .branch-sheet[hidden]{display:none}
-.branch-sheet::before{
-  content:"";
-  position:absolute;
-  top:-6px;
-  left:26px;
-  width:46px;
-  height:10px;
-  background:#c9718fb8;
-  border:1px solid #501c3277;
-  border-radius:2px;
-  transform:rotate(-2deg);
-}
-.branch-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  font:600 12px/1.3 ui-monospace,Consolas,monospace;
-  color:#501C32;
-  margin-bottom:10px;
-  padding-bottom:6px;
-  border-bottom:1px dashed #241c2433;
-}
-.branch-collapse{
-  color:#501C32!important;
-  border:1px solid #501c3255!important;
-  padding:1px 7px!important;
-  font-size:11px!important;
-  border-radius:3px;
-}
+.branch-sheet::before{content:"";position:absolute;top:-6px;left:26px;width:46px;height:10px;background:#c9718fb8;border:1px solid #501c3277;border-radius:2px;transform:rotate(-2deg)}
+.branch-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12px/1.3 ui-monospace,Consolas,monospace;color:#501C32;margin-bottom:10px;padding-bottom:6px;border-bottom:1px dashed #241c2433}
+.branch-collapse{color:#501C32!important;border:1px solid #501c3255!important;padding:1px 7px!important;font-size:11px!important;border-radius:3px}
 .branch-list{display:grid;gap:8px;margin-bottom:12px}
 .branch-empty{font:italic 13px/1.4 Georgia,serif;color:#524249}
-.branch-item{
-  padding:8px 10px;
-  background:#fffaf3a6;
-  border:1px solid #241c2424;
-  border-radius:4px;
-  font:13px/1.48 system-ui,-apple-system,sans-serif;
-}
-.branch-item-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-bottom:3px;
-  font-size:11px;
-  color:#501C32;
-  font-family:ui-monospace,Consolas,monospace;
-}
+.branch-item{padding:8px 10px;background:#fffaf3a6;border:1px solid #241c2424;border-radius:4px;font:13px/1.48 system-ui,-apple-system,sans-serif}
+.branch-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;font-size:11px;color:#501C32;font-family:ui-monospace,Consolas,monospace}
+.branch-author{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .branch-item-body{color:#241c24;white-space:pre-line;overflow-wrap:anywhere}
 .branch-del{color:#501C32!important;border:1px solid #501c3255!important;padding:1px 6px!important;font-size:11px!important;border-radius:3px}
 .branch-form{display:grid;gap:8px}
-.branch-form input,.branch-form textarea{
-  width:100%;
-  padding:7px 9px;
-  background:#fcf8f2;
-  color:#241c24;
-  border:1px solid #501c3275;
-  border-radius:4px;
-  font:13px/1.45 system-ui,-apple-system,sans-serif;
-}
+.branch-form input,.branch-form textarea{width:100%;padding:7px 9px;background:#fcf8f2;color:#241c24;border:1px solid #501c3275;border-radius:4px;font:13px/1.45 system-ui,-apple-system,sans-serif}
 .branch-form textarea{min-height:60px;resize:vertical}
 .branch-submit-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.branch-submit-row button{
-  color:#fff!important;
-  background:#501c32!important;
-  border:1px solid #501c32!important;
-  border-radius:4px;
-  padding:5px 12px!important;
-  font-size:12px!important;
-}
+.branch-submit-row button{color:#fff!important;background:#501c32!important;border:1px solid #501c32!important;border-radius:4px;padding:5px 12px!important;font-size:12px!important}
 .branch-submit-row button:hover{background:#6b2543!important}
 .branch-status{font-size:12px;color:#501C32}
 
-/* Боковая выдвижная кнопка и панель CMS */
-.cms-tab{
-  position:fixed;
-  right:0;
-  top:34%;
-  transform:translateY(-50%);
-  z-index:45;
-  writing-mode:vertical-rl;
-  text-orientation:mixed;
-  padding:14px 9px;
-  background:linear-gradient(180deg,#182752,#29142c);
-  color:var(--text);
-  border:1px solid var(--rose);
-  border-right:0;
-  border-radius:10px 0 0 10px;
-  box-shadow:-6px 8px 24px #000a, 0 0 18px #501c3266;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  letter-spacing:.12em;
-}
+.cms-tab{position:fixed;right:0;top:34%;transform:translateY(-50%);z-index:45;writing-mode:vertical-rl;text-orientation:mixed;padding:14px 9px;background:linear-gradient(180deg,#182752,#29142c);color:var(--text);border:1px solid var(--rose);border-right:0;border-radius:10px 0 0 10px;box-shadow:-6px 8px 24px #000a, 0 0 18px #501c3266;font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.12em}
 .cms-tab[hidden]{display:none}
 .cms-tab:hover{background:linear-gradient(180deg,#233873,#3f1b3f);padding-right:13px}
 .cms-backdrop{position:fixed;inset:0;background:#05081199;z-index:55}
 .cms-backdrop[hidden]{display:none}
-.cms-drawer{
-  position:fixed;
-  top:0;
-  right:0;
-  bottom:0;
-  width:min(470px,100vw);
-  background:linear-gradient(180deg,#101c3b,#0a1124);
-  border-left:1px solid var(--rose);
-  box-shadow:-18px 0 48px #000d;
-  z-index:60;
-  padding:20px;
-  overflow-y:auto;
-}
+.cms-drawer{position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);background:linear-gradient(180deg,#101c3b,#0a1124);border-left:1px solid var(--rose);box-shadow:-18px 0 48px #000d;z-index:60;padding:20px;overflow-y:auto}
 .cms-drawer[hidden]{display:none}
 
-/* Мини-плеер дека */
-.mini-deck{
-  position:fixed;
-  right:18px;
-  bottom:18px;
-  width:min(376px,calc(100vw - 28px));
-  background:linear-gradient(180deg,#121f42,#0a1124);
-  border:1px solid var(--rose);
-  box-shadow:0 14px 36px #000c, 0 0 24px #501c3266;
-  border-radius:10px;
-  padding:10px 12px;
-  z-index:40;
-}
+.mini-deck{position:fixed;right:18px;bottom:18px;width:min(376px,calc(100vw - 28px));background:linear-gradient(180deg,#121f42,#0a1124);border:1px solid var(--rose);box-shadow:0 14px 36px #000c, 0 0 24px #501c3266;border-radius:10px;padding:10px 12px;z-index:40}
 .mini-deck[hidden]{display:none}
 .deck-bar{display:flex;flex-direction:column;gap:8px}
 .deck-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .deck-info{min-width:0;flex:1}
-.deck-reels{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  padding:4px 7px;
-  background:#070b15;
-  border:1px solid #9a97ad38;
-  border-radius:6px;
-  flex-shrink:0;
-}
+.deck-reels{display:flex;align-items:center;gap:6px;padding:4px 7px;background:#070b15;border:1px solid #9a97ad38;border-radius:6px;flex-shrink:0}
 .deck-reel{width:26px;height:26px;color:var(--dim);transition:color .25s ease}
 .deck-reel svg{width:100%;height:100%;display:block}
 .mini-deck.has-track .deck-reel{color:var(--rose)}
@@ -540,49 +150,13 @@ main{padding-top:50px}
 .deck-track{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .deck-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 
-.analog-keys{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  padding:2px;
-  background:#060912;
-  border:1px solid #9a97ad33;
-  border-radius:6px;
-}
-.analog-key{
-  position:relative;
-  font-family:ui-monospace,Consolas,monospace!important;
-  font-size:11px!important;
-  font-weight:700;
-  letter-spacing:.06em;
-  padding:4px 9px!important;
-  color:var(--dim)!important;
-  background:linear-gradient(180deg,#1a2649,#0d152b)!important;
-  border:1px solid #435585!important;
-  border-bottom-width:3px!important;
-  border-radius:4px!important;
-  box-shadow:0 2px 4px #000a, inset 0 1px 0 #ffffff18;
-  transition:transform .08s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
-}
+.analog-keys{display:inline-flex;align-items:center;gap:5px;padding:2px;background:#060912;border:1px solid #9a97ad33;border-radius:6px}
+.analog-key{position:relative;font-family:ui-monospace,Consolas,monospace!important;font-size:11px!important;font-weight:700;letter-spacing:.06em;padding:4px 9px!important;color:var(--dim)!important;background:linear-gradient(180deg,#1a2649,#0d152b)!important;border:1px solid #435585!important;border-bottom-width:3px!important;border-radius:4px!important;box-shadow:0 2px 4px #000a, inset 0 1px 0 #ffffff18;transition:transform .08s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease}
 .analog-key:hover{color:var(--text)!important;border-color:var(--rose)!important}
-.analog-key[aria-pressed="true"]{
-  color:#fff!important;
-  background:linear-gradient(180deg,#682341,#431429)!important;
-  border-color:var(--rose)!important;
-  border-bottom-width:1px!important;
-  transform:translateY(2px);
-  box-shadow:inset 0 2px 6px #000b, 0 0 10px #c9718f55;
-}
+.analog-key[aria-pressed="true"]{color:#fff!important;background:linear-gradient(180deg,#682341,#431429)!important;border-color:var(--rose)!important;border-bottom-width:1px!important;transform:translateY(2px);box-shadow:inset 0 2px 6px #000b, 0 0 10px #c9718f55}
 
 .deck-controls{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.deck-controls button:not(.analog-key){
-  color:var(--text);
-  border:1px solid #501c32;
-  background:#090d19aa;
-  border-radius:4px;
-  padding:4px 8px;
-  font-size:12px;
-}
+.deck-controls button:not(.analog-key){color:var(--text);border:1px solid #501c32;background:#090d19aa;border-radius:4px;padding:4px 8px;font-size:12px}
 .deck-controls button:not(.analog-key):hover{border-color:var(--rose);color:var(--rose)}
 .deck-frame-wrap{margin-top:10px;border-top:1px solid #9a97ad26;padding-top:10px}
 .deck-frame-wrap[hidden]{display:none}
@@ -625,10 +199,17 @@ main{padding-top:50px}
 .cms-row-meta{color:var(--dim);font-size:11px;font-family:ui-monospace,Consolas,monospace}
 .cms-row-btns{display:flex;gap:5px;flex-shrink:0}
 .cms-row-btns button{border-color:#501c3280;color:var(--text);padding:3px 7px;font-size:11px;border-radius:3px}
+
 .modal-backdrop{position:fixed;inset:0;background:#050811cc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:70}
 .modal-backdrop[hidden]{display:none}
-.modal-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--wine);border-radius:10px;padding:22px;box-shadow:0 18px 50px #000a}
-.modal-card h3{font:400 22px Georgia,serif;margin-bottom:14px}
+.modal-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--wine);border-radius:10px;padding:22px;box-shadow:0 18px 50px #000a}
+.modal-card h3{font:400 22px Georgia,serif;margin-bottom:12px}
+.auth-tabs{display:flex;gap:6px;margin-bottom:14px}
+.auth-tabs button{border:1px solid #501c3288;border-radius:4px;color:var(--dim)}
+.auth-tabs button[aria-selected="true"]{color:var(--text);background:#501c3266;border-color:var(--rose)}
+.ava-presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.ava-preset-btn{width:34px;height:34px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;border:2px solid transparent}
+.ava-preset-btn.is-selected{border-color:var(--rose);transform:scale(1.06)}
 @media(max-width:620px){.cms-grid{grid-template-columns:1fr}.cms-row{flex-direction:column;align-items:flex-start}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -638,9 +219,10 @@ main{padding-top:50px}
   <div class="header-right">
     <nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav>
     <div id="accountChip" class="account-chip" aria-live="polite">
-      <span class="account-dot" aria-hidden="true"></span>
+      <span id="headerAva" class="mini-ava">?</span>
       <span id="accountLabel">guest</span>
-      <button type="button" id="topAuthBtn">key</button>
+      <button type="button" id="topAuthBtn">войти / рег</button>
+      <button type="button" id="profileBtn" hidden>профиль</button>
       <button type="button" id="topLogoutBtn" hidden>exit</button>
     </div>
   </div>
@@ -673,7 +255,6 @@ main{padding-top:50px}
 <div id="status" class="status-box" hidden></div>
 </main>
 
-<!-- Боковая кнопочка и выдвижное окно CMS -->
 <button type="button" id="cmsDrawerTab" class="cms-tab" aria-expanded="false" aria-controls="cmsDrawer" hidden>CMS // TAPES</button>
 <div id="cmsBackdrop" class="cms-backdrop" hidden></div>
 <aside id="cmsDrawer" class="cms-drawer" aria-label="CMS Кассеты" hidden>
@@ -795,11 +376,20 @@ main{padding-top:50px}
   <button type="button" id="openAuthBtn">key</button>
 </footer>
 
+<!-- Модалка входа / регистрации -->
 <div id="authModal" class="modal-backdrop" hidden>
   <div class="modal-card">
-    <h3>Вход в CMS</h3>
+    <h3 id="authTitle">Вход / Регистрация</h3>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" id="tabLogin" role="tab" aria-selected="true">Вход</button>
+      <button type="button" id="tabSignup" role="tab" aria-selected="false">Регистрация</button>
+    </div>
     <form id="authForm">
       <div class="cms-grid" style="grid-template-columns:1fr">
+        <div class="cms-field" id="signupNickField" hidden>
+          <label for="authUsername">Никнейм</label>
+          <input id="authUsername" type="text" maxlength="24" placeholder="Например: larp322">
+        </div>
         <div class="cms-field">
           <label for="authEmail">Email</label>
           <input id="authEmail" type="email" required autocomplete="username">
@@ -810,10 +400,38 @@ main{padding-top:50px}
         </div>
       </div>
       <div class="cms-actions">
-        <button type="submit">Войти</button>
+        <button type="submit" id="authSubmitBtn">Войти</button>
         <button type="button" id="closeAuthBtn">Закрыть</button>
       </div>
       <div id="authMsg" class="cms-msg"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Модалка профиля и аватарки -->
+<div id="profileModal" class="modal-backdrop" hidden>
+  <div class="modal-card">
+    <h3>Профиль и аватарка</h3>
+    <form id="profileForm">
+      <div class="cms-grid" style="grid-template-columns:1fr">
+        <div class="cms-field">
+          <label for="profUsername">Никнейм</label>
+          <input id="profUsername" type="text" maxlength="24" required>
+        </div>
+        <div class="cms-field">
+          <label>Готовая аватарка-марка</label>
+          <div id="avaPresets" class="ava-presets"></div>
+        </div>
+        <div class="cms-field">
+          <label for="profAvatarFile">Или загрузить свою картинку (PNG/JPG/WEBP)</label>
+          <input id="profAvatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+        </div>
+      </div>
+      <div class="cms-actions">
+        <button type="submit">Сохранить профиль</button>
+        <button type="button" id="closeProfileBtn">Закрыть</button>
+      </div>
+      <div id="profileMsg" class="cms-msg"></div>
     </form>
   </div>
 </div>
@@ -822,6 +440,14 @@ main{padding-top:50px}
 const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
 const TRANSLATE_FUNCTION_NAME = "translate-track";
+
+const AVATAR_PRESETS = [
+  { id: "preset:rose", label: "♫", bg: "#501c32", fg: "#ffd4e3" },
+  { id: "preset:night", label: "☾", bg: "#172754", fg: "#c7dbff" },
+  { id: "preset:tape", label: "▶", bg: "#2b1d3d", fg: "#f3c5d6" },
+  { id: "preset:wave", label: "∿", bg: "#143042", fg: "#bde8ff" },
+  { id: "preset:star", label: "✦", bg: "#381c36", fg: "#ffe2bc" }
+];
 
 const FALLBACK_D = [
   {"id": "fb-1", "t": "[MV] ABM - '好きな隙間' (My Lovely Nook) feat. 音街ウナ", "ru": ["Приятно удивил клип, который просто божественно играет с субтитрами YouTube.", "Музыка отлично описывает картинку и настроение.", "Приятно послушать в любом настроении: даже в подавленном состоянии она радовала."], "uk": ["Приємно здивував кліп, який просто божественно грає із субтитрами YouTube.", "Музика чудово передає картинку й настрій.", "Приємно послухати в будь-якому настрої: навіть у пригніченому стані вона тішила."], "en": ["A lovely surprise: the video plays with YouTube subtitles in a simply divine way.", "The music captures the picture and the mood perfectly.", "It is nice to hear in any mood: even when I felt low, it made me glad."], "u": "https://youtu.be/OlprURqnZw8", "sp": "", "ch": 1, "sort_order": 1, "is_published": true, "recommended_by": null, "created_at": null},
@@ -834,117 +460,60 @@ const FALLBACK_D = [
 
 const U = {
   "ru": {
-    "z": "закрыть кассету",
-    "h": "Музыка",
-    "c": "Глава 1. Недавние открытия",
+    "z": "закрыть кассету", "h": "Музыка", "c": "Глава 1. Недавние открытия",
     "i": "Кассеты расставлены по полкам шкафчиков — нажми на любую, чтобы развернуть заметку и листочек-ветку.",
-    "c2": "Глава 2. Проверенное временем искусство",
-    "tapesUnit": "кассет",
-    "w": "смотреть на YouTube ↗",
-    "m": "ещё",
-    "x": "свернуть",
-    "b": "читать историю",
-    "y": "найти на YouTube ↗",
-    "home": "← на главную",
-    "recBy": "Рекомендовал",
-    "addedAt": "Добавлено",
-    "inDeck": "в деку",
-    "deckScreen": "экран",
+    "c2": "Глава 2. Проверенное временем искусство", "tapesUnit": "кассет",
+    "w": "смотреть на YouTube ↗", "m": "ещё", "x": "свернуть", "b": "читать историю",
+    "y": "найти на YouTube ↗", "home": "← на главную", "recBy": "Рекомендовал",
+    "addedAt": "Добавлено", "inDeck": "в деку", "deckScreen": "экран",
     "deckNoEmbed": "Для этой ссылки нет прямого видео — можно открыть поиск YouTube.",
     "spNoLink": "Прямая ссылка на Spotify для трека не задана — можно найти в Spotify.",
-    "spSearch": "искать в Spotify ↗",
-    "branchBtn": "листочек-ветка",
-    "branchTitle": "ЛИСТОЧЕК-ВЕТКА",
-    "branchCollapse": "свернуть лист",
+    "spSearch": "искать в Spotify ↗", "branchBtn": "листочек-ветка",
+    "branchTitle": "ЛИСТОЧЕК-ВЕТКА", "branchCollapse": "свернуть лист",
     "branchEmpty": "Пока тут тихо — добавь первую реплику на этот листочек.",
-    "branchNamePh": "Имя (необязательно, по умолчанию гость)",
-    "branchTextPh": "Написать реплику в ветку...",
-    "branchSend": "прикрепить реплику",
-    "branchNeedText": "Напиши текст реплики.",
-    "branchSaved": "Реплика добавлена.",
-    "guest": "гость"
+    "branchNamePh": "Имя (если не вошёл — будет гость)", "branchTextPh": "Написать реплику в ветку...",
+    "branchSend": "прикрепить реплику", "branchNeedText": "Напиши текст реплики.",
+    "branchSaved": "Реплика добавлена.", "guest": "гость",
+    "loginBtn": "войти / рег", "profileBtn": "профиль"
   },
   "uk": {
-    "z": "закрити касету",
-    "h": "Музика",
-    "c": "Розділ 1. Нещодавні відкриття",
+    "z": "закрити касету", "h": "Музика", "c": "Розділ 1. Нещодавні відкриття",
     "i": "Касети розставлені на полицях шафок — натисни на будь-яку, щоб розгорнути нотатку й аркуш-гілку.",
-    "c2": "Розділ 2. Перевірене часом мистецтво",
-    "tapesUnit": "касет",
-    "w": "дивитися на YouTube ↗",
-    "m": "ще",
-    "x": "згорнути",
-    "b": "читати історію",
-    "y": "знайти на YouTube ↗",
-    "home": "← на головну",
-    "recBy": "Рекомендував",
-    "addedAt": "Додано",
-    "inDeck": "у деку",
-    "deckScreen": "екран",
+    "c2": "Розділ 2. Перевірене часом мистецтво", "tapesUnit": "касет",
+    "w": "дивитися на YouTube ↗", "m": "ще", "x": "згорнути", "b": "читати історію",
+    "y": "знайти на YouTube ↗", "home": "← на головну", "recBy": "Рекомендував",
+    "addedAt": "Додано", "inDeck": "у деку", "deckScreen": "екран",
     "deckNoEmbed": "Для цього посилання немає прямого відео — можна відкрити пошук YouTube.",
     "spNoLink": "Прямого посилання на Spotify для треку немає — можна знайти у Spotify.",
-    "spSearch": "шукати у Spotify ↗",
-    "branchBtn": "аркуш-гілка",
-    "branchTitle": "АРКУШ-ГІЛКА",
-    "branchCollapse": "згорнути аркуш",
+    "spSearch": "шукати у Spotify ↗", "branchBtn": "аркуш-гілка",
+    "branchTitle": "АРКУШ-ГІЛКА", "branchCollapse": "згорнути аркуш",
     "branchEmpty": "Поки тут тихо — додай першу репліку на цей аркуш.",
-    "branchNamePh": "Ім'я (необов'язково, за замовчуванням гість)",
-    "branchTextPh": "Написати репліку в гілку...",
-    "branchSend": "прикріпити репліку",
-    "branchNeedText": "Напиши текст репліки.",
-    "branchSaved": "Репліку додано.",
-    "guest": "гість"
+    "branchNamePh": "Ім'я (якщо не увійшов — буде гість)", "branchTextPh": "Написати репліку в гілку...",
+    "branchSend": "прикріпити репліку", "branchNeedText": "Напиши текст репліки.",
+    "branchSaved": "Репліку додано.", "guest": "гість",
+    "loginBtn": "увійти / реєстр", "profileBtn": "профіль"
   },
   "en": {
-    "z": "close tape",
-    "h": "Music",
-    "c": "Chapter 1. Recent discoveries",
+    "z": "close tape", "h": "Music", "c": "Chapter 1. Recent discoveries",
     "i": "Tapes sit on cabinet shelves — click any cassette to unfold its note and branch sheet.",
-    "c2": "Chapter 2. Art that stood the test of time",
-    "tapesUnit": "tapes",
-    "w": "watch on YouTube ↗",
-    "m": "more",
-    "x": "fold back",
-    "b": "read the story",
-    "y": "find on YouTube ↗",
-    "home": "← home",
-    "recBy": "Recommended by",
-    "addedAt": "Added",
-    "inDeck": "to deck",
-    "deckScreen": "screen",
+    "c2": "Chapter 2. Art that stood the test of time", "tapesUnit": "tapes",
+    "w": "watch on YouTube ↗", "m": "more", "x": "fold back", "b": "read the story",
+    "y": "find on YouTube ↗", "home": "← home", "recBy": "Recommended by",
+    "addedAt": "Added", "inDeck": "to deck", "deckScreen": "screen",
     "deckNoEmbed": "No direct video ID in this link — open YouTube search instead.",
     "spNoLink": "No direct Spotify link set for this track — search Spotify instead.",
-    "spSearch": "search on Spotify ↗",
-    "branchBtn": "branch sheet",
-    "branchTitle": "BRANCH SHEET",
-    "branchCollapse": "fold sheet",
+    "spSearch": "search on Spotify ↗", "branchBtn": "branch sheet",
+    "branchTitle": "BRANCH SHEET", "branchCollapse": "fold sheet",
     "branchEmpty": "Quiet so far — pin the first reply onto this sheet.",
-    "branchNamePh": "Name (optional, defaults to guest)",
-    "branchTextPh": "Write a reply in this branch...",
-    "branchSend": "pin reply",
-    "branchNeedText": "Write a reply first.",
-    "branchSaved": "Reply pinned.",
-    "guest": "guest"
+    "branchNamePh": "Name (or guest if signed out)", "branchTextPh": "Write a reply in this branch...",
+    "branchSend": "pin reply", "branchNeedText": "Write a reply first.",
+    "branchSaved": "Reply pinned.", "guest": "guest",
+    "loginBtn": "sign in / reg", "profileBtn": "profile"
   }
 };
 
-const REEL_SVG =
-  '<svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">' +
-    '<circle cx="16" cy="16" r="12.5" stroke-dasharray="5 3"/>' +
-    '<circle cx="16" cy="16" r="6.5"/>' +
-    '<circle cx="16" cy="16" r="2.2" fill="currentColor"/>' +
-  '</svg>';
-
-const DECK_BOBBIN_SVG =
-  '<svg viewBox="0 0 40 40" width="26" height="26" fill="none">' +
-    '<circle cx="20" cy="20" r="18.2" fill="#090d19" stroke="currentColor" stroke-width="1.6"/>' +
-    '<circle cx="20" cy="20" r="14.5" stroke="currentColor" stroke-width="4.2" opacity=".42"/>' +
-    '<path d="M20 3.2 A16.8 16.8 0 0 1 34.5 11.6 L24.6 17.3 A5.3 5.3 0 0 0 20 14.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/>' +
-    '<path d="M34.5 28.4 A16.8 16.8 0 0 1 20 36.8 L20 25.3 A5.3 5.3 0 0 0 24.6 22.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/>' +
-    '<path d="M5.5 28.4 A16.8 16.8 0 0 1 5.5 11.6 L15.4 17.3 A5.3 5.3 0 0 0 15.4 22.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/>' +
-    '<circle cx="20" cy="20" r="6.4" fill="#121d3d" stroke="currentColor" stroke-width="1.5"/>' +
-    '<circle cx="20" cy="20" r="2.5" fill="currentColor"/>' +
-  '</svg>';
+const REEL_SVG = '<svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="12.5" stroke-dasharray="5 3"/><circle cx="16" cy="16" r="6.5"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/></svg>';
+const DECK_BOBBIN_SVG = '<svg viewBox="0 0 40 40" width="26" height="26" fill="none"><circle cx="20" cy="20" r="18.2" fill="#090d19" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="20" r="14.5" stroke="currentColor" stroke-width="4.2" opacity=".42"/><path d="M20 3.2 A16.8 16.8 0 0 1 34.5 11.6 L24.6 17.3 A5.3 5.3 0 0 0 20 14.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/><path d="M34.5 28.4 A16.8 16.8 0 0 1 20 36.8 L20 25.3 A5.3 5.3 0 0 0 24.6 22.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 28.4 A16.8 16.8 0 0 1 5.5 11.6 L15.4 17.3 A5.3 5.3 0 0 0 15.4 22.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="6.4" fill="#121d3d" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/></svg>';
 
 const cleanUrl = String(SUPABASE_URL || "").trim();
 const cleanKey = String(SUPABASE_ANON_KEY || "").trim();
@@ -954,29 +523,24 @@ const shelf2 = document.getElementById("shelf2");
 const ch1Count = document.getElementById("ch1Count");
 const ch2Count = document.getElementById("ch2Count");
 const statusEl = document.getElementById("status");
-const accountChip = document.getElementById("accountChip");
+const headerAva = document.getElementById("headerAva");
 const accountLabel = document.getElementById("accountLabel");
 const topAuthBtn = document.getElementById("topAuthBtn");
+const profileBtn = document.getElementById("profileBtn");
 const topLogoutBtn = document.getElementById("topLogoutBtn");
 
-const hasSupabaseConfig =
-  Boolean(window.supabase) &&
-  /^https?:\/\//i.test(cleanUrl) &&
-  !cleanUrl.includes("YOUR_SUPABASE_URL") &&
-  cleanKey.length > 0 &&
-  !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
-
-const sb = hasSupabaseConfig
-  ? window.supabase.createClient(cleanUrl, cleanKey)
-  : null;
+const hasSupabaseConfig = Boolean(window.supabase) && /^https?:\/\//i.test(cleanUrl) && !cleanUrl.includes("YOUR_SUPABASE_URL") && cleanKey.length > 0 && !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
+const sb = hasSupabaseConfig ? window.supabase.createClient(cleanUrl, cleanKey) : null;
 
 let D = [...FALLBACK_D];
 let allTracks = [...FALLBACK_D];
 let tapes = [];
 let lang = "ru";
 let currentUser = null;
+let currentProfile = null;
 let isAdmin = false;
 let hasTrackRepliesTable = true;
+const profilesMap = new Map();
 const repliesByTrack = new Map();
 const localRepliesStore = new Map();
 
@@ -996,6 +560,37 @@ let deckIndex = -1;
 let deckSource = "yt";
 let deckPlaying = false;
 let deckScreenOpen = false;
+
+function renderAvatarNode(avatarVal, nameVal, sizePx = 22) {
+  const span = document.createElement("span");
+  span.className = "mini-ava";
+  span.style.width = sizePx + "px";
+  span.style.height = sizePx + "px";
+
+  const val = String(avatarVal || "").trim();
+  if (val.startsWith("http://") || val.startsWith("https://")) {
+    const img = document.createElement("img");
+    img.src = val;
+    img.alt = nameVal || "avatar";
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.objectFit = "cover";
+    span.appendChild(img);
+    return span;
+  }
+
+  const preset = AVATAR_PRESETS.find(p => p.id === val);
+  if (preset) {
+    span.style.background = preset.bg;
+    span.style.color = preset.fg;
+    span.textContent = preset.label;
+    return span;
+  }
+
+  const letter = (String(nameVal || "?").trim().charAt(0) || "?").toUpperCase();
+  span.textContent = letter;
+  return span;
+}
 
 function extractYouTubeId(url) {
   const s = String(url || "").trim();
@@ -1028,7 +623,6 @@ function renderDeckStage(item, autoPlay) {
   syncSourceKeys();
   deckStage.innerHTML = "";
   const dict = U[lang] || U.ru;
-
   if (deckSource === "yt") {
     const vid = extractYouTubeId(item.u);
     if (vid) {
@@ -1054,7 +648,6 @@ function renderDeckStage(item, autoPlay) {
     }
     return;
   }
-
   const spPath = extractSpotifyEmbedPath(item.sp);
   if (spPath) {
     deckPlaying = true;
@@ -1082,10 +675,7 @@ function renderDeckStage(item, autoPlay) {
 function sendYtCommand(func) {
   const iframe = deckStage.querySelector("iframe");
   if (!iframe || !iframe.contentWindow) return;
-  iframe.contentWindow.postMessage(
-    JSON.stringify({ event: "command", func, args: [] }),
-    "*"
-  );
+  iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
 }
 
 function syncDeckCassetteState() {
@@ -1103,178 +693,95 @@ function loadIntoDeck(idx, autoPlay = true) {
   const safeIdx = ((idx % D.length) + D.length) % D.length;
   deckIndex = safeIdx;
   const item = D[safeIdx];
-
   miniDeck.hidden = false;
   deckTag.textContent = `DECK [${deckSource.toUpperCase()}] // SIDE ${item.ch === 2 ? "B" : "A"} · #${String(safeIdx + 1).padStart(2, "0")}`;
   deckTrack.textContent = item.t;
   syncSourceKeys();
-
   deckFrameWrap.hidden = !deckScreenOpen;
-  if (deckScreenOpen || autoPlay) {
-    renderDeckStage(item, autoPlay);
-  } else {
-    deckStage.innerHTML = "";
-    deckPlaying = false;
-  }
+  if (deckScreenOpen || autoPlay) renderDeckStage(item, autoPlay);
+  else { deckStage.innerHTML = ""; deckPlaying = false; }
   syncDeckCassetteState();
 }
 
-keyYt.onclick = () => {
-  deckSource = "yt";
-  syncSourceKeys();
-  if (deckIndex < 0) return;
-  deckScreenOpen = true;
-  deckFrameWrap.hidden = false;
-  deckTag.textContent = `DECK [YT] // SIDE ${D[deckIndex].ch === 2 ? "B" : "A"} · #${String(deckIndex + 1).padStart(2, "0")}`;
-  renderDeckStage(D[deckIndex], true);
-  syncDeckCassetteState();
-};
-
-keySp.onclick = () => {
-  deckSource = "sp";
-  syncSourceKeys();
-  if (deckIndex < 0) return;
-  deckScreenOpen = true;
-  deckFrameWrap.hidden = false;
-  deckTag.textContent = `DECK [SP] // SIDE ${D[deckIndex].ch === 2 ? "B" : "A"} · #${String(deckIndex + 1).padStart(2, "0")}`;
-  renderDeckStage(D[deckIndex], true);
-  syncDeckCassetteState();
-};
+keyYt.onclick = () => { deckSource = "yt"; syncSourceKeys(); if (deckIndex >= 0) { deckScreenOpen = true; deckFrameWrap.hidden = false; renderDeckStage(D[deckIndex], true); syncDeckCassetteState(); } };
+keySp.onclick = () => { deckSource = "sp"; syncSourceKeys(); if (deckIndex >= 0) { deckScreenOpen = true; deckFrameWrap.hidden = false; renderDeckStage(D[deckIndex], true); syncDeckCassetteState(); } };
 
 deckTogglePlayBtn.onclick = () => {
   if (deckIndex < 0) return;
   const item = D[deckIndex];
-  if (deckSource === "sp") {
-    deckScreenOpen = true;
-    deckFrameWrap.hidden = false;
-    renderDeckStage(item, true);
-    syncDeckCassetteState();
-    return;
+  if (deckSource === "sp" || !extractYouTubeId(item?.u) || !deckStage.querySelector("iframe")) {
+    deckScreenOpen = true; deckFrameWrap.hidden = false; renderDeckStage(item, true); syncDeckCassetteState(); return;
   }
-  if (!extractYouTubeId(item?.u)) return;
-  if (!deckStage.querySelector("iframe")) {
-    deckScreenOpen = true;
-    deckFrameWrap.hidden = false;
-    renderDeckStage(item, true);
-    syncDeckCassetteState();
-    return;
-  }
-  if (deckPlaying) {
-    sendYtCommand("pauseVideo");
-    deckPlaying = false;
-  } else {
-    sendYtCommand("playVideo");
-    deckPlaying = true;
-  }
+  if (deckPlaying) { sendYtCommand("pauseVideo"); deckPlaying = false; }
+  else { sendYtCommand("playVideo"); deckPlaying = true; }
   syncDeckCassetteState();
 };
 
-document.getElementById("deckPrevBtn").onclick = () => {
-  if (!D.length) return;
-  loadIntoDeck(deckIndex - 1, deckScreenOpen || deckPlaying);
-};
-
-document.getElementById("deckNextBtn").onclick = () => {
-  if (!D.length) return;
-  loadIntoDeck(deckIndex + 1, deckScreenOpen || deckPlaying);
-};
-
+document.getElementById("deckPrevBtn").onclick = () => { if (D.length) loadIntoDeck(deckIndex - 1, deckScreenOpen || deckPlaying); };
+document.getElementById("deckNextBtn").onclick = () => { if (D.length) loadIntoDeck(deckIndex + 1, deckScreenOpen || deckPlaying); };
 deckViewBtn.onclick = () => {
   deckScreenOpen = !deckScreenOpen;
   deckFrameWrap.hidden = !deckScreenOpen;
-  if (deckScreenOpen && deckIndex >= 0 && !deckStage.querySelector("iframe")) {
-    renderDeckStage(D[deckIndex], false);
-  }
+  if (deckScreenOpen && deckIndex >= 0 && !deckStage.querySelector("iframe")) renderDeckStage(D[deckIndex], false);
 };
-
-document.getElementById("deckCloseBtn").onclick = () => {
-  deckIndex = -1;
-  deckPlaying = false;
-  deckStage.innerHTML = "";
-  miniDeck.hidden = true;
-  syncDeckCassetteState();
-};
+document.getElementById("deckCloseBtn").onclick = () => { deckIndex = -1; deckPlaying = false; deckStage.innerHTML = ""; miniDeck.hidden = true; syncDeckCassetteState(); };
 
 function normalizeLines(val) {
   if (Array.isArray(val)) return val.map(s => String(s).trim()).filter(Boolean);
   return String(val || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
 }
-
-function normalizeRecommender(val) {
-  const s = String(val ?? "").trim();
-  return s ? s : null;
-}
-
+function normalizeRecommender(val) { const s = String(val ?? "").trim(); return s ? s : null; }
 function formatCreatedAtDDMMYYYY(val) {
   if (!val) return null;
-  if (val instanceof Date) {
-    if (Number.isNaN(val.getTime())) return null;
-    const dd = String(val.getUTCDate()).padStart(2, "0");
-    const mm = String(val.getUTCMonth() + 1).padStart(2, "0");
-    const yyyy = String(val.getUTCFullYear()).padStart(4, "0");
-    return `${dd}.${mm}.${yyyy}`;
-  }
   const raw = String(val).trim();
-  if (!raw) return null;
-
-  const isoDateMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (isoDateMatch) return `${isoDateMatch[3]}.${isoDateMatch[2]}.${isoDateMatch[1]}`;
-
-  const dmyMatch = raw.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
-  if (dmyMatch) return `${dmyMatch[1]}.${dmyMatch[2]}.${dmyMatch[3]}`;
-
-  const parsed = new Date(raw);
-  if (Number.isNaN(parsed.getTime())) return null;
-  const dd = String(parsed.getUTCDate()).padStart(2, "0");
-  const mm = String(parsed.getUTCMonth() + 1).padStart(2, "0");
-  const yyyy = String(parsed.getUTCFullYear()).padStart(4, "0");
-  return `${dd}.${mm}.${yyyy}`;
+  const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) return `${iso[3]}.${iso[2]}.${iso[1]}`;
+  const dmy = raw.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  if (dmy) return raw;
+  const p = new Date(raw);
+  if (Number.isNaN(p.getTime())) return null;
+  return `${String(p.getUTCDate()).padStart(2,"0")}.${String(p.getUTCMonth()+1).padStart(2,"0")}.${p.getUTCFullYear()}`;
 }
 
 function mapRowToTrack(row) {
   return {
-    id: row.id,
-    t: row.title || "",
-    u: row.youtube_url || "",
-    sp: String(row.spotify_url || "").trim(),
-    ch: Number(row.chapter) === 2 ? 2 : 1,
-    sort_order: Number(row.sort_order ?? 100),
-    is_published: Boolean(row.is_published ?? true),
-    recommended_by: normalizeRecommender(row.recommended_by),
-    created_at: row.created_at || null,
-    ru: normalizeLines(row.description_ru),
-    uk: normalizeLines(row.description_uk),
-    en: normalizeLines(row.description_en)
+    id: row.id, t: row.title || "", u: row.youtube_url || "", sp: String(row.spotify_url || "").trim(),
+    ch: Number(row.chapter) === 2 ? 2 : 1, sort_order: Number(row.sort_order ?? 100),
+    is_published: Boolean(row.is_published ?? true), recommended_by: normalizeRecommender(row.recommended_by),
+    created_at: row.created_at || null, ru: normalizeLines(row.description_ru),
+    uk: normalizeLines(row.description_uk), en: normalizeLines(row.description_en)
   };
 }
 
 function getTrackReplies(trackId) {
-  const key = String(trackId);
-  if (repliesByTrack.has(key)) return repliesByTrack.get(key);
-  return localRepliesStore.get(key) || [];
+  const k = String(trackId);
+  return repliesByTrack.has(k) ? repliesByTrack.get(k) : (localRepliesStore.get(k) || []);
+}
+function setTrackReplies(trackId, list) {
+  const k = String(trackId);
+  repliesByTrack.set(k, list);
+  localRepliesStore.set(k, list);
 }
 
-function setTrackReplies(trackId, list) {
-  const key = String(trackId);
-  repliesByTrack.set(key, list);
-  localRepliesStore.set(key, list);
+async function hydrateProfilesForReplies(items) {
+  if (!sb || !Array.isArray(items) || !items.length) return;
+  const ids = [...new Set(items.map(r => r.user_id).filter(Boolean).filter(id => !profilesMap.has(id)))];
+  if (!ids.length) return;
+  const { data } = await sb.from("profiles").select("id,username,avatar_url").in("id", ids);
+  (data || []).forEach(p => profilesMap.set(p.id, p));
 }
 
 async function loadTrackReplies(trackId) {
-  const key = String(trackId);
-  if (!sb || !hasTrackRepliesTable || key.startsWith("fb-")) return;
-  const { data, error } = await sb
-    .from("track_replies")
-    .select("*")
-    .eq("track_id", key)
-    .order("created_at", { ascending: true });
+  const k = String(trackId);
+  if (!sb || !hasTrackRepliesTable || k.startsWith("fb-")) return;
+  const { data, error } = await sb.from("track_replies").select("*").eq("track_id", k).order("created_at", { ascending: true });
   if (error) {
-    if (error.code === "42P01" || String(error.message || "").includes("does not exist")) {
-      hasTrackRepliesTable = false;
-    }
+    if (error.code === "42P01" || String(error.message || "").includes("does not exist")) hasTrackRepliesTable = false;
     return;
   }
-  setTrackReplies(key, data || []);
+  const rows = data || [];
+  await hydrateProfilesForReplies(rows);
+  setTrackReplies(k, rows);
 }
 
 function renderBranchSheet(el, track) {
@@ -1291,7 +798,13 @@ function renderBranchSheet(el, track) {
   toggleBtn.textContent = `${dict.branchBtn} (${items.length})`;
   titleEl.textContent = `${dict.branchTitle} · ${items.length}`;
   collapseBtn.textContent = dict.branchCollapse;
-  nameInput.placeholder = dict.branchNamePh;
+  if (currentUser && currentProfile?.username) {
+    nameInput.value = currentProfile.username;
+    nameInput.readOnly = true;
+  } else {
+    nameInput.readOnly = false;
+    nameInput.placeholder = dict.branchNamePh;
+  }
   textInput.placeholder = dict.branchTextPh;
   sendBtn.textContent = dict.branchSend;
 
@@ -1305,6 +818,10 @@ function renderBranchSheet(el, track) {
   }
 
   items.forEach(item => {
+    const prof = item.user_id ? profilesMap.get(item.user_id) : null;
+    const displayAuthor = prof?.username || item.author_name || dict.guest;
+    const avatarVal = prof?.avatar_url || (item.user_id === currentUser?.id ? currentProfile?.avatar_url : null);
+
     const row = document.createElement("div");
     row.className = "branch-item";
 
@@ -1312,7 +829,8 @@ function renderBranchSheet(el, track) {
     top.className = "branch-item-top";
 
     const who = document.createElement("span");
-    who.textContent = item.author_name || dict.guest;
+    who.className = "branch-author";
+    who.append(renderAvatarNode(avatarVal, displayAuthor, 18), document.createTextNode(displayAuthor));
 
     const right = document.createElement("span");
     right.style.display = "inline-flex";
@@ -1326,7 +844,8 @@ function renderBranchSheet(el, track) {
       right.appendChild(dt);
     }
 
-    if (isAdmin && sb && hasTrackRepliesTable && !String(item.id || "").startsWith("loc-")) {
+    const canDelete = Boolean(currentUser && (isAdmin || (item.user_id && item.user_id === currentUser.id)));
+    if (canDelete && sb && hasTrackRepliesTable && !String(item.id || "").startsWith("loc-")) {
       const del = document.createElement("button");
       del.type = "button";
       del.className = "branch-del";
@@ -1334,8 +853,7 @@ function renderBranchSheet(el, track) {
       del.onclick = async () => {
         const { error } = await sb.from("track_replies").delete().eq("id", item.id);
         if (!error) {
-          const next = getTrackReplies(track.id).filter(r => r.id !== item.id);
-          setTrackReplies(track.id, next);
+          setTrackReplies(track.id, getTrackReplies(track.id).filter(r => r.id !== item.id));
           renderBranchSheet(el, track);
         }
       };
@@ -1343,7 +861,6 @@ function renderBranchSheet(el, track) {
     }
 
     top.append(who, right);
-
     const body = document.createElement("div");
     body.className = "branch-item-body";
     body.textContent = item.message;
@@ -1368,48 +885,30 @@ function showStatus(msg, isErr = false, withRetry = false) {
     statusEl.appendChild(btn);
   }
 }
-
-function hideStatus() {
-  statusEl.hidden = true;
-  statusEl.textContent = "";
-}
+function hideStatus() { statusEl.hidden = true; statusEl.textContent = ""; }
 
 function renderTapeMeta(o, d) {
   const metaEl = o.el.querySelector(".tape-meta");
   if (!metaEl) return;
   metaEl.innerHTML = "";
-
   const rec = normalizeRecommender(d.recommended_by);
   const dateStr = formatCreatedAtDDMMYYYY(d.created_at);
-
-  if (!rec && !dateStr) {
-    metaEl.hidden = true;
-    return;
-  }
-
+  if (!rec && !dateStr) { metaEl.hidden = true; return; }
   metaEl.hidden = false;
   const dict = U[lang] || U.ru;
-
   if (rec) {
     const line = document.createElement("div");
     line.className = "tape-meta-line";
     line.append(document.createTextNode(dict.recBy + ": "));
-    const valSpan = document.createElement("span");
-    valSpan.className = "tape-meta-val";
-    valSpan.textContent = rec;
-    line.appendChild(valSpan);
-    metaEl.appendChild(line);
+    const s = document.createElement("span"); s.className = "tape-meta-val"; s.textContent = rec;
+    line.appendChild(s); metaEl.appendChild(line);
   }
-
   if (dateStr) {
     const line = document.createElement("div");
     line.className = "tape-meta-line";
     line.append(document.createTextNode(dict.addedAt + ": "));
-    const valSpan = document.createElement("span");
-    valSpan.className = "tape-meta-val";
-    valSpan.textContent = dateStr;
-    line.appendChild(valSpan);
-    metaEl.appendChild(line);
+    const s = document.createElement("span"); s.className = "tape-meta-val"; s.textContent = dateStr;
+    line.appendChild(s); metaEl.appendChild(line);
   }
 }
 
@@ -1420,45 +919,17 @@ function buildTapeElement(d, i) {
   el.innerHTML =
     '<button type="button" class="spine" aria-expanded="false" aria-controls="p' + i + '">' +
       '<span class="face">' +
-        '<span class="cassette-top">' +
-          '<span class="cassette-title"></span>' +
-          '<span class="cassette-side">' + sideLabel + '</span>' +
-        '</span>' +
-        '<span class="cassette-window" aria-hidden="true">' +
-          '<span class="reel">' + REEL_SVG + '</span>' +
-          '<span class="tape-ribbon"></span>' +
-          '<span class="reel">' + REEL_SVG + '</span>' +
-        '</span>' +
+        '<span class="cassette-top"><span class="cassette-title"></span><span class="cassette-side">' + sideLabel + '</span></span>' +
+        '<span class="cassette-window" aria-hidden="true"><span class="reel">' + REEL_SVG + '</span><span class="tape-ribbon"></span><span class="reel">' + REEL_SVG + '</span></span>' +
         '<span class="cassette-skirt" aria-hidden="true"></span>' +
-        '<span class="folded-note" aria-hidden="true">' +
-          '<span class="folded-crease"></span>' +
-          '<span class="folded-lines"><span></span><span></span></span>' +
-          '<span class="folded-caption"></span>' +
-        '</span>' +
+        '<span class="folded-note" aria-hidden="true"><span class="folded-crease"></span><span class="folded-lines"><span></span><span></span></span><span class="folded-caption"></span></span>' +
       '</span>' +
     '</button>' +
     '<div class="paper" id="p' + i + '">' +
       '<div class="body-wrap"></div>' +
       '<div class="tape-meta" hidden></div>' +
-      '<div class="paper-links">' +
-        '<a target="_blank" rel="noopener"></a>' +
-        '<button type="button" class="deck-trigger"></button>' +
-        '<button type="button" class="branch-toggle-btn" aria-expanded="false"></button>' +
-      '</div>' +
-      '<div class="branch-wrap">' +
-        '<div class="branch-sheet" hidden>' +
-          '<div class="branch-head"><span class="branch-title"></span><button type="button" class="branch-collapse"></button></div>' +
-          '<div class="branch-list"></div>' +
-          '<form class="branch-form">' +
-            '<input type="text" class="branch-name" maxlength="30">' +
-            '<textarea class="branch-text" maxlength="400"></textarea>' +
-            '<div class="branch-submit-row">' +
-              '<button type="submit" class="branch-send"></button>' +
-              '<span class="branch-status"></span>' +
-            '</div>' +
-          '</form>' +
-        '</div>' +
-      '</div>' +
+      '<div class="paper-links"><a target="_blank" rel="noopener"></a><button type="button" class="deck-trigger"></button><button type="button" class="branch-toggle-btn" aria-expanded="false"></button></div>' +
+      '<div class="branch-wrap"><div class="branch-sheet" hidden><div class="branch-head"><span class="branch-title"></span><button type="button" class="branch-collapse"></button></div><div class="branch-list"></div><form class="branch-form"><input type="text" class="branch-name" maxlength="24"><textarea class="branch-text" maxlength="400"></textarea><div class="branch-submit-row"><button type="submit" class="branch-send"></button><span class="branch-status"></span></div></form></div></div>' +
       '<div class="acts"><button type="button" class="less"></button><button type="button" class="shut"></button></div>' +
       '<button type="button" class="fold"></button>' +
     '</div>';
@@ -1467,10 +938,7 @@ function buildTapeElement(d, i) {
   const s = el.querySelector(".spine");
   el.querySelector(".cassette-title").textContent = d.t;
   el.querySelector("a").href = d.u;
-  el.querySelector(".deck-trigger").onclick = (ev) => {
-    ev.stopPropagation();
-    loadIntoDeck(i, deckScreenOpen);
-  };
+  el.querySelector(".deck-trigger").onclick = (ev) => { ev.stopPropagation(); loadIntoDeck(i, deckScreenOpen); };
 
   const branchBtn = el.querySelector(".branch-toggle-btn");
   const branchSheet = el.querySelector(".branch-sheet");
@@ -1488,52 +956,43 @@ function buildTapeElement(d, i) {
     }
   }
 
-  branchBtn.onclick = async (ev) => {
-    ev.stopPropagation();
-    await toggleBranchSheet();
-  };
-
-  branchCollapse.onclick = (ev) => {
-    ev.stopPropagation();
-    toggleBranchSheet(false);
-    branchBtn.focus({ preventScroll: true });
-  };
+  branchBtn.onclick = async (ev) => { ev.stopPropagation(); await toggleBranchSheet(); };
+  branchCollapse.onclick = (ev) => { ev.stopPropagation(); toggleBranchSheet(false); branchBtn.focus({ preventScroll: true }); };
 
   branchForm.onsubmit = async (ev) => {
     ev.preventDefault();
     const dict = U[lang] || U.ru;
     const nameInput = el.querySelector(".branch-name");
     const textInput = el.querySelector(".branch-text");
-    const authorName = nameInput.value.trim() || dict.guest;
+    const authorName = (currentUser && currentProfile?.username) ? currentProfile.username : (nameInput.value.trim() || dict.guest);
     const msg = textInput.value.trim();
-    if (!msg) {
-      branchStatus.textContent = dict.branchNeedText;
-      return;
-    }
+    if (!msg) { branchStatus.textContent = dict.branchNeedText; return; }
     branchStatus.textContent = "...";
 
     if (sb && hasTrackRepliesTable && !String(d.id).startsWith("fb-")) {
-      const { data, error } = await sb
-        .from("track_replies")
-        .insert({ track_id: String(d.id), author_name: authorName, message: msg })
-        .select("*")
-        .single();
+      const insertPayload = {
+        track_id: String(d.id),
+        author_name: authorName,
+        message: msg,
+        user_id: currentUser ? currentUser.id : null
+      };
+      const { data, error } = await sb.from("track_replies").insert(insertPayload).select("*").single();
       if (!error && data) {
+        if (currentUser && currentProfile) profilesMap.set(currentUser.id, currentProfile);
         setTrackReplies(d.id, [...getTrackReplies(d.id), data]);
         textInput.value = "";
         renderBranchSheet(el, d);
         branchStatus.textContent = dict.branchSaved;
         return;
       }
-      if (error && (error.code === "42P01" || String(error.message || "").includes("does not exist"))) {
-        hasTrackRepliesTable = false;
-      }
+      if (error && (error.code === "42P01" || String(error.message || "").includes("does not exist"))) hasTrackRepliesTable = false;
     }
 
     const localItem = {
       id: "loc-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
       track_id: String(d.id),
       author_name: authorName,
+      user_id: currentUser ? currentUser.id : null,
       message: msg,
       created_at: new Date().toISOString()
     };
@@ -1543,19 +1002,11 @@ function buildTapeElement(d, i) {
     branchStatus.textContent = dict.branchSaved;
   };
 
-  o.set = v => {
-    el.classList.toggle("open", v);
-    s.setAttribute("aria-expanded", String(v));
-  };
-  s.onclick = () => {
-    const v = !el.classList.contains("open");
-    if (!v) { o.n = 1; draw(o, d); }
-    o.set(v);
-  };
+  o.set = v => { el.classList.toggle("open", v); s.setAttribute("aria-expanded", String(v)); };
+  s.onclick = () => { const v = !el.classList.contains("open"); if (!v) { o.n = 1; draw(o, d); } o.set(v); };
   el.querySelector(".less").onclick = () => { o.n = 1; draw(o, d); };
   el.querySelector(".shut").onclick = () => { o.n = 1; draw(o, d); o.set(false); s.focus({ preventScroll: true }); };
   el.querySelector(".fold").onclick = () => { o.n++; draw(o, d); };
-
   return { el, o };
 }
 
@@ -1564,126 +1015,76 @@ function renderChapterShelves(container, itemsWithIdx) {
   for (let start = 0; start < itemsWithIdx.length; start += 2) {
     const shelfRow = document.createElement("div");
     shelfRow.className = "cabinet-shelf";
-
     const pair = itemsWithIdx.slice(start, start + 2);
-    pair.forEach(({ d, i }) => {
-      const { el, o } = buildTapeElement(d, i);
-      shelfRow.appendChild(el);
-      tapes.push({ el, o, i });
-    });
-
+    pair.forEach(({ d, i }) => { const { el, o } = buildTapeElement(d, i); shelfRow.appendChild(el); tapes.push({ el, o, i }); });
     if (pair.length === 1) {
       const spacer = document.createElement("div");
       spacer.className = "shelf-slot-empty";
       spacer.setAttribute("aria-hidden", "true");
       shelfRow.appendChild(spacer);
     }
-
     container.appendChild(shelfRow);
   }
 }
 
 function renderTapes() {
-  shelf.innerHTML = "";
-  shelf2.innerHTML = "";
-  tapes = [];
-
-  const ch1Items = [];
-  const ch2Items = [];
-  D.forEach((d, i) => {
-    if (d.ch === 2) ch2Items.push({ d, i });
-    else ch1Items.push({ d, i });
-  });
-
+  shelf.innerHTML = ""; shelf2.innerHTML = ""; tapes = [];
+  const ch1Items = [], ch2Items = [];
+  D.forEach((d, i) => (d.ch === 2 ? ch2Items : ch1Items).push({ d, i }));
   renderChapterShelves(shelf, ch1Items);
   renderChapterShelves(shelf2, ch2Items);
-
-  const unit = (U[lang] || U.ru).tapesUnit;
-  ch1Count.textContent = `${ch1Items.length} ${unit}`;
-  ch2Count.textContent = `${ch2Items.length} ${unit}`;
-
   setLang(lang);
   syncDeckCassetteState();
 }
 
 function bindTapeKeyboard() {
   const spines = () => Array.from(document.querySelectorAll("#shelf .spine, #shelf2 .spine"));
-
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !cmsDrawer.hidden) {
-      closeCmsDrawer();
-      return;
+    if (e.key === "Escape") {
+      if (!cmsDrawer.hidden) { closeCmsDrawer(); return; }
+      if (!authModal.hidden) { authModal.hidden = true; return; }
+      if (!profileModal.hidden) { profileModal.hidden = true; return; }
     }
     const active = document.activeElement;
-    if (!active || !active.classList.contains("spine")) return;
-    if (active.closest("#cmsDrawer") || active.closest("#authModal")) return;
-
+    if (!active || !active.classList.contains("spine") || active.closest("#cmsDrawer") || active.closest("#authModal")) return;
     const list = spines();
     const idx = list.indexOf(active);
     if (idx === -1) return;
-
     let nextIdx = null;
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
-      nextIdx = (idx + 1) % list.length;
-    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
-      nextIdx = (idx - 1 + list.length) % list.length;
-    } else if (e.key === "Home") {
-      nextIdx = 0;
-    } else if (e.key === "End") {
-      nextIdx = list.length - 1;
-    }
-
-    if (nextIdx !== null) {
-      e.preventDefault();
-      list[nextIdx].focus({ preventScroll: false });
-    }
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") nextIdx = (idx + 1) % list.length;
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") nextIdx = (idx - 1 + list.length) % list.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = list.length - 1;
+    if (nextIdx !== null) { e.preventDefault(); list[nextIdx].focus({ preventScroll: false }); }
   });
 }
-
 bindTapeKeyboard();
 
 function draw(o, d) {
   const q = c => o.el.querySelector(c);
   const lines = Array.isArray(d[lang]) && d[lang].length ? d[lang] : (d.ru || d.uk || d.en || []);
   const rest = o.n < lines.length;
-  const wrap = q(".body-wrap");
-  wrap.innerHTML = "";
+  const wrap = q(".body-wrap"); wrap.innerHTML = "";
   const shown = lines.slice(0, o.n);
-  shown.forEach((line, idx) => {
-    const p = document.createElement("p");
-    p.textContent = line + (rest && idx === shown.length - 1 ? " …" : "");
-    wrap.appendChild(p);
-  });
+  shown.forEach((line, idx) => { const p = document.createElement("p"); p.textContent = line + (rest && idx === shown.length - 1 ? " …" : ""); wrap.appendChild(p); });
   renderTapeMeta(o, d);
-  q(".fold").textContent = U[lang].m;
-  q(".fold").hidden = !rest;
-  q(".less").textContent = U[lang].x;
-  q(".less").hidden = o.n < 2;
+  q(".fold").textContent = U[lang].m; q(".fold").hidden = !rest;
+  q(".less").textContent = U[lang].x; q(".less").hidden = o.n < 2;
   q(".shut").textContent = U[lang].z;
 }
 
 function setLang(l) {
   lang = U[l] ? l : "ru";
   document.documentElement.lang = lang;
-  document.querySelectorAll("[data-t]").forEach(e => {
-    if (U[lang][e.dataset.t] !== undefined) e.textContent = U[lang][e.dataset.t];
-  });
-
-  const ch1Total = D.filter(d => d.ch !== 2).length;
-  const ch2Total = D.filter(d => d.ch === 2).length;
-  ch1Count.textContent = `${ch1Total} ${U[lang].tapesUnit}`;
-  ch2Count.textContent = `${ch2Total} ${U[lang].tapesUnit}`;
-
+  document.querySelectorAll("[data-t]").forEach(e => { if (U[lang][e.dataset.t] !== undefined) e.textContent = U[lang][e.dataset.t]; });
+  ch1Count.textContent = `${D.filter(d => d.ch !== 2).length} ${U[lang].tapesUnit}`;
+  ch2Count.textContent = `${D.filter(d => d.ch === 2).length} ${U[lang].tapesUnit}`;
   deckViewBtn.textContent = U[lang].deckScreen;
   updateAccountChip();
-
   tapes.forEach(({ el, o, i }) => {
-    const item = D[i];
-    if (!item) return;
-    const cap = el.querySelector(".folded-caption");
-    if (cap) cap.textContent = U[lang].b;
-    const trig = el.querySelector(".deck-trigger");
-    if (trig) trig.textContent = U[lang].inDeck;
+    const item = D[i]; if (!item) return;
+    const cap = el.querySelector(".folded-caption"); if (cap) cap.textContent = U[lang].b;
+    const trig = el.querySelector(".deck-trigger"); if (trig) trig.textContent = U[lang].inDeck;
     el.querySelector("a").textContent = U[lang][(item.u || "").includes("results?") ? "y" : "w"];
     draw(o, item);
     renderBranchSheet(el, item);
@@ -1693,36 +1094,13 @@ function setLang(l) {
 }
 
 async function loadTracks() {
-  if (!sb) {
-    D = [...FALLBACK_D];
-    renderTapes();
-    showStatus("Ключи Supabase ещё не прописаны — показан локальный список кассет.", false, false);
-    return;
-  }
-
+  if (!sb) { D = [...FALLBACK_D]; renderTapes(); showStatus("Ключи Supabase ещё не прописаны — показан локальный список кассет.", false, false); return; }
   hideStatus();
-  const { data, error } = await sb
-    .from("tracks")
-    .select("*")
-    .order("sort_order", { ascending: true })
-    .order("created_at", { ascending: true });
-
-  if (error) {
-    console.error("Supabase loadTracks error:", error);
-    D = [...FALLBACK_D];
-    renderTapes();
-    showStatus("Не удалось загрузить кассеты из Supabase (" + error.message + "). Показан резервный список.", true, true);
-    return;
-  }
-
+  const { data, error } = await sb.from("tracks").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: true });
+  if (error) { D = [...FALLBACK_D]; renderTapes(); showStatus("Не удалось загрузить кассеты из Supabase (" + error.message + "). Показан резервный список.", true, true); return; }
   allTracks = (data || []).map(mapRowToTrack);
   D = allTracks.filter(t => t.is_published);
-  if (!D.length && !isAdmin) {
-    D = [...FALLBACK_D];
-    renderTapes();
-    showStatus("В таблице tracks пока нет опубликованных записей — показан резервный список.", false, true);
-    return;
-  }
+  if (!D.length && !isAdmin) { D = [...FALLBACK_D]; renderTapes(); showStatus("В таблице tracks пока нет опубликованных записей — показан резервный список.", false, true); return; }
   renderTapes();
   if (isAdmin) renderCmsList();
 }
@@ -1741,108 +1119,52 @@ const trSourceLang = document.getElementById("trSourceLang");
 const trRunBtn = document.getElementById("trRunBtn");
 const trStatus = document.getElementById("trStatus");
 
-function openCmsDrawer() {
-  if (!isAdmin) return;
-  cmsDrawer.hidden = false;
-  cmsBackdrop.hidden = false;
-  cmsDrawerTab.setAttribute("aria-expanded", "true");
-}
-
-function closeCmsDrawer() {
-  cmsDrawer.hidden = true;
-  cmsBackdrop.hidden = true;
-  cmsDrawerTab.setAttribute("aria-expanded", "false");
-}
-
-cmsDrawerTab.onclick = openCmsDrawer;
-cmsBackdrop.onclick = closeCmsDrawer;
-document.getElementById("cmsDrawerCloseBtn").onclick = closeCmsDrawer;
+function openCmsDrawer() { if (!isAdmin) return; cmsDrawer.hidden = false; cmsBackdrop.hidden = false; cmsDrawerTab.setAttribute("aria-expanded", "true"); }
+function closeCmsDrawer() { cmsDrawer.hidden = true; cmsBackdrop.hidden = true; cmsDrawerTab.setAttribute("aria-expanded", "false"); }
+cmsDrawerTab.onclick = openCmsDrawer; cmsBackdrop.onclick = closeCmsDrawer; document.getElementById("cmsDrawerCloseBtn").onclick = closeCmsDrawer;
 
 function resetCmsForm() {
-  document.getElementById("cmsId").value = "";
-  document.getElementById("cmsTitle").value = "";
-  document.getElementById("cmsUrl").value = "";
-  document.getElementById("cmsSpotifyUrl").value = "";
-  document.getElementById("cmsChapter").value = "1";
-  document.getElementById("cmsRecommendedBy").value = "";
-  document.getElementById("cmsSort").value = String(allTracks.length + 1);
-  document.getElementById("cmsPub").checked = true;
-  document.getElementById("cmsRu").value = "";
-  document.getElementById("cmsUk").value = "";
-  document.getElementById("cmsEn").value = "";
-  trStatus.textContent = "";
-  cmsMsg.textContent = "";
+  document.getElementById("cmsId").value = ""; document.getElementById("cmsTitle").value = ""; document.getElementById("cmsUrl").value = "";
+  document.getElementById("cmsSpotifyUrl").value = ""; document.getElementById("cmsChapter").value = "1"; document.getElementById("cmsRecommendedBy").value = "";
+  document.getElementById("cmsSort").value = String(allTracks.length + 1); document.getElementById("cmsPub").checked = true;
+  document.getElementById("cmsRu").value = ""; document.getElementById("cmsUk").value = ""; document.getElementById("cmsEn").value = "";
+  trStatus.textContent = ""; cmsMsg.textContent = "";
 }
 
 function fillCmsForm(track) {
   openCmsDrawer();
-  document.getElementById("cmsId").value = track.id || "";
-  document.getElementById("cmsTitle").value = track.t || "";
-  document.getElementById("cmsUrl").value = track.u || "";
-  document.getElementById("cmsSpotifyUrl").value = track.sp || "";
-  document.getElementById("cmsChapter").value = String(track.ch || 1);
-  document.getElementById("cmsRecommendedBy").value = normalizeRecommender(track.recommended_by) || "";
-  document.getElementById("cmsSort").value = String(track.sort_order ?? 100);
-  document.getElementById("cmsPub").checked = Boolean(track.is_published);
-  document.getElementById("cmsRu").value = (track.ru || []).join("\n");
-  document.getElementById("cmsUk").value = (track.uk || []).join("\n");
-  document.getElementById("cmsEn").value = (track.en || []).join("\n");
-  trStatus.textContent = "";
-  cmsMsg.textContent = "Редактируется: " + (track.t || "");
-  cmsDrawer.scrollTo({ top: 0, behavior: "smooth" });
+  document.getElementById("cmsId").value = track.id || ""; document.getElementById("cmsTitle").value = track.t || ""; document.getElementById("cmsUrl").value = track.u || "";
+  document.getElementById("cmsSpotifyUrl").value = track.sp || ""; document.getElementById("cmsChapter").value = String(track.ch || 1);
+  document.getElementById("cmsRecommendedBy").value = normalizeRecommender(track.recommended_by) || ""; document.getElementById("cmsSort").value = String(track.sort_order ?? 100);
+  document.getElementById("cmsPub").checked = Boolean(track.is_published); document.getElementById("cmsRu").value = (track.ru || []).join("\n");
+  document.getElementById("cmsUk").value = (track.uk || []).join("\n"); document.getElementById("cmsEn").value = (track.en || []).join("\n");
+  trStatus.textContent = ""; cmsMsg.textContent = "Редактируется: " + (track.t || ""); cmsDrawer.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 trRunBtn.onclick = async () => {
-  if (!sb || !isAdmin) {
-    trStatus.textContent = "Нужен вход в CMS.";
-    return;
-  }
+  if (!sb || !isAdmin) { trStatus.textContent = "Нужен вход в CMS."; return; }
   const src = trSourceLang.value;
   const fieldMap = { ru: "cmsRu", uk: "cmsUk", en: "cmsEn" };
   const sourceLines = normalizeLines(document.getElementById(fieldMap[src]).value);
-  if (!sourceLines.length) {
-    trStatus.textContent = "Сначала напиши текст на выбранном языке.";
-    return;
-  }
-
+  if (!sourceLines.length) { trStatus.textContent = "Сначала напиши текст на выбранном языке."; return; }
   const targetLangs = ["ru", "uk", "en"].filter(l => l !== src);
-  trRunBtn.disabled = true;
-  trStatus.textContent = "Перевожу...";
-
+  trRunBtn.disabled = true; trStatus.textContent = "Перевожу...";
   try {
-    const { data, error } = await sb.functions.invoke(TRANSLATE_FUNCTION_NAME, {
-      body: { sourceLang: src, targetLangs, paragraphs: sourceLines }
-    });
-
-    if (error || !data?.translations) {
-      throw new Error(error?.message || "Функция перевода не ответила");
-    }
-
-    targetLangs.forEach(code => {
-      const lines = data.translations[code];
-      if (Array.isArray(lines) && lines.length) {
-        document.getElementById(fieldMap[code]).value = lines.join("\n");
-      }
-    });
+    const { data, error } = await sb.functions.invoke(TRANSLATE_FUNCTION_NAME, { body: { sourceLang: src, targetLangs, paragraphs: sourceLines } });
+    if (error || !data?.translations) throw new Error(error?.message || "Функция перевода не ответила");
+    targetLangs.forEach(code => { if (Array.isArray(data.translations[code]) && data.translations[code].length) document.getElementById(fieldMap[code]).value = data.translations[code].join("\n"); });
     trStatus.textContent = "Готово — проверь абзацы и жми сохранить.";
-  } catch (err) {
-    trStatus.textContent = "Ошибка автоперевода: " + (err?.message || err);
-  } finally {
-    trRunBtn.disabled = false;
-  }
+  } catch (err) { trStatus.textContent = "Ошибка автоперевода: " + (err?.message || err); }
+  finally { trRunBtn.disabled = false; }
 };
 
 function renderCmsList() {
   cmsList.innerHTML = "";
   allTracks.forEach(track => {
-    const row = document.createElement("div");
-    row.className = "cms-row";
-
+    const row = document.createElement("div"); row.className = "cms-row";
     const info = document.createElement("div");
-    const title = document.createElement("div");
-    title.textContent = track.t;
-    const meta = document.createElement("div");
-    meta.className = "cms-row-meta";
+    const title = document.createElement("div"); title.textContent = track.t;
+    const meta = document.createElement("div"); meta.className = "cms-row-meta";
     const recPart = track.recommended_by ? ` • rec:${track.recommended_by}` : "";
     const datePart = formatCreatedAtDDMMYYYY(track.created_at);
     const createdPart = datePart ? ` • ${datePart}` : "";
@@ -1850,32 +1172,17 @@ function renderCmsList() {
     meta.textContent = `гл.${track.ch} • порядок:${track.sort_order} • ${track.is_published ? "опубл." : "скрыто"}${spPart}${recPart}${createdPart}`;
     info.append(title, meta);
 
-    const btns = document.createElement("div");
-    btns.className = "cms-row-btns";
-
-    const editBtn = document.createElement("button");
-    editBtn.type = "button";
-    editBtn.textContent = "Изм.";
-    editBtn.onclick = () => fillCmsForm(track);
-
-    const delBtn = document.createElement("button");
-    delBtn.type = "button";
-    delBtn.textContent = "Уд.";
+    const btns = document.createElement("div"); btns.className = "cms-row-btns";
+    const editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.textContent = "Изм."; editBtn.onclick = () => fillCmsForm(track);
+    const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.textContent = "Уд.";
     delBtn.onclick = async () => {
       if (!sb || !isAdmin || !track.id || String(track.id).startsWith("fb-")) return;
       if (!confirm("Удалить кассету «" + track.t + "»?")) return;
       const { error } = await sb.from("tracks").delete().eq("id", track.id);
-      if (error) {
-        cmsMsg.textContent = "Ошибка удаления: " + error.message;
-        return;
-      }
-      cmsMsg.textContent = "Кассета удалена.";
-      await loadTracks();
+      if (error) { cmsMsg.textContent = "Ошибка удаления: " + error.message; return; }
+      cmsMsg.textContent = "Кассета удалена."; await loadTracks();
     };
-
-    btns.append(editBtn, delBtn);
-    row.append(info, btns);
-    cmsList.appendChild(row);
+    btns.append(editBtn, delBtn); row.append(info, btns); cmsList.appendChild(row);
   });
 }
 
@@ -1883,33 +1190,18 @@ cmsForm.onsubmit = async (e) => {
   e.preventDefault();
   if (!sb || !isAdmin) return;
   cmsMsg.textContent = "";
-
   const idVal = document.getElementById("cmsId").value.trim();
   const payload = {
-    title: document.getElementById("cmsTitle").value.trim(),
-    youtube_url: document.getElementById("cmsUrl").value.trim(),
-    spotify_url: document.getElementById("cmsSpotifyUrl").value.trim() || null,
-    chapter: Number(document.getElementById("cmsChapter").value) === 2 ? 2 : 1,
-    recommended_by: normalizeRecommender(document.getElementById("cmsRecommendedBy").value),
-    sort_order: Number(document.getElementById("cmsSort").value) || 100,
-    is_published: document.getElementById("cmsPub").checked,
-    description_ru: normalizeLines(document.getElementById("cmsRu").value),
-    description_uk: normalizeLines(document.getElementById("cmsUk").value),
-    description_en: normalizeLines(document.getElementById("cmsEn").value)
+    title: document.getElementById("cmsTitle").value.trim(), youtube_url: document.getElementById("cmsUrl").value.trim(),
+    spotify_url: document.getElementById("cmsSpotifyUrl").value.trim() || null, chapter: Number(document.getElementById("cmsChapter").value) === 2 ? 2 : 1,
+    recommended_by: normalizeRecommender(document.getElementById("cmsRecommendedBy").value), sort_order: Number(document.getElementById("cmsSort").value) || 100,
+    is_published: document.getElementById("cmsPub").checked, description_ru: normalizeLines(document.getElementById("cmsRu").value),
+    description_uk: normalizeLines(document.getElementById("cmsUk").value), description_en: normalizeLines(document.getElementById("cmsEn").value)
   };
-
-  const query = idVal && !idVal.startsWith("fb-")
-    ? sb.from("tracks").update(payload).eq("id", idVal)
-    : sb.from("tracks").insert(payload);
-
+  const query = idVal && !idVal.startsWith("fb-") ? sb.from("tracks").update(payload).eq("id", idVal) : sb.from("tracks").insert(payload);
   const { error } = await query;
-  if (error) {
-    cmsMsg.textContent = "Ошибка сохранения: " + error.message;
-    return;
-  }
-  cmsMsg.textContent = "Сохранено в Supabase.";
-  resetCmsForm();
-  await loadTracks();
+  if (error) { cmsMsg.textContent = "Ошибка сохранения: " + error.message; return; }
+  cmsMsg.textContent = "Сохранено в Supabase."; resetCmsForm(); await loadTracks();
 };
 
 document.getElementById("cmsNewBtn").onclick = resetCmsForm;
@@ -1917,62 +1209,103 @@ document.getElementById("cmsResetBtn").onclick = resetCmsForm;
 
 function updateAccountChip() {
   const dict = U[lang] || U.ru;
+  topAuthBtn.textContent = dict.loginBtn;
+  profileBtn.textContent = dict.profileBtn;
+  const freshAva = renderAvatarNode(currentProfile?.avatar_url, currentProfile?.username || currentUser?.email || dict.guest, 22);
+  headerAva.replaceWith(freshAva);
+  freshAva.id = "headerAva";
+
   if (currentUser) {
-    accountChip.classList.add("is-auth");
-    accountLabel.textContent = currentUser.email || currentUser.id;
+    accountLabel.textContent = currentProfile?.username || currentUser.email || "user";
     topAuthBtn.hidden = true;
+    profileBtn.hidden = false;
     topLogoutBtn.hidden = false;
   } else {
-    accountChip.classList.remove("is-auth");
     accountLabel.textContent = dict.guest;
     topAuthBtn.hidden = false;
+    profileBtn.hidden = true;
     topLogoutBtn.hidden = true;
   }
 }
 
-async function checkAdmin(user) {
+async function ensureUserProfile(user, preferredUsername) {
+  if (!sb || !user) return null;
+  const { data } = await sb.from("profiles").select("id,username,avatar_url").eq("id", user.id).maybeSingle();
+  if (data) {
+    currentProfile = data;
+    profilesMap.set(user.id, data);
+    return data;
+  }
+  const fallbackName = (preferredUsername || user.user_metadata?.username || user.email?.split("@")[0] || "user").slice(0, 24);
+  const { data: created } = await sb.from("profiles").insert({
+    id: user.id,
+    username: fallbackName,
+    avatar_url: AVATAR_PRESETS[0].id
+  }).select("id,username,avatar_url").single();
+  currentProfile = created || { id: user.id, username: fallbackName, avatar_url: AVATAR_PRESETS[0].id };
+  profilesMap.set(user.id, currentProfile);
+  return currentProfile;
+}
+
+async function syncUserState(user, preferredUsername) {
   currentUser = user || null;
+  currentProfile = null;
   isAdmin = false;
-  updateAccountChip();
 
   if (!sb || !currentUser) {
     cmsDrawerTab.hidden = true;
     closeCmsDrawer();
+    updateAccountChip();
+    tapes.forEach(({ el, i }) => { if (D[i]) renderBranchSheet(el, D[i]); });
     return;
   }
-  const { data, error } = await sb
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", currentUser.id)
-    .maybeSingle();
 
-  if (!error && data) {
+  await ensureUserProfile(currentUser, preferredUsername);
+  const { data: adminRow } = await sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle();
+  if (adminRow) {
     isAdmin = true;
     cmsDrawerTab.hidden = false;
-    cmsUser.textContent = currentUser.email || currentUser.id;
+    cmsUser.textContent = currentProfile?.username || currentUser.email || currentUser.id;
     renderCmsList();
   } else {
     cmsDrawerTab.hidden = true;
     closeCmsDrawer();
   }
+
+  updateAccountChip();
+  tapes.forEach(({ el, i }) => { if (D[i]) renderBranchSheet(el, D[i]); });
 }
 
-function openAuthModal() {
+/* Вход / Регистрация */
+let authMode = "login";
+const tabLogin = document.getElementById("tabLogin");
+const tabSignup = document.getElementById("tabSignup");
+const signupNickField = document.getElementById("signupNickField");
+const authTitle = document.getElementById("authTitle");
+const authSubmitBtn = document.getElementById("authSubmitBtn");
+
+function switchAuthMode(mode) {
+  authMode = mode === "signup" ? "signup" : "login";
+  tabLogin.setAttribute("aria-selected", String(authMode === "login"));
+  tabSignup.setAttribute("aria-selected", String(authMode === "signup"));
+  signupNickField.hidden = authMode !== "signup";
+  authTitle.textContent = authMode === "signup" ? "Регистрация аккаунта" : "Вход в аккаунт";
+  authSubmitBtn.textContent = authMode === "signup" ? "Создать аккаунт" : "Войти";
   authMsg.textContent = "";
-  if (isAdmin) {
-    openCmsDrawer();
-    return;
-  }
+}
+
+tabLogin.onclick = () => switchAuthMode("login");
+tabSignup.onclick = () => switchAuthMode("signup");
+
+function openAuthModal(defaultMode = "login") {
+  switchAuthMode(defaultMode);
   authModal.hidden = false;
   document.getElementById("authEmail").focus();
 }
 
-document.getElementById("openAuthBtn").onclick = openAuthModal;
-topAuthBtn.onclick = openAuthModal;
-
-document.getElementById("closeAuthBtn").onclick = () => {
-  authModal.hidden = true;
-};
+document.getElementById("openAuthBtn").onclick = () => openAuthModal("login");
+topAuthBtn.onclick = () => openAuthModal("login");
+document.getElementById("closeAuthBtn").onclick = () => { authModal.hidden = true; };
 
 authForm.onsubmit = async (e) => {
   e.preventDefault();
@@ -1980,40 +1313,123 @@ authForm.onsubmit = async (e) => {
   if (!sb) return;
   const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPass").value;
-  const { data, error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) {
-    authMsg.textContent = "Ошибка входа: " + error.message;
+  const nick = document.getElementById("authUsername").value.trim();
+
+  if (authMode === "signup") {
+    const { data, error } = await sb.auth.signUp({
+      email,
+      password,
+      options: { data: { username: nick || email.split("@")[0] } }
+    });
+    if (error) { authMsg.textContent = "Ошибка регистрации: " + error.message; return; }
+    if (data?.session?.user) {
+      await syncUserState(data.session.user, nick);
+      authModal.hidden = true;
+      authForm.reset();
+      if (isAdmin) { await loadTracks(); openCmsDrawer(); }
+    } else {
+      authMsg.textContent = "Аккаунт создан — если включено подтверждение почты, проверь входящие и войди.";
+    }
     return;
   }
-  await checkAdmin(data.user);
-  if (isAdmin) {
-    authModal.hidden = true;
-    authForm.reset();
-    await loadTracks();
-    openCmsDrawer();
-  } else {
-    authMsg.textContent = "Нет прав администратора.";
+
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) { authMsg.textContent = "Ошибка входа: " + error.message; return; }
+  await syncUserState(data.user, nick);
+  authModal.hidden = true;
+  authForm.reset();
+  if (isAdmin) { await loadTracks(); openCmsDrawer(); }
+};
+
+/* Профиль и выбор/загрузка аватарки */
+const profileModal = document.getElementById("profileModal");
+const profileForm = document.getElementById("profileForm");
+const profileMsg = document.getElementById("profileMsg");
+const profUsername = document.getElementById("profUsername");
+const profAvatarFile = document.getElementById("profAvatarFile");
+const avaPresetsEl = document.getElementById("avaPresets");
+let selectedPresetId = AVATAR_PRESETS[0].id;
+
+function renderPresetButtons() {
+  avaPresetsEl.innerHTML = "";
+  AVATAR_PRESETS.forEach(p => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ava-preset-btn" + (selectedPresetId === p.id ? " is-selected" : "");
+    b.style.background = p.bg;
+    b.style.color = p.fg;
+    b.textContent = p.label;
+    b.onclick = () => {
+      selectedPresetId = p.id;
+      profAvatarFile.value = "";
+      renderPresetButtons();
+    };
+    avaPresetsEl.appendChild(b);
+  });
+}
+
+profileBtn.onclick = () => {
+  if (!currentUser) return;
+  profileMsg.textContent = "";
+  profUsername.value = currentProfile?.username || "";
+  profAvatarFile.value = "";
+  selectedPresetId = AVATAR_PRESETS.some(p => p.id === currentProfile?.avatar_url) ? currentProfile.avatar_url : AVATAR_PRESETS[0].id;
+  renderPresetButtons();
+  profileModal.hidden = false;
+  profUsername.focus();
+};
+
+document.getElementById("closeProfileBtn").onclick = () => { profileModal.hidden = true; };
+
+profileForm.onsubmit = async (e) => {
+  e.preventDefault();
+  if (!sb || !currentUser) return;
+  profileMsg.textContent = "Сохраняю...";
+  const nextName = profUsername.value.trim().slice(0, 24) || "user";
+  let nextAvatar = selectedPresetId;
+
+  const file = profAvatarFile.files && profAvatarFile.files[0];
+  if (file) {
+    const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+    const path = `${currentUser.id}/avatar.${ext}`;
+    const { error: upErr } = await sb.storage.from("avatars").upload(path, file, { upsert: true });
+    if (upErr) {
+      profileMsg.textContent = "Не удалось загрузить файл: " + upErr.message;
+      return;
+    }
+    const { data: pub } = sb.storage.from("avatars").getPublicUrl(path);
+    if (pub?.publicUrl) nextAvatar = `${pub.publicUrl}?t=${Date.now()}`;
   }
+
+  const { data: updated, error } = await sb.from("profiles").upsert({
+    id: currentUser.id,
+    username: nextName,
+    avatar_url: nextAvatar,
+    updated_at: new Date().toISOString()
+  }).select("id,username,avatar_url").single();
+
+  if (error) {
+    profileMsg.textContent = "Ошибка сохранения профиля: " + error.message;
+    return;
+  }
+
+  currentProfile = updated;
+  profilesMap.set(currentUser.id, updated);
+  updateAccountChip();
+  tapes.forEach(({ el, i }) => { if (D[i]) renderBranchSheet(el, D[i]); });
+  profileMsg.textContent = "Профиль обновлён.";
+  setTimeout(() => { profileModal.hidden = true; }, 350);
 };
 
 async function logoutUser() {
-  if (sb) {
-    try { await sb.auth.signOut(); } catch (e) {}
-  }
-  isAdmin = false;
-  currentUser = null;
-  cmsDrawerTab.hidden = true;
-  closeCmsDrawer();
-  updateAccountChip();
+  if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
+  await syncUserState(null);
   await loadTracks();
 }
-
 document.getElementById("cmsLogoutBtn").onclick = logoutUser;
 topLogoutBtn.onclick = logoutUser;
 
-document.querySelectorAll("[data-l]").forEach(btn => {
-  btn.onclick = () => setLang(btn.dataset.l);
-});
+document.querySelectorAll("[data-l]").forEach(btn => { btn.onclick = () => setLang(btn.dataset.l); });
 
 let savedLang = null;
 try { savedLang = localStorage.getItem("lang"); } catch (e) {}
@@ -2026,7 +1442,7 @@ setLang(lang);
   try {
     const { data } = await sb.auth.getSession();
     if (data?.session?.user) {
-      await checkAdmin(data.session.user);
+      await syncUserState(data.session.user);
       if (isAdmin) await loadTracks();
     }
   } catch (e) {}
