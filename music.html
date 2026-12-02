@@ -3,7 +3,7 @@
 <style>
 :root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD;--cassette:#121d3d;--cassette-dark:#0b1227;--label:#1a2952;--note-paper:#dfd5c9;--note-fold:#c8b9a6}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;padding-bottom:96px}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 main,header,footer{max-width:880px;margin:auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace}
@@ -31,7 +31,7 @@ footer a:hover{color:var(--rose)}
 @media(prefers-reduced-motion:reduce){
   h1:hover{text-shadow:none}
   .spine,.face,.folded-note,.paper{transition:none!important;animation:none!important}
-  .open .reel{animation:none!important}
+  .open .reel,.deck-playing .reel{animation:none!important}
 }
 
 main{padding-top:50px}
@@ -81,10 +81,15 @@ main{padding-top:50px}
   border-color:var(--rose);
   box-shadow:0 10px 26px #000a, 0 0 18px #501c3255;
 }
-.open .face{
+.open .face,.deck-loaded .face{
   border-color:var(--rose);
   transform:translateY(-2px);
   box-shadow:0 12px 28px #000b, 0 0 22px #501c3266;
+}
+.deck-loaded .cassette-side{
+  color:var(--text);
+  border-color:var(--rose);
+  background:#501c32aa;
 }
 
 /* Приклеенная сложенная бумажка (в закрытом состоянии) */
@@ -205,11 +210,14 @@ main{padding-top:50px}
   color:var(--dim);
   transition:color .25s ease;
 }
-.spine:hover .reel,.open .reel{
+.spine:hover .reel,.open .reel,.deck-loaded .reel{
   color:var(--rose);
 }
 .open .reel{
   animation:reelSpin 4.5s linear infinite;
+}
+.deck-playing .reel{
+  animation:reelSpin 1.6s linear infinite;
 }
 
 /* Нижний вырез под головку кассеты */
@@ -260,7 +268,16 @@ main{padding-top:50px}
   animation:paperUnfold .46s cubic-bezier(.22,1,.36,1) both;
 }
 .paper p+p{margin-top:12px}
-.paper a{color:#501C32;font:14px system-ui,sans-serif;display:inline-block;margin-top:14px}
+.paper-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.paper a{color:#501C32;font:14px system-ui,sans-serif;display:inline-block}
+.deck-trigger{
+  color:#241c24!important;
+  border:1px solid #501c3299!important;
+  background:#e8dfd4!important;
+  border-radius:4px;
+  padding:4px 10px!important;
+}
+.deck-trigger:hover{background:#501c32!important;color:var(--text)!important}
 .tape-meta{margin-top:14px;padding-top:10px;border-top:1px solid #241c242e;color:#4a3b42;font:13px/1.55 system-ui,-apple-system,sans-serif}
 .tape-meta-line+.tape-meta-line{margin-top:2px}
 .tape-meta-val{overflow-wrap:anywhere}
@@ -269,6 +286,93 @@ main{padding-top:50px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-right:50px}
 .acts button{color:#241c24;border:1px solid #501c3280;font:13px system-ui,sans-serif}
 .fold[hidden],.acts button[hidden]{display:none}
+
+/* Мини-плеер дека */
+.mini-deck{
+  position:fixed;
+  left:50%;
+  bottom:14px;
+  transform:translateX(-50%);
+  width:min(836px,calc(100% - 24px));
+  background:linear-gradient(180deg,#121f42,#0a1124);
+  border:1px solid var(--rose);
+  box-shadow:0 14px 36px #000c, 0 0 26px #501c3266;
+  border-radius:10px;
+  padding:10px 14px;
+  z-index:40;
+}
+.mini-deck[hidden]{display:none}
+.deck-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.deck-info{
+  min-width:0;
+  flex:1 1 240px;
+}
+.deck-tag{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--rose);
+  letter-spacing:.05em;
+}
+.deck-track{
+  font-size:14px;
+  font-weight:500;
+  color:var(--text);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.deck-controls{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.deck-controls button{
+  color:var(--text);
+  border:1px solid #501c32;
+  background:#090d19aa;
+  border-radius:4px;
+  padding:5px 9px;
+}
+.deck-controls button:hover{border-color:var(--rose);color:var(--rose)}
+.deck-frame-wrap{
+  margin-top:10px;
+  border-top:1px solid #9a97ad26;
+  padding-top:10px;
+}
+.deck-frame-wrap[hidden]{display:none}
+.deck-embed{
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  max-height:240px;
+  background:#060912;
+  border:1px solid #501c32;
+  border-radius:6px;
+  overflow:hidden;
+}
+.deck-embed iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+.deck-fallback{
+  padding:14px;
+  font-size:13px;
+  color:var(--dim);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
 
 @media(max-width:600px){
   .paper{margin:-8px -6px 0;padding:20px 18px 62px}
@@ -397,6 +501,25 @@ main{padding-top:50px}
 </section>
 </main>
 
+<aside id="miniDeck" class="mini-deck" aria-label="Mini cassette deck" hidden>
+  <div class="deck-bar">
+    <div class="deck-info">
+      <div id="deckTag" class="deck-tag">DECK // READY</div>
+      <div id="deckTrack" class="deck-track">—</div>
+    </div>
+    <div class="deck-controls">
+      <button type="button" id="deckPrevBtn" title="Previous">◀</button>
+      <button type="button" id="deckTogglePlayBtn">▶ / ❚❚</button>
+      <button type="button" id="deckNextBtn" title="Next">▶▶</button>
+      <button type="button" id="deckViewBtn">экран</button>
+      <button type="button" id="deckCloseBtn" title="Close">×</button>
+    </div>
+  </div>
+  <div id="deckFrameWrap" class="deck-frame-wrap" hidden>
+    <div id="deckStage" class="deck-embed"></div>
+  </div>
+</aside>
+
 <footer>
   <span>retoyes</span>
   <button type="button" id="openAuthBtn">key</button>
@@ -433,7 +556,7 @@ const TRANSLATE_FUNCTION_NAME = "translate-track";
 const FALLBACK_D = [
   {"id": "fb-1", "t": "[MV] ABM - '好きな隙間' (My Lovely Nook) feat. 音街ウナ", "ru": ["Приятно удивил клип, который просто божественно играет с субтитрами YouTube.", "Музыка отлично описывает картинку и настроение.", "Приятно послушать в любом настроении: даже в подавленном состоянии она радовала."], "uk": ["Приємно здивував кліп, який просто божественно грає із субтитрами YouTube.", "Музика чудово передає картинку й настрій.", "Приємно послухати в будь-якому настрої: навіть у пригніченому стані вона тішила."], "en": ["A lovely surprise: the video plays with YouTube subtitles in a simply divine way.", "The music captures the picture and the mood perfectly.", "It is nice to hear in any mood: even when I felt low, it made me glad."], "u": "https://youtu.be/OlprURqnZw8", "ch": 1, "sort_order": 1, "is_published": true, "recommended_by": null, "created_at": null},
   {"id": "fb-2", "t": "【ゼンゼロ】モエチャッカファイア / エレン・ジョー（CV：若山詩音）cover", "ru": ["Именно этот кавер запал в душу: клип идентичен оригиналу, но голос подходит под персонажа.", "Анимация в клипе невероятная, звучание песни на высоте.", "Нравятся маленькие хореографические движения из клипа.", "Нарисовано на высоте, и чувствуется и трепет, и величие песни."], "uk": ["Саме цей кавер запав у душу: кліп ідентичний оригіналу, але голос пасує персонажу.", "Анімація в кліпі неймовірна, звучання пісні на висоті.", "Подобаються маленькі хореографічні рухи з кліпу.", "Намальовано на висоті, і відчуваються і трепет, і велич пісні."], "en": ["This is the cover that stayed with me: the video is identical to the original, but the voice suits the character.", "The animation is incredible and the song sounds superb.", "I like the little choreographic moves in the video.", "The art is superb, and you can feel both the thrill and the grandeur of the song."], "u": "https://youtu.be/rTqYRWcA-Yw", "ch": 1, "sort_order": 2, "is_published": true, "recommended_by": null, "created_at": null},
-  {"id": "fb-3", "t": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]", "ru": ["Песня удивила тем, что по факту является вторым трейлером игры.", "Музыка подходит для более приподнятого состояния, чувствуется, что в песню вложили старания.", "Клип даёт дополнительный вайб «демонической» игры: есть разного рода искажения, рекурсии и помехи.", "Очень классно работает милая рисовка с тем «ужасом», который происходит в клипе."], "uk": ["Пісня здивувала тим, що фактично є другим трейлером гри.", "Музика пасує до піднесенішого настрою, відчувається, що в пісню вклали старання.", "Кліп додає вайбу «демонічної» гри: є різні спотворення, рекурсії та завади.", "Дуже класно працює мила малювка разом із тим «жахом», що відбувається в клипі."], "en": ["The surprise is that the song is effectively the game's second trailer.", "The music suits a more upbeat mood, and you can feel the effort put into it.", "The video adds to the vibe of a “demonic” game with all kinds of distortion, recursion and glitches.", "The cute art style works really well against the “horror” happening in the video."], "u": "https://youtu.be/OWDcn7hl16A", "ch": 1, "sort_order": 3, "is_published": true, "recommended_by": null, "created_at": null},
+  {"id": "fb-3", "t": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]", "ru": ["Песня удивила тем, что по факту является вторым трейлером игры.", "Музыка подходит для более приподнятого состояния, чувствуется, что в песню вложили старания.", "Клип даёт дополнительный вайб «демонической» игры: есть разного рода искажения, рекурсии и помехи.", "Очень классно работает милая рисовка с тем «ужасом», который происходит в клипе."], "uk": ["Пісня здивувала тим, що фактично є другим трейлером гри.", "Музика пасує до піднесенішого настрою, відчувається, що в пісню вклали старання.", "Кліп додає вайбу «демонічної» гри: є різні спотворення, рекурсії та завади.", "Дуже класно працює мила малювка разом із тим «жахом», що відбувається в кліпі."], "en": ["The surprise is that the song is effectively the game's second trailer.", "The music suits a more upbeat mood, and you can feel the effort put into it.", "The video adds to the vibe of a “demonic” game with all kinds of distortion, recursion and glitches.", "The cute art style works really well against the “horror” happening in the video."], "u": "https://youtu.be/OWDcn7hl16A", "ch": 1, "sort_order": 3, "is_published": true, "recommended_by": null, "created_at": null},
   {"id": "fb-4", "t": "東京真中 - ドゥーマー feat. 重音テト", "ru": ["Музыкальная составляющая на высоте.", "Ощущается некий ретро-стиль как в рисовке, так и в качестве песни, что является огромным плюсом.", "Но сама тема песни пугающая: там куча аллегорий на запретное."], "uk": ["Музична складова на висоті.", "Відчувається певний ретростиль і в малюванні, і в якості пісні, що є величезним плюсом.", "Але сама тема пісні лячна: там купа алегорій на заборонене."], "en": ["Musically it is superb.", "There is a retro feel in both the art and the sound of the song, which is a huge plus.", "But the theme itself is frightening: it is full of allegories about forbidden things."], "u": "https://youtu.be/YcO-MxPf_Vg", "ch": 1, "sort_order": 4, "is_published": true, "recommended_by": null, "created_at": null},
   {"id": "fb-5", "t": "ヨルシカ - あぶく", "ru": ["Каждая нота подходит под видеоряд: приглушения, активность игры, лирика.", "Чувствуется одновременно и воодушевление, и страх перед неизбежным.", "Набор инструментов подобран на высшем уровне.", "Тяжело передать восхищение в полном спектре."], "uk": ["Кожна нота пасує до відеоряду: приглушення, активність гри, лірика.", "Водночас відчуваються і натхнення, і страх перед неминучим.", "Набір інструментів дібрано на найвищому рівні.", "Важко передати захоплення в повному спектрі."], "en": ["Every note fits the visuals: the muted moments, the energy of the playing, the lyrics.", "You feel both elation and fear of the inevitable at once.", "The choice of instruments is of the highest level.", "It is hard to convey the full range of my admiration."], "u": "https://youtu.be/OHAjc-ayhus", "ch": 1, "sort_order": 5, "is_published": true, "recommended_by": null, "created_at": null},
   {"id": "fb-6", "t": "Tokyo Manaka - Brain Rot feat. Kasane Teto", "ru": ["Та самая dreamcore-песня, которая не пытается разным визуальным и музыкальным шумом доказать тебе, что она такая загадочная.", "Эта песня отлично смотрится, даже если не думать о том, что в каком-то плане она берёт начало из этой стилистики.", "Она спокойная и драйвовая, с ней не заскучать.", "Выбор для клипа, можно сказать, специфичный, но лучше будто и не придумаешь: песня отлично на этом играет."], "uk": ["Та сама dreamcore-пісня, яка не намагається різним візуальним і музичним шумом довести тобі, що вона така загадочна.", "Ця пісня чудово сприймається, навіть якщо не думати про те, що в певному сенсі вона бере початок із цієї стилістики.", "Вона спокійна й драйвова, з нею не занудьгуєш.", "Вибір для кліпу, можно сказать, специфічний, але кращого наче й не придумаєш: пісня чудово на цьому грає."], "en": ["This is that dreamcore song that doesn't try to prove how mysterious it is with all sorts of visual and musical noise.", "It works wonderfully even if you don't think about the fact that, in a way, it grew out of that style.", "It is calm yet driving, and you won't get bored with it.", "The choice for the video is, you could say, peculiar, but it's hard to imagine a better one: the song plays off it brilliantly."], "u": "https://www.youtube.com/results?search_query=Tokyo+Manaka+Brain+Rot+feat.+Kasane+Teto", "ch": 2, "sort_order": 6, "is_published": true, "recommended_by": null, "created_at": null}
@@ -453,7 +576,10 @@ const U = {
     "y": "найти на YouTube ↗",
     "home": "← на главную",
     "recBy": "Рекомендовал",
-    "addedAt": "Добавлено"
+    "addedAt": "Добавлено",
+    "inDeck": "в деку",
+    "deckScreen": "экран",
+    "deckNoEmbed": "Для этой ссылки нет прямого видео — можно открыть поиск YouTube."
   },
   "uk": {
     "z": "закрити касету",
@@ -468,7 +594,10 @@ const U = {
     "y": "знайти на YouTube ↗",
     "home": "← на головну",
     "recBy": "Рекомендував",
-    "addedAt": "Додано"
+    "addedAt": "Додано",
+    "inDeck": "у деку",
+    "deckScreen": "екран",
+    "deckNoEmbed": "Для цього посилання немає прямого відео — можна відкрити пошук YouTube."
   },
   "en": {
     "z": "close tape",
@@ -483,7 +612,10 @@ const U = {
     "y": "find on YouTube ↗",
     "home": "← home",
     "recBy": "Recommended by",
-    "addedAt": "Added"
+    "addedAt": "Added",
+    "inDeck": "to deck",
+    "deckScreen": "screen",
+    "deckNoEmbed": "No direct video ID in this link — open YouTube search instead."
   }
 };
 
@@ -518,6 +650,124 @@ let tapes = [];
 let lang = "ru";
 let currentUser = null;
 let isAdmin = false;
+
+/* Мини-плеер дека */
+const miniDeck = document.getElementById("miniDeck");
+const deckTag = document.getElementById("deckTag");
+const deckTrack = document.getElementById("deckTrack");
+const deckFrameWrap = document.getElementById("deckFrameWrap");
+const deckStage = document.getElementById("deckStage");
+const deckTogglePlayBtn = document.getElementById("deckTogglePlayBtn");
+const deckViewBtn = document.getElementById("deckViewBtn");
+
+let deckIndex = -1;
+let deckPlaying = false;
+let deckScreenOpen = true;
+
+function extractYouTubeId(url) {
+  const s = String(url || "").trim();
+  if (!s) return null;
+  const m1 = s.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+  if (m1) return m1[1];
+  const m2 = s.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+  if (m2) return m2[1];
+  const m3 = s.match(/youtube\.com\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{6,})/);
+  if (m3) return m3[1];
+  return null;
+}
+
+function sendYtCommand(func) {
+  const iframe = deckStage.querySelector("iframe");
+  if (!iframe || !iframe.contentWindow) return;
+  iframe.contentWindow.postMessage(
+    JSON.stringify({ event: "command", func, args: [] }),
+    "*"
+  );
+}
+
+function syncDeckCassetteState() {
+  tapes.forEach((o, idx) => {
+    const isLoaded = idx === deckIndex;
+    o.el.classList.toggle("deck-loaded", isLoaded);
+    o.el.classList.toggle("deck-playing", isLoaded && deckPlaying);
+  });
+}
+
+function loadIntoDeck(idx, autoPlay = true) {
+  if (!D.length) return;
+  const safeIdx = ((idx % D.length) + D.length) % D.length;
+  deckIndex = safeIdx;
+  const item = D[safeIdx];
+  const vid = extractYouTubeId(item.u);
+
+  miniDeck.hidden = false;
+  deckTag.textContent = `DECK // SIDE ${item.ch === 2 ? "B" : "A"} · #${String(safeIdx + 1).padStart(2, "0")}`;
+  deckTrack.textContent = item.t;
+
+  deckStage.innerHTML = "";
+  if (vid) {
+    deckPlaying = autoPlay;
+    const iframe = document.createElement("iframe");
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+    iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(vid)}?enablejsapi=1&autoplay=${autoPlay ? 1 : 0}&rel=0`;
+    deckStage.appendChild(iframe);
+  } else {
+    deckPlaying = false;
+    const dict = U[lang] || U.ru;
+    const box = document.createElement("div");
+    box.className = "deck-fallback";
+    const msg = document.createElement("span");
+    msg.textContent = dict.deckNoEmbed;
+    const link = document.createElement("a");
+    link.href = item.u || "#";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = dict.y;
+    box.append(msg, link);
+    deckStage.appendChild(box);
+  }
+
+  deckFrameWrap.hidden = !deckScreenOpen;
+  syncDeckCassetteState();
+}
+
+deckTogglePlayBtn.onclick = () => {
+  if (deckIndex < 0) return;
+  const item = D[deckIndex];
+  if (!extractYouTubeId(item?.u)) return;
+  if (deckPlaying) {
+    sendYtCommand("pauseVideo");
+    deckPlaying = false;
+  } else {
+    sendYtCommand("playVideo");
+    deckPlaying = true;
+  }
+  syncDeckCassetteState();
+};
+
+document.getElementById("deckPrevBtn").onclick = () => {
+  if (!D.length) return;
+  loadIntoDeck(deckIndex - 1, true);
+};
+
+document.getElementById("deckNextBtn").onclick = () => {
+  if (!D.length) return;
+  loadIntoDeck(deckIndex + 1, true);
+};
+
+deckViewBtn.onclick = () => {
+  deckScreenOpen = !deckScreenOpen;
+  deckFrameWrap.hidden = !deckScreenOpen;
+};
+
+document.getElementById("deckCloseBtn").onclick = () => {
+  deckIndex = -1;
+  deckPlaying = false;
+  deckStage.innerHTML = "";
+  miniDeck.hidden = true;
+  syncDeckCassetteState();
+};
 
 function normalizeLines(val) {
   if (Array.isArray(val)) return val.map(s => String(s).trim()).filter(Boolean);
@@ -665,7 +915,10 @@ function renderTapes() {
       '<div class="paper" id="p' + i + '">' +
         '<div class="body-wrap"></div>' +
         '<div class="tape-meta" hidden></div>' +
-        '<a target="_blank" rel="noopener"></a>' +
+        '<div class="paper-links">' +
+          '<a target="_blank" rel="noopener"></a>' +
+          '<button type="button" class="deck-trigger"></button>' +
+        '</div>' +
         '<div class="acts"><button type="button" class="less"></button><button type="button" class="shut"></button></div>' +
         '<button type="button" class="fold"></button>' +
       '</div>';
@@ -675,6 +928,10 @@ function renderTapes() {
     const s = el.querySelector(".spine");
     el.querySelector(".cassette-title").textContent = d.t;
     el.querySelector("a").href = d.u;
+    el.querySelector(".deck-trigger").onclick = (ev) => {
+      ev.stopPropagation();
+      loadIntoDeck(i, true);
+    };
     o.set = v => {
       el.classList.toggle("open", v);
       s.setAttribute("aria-expanded", String(v));
@@ -690,6 +947,7 @@ function renderTapes() {
     return o;
   });
   setLang(lang);
+  syncDeckCassetteState();
 }
 
 function bindTapeKeyboard() {
@@ -750,11 +1008,14 @@ function setLang(l) {
   document.querySelectorAll("[data-t]").forEach(e => {
     if (U[lang][e.dataset.t] !== undefined) e.textContent = U[lang][e.dataset.t];
   });
+  deckViewBtn.textContent = U[lang].deckScreen;
   tapes.forEach((o, i) => {
     const item = D[i];
     if (!item) return;
     const cap = o.el.querySelector(".folded-caption");
     if (cap) cap.textContent = U[lang].b;
+    const trig = o.el.querySelector(".deck-trigger");
+    if (trig) trig.textContent = U[lang].inDeck;
     o.el.querySelector("a").textContent = U[lang][(item.u || "").includes("results?") ? "y" : "w"];
     draw(o, item);
   });
