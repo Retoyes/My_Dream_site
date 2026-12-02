@@ -221,7 +221,7 @@ main{padding-top:50px}
     <div id="accountChip" class="account-chip" aria-live="polite">
       <span id="headerAva" class="mini-ava">?</span>
       <span id="accountLabel">guest</span>
-      <button type="button" id="topAuthBtn">войти / рег</button>
+      <span data-auth-slot></span>
       <button type="button" id="profileBtn" hidden>профиль</button>
       <button type="button" id="topLogoutBtn" hidden>exit</button>
     </div>
@@ -398,6 +398,10 @@ main{padding-top:50px}
           <label for="authPass">Пароль</label>
           <input id="authPass" type="password" required autocomplete="current-password">
         </div>
+        <div class="cms-field" id="signupConfirmField" hidden>
+          <label for="authPassConfirm">Повторите пароль</label>
+          <input id="authPassConfirm" type="password" autocomplete="new-password">
+        </div>
       </div>
       <div class="cms-actions">
         <button type="submit" id="authSubmitBtn">Войти</button>
@@ -437,8 +441,8 @@ main{padding-top:50px}
 </div>
 
 <script>
-const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+const SUPABASE_URL = window.RETOYES_SUPABASE_URL || "https://xzqgikrzxvlmgqaiziag.supabase.co";
+const SUPABASE_ANON_KEY = window.RETOYES_SUPABASE_ANON_KEY || "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
 const TRANSLATE_FUNCTION_NAME = "translate-track";
 
 const AVATAR_PRESETS = [
@@ -472,7 +476,7 @@ const U = {
     "branchTitle": "ЛИСТОЧЕК-ВЕТКА", "branchCollapse": "свернуть лист",
     "branchEmpty": "Пока тут тихо — добавь первую реплику на этот листочек.",
     "branchNamePh": "Имя (если не вошёл — будет гость)", "branchTextPh": "Написать реплику в ветку...",
-    "branchSend": "прикрепить реплику", "branchNeedText": "Напиши текст реплики.",
+    "branchSend": "прикрепить репліку", "branchNeedText": "Напиши текст реплики.",
     "branchSaved": "Реплика добавлена.", "guest": "гость",
     "loginBtn": "войти / рег", "profileBtn": "профиль"
   },
@@ -511,6 +515,7 @@ const U = {
     "loginBtn": "sign in / reg", "profileBtn": "profile"
   }
 };
+U.ru.branchSend = "прикрепить реплику";
 
 const REEL_SVG = '<svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="12.5" stroke-dasharray="5 3"/><circle cx="16" cy="16" r="6.5"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/></svg>';
 const DECK_BOBBIN_SVG = '<svg viewBox="0 0 40 40" width="26" height="26" fill="none"><circle cx="20" cy="20" r="18.2" fill="#090d19" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="20" r="14.5" stroke="currentColor" stroke-width="4.2" opacity=".42"/><path d="M20 3.2 A16.8 16.8 0 0 1 34.5 11.6 L24.6 17.3 A5.3 5.3 0 0 0 20 14.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/><path d="M34.5 28.4 A16.8 16.8 0 0 1 20 36.8 L20 25.3 A5.3 5.3 0 0 0 24.6 22.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 28.4 A16.8 16.8 0 0 1 5.5 11.6 L15.4 17.3 A5.3 5.3 0 0 0 15.4 22.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="6.4" fill="#121d3d" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/></svg>';
@@ -525,12 +530,11 @@ const ch2Count = document.getElementById("ch2Count");
 const statusEl = document.getElementById("status");
 const headerAva = document.getElementById("headerAva");
 const accountLabel = document.getElementById("accountLabel");
-const topAuthBtn = document.getElementById("topAuthBtn");
 const profileBtn = document.getElementById("profileBtn");
 const topLogoutBtn = document.getElementById("topLogoutBtn");
 
 const hasSupabaseConfig = Boolean(window.supabase) && /^https?:\/\//i.test(cleanUrl) && !cleanUrl.includes("YOUR_SUPABASE_URL") && cleanKey.length > 0 && !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
-const sb = hasSupabaseConfig ? window.supabase.createClient(cleanUrl, cleanKey) : null;
+const sb = window.supabaseClient || (hasSupabaseConfig ? (window.supabaseClient = window.supabase.createClient(cleanUrl, cleanKey)) : null);
 
 let D = [...FALLBACK_D];
 let allTracks = [...FALLBACK_D];
@@ -763,12 +767,16 @@ function setTrackReplies(trackId, list) {
   localRepliesStore.set(k, list);
 }
 
+function pickProfileName(p) {
+  return p?.username || p?.nickname || "";
+}
+
 async function hydrateProfilesForReplies(items) {
   if (!sb || !Array.isArray(items) || !items.length) return;
   const ids = [...new Set(items.map(r => r.user_id).filter(Boolean).filter(id => !profilesMap.has(id)))];
   if (!ids.length) return;
-  const { data } = await sb.from("profiles").select("id,username,avatar_url").in("id", ids);
-  (data || []).forEach(p => profilesMap.set(p.id, p));
+  const { data } = await sb.from("profiles").select("*").in("id", ids);
+  (data || []).forEach(p => profilesMap.set(p.id, { ...p, username: pickProfileName(p) }));
 }
 
 async function loadTrackReplies(trackId) {
@@ -798,8 +806,8 @@ function renderBranchSheet(el, track) {
   toggleBtn.textContent = `${dict.branchBtn} (${items.length})`;
   titleEl.textContent = `${dict.branchTitle} · ${items.length}`;
   collapseBtn.textContent = dict.branchCollapse;
-  if (currentUser && currentProfile?.username) {
-    nameInput.value = currentProfile.username;
+  if (currentUser && pickProfileName(currentProfile)) {
+    nameInput.value = pickProfileName(currentProfile);
     nameInput.readOnly = true;
   } else {
     nameInput.readOnly = false;
@@ -819,7 +827,7 @@ function renderBranchSheet(el, track) {
 
   items.forEach(item => {
     const prof = item.user_id ? profilesMap.get(item.user_id) : null;
-    const displayAuthor = prof?.username || item.author_name || dict.guest;
+    const displayAuthor = pickProfileName(prof) || item.author_name || dict.guest;
     const avatarVal = prof?.avatar_url || (item.user_id === currentUser?.id ? currentProfile?.avatar_url : null);
 
     const row = document.createElement("div");
@@ -964,7 +972,8 @@ function buildTapeElement(d, i) {
     const dict = U[lang] || U.ru;
     const nameInput = el.querySelector(".branch-name");
     const textInput = el.querySelector(".branch-text");
-    const authorName = (currentUser && currentProfile?.username) ? currentProfile.username : (nameInput.value.trim() || dict.guest);
+    const profileName = pickProfileName(currentProfile);
+    const authorName = (currentUser && profileName) ? profileName : (nameInput.value.trim() || dict.guest);
     const msg = textInput.value.trim();
     if (!msg) { branchStatus.textContent = dict.branchNeedText; return; }
     branchStatus.textContent = "...";
@@ -1207,42 +1216,55 @@ cmsForm.onsubmit = async (e) => {
 document.getElementById("cmsNewBtn").onclick = resetCmsForm;
 document.getElementById("cmsResetBtn").onclick = resetCmsForm;
 
+function renderAuthSlots() {
+  const dict = U[lang] || U.ru;
+  const logged = Boolean(currentUser);
+  const nick = pickProfileName(currentProfile) || currentUser?.email?.split("@")[0] || "User";
+  document.querySelectorAll("[data-auth-slot]").forEach(slot => {
+    slot.innerHTML = "";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = logged ? nick : dict.loginBtn;
+    btn.onclick = () => (logged ? openProfileModal() : openAuthModal("login"));
+    slot.appendChild(btn);
+  });
+}
+
 function updateAccountChip() {
   const dict = U[lang] || U.ru;
-  topAuthBtn.textContent = dict.loginBtn;
   profileBtn.textContent = dict.profileBtn;
-  const freshAva = renderAvatarNode(currentProfile?.avatar_url, currentProfile?.username || currentUser?.email || dict.guest, 22);
+  const freshAva = renderAvatarNode(currentProfile?.avatar_url, pickProfileName(currentProfile) || currentUser?.email || dict.guest, 22);
   headerAva.replaceWith(freshAva);
   freshAva.id = "headerAva";
 
   if (currentUser) {
-    accountLabel.textContent = currentProfile?.username || currentUser.email || "user";
-    topAuthBtn.hidden = true;
+    accountLabel.textContent = pickProfileName(currentProfile) || currentUser.email || "user";
     profileBtn.hidden = false;
     topLogoutBtn.hidden = false;
   } else {
     accountLabel.textContent = dict.guest;
-    topAuthBtn.hidden = false;
     profileBtn.hidden = true;
     topLogoutBtn.hidden = true;
   }
+  renderAuthSlots();
 }
 
 async function ensureUserProfile(user, preferredUsername) {
   if (!sb || !user) return null;
-  const { data } = await sb.from("profiles").select("id,username,avatar_url").eq("id", user.id).maybeSingle();
+  const { data } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
   if (data) {
-    currentProfile = data;
-    profilesMap.set(user.id, data);
-    return data;
+    const merged = { ...data, username: pickProfileName(data) || (preferredUsername || user.email?.split("@")[0] || "user").slice(0, 24) };
+    currentProfile = merged;
+    profilesMap.set(user.id, merged);
+    return merged;
   }
-  const fallbackName = (preferredUsername || user.user_metadata?.username || user.email?.split("@")[0] || "user").slice(0, 24);
+  const fallbackName = (preferredUsername || user.user_metadata?.username || user.user_metadata?.nickname || user.email?.split("@")[0] || "user").slice(0, 24);
   const { data: created } = await sb.from("profiles").insert({
     id: user.id,
     username: fallbackName,
     avatar_url: AVATAR_PRESETS[0].id
-  }).select("id,username,avatar_url").single();
-  currentProfile = created || { id: user.id, username: fallbackName, avatar_url: AVATAR_PRESETS[0].id };
+  }).select("*").single();
+  currentProfile = created ? { ...created, username: pickProfileName(created) || fallbackName } : { id: user.id, username: fallbackName, avatar_url: AVATAR_PRESETS[0].id };
   profilesMap.set(user.id, currentProfile);
   return currentProfile;
 }
@@ -1265,7 +1287,7 @@ async function syncUserState(user, preferredUsername) {
   if (adminRow) {
     isAdmin = true;
     cmsDrawerTab.hidden = false;
-    cmsUser.textContent = currentProfile?.username || currentUser.email || currentUser.id;
+    cmsUser.textContent = pickProfileName(currentProfile) || currentUser.email || currentUser.id;
     renderCmsList();
   } else {
     cmsDrawerTab.hidden = true;
@@ -1281,16 +1303,23 @@ let authMode = "login";
 const tabLogin = document.getElementById("tabLogin");
 const tabSignup = document.getElementById("tabSignup");
 const signupNickField = document.getElementById("signupNickField");
+const signupConfirmField = document.getElementById("signupConfirmField");
+const authPassInput = document.getElementById("authPass");
+const authPassConfirmInput = document.getElementById("authPassConfirm");
 const authTitle = document.getElementById("authTitle");
 const authSubmitBtn = document.getElementById("authSubmitBtn");
 
 function switchAuthMode(mode) {
   authMode = mode === "signup" ? "signup" : "login";
-  tabLogin.setAttribute("aria-selected", String(authMode === "login"));
-  tabSignup.setAttribute("aria-selected", String(authMode === "signup"));
-  signupNickField.hidden = authMode !== "signup";
-  authTitle.textContent = authMode === "signup" ? "Регистрация аккаунта" : "Вход в аккаунт";
-  authSubmitBtn.textContent = authMode === "signup" ? "Создать аккаунт" : "Войти";
+  const isSignup = authMode === "signup";
+  tabLogin.setAttribute("aria-selected", String(!isSignup));
+  tabSignup.setAttribute("aria-selected", String(isSignup));
+  signupNickField.hidden = !isSignup;
+  signupConfirmField.hidden = !isSignup;
+  authPassInput.autocomplete = isSignup ? "new-password" : "current-password";
+  authPassConfirmInput.required = isSignup;
+  authTitle.textContent = isSignup ? "Регистрация аккаунта" : "Вход в аккаунт";
+  authSubmitBtn.textContent = isSignup ? "Создать аккаунт" : "Войти";
   authMsg.textContent = "";
 }
 
@@ -1304,7 +1333,6 @@ function openAuthModal(defaultMode = "login") {
 }
 
 document.getElementById("openAuthBtn").onclick = () => openAuthModal("login");
-topAuthBtn.onclick = () => openAuthModal("login");
 document.getElementById("closeAuthBtn").onclick = () => { authModal.hidden = true; };
 
 authForm.onsubmit = async (e) => {
@@ -1312,10 +1340,13 @@ authForm.onsubmit = async (e) => {
   authMsg.textContent = "";
   if (!sb) return;
   const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPass").value;
+  const password = authPassInput.value;
+  const confirmPass = authPassConfirmInput.value;
   const nick = document.getElementById("authUsername").value.trim();
 
   if (authMode === "signup") {
+    if (password.length < 6) { authMsg.textContent = "Пароль должен быть не короче 6 символов."; return; }
+    if (password !== confirmPass) { authMsg.textContent = "Пароли не совпадают."; return; }
     const { data, error } = await sb.auth.signUp({
       email,
       password,
@@ -1368,17 +1399,18 @@ function renderPresetButtons() {
   });
 }
 
-profileBtn.onclick = () => {
+function openProfileModal() {
   if (!currentUser) return;
   profileMsg.textContent = "";
-  profUsername.value = currentProfile?.username || "";
+  profUsername.value = pickProfileName(currentProfile) || "";
   profAvatarFile.value = "";
   selectedPresetId = AVATAR_PRESETS.some(p => p.id === currentProfile?.avatar_url) ? currentProfile.avatar_url : AVATAR_PRESETS[0].id;
   renderPresetButtons();
   profileModal.hidden = false;
   profUsername.focus();
-};
+}
 
+profileBtn.onclick = openProfileModal;
 document.getElementById("closeProfileBtn").onclick = () => { profileModal.hidden = true; };
 
 profileForm.onsubmit = async (e) => {
@@ -1406,15 +1438,15 @@ profileForm.onsubmit = async (e) => {
     username: nextName,
     avatar_url: nextAvatar,
     updated_at: new Date().toISOString()
-  }).select("id,username,avatar_url").single();
+  }).select("*").single();
 
   if (error) {
     profileMsg.textContent = "Ошибка сохранения профиля: " + error.message;
     return;
   }
 
-  currentProfile = updated;
-  profilesMap.set(currentUser.id, updated);
+  currentProfile = { ...(currentProfile || {}), ...updated, username: pickProfileName(updated) || nextName };
+  profilesMap.set(currentUser.id, currentProfile);
   updateAccountChip();
   tapes.forEach(({ el, i }) => { if (D[i]) renderBranchSheet(el, D[i]); });
   profileMsg.textContent = "Профиль обновлён.";
