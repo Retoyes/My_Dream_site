@@ -1072,7 +1072,7 @@ async function loadMyFriendRequest() {
   try {
     const { data } = await sb
       .from("friend_requests")
-      .select("id, status, message, created_at")
+      .select("id, status, message, why_join, created_at")
       .eq("user_id", currentUser.id)
       .order("created_at", { ascending: false })
       .limit(1)
@@ -1096,7 +1096,7 @@ async function loadAdminRequests() {
   try {
     const { data, error } = await sb
       .from("friend_requests")
-      .select("id, user_id, message, status, created_at")
+      .select("id, user_id, message, why_join, status, created_at")
       .eq("status", "pending")
       .order("created_at", { ascending: true });
 
@@ -1174,10 +1174,11 @@ function renderAdminRequests() {
 
     meta.append(userEl, idEl);
 
-    if (cleanText(req.message)) {
+    const reqText = cleanText(req.message) || cleanText(req.why_join);
+    if (reqText) {
       const msgEl = document.createElement("div");
       msgEl.className = "admin-req-msg";
-      msgEl.textContent = cleanText(req.message);
+      msgEl.textContent = reqText;
       meta.appendChild(msgEl);
     }
 
@@ -1280,13 +1281,15 @@ function renderCornerModal() {
         errEl.textContent = "";
         sendBtn.disabled = true;
         try {
+          const reason = cleanText(ta.value).slice(0, 300);
           const { data, error } = await sb
             .from("friend_requests")
             .insert({
               user_id: currentUser.id,
-              message: cleanText(ta.value).slice(0, 300)
+              message: reason,
+              why_join: reason
             })
-            .select("id, status, message, created_at")
+            .select("id, status, message, why_join, created_at")
             .single();
 
           if (error) {
