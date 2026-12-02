@@ -1470,7 +1470,86 @@ profileForm.onsubmit = async (e) => {
   profileMsg.textContent = "Профиль обновлён.";
   setTimeout(() => { profileModal.hidden = true; }, 350);
 };
+const cornerModal = document.getElementById("cornerModal");
+const cornerTop = document.getElementById("cornerTop");
+const cornerBox = document.getElementById("cornerBox");
 
+function renderCornerModal() {
+  if (!cornerTop || !cornerBox) return;
+  const prof = currentProfile || {};
+  const nick = pickProfileName(prof) || currentUser?.email?.split("@")[0] || "User";
+  const avVal = prof.avatar_url || AVATAR_PRESETS[0].id;
+  const roleLabel = isAdmin ? "OWNER / ADMIN" : (prof.role === "friend" || prof.is_friend ? "FRIEND" : "USER");
+
+  cornerTop.innerHTML = "";
+  const bigAva = renderAvatarNode(avVal, nick, 64);
+  bigAva.style.borderWidth = "2px";
+  bigAva.style.borderColor = "var(--rose)";
+  bigAva.style.fontSize = "22px";
+
+  const meta = document.createElement("div");
+  meta.style.minWidth = "0";
+  meta.style.flex = "1";
+
+  const roleEl = document.createElement("div");
+  roleEl.style.fontFamily = "ui-monospace,Consolas,monospace";
+  roleEl.style.fontSize = "11px";
+  roleEl.style.letterSpacing = ".08em";
+  roleEl.style.color = "var(--rose)";
+  roleEl.textContent = roleLabel;
+
+  const nickEl = document.createElement("div");
+  nickEl.style.font = "400 22px/1.2 Georgia,serif";
+  nickEl.style.color = "var(--text)";
+  nickEl.style.margin = "2px 0";
+  nickEl.textContent = nick;
+
+  const intoEl = document.createElement("div");
+  intoEl.style.fontSize = "13px";
+  intoEl.style.color = "var(--dim)";
+  const intoText = String(prof.currently_into || "").trim() || "Разработка сайта";
+  intoEl.textContent = `Сейчас увлекаюсь: ${intoText}`;
+
+  meta.append(roleEl, nickEl, intoEl);
+  cornerTop.append(bigAva, meta);
+
+  cornerBox.innerHTML = "";
+  const rows = [
+    ["Игры", String(prof.games || "").trim() || "Dota2"],
+    ["Музыка", String(prof.music || "").trim() || "Вокалоиды и японщина"],
+    ["Интересы", String(prof.interests || "").trim() || "Кушать, спать"]
+  ];
+  rows.forEach(([label, val]) => {
+    const line = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.style.color = "var(--text)";
+    strong.textContent = label + ": ";
+    line.append(strong, document.createTextNode(val));
+    cornerBox.appendChild(line);
+  });
+}
+
+function openCornerModal() {
+  if (!currentUser) {
+    openAuthModal("login");
+    return;
+  }
+  renderCornerModal();
+  cornerModal.hidden = false;
+}
+
+document.getElementById("cornerCloseBtn").onclick = () => { cornerModal.hidden = true; };
+document.getElementById("cornerLogoutBtn").onclick = async () => {
+  cornerModal.hidden = true;
+  await logoutUser();
+};
+document.getElementById("cornerEditBtn").onclick = () => {
+  cornerModal.hidden = true;
+  openProfileModal();
+};
+cornerModal.addEventListener("click", (e) => {
+  if (e.target === cornerModal) cornerModal.hidden = true;
+});
 async function logoutUser() {
   if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
   await syncUserState(null);
