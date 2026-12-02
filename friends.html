@@ -902,7 +902,7 @@ async function loadProfiles() {
   try {
     const { data, error } = await sb
       .from("profiles")
-      .select("id, nickname, avatar_url, accent_color, accent_symbol, bio, currently_into, favorite_games, favorite_music, interests, role, is_active, created_at")
+      .select("id, nickname, avatar_url, accent_color, accent_symbol, bio, currently_into, favorite_games, favorite_music, interests, role, is_friend, is_active, created_at")
       .eq("is_active", true)
       .order("created_at", { ascending: true });
 
@@ -914,7 +914,8 @@ async function loadProfiles() {
       return;
     }
 
-    profiles = Array.isArray(data) ? data : [];
+    const rows = Array.isArray(data) ? data : [];
+    profiles = rows.filter((p) => p.role === "owner" || Boolean(p.is_friend) === true);
     renderFriendsGrid();
   } catch (err) {
     console.error("Friends unexpected error:", err);
@@ -1090,7 +1091,6 @@ editProfileForm.onsubmit = async e => {
     bio: cleanText(document.getElementById("profBio").value) || ""
   };
 
-  // Only include columns that actually exist on the current profile row so missing columns aren't sent as null/unknown
   const payload = {};
   for (const [k, v] of Object.entries(rawPayload)) {
     if (k === "nickname" || (currentProfile && Object.prototype.hasOwnProperty.call(currentProfile, k))) {
@@ -1300,3 +1300,6 @@ initFriends();
 </script>
 </body>
 </html>
+```[cite: 12]
+
+Заливай в `friends.html` и проверяй — тот рандомный тестовый профиль (если у него `is_friend = false`) должен сразу исчезнуть из «Своих людей», а новые регистрации больше не будут падать туда автоматически[cite: 12]. Если у старого тестового юзера в базе успело проставиться `is_friend = true`, просто сними ему галочку в Table Editor или удали тестовый аккаунт.
