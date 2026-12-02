@@ -1080,14 +1080,14 @@ editProfileForm.onsubmit = async e => {
 
   const payload = {
     nickname: nick,
-    avatar_url: cleanText(document.getElementById("profAvatarUrl").value) || null,
-    accent_symbol: cleanText(document.getElementById("profSymbol").value) || null,
-    accent_color: cleanText(document.getElementById("profAccent").value) || null,
-    currently_into: cleanText(document.getElementById("profInto").value) || null,
-    favorite_games: cleanText(document.getElementById("profGames").value) || null,
-    favorite_music: cleanText(document.getElementById("profMusic").value) || null,
-    interests: cleanText(document.getElementById("profInterests").value) || null,
-    bio: cleanText(document.getElementById("profBio").value) || null
+    avatar_url: cleanText(document.getElementById("profAvatarUrl").value) || "",
+    accent_symbol: cleanText(document.getElementById("profSymbol").value) || "",
+    accent_color: cleanText(document.getElementById("profAccent").value) || "",
+    currently_into: cleanText(document.getElementById("profInto").value) || "",
+    favorite_games: cleanText(document.getElementById("profGames").value) || "",
+    favorite_music: cleanText(document.getElementById("profMusic").value) || "",
+    interests: cleanText(document.getElementById("profInterests").value) || "",
+    bio: cleanText(document.getElementById("profBio").value) || ""
   };
 
   try {
