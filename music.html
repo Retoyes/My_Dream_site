@@ -1,20 +1,19 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RETOYES — Music</title>
 <style>
-:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD;--cassette:#121d3d;--cassette-dark:#0b1227;--label:#1a2952;--note-paper:#dfd5c9;--note-fold:#c8b9a6}
+:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD;--cassette:#121d3d;--cassette-dark:#0b1227;--label:#1a2952;--note-paper:#dfd5c9;--note-fold:#c8b9a6;--cabinet:#0d162f;--cabinet-deep:#080e1f;--shelf-wood:#2a1829}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;padding-bottom:110px}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-main,header,footer{max-width:880px;margin:auto;padding:0 22px}
-header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace}
+main,header,footer{max-width:940px;margin:auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace;flex-wrap:wrap}
 button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer}
 button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
 a{color:var(--rose);text-underline-offset:4px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em}
 h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
-section{padding:56px 0}
-h2{font:400 28px Georgia,serif;margin-bottom:22px}
+section{padding:44px 0 18px}
 footer{padding-top:50px;padding-bottom:40px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer a{color:var(--dim)}
 footer a:hover{color:var(--rose)}
@@ -35,11 +34,93 @@ footer a:hover{color:var(--rose)}
 }
 
 main{padding-top:50px}
-.next{margin-top:54px}
-.intro{color:var(--dim);margin:12px 0 18px}
+.intro{color:var(--dim);margin:0 0 22px}
 
-/* Корпус аудиокассеты (компактная ширина) */
-.tape{max-width:560px;width:100%;margin:0 0 26px;position:relative}
+/* Шкафчик с полками по 2 кассеты и заголовком главы сверху */
+.cabinet-section{margin-bottom:44px}
+.cabinet{
+  position:relative;
+  background:linear-gradient(180deg,var(--cabinet),var(--cabinet-deep));
+  border:1px solid #6a284499;
+  border-radius:14px 14px 10px 10px;
+  padding:28px 20px 22px;
+  box-shadow:0 18px 44px #000a, inset 0 1px 0 #ffffff12, inset 0 0 36px #040711aa;
+}
+.cabinet::before,.cabinet::after{
+  content:"";
+  position:absolute;
+  top:10px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#090d19;
+  border:1px solid #c9718f66;
+}
+.cabinet::before{left:12px}
+.cabinet::after{right:12px}
+
+.cabinet-header{
+  position:relative;
+  margin:-42px auto 22px;
+  padding:8px 18px;
+  max-width:fit-content;
+  background:linear-gradient(90deg,#16244b,#241535 50%,#16244b);
+  border:1px solid var(--rose);
+  border-radius:7px;
+  box-shadow:0 8px 20px #0009, 0 0 16px #501c3266;
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.cabinet-header h2{
+  font:400 clamp(20px,3vw,26px)/1.25 Georgia,serif;
+  color:var(--text);
+  margin:0;
+}
+.cabinet-count{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--rose);
+  letter-spacing:.06em;
+  padding:2px 7px;
+  border:1px solid #c9718f55;
+  border-radius:999px;
+  background:#090d19bb;
+}
+
+.cabinet-shelves{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+.cabinet-shelf{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px 20px;
+  padding:6px 10px 18px;
+  align-items:start;
+}
+.cabinet-shelf::after{
+  content:"";
+  position:absolute;
+  left:-6px;
+  right:-6px;
+  bottom:0;
+  height:10px;
+  background:linear-gradient(180deg,#3d2038,#1c1124);
+  border:1px solid #8f476588;
+  border-radius:3px;
+  box-shadow:0 7px 14px #000b, inset 0 1px 0 #ffffff1c;
+}
+.shelf-slot-empty{
+  min-height:1px;
+}
+
+/* Корпус аудиокассеты внутри полки */
+.tape{width:100%;margin:0;position:relative}
 .spine{
   display:block;
   position:relative;
@@ -56,11 +137,11 @@ main{padding-top:50px}
   display:flex;
   flex-direction:column;
   gap:10px;
-  padding:12px 16px 18px;
+  padding:12px 14px 16px;
   background:linear-gradient(180deg,var(--cassette),var(--cassette-dark));
   border:1px solid #6a2844;
   border-radius:10px 10px 6px 6px;
-  box-shadow:0 8px 22px #0008, inset 0 1px 0 #ffffff14;
+  box-shadow:0 8px 20px #0008, inset 0 1px 0 #ffffff14;
   transition:border-color .25s ease,box-shadow .3s ease,transform .35s cubic-bezier(.22,1,.36,1);
 }
 .face::before,.face::after{
@@ -79,7 +160,8 @@ main{padding-top:50px}
 
 .spine:hover .face{
   border-color:var(--rose);
-  box-shadow:0 10px 26px #000a, 0 0 18px #501c3255;
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px #000a, 0 0 18px #501c3255;
 }
 .open .face,.deck-loaded .face{
   border-color:var(--rose);
@@ -94,16 +176,16 @@ main{padding-top:50px}
 
 /* Приклеенная сложенная бумажка (в закрытом состоянии) */
 .folded-note{
-  margin:2px 0 -6px auto;
-  width:min(230px,82%);
-  padding:7px 11px 8px;
+  margin:2px 0 -4px auto;
+  width:min(200px,84%);
+  padding:6px 10px 7px;
   background:linear-gradient(155deg,var(--note-paper),var(--note-fold));
   color:#241c24;
   border:1px solid #8f7e6c;
   border-top:2px solid var(--rose);
   border-radius:2px 2px 8px 2px;
   box-shadow:0 6px 14px #0009;
-  transform:translateX(12px) rotate(-2.4deg);
+  transform:translateX(8px) rotate(-2.2deg);
   transform-origin:top right;
   transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease,box-shadow .35s ease;
   display:flex;
@@ -137,11 +219,10 @@ main{padding-top:50px}
 }
 
 .spine:hover .folded-note{
-  transform:translateX(16px) translateY(2px) rotate(-1.2deg);
+  transform:translateX(11px) translateY(2px) rotate(-1.1deg);
   box-shadow:0 9px 18px #000b;
 }
 
-/* Когда кассета открыта — маленькая сложенная бумажка развёрнута в большой лист снизу */
 .open .folded-note{
   opacity:0;
   transform:translateY(8px) scale(1.06) rotate(0deg);
@@ -156,9 +237,9 @@ main{padding-top:50px}
 /* Этикетка с названием трека */
 .cassette-top{
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   justify-content:space-between;
-  gap:10px;
+  gap:8px;
   padding:6px 10px;
   background:linear-gradient(90deg,var(--label),#231636 75%,var(--label));
   border:1px solid #c9718f44;
@@ -167,15 +248,17 @@ main{padding-top:50px}
 }
 .cassette-title{
   font-weight:500;
+  font-size:14px;
+  line-height:1.35;
   color:var(--text);
   overflow-wrap:anywhere;
 }
 .cassette-side{
   flex-shrink:0;
   font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
+  font-size:10px;
   color:var(--rose);
-  letter-spacing:.06em;
+  letter-spacing:.05em;
   padding:2px 6px;
   border:1px solid #501c32;
   background:#090d19aa;
@@ -188,9 +271,9 @@ main{padding-top:50px}
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
-  padding:8px 16px;
-  margin:0 12px;
+  gap:10px;
+  padding:7px 14px;
+  margin:0 8px;
   background:#070b15;
   border:1px solid #9a97ad38;
   border-radius:6px;
@@ -201,30 +284,22 @@ main{padding-top:50px}
   height:5px;
   background:linear-gradient(90deg,#c9718f88 0%,#3a2238 22%,#1a233d 50%,#3a2238 78%,#c9718f88 100%);
   border-radius:999px;
-  position:relative;
 }
 .reel{
-  width:26px;
-  height:26px;
+  width:24px;
+  height:24px;
   flex-shrink:0;
   color:var(--dim);
   transition:color .25s ease;
 }
-.spine:hover .reel,.open .reel,.deck-loaded .reel{
-  color:var(--rose);
-}
-.open .reel{
-  animation:reelSpin 4.5s linear infinite;
-}
-.deck-playing .reel{
-  animation:reelSpin 1.6s linear infinite;
-}
+.spine:hover .reel,.open .reel,.deck-loaded .reel{color:var(--rose)}
+.open .reel{animation:reelSpin 4.5s linear infinite}
+.deck-playing .reel{animation:reelSpin 1.6s linear infinite}
 
-/* Нижний вырез под головку кассеты */
 .cassette-skirt{
   align-self:center;
-  width:min(190px,62%);
-  height:8px;
+  width:min(165px,62%);
+  height:7px;
   margin-top:-6px;
   background:#090d19;
   border:1px solid #501c3288;
@@ -232,19 +307,19 @@ main{padding-top:50px}
   border-radius:6px 6px 0 0;
 }
 
-/* Развёрнутый бумажный лист, приклеенный к кассете и выходящий за её края */
+/* Развёрнутый бумажный лист */
 .paper{
   display:none;
   position:relative;
-  z-index:3;
-  margin:-10px -18px 0;
-  padding:22px 26px 64px;
+  z-index:12;
+  margin:8px -6px 0;
+  padding:20px 22px 58px;
   background:
     linear-gradient(180deg,transparent 0 48%, #241c2414 49%, transparent 51%),
     linear-gradient(180deg,#e7dfd4,var(--note-paper) 20%,var(--note-fold));
   color:#241c24;
-  font:17px/1.7 Georgia,serif;
-  box-shadow:0 16px 36px #000b;
+  font:16px/1.68 Georgia,serif;
+  box-shadow:0 16px 36px #000c;
   border:1px solid #8f7e6c;
   border-top:3px solid var(--rose);
   border-radius:3px 3px 10px 10px;
@@ -256,7 +331,7 @@ main{padding-top:50px}
   top:-7px;
   left:50%;
   transform:translateX(-50%) rotate(-1.5deg);
-  width:74px;
+  width:70px;
   height:12px;
   background:#c9718fcc;
   border:1px solid #501c3288;
@@ -267,9 +342,9 @@ main{padding-top:50px}
   display:block;
   animation:paperUnfold .46s cubic-bezier(.22,1,.36,1) both;
 }
-.paper p+p{margin-top:12px}
-.paper-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
-.paper a{color:#501C32;font:14px system-ui,sans-serif;display:inline-block}
+.paper p+p{margin-top:11px}
+.paper-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.paper a{color:#501C32;font:13px system-ui,sans-serif;display:inline-block}
 .deck-trigger{
   color:#241c24!important;
   border:1px solid #501c3299!important;
@@ -287,7 +362,7 @@ main{padding-top:50px}
 .acts button{color:#241c24;border:1px solid #501c3280;font:13px system-ui,sans-serif}
 .fold[hidden],.acts button[hidden]{display:none}
 
-/* Мини-плеер дека — всегда приклеен справа снизу */
+/* Мини-плеер дека */
 .mini-deck{
   position:fixed;
   right:18px;
@@ -301,21 +376,9 @@ main{padding-top:50px}
   z-index:40;
 }
 .mini-deck[hidden]{display:none}
-.deck-bar{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.deck-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.deck-info{
-  min-width:0;
-  flex:1;
-}
+.deck-bar{display:flex;flex-direction:column;gap:8px}
+.deck-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.deck-info{min-width:0;flex:1}
 .deck-reels{
   display:flex;
   align-items:center;
@@ -326,46 +389,14 @@ main{padding-top:50px}
   border-radius:6px;
   flex-shrink:0;
 }
-.deck-reel{
-  width:26px;
-  height:26px;
-  color:var(--dim);
-  transition:color .25s ease;
-}
-.deck-reel svg{
-  width:100%;
-  height:100%;
-  display:block;
-}
-.mini-deck.has-track .deck-reel{
-  color:var(--rose);
-}
-.mini-deck.is-playing .deck-reel{
-  animation:reelSpin 2.2s linear infinite;
-}
-.deck-tag{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  color:var(--rose);
-  letter-spacing:.05em;
-}
-.deck-track{
-  font-size:13px;
-  font-weight:500;
-  color:var(--text);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.deck-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:6px;
-  flex-wrap:wrap;
-}
+.deck-reel{width:26px;height:26px;color:var(--dim);transition:color .25s ease}
+.deck-reel svg{width:100%;height:100%;display:block}
+.mini-deck.has-track .deck-reel{color:var(--rose)}
+.mini-deck.is-playing .deck-reel{animation:reelSpin 2.2s linear infinite}
+.deck-tag{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose);letter-spacing:.05em}
+.deck-track{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 
-/* Аналоговые клавиши источника YT / SP */
 .analog-keys{
   display:inline-flex;
   align-items:center;
@@ -390,10 +421,7 @@ main{padding-top:50px}
   box-shadow:0 2px 4px #000a, inset 0 1px 0 #ffffff18;
   transition:transform .08s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
 }
-.analog-key:hover{
-  color:var(--text)!important;
-  border-color:var(--rose)!important;
-}
+.analog-key:hover{color:var(--text)!important;border-color:var(--rose)!important}
 .analog-key[aria-pressed="true"]{
   color:#fff!important;
   background:linear-gradient(180deg,#682341,#431429)!important;
@@ -403,12 +431,7 @@ main{padding-top:50px}
   box-shadow:inset 0 2px 6px #000b, 0 0 10px #c9718f55;
 }
 
-.deck-controls{
-  display:flex;
-  align-items:center;
-  gap:4px;
-  flex-wrap:wrap;
-}
+.deck-controls{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .deck-controls button:not(.analog-key){
   color:var(--text);
   border:1px solid #501c32;
@@ -418,53 +441,22 @@ main{padding-top:50px}
   font-size:12px;
 }
 .deck-controls button:not(.analog-key):hover{border-color:var(--rose);color:var(--rose)}
-.deck-frame-wrap{
-  margin-top:10px;
-  border-top:1px solid #9a97ad26;
-  padding-top:10px;
-}
+.deck-frame-wrap{margin-top:10px;border-top:1px solid #9a97ad26;padding-top:10px}
 .deck-frame-wrap[hidden]{display:none}
-.deck-embed{
-  position:relative;
-  width:100%;
-  background:#060912;
-  border:1px solid #501c32;
-  border-radius:6px;
-  overflow:hidden;
-}
-.deck-embed.is-yt{
-  aspect-ratio:16 / 9;
-}
-.deck-embed.is-sp{
-  min-height:152px;
-}
-.deck-embed iframe{
-  width:100%;
-  height:100%;
-  border:0;
-  display:block;
-}
-.deck-embed.is-sp iframe{
-  height:152px;
-}
-.deck-fallback{
-  padding:12px;
-  font-size:12px;
-  color:var(--dim);
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
+.deck-embed{position:relative;width:100%;background:#060912;border:1px solid #501c32;border-radius:6px;overflow:hidden}
+.deck-embed.is-yt{aspect-ratio:16 / 9}
+.deck-embed.is-sp{min-height:152px}
+.deck-embed iframe{width:100%;height:100%;border:0;display:block}
+.deck-embed.is-sp iframe{height:152px}
+.deck-fallback{padding:12px;font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:8px}
 
-@media(max-width:600px){
-  .paper{margin:-8px -6px 0;padding:20px 18px 62px}
-  .mini-deck{right:14px;bottom:14px;width:calc(100vw - 28px)}
+@media(max-width:720px){
+  .cabinet{padding:26px 14px 18px}
+  .cabinet-shelf{grid-template-columns:1fr;gap:16px}
 }
-@media(max-width:540px){
-  .cassette-window{margin:0 4px;padding:7px 10px;gap:8px}
-  .reel{width:22px;height:22px}
-  .cassette-top{flex-direction:column;align-items:flex-start;gap:4px}
-  .folded-note{width:min(200px,84%);transform:translateX(6px) rotate(-2deg)}
+@media(max-width:600px){
+  .paper{margin:8px -2px 0;padding:18px 16px 56px}
+  .mini-deck{right:14px;bottom:14px;width:calc(100vw - 28px)}
 }
 
 .status-box{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px solid #501c32;color:var(--dim);font-size:14px}
@@ -500,9 +492,29 @@ main{padding-top:50px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head><body><header><span>retoyes://music</span><nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav></header>
 <main>
-<a href="index.html" data-t="home"></a><section><h1 data-t="h"></h1></section>
-<h2 data-t="c"></h2><p class="intro" data-t="i"></p><div id="shelf"></div>
-<h2 class="next" data-t="c2"></h2><div id="shelf2"></div>
+<a href="index.html" data-t="home"></a>
+<section><h1 data-t="h"></h1><p class="intro" data-t="i"></p></section>
+
+<div class="cabinet-section">
+  <div class="cabinet" aria-labelledby="ch1Title">
+    <div class="cabinet-header">
+      <h2 id="ch1Title" data-t="c"></h2>
+      <span id="ch1Count" class="cabinet-count"></span>
+    </div>
+    <div id="shelf" class="cabinet-shelves"></div>
+  </div>
+</div>
+
+<div class="cabinet-section">
+  <div class="cabinet" aria-labelledby="ch2Title">
+    <div class="cabinet-header">
+      <h2 id="ch2Title" data-t="c2"></h2>
+      <span id="ch2Count" class="cabinet-count"></span>
+    </div>
+    <div id="shelf2" class="cabinet-shelves"></div>
+  </div>
+</div>
+
 <div id="status" class="status-box" hidden></div>
 
 <section id="cmsPanel" class="cms-panel" hidden>
@@ -666,8 +678,9 @@ const U = {
     "z": "закрыть кассету",
     "h": "Музыка",
     "c": "Глава 1. Недавние открытия",
-    "i": "Нажми на кассету, чтобы открыть.",
+    "i": "Кассеты расставлены по полкам шкафчиков — нажми на любую, чтобы развернуть заметку.",
     "c2": "Глава 2. Проверенное временем искусство",
+    "tapesUnit": "кассет",
     "w": "смотреть на YouTube ↗",
     "m": "ещё",
     "x": "свернуть",
@@ -686,8 +699,9 @@ const U = {
     "z": "закрити касету",
     "h": "Музика",
     "c": "Розділ 1. Нещодавні відкриття",
-    "i": "Натисни на касету, щоб відкрити.",
+    "i": "Касети розставлені на полицях шафок — натисни на будь-яку, щоб розгорнути нотатку.",
     "c2": "Розділ 2. Перевірене часом мистецтво",
+    "tapesUnit": "касет",
     "w": "дивитися на YouTube ↗",
     "m": "ще",
     "x": "згорнути",
@@ -706,8 +720,9 @@ const U = {
     "z": "close tape",
     "h": "Music",
     "c": "Chapter 1. Recent discoveries",
-    "i": "Click a tape to open it.",
+    "i": "Tapes sit on cabinet shelves — click any cassette to unfold its note.",
     "c2": "Chapter 2. Art that stood the test of time",
+    "tapesUnit": "tapes",
     "w": "watch on YouTube ↗",
     "m": "more",
     "x": "fold back",
@@ -725,7 +740,7 @@ const U = {
 };
 
 const REEL_SVG =
-  '<svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">' +
+  '<svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">' +
     '<circle cx="16" cy="16" r="12.5" stroke-dasharray="5 3"/>' +
     '<circle cx="16" cy="16" r="6.5"/>' +
     '<circle cx="16" cy="16" r="2.2" fill="currentColor"/>' +
@@ -747,6 +762,8 @@ const cleanKey = String(SUPABASE_ANON_KEY || "").trim();
 
 const shelf = document.getElementById("shelf");
 const shelf2 = document.getElementById("shelf2");
+const ch1Count = document.getElementById("ch1Count");
+const ch2Count = document.getElementById("ch2Count");
 const statusEl = document.getElementById("status");
 
 const hasSupabaseConfig =
@@ -767,7 +784,6 @@ let lang = "ru";
 let currentUser = null;
 let isAdmin = false;
 
-/* Мини-плеер дека */
 const miniDeck = document.getElementById("miniDeck");
 const deckTag = document.getElementById("deckTag");
 const deckTrack = document.getElementById("deckTrack");
@@ -781,7 +797,7 @@ document.getElementById("deckReelL").innerHTML = DECK_BOBBIN_SVG;
 document.getElementById("deckReelR").innerHTML = DECK_BOBBIN_SVG;
 
 let deckIndex = -1;
-let deckSource = "yt"; // "yt" | "sp"
+let deckSource = "yt";
 let deckPlaying = false;
 let deckScreenOpen = false;
 
@@ -1006,14 +1022,10 @@ function formatCreatedAtDDMMYYYY(val) {
   if (!raw) return null;
 
   const isoDateMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (isoDateMatch) {
-    return `${isoDateMatch[3]}.${isoDateMatch[2]}.${isoDateMatch[1]}`;
-  }
+  if (isoDateMatch) return `${isoDateMatch[3]}.${isoDateMatch[2]}.${isoDateMatch[1]}`;
 
   const dmyMatch = raw.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
-  if (dmyMatch) {
-    return `${dmyMatch[1]}.${dmyMatch[2]}.${dmyMatch[3]}`;
-  }
+  if (dmyMatch) return `${dmyMatch[1]}.${dmyMatch[2]}.${dmyMatch[3]}`;
 
   const parsed = new Date(raw);
   if (Number.isNaN(parsed.getTime())) return null;
@@ -1100,67 +1112,108 @@ function renderTapeMeta(o, d) {
   }
 }
 
+function buildTapeElement(d, i) {
+  const el = document.createElement("article");
+  el.className = "tape";
+  const sideLabel = `SIDE ${d.ch === 2 ? "B" : "A"} · #${String(i + 1).padStart(2, "0")}`;
+  el.innerHTML =
+    '<button type="button" class="spine" aria-expanded="false" aria-controls="p' + i + '">' +
+      '<span class="face">' +
+        '<span class="cassette-top">' +
+          '<span class="cassette-title"></span>' +
+          '<span class="cassette-side">' + sideLabel + '</span>' +
+        '</span>' +
+        '<span class="cassette-window" aria-hidden="true">' +
+          '<span class="reel">' + REEL_SVG + '</span>' +
+          '<span class="tape-ribbon"></span>' +
+          '<span class="reel">' + REEL_SVG + '</span>' +
+        '</span>' +
+        '<span class="cassette-skirt" aria-hidden="true"></span>' +
+        '<span class="folded-note" aria-hidden="true">' +
+          '<span class="folded-crease"></span>' +
+          '<span class="folded-lines"><span></span><span></span></span>' +
+          '<span class="folded-caption"></span>' +
+        '</span>' +
+      '</span>' +
+    '</button>' +
+    '<div class="paper" id="p' + i + '">' +
+      '<div class="body-wrap"></div>' +
+      '<div class="tape-meta" hidden></div>' +
+      '<div class="paper-links">' +
+        '<a target="_blank" rel="noopener"></a>' +
+        '<button type="button" class="deck-trigger"></button>' +
+      '</div>' +
+      '<div class="acts"><button type="button" class="less"></button><button type="button" class="shut"></button></div>' +
+      '<button type="button" class="fold"></button>' +
+    '</div>';
+
+  const o = { el, n: 1 };
+  const s = el.querySelector(".spine");
+  el.querySelector(".cassette-title").textContent = d.t;
+  el.querySelector("a").href = d.u;
+  el.querySelector(".deck-trigger").onclick = (ev) => {
+    ev.stopPropagation();
+    loadIntoDeck(i, deckScreenOpen);
+  };
+  o.set = v => {
+    el.classList.toggle("open", v);
+    s.setAttribute("aria-expanded", String(v));
+  };
+  s.onclick = () => {
+    const v = !el.classList.contains("open");
+    if (!v) { o.n = 1; draw(o, d); }
+    o.set(v);
+  };
+  el.querySelector(".less").onclick = () => { o.n = 1; draw(o, d); };
+  el.querySelector(".shut").onclick = () => { o.n = 1; draw(o, d); o.set(false); s.focus({ preventScroll: true }); };
+  el.querySelector(".fold").onclick = () => { o.n++; draw(o, d); };
+
+  return { el, o };
+}
+
+function renderChapterShelves(container, itemsWithIdx) {
+  container.innerHTML = "";
+  for (let start = 0; start < itemsWithIdx.length; start += 2) {
+    const shelfRow = document.createElement("div");
+    shelfRow.className = "cabinet-shelf";
+
+    const pair = itemsWithIdx.slice(start, start + 2);
+    pair.forEach(({ d, i }) => {
+      const { el, o } = buildTapeElement(d, i);
+      shelfRow.appendChild(el);
+      tapes.push({ el, o, i });
+    });
+
+    if (pair.length === 1) {
+      const spacer = document.createElement("div");
+      spacer.className = "shelf-slot-empty";
+      spacer.setAttribute("aria-hidden", "true");
+      shelfRow.appendChild(spacer);
+    }
+
+    container.appendChild(shelfRow);
+  }
+}
+
 function renderTapes() {
   shelf.innerHTML = "";
   shelf2.innerHTML = "";
-  tapes = D.map((d, i) => {
-    const el = document.createElement("article");
-    el.className = "tape";
-    const sideLabel = `SIDE ${d.ch === 2 ? "B" : "A"} · #${String(i + 1).padStart(2, "0")}`;
-    el.innerHTML =
-      '<button type="button" class="spine" aria-expanded="false" aria-controls="p' + i + '">' +
-        '<span class="face">' +
-          '<span class="cassette-top">' +
-            '<span class="cassette-title"></span>' +
-            '<span class="cassette-side">' + sideLabel + '</span>' +
-          '</span>' +
-          '<span class="cassette-window" aria-hidden="true">' +
-            '<span class="reel">' + REEL_SVG + '</span>' +
-            '<span class="tape-ribbon"></span>' +
-            '<span class="reel">' + REEL_SVG + '</span>' +
-          '</span>' +
-          '<span class="cassette-skirt" aria-hidden="true"></span>' +
-          '<span class="folded-note" aria-hidden="true">' +
-            '<span class="folded-crease"></span>' +
-            '<span class="folded-lines"><span></span><span></span></span>' +
-            '<span class="folded-caption"></span>' +
-          '</span>' +
-        '</span>' +
-      '</button>' +
-      '<div class="paper" id="p' + i + '">' +
-        '<div class="body-wrap"></div>' +
-        '<div class="tape-meta" hidden></div>' +
-        '<div class="paper-links">' +
-          '<a target="_blank" rel="noopener"></a>' +
-          '<button type="button" class="deck-trigger"></button>' +
-        '</div>' +
-        '<div class="acts"><button type="button" class="less"></button><button type="button" class="shut"></button></div>' +
-        '<button type="button" class="fold"></button>' +
-      '</div>';
-    (d.ch === 2 ? shelf2 : shelf).append(el);
+  tapes = [];
 
-    const o = { el, n: 1 };
-    const s = el.querySelector(".spine");
-    el.querySelector(".cassette-title").textContent = d.t;
-    el.querySelector("a").href = d.u;
-    el.querySelector(".deck-trigger").onclick = (ev) => {
-      ev.stopPropagation();
-      loadIntoDeck(i, deckScreenOpen);
-    };
-    o.set = v => {
-      el.classList.toggle("open", v);
-      s.setAttribute("aria-expanded", String(v));
-    };
-    s.onclick = () => {
-      const v = !el.classList.contains("open");
-      if (!v) { o.n = 1; draw(o, d); }
-      o.set(v);
-    };
-    el.querySelector(".less").onclick = () => { o.n = 1; draw(o, d); };
-    el.querySelector(".shut").onclick = () => { o.n = 1; draw(o, d); o.set(false); s.focus({ preventScroll: true }); };
-    el.querySelector(".fold").onclick = () => { o.n++; draw(o, d); };
-    return o;
+  const ch1Items = [];
+  const ch2Items = [];
+  D.forEach((d, i) => {
+    if (d.ch === 2) ch2Items.push({ d, i });
+    else ch1Items.push({ d, i });
   });
+
+  renderChapterShelves(shelf, ch1Items);
+  renderChapterShelves(shelf2, ch2Items);
+
+  const unit = (U[lang] || U.ru).tapesUnit;
+  ch1Count.textContent = `${ch1Items.length} ${unit}`;
+  ch2Count.textContent = `${ch2Items.length} ${unit}`;
+
   setLang(lang);
   syncDeckCassetteState();
 }
@@ -1223,15 +1276,21 @@ function setLang(l) {
   document.querySelectorAll("[data-t]").forEach(e => {
     if (U[lang][e.dataset.t] !== undefined) e.textContent = U[lang][e.dataset.t];
   });
+
+  const ch1Total = D.filter(d => d.ch !== 2).length;
+  const ch2Total = D.filter(d => d.ch === 2).length;
+  ch1Count.textContent = `${ch1Total} ${U[lang].tapesUnit}`;
+  ch2Count.textContent = `${ch2Total} ${U[lang].tapesUnit}`;
+
   deckViewBtn.textContent = U[lang].deckScreen;
-  tapes.forEach((o, i) => {
+  tapes.forEach(({ el, o, i }) => {
     const item = D[i];
     if (!item) return;
-    const cap = o.el.querySelector(".folded-caption");
+    const cap = el.querySelector(".folded-caption");
     if (cap) cap.textContent = U[lang].b;
-    const trig = o.el.querySelector(".deck-trigger");
+    const trig = el.querySelector(".deck-trigger");
     if (trig) trig.textContent = U[lang].inDeck;
-    o.el.querySelector("a").textContent = U[lang][(item.u || "").includes("results?") ? "y" : "w"];
+    el.querySelector("a").textContent = U[lang][(item.u || "").includes("results?") ? "y" : "w"];
     draw(o, item);
   });
   document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
