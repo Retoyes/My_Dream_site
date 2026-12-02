@@ -12,16 +12,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;ba
 main,header,footer{max-width:880px;margin:auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace;flex-wrap:wrap}
 .header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.top-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.top-links a{font-size:12px;color:var(--dim);text-decoration:none;padding:4px 6px}
-.top-links a:hover{color:var(--rose)}
+.top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-links a{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--dim);text-decoration:none;padding:4px 7px;border-radius:3px;transition:color .2s ease,background .2s ease}
+.top-links a:hover{color:var(--rose);background:#101b3888}
 .lang-nav{display:flex;align-items:center;gap:2px}
-button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer}
+button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer;transition:color .2s ease,border-color .2s ease,background .2s ease}
 button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
 a{color:var(--rose);text-underline-offset:4px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .hero{min-height:78vh;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:30px}
-h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em}
+h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em;transition:text-shadow .25s ease}
 h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 .lead{color:var(--dim);font:italic 20px/1.6 Georgia,serif;margin-top:18px;max-width:28ch}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
@@ -44,11 +44,12 @@ footer{padding-top:50px;padding-bottom:40px;font-size:14px}
 footer a{color:var(--dim)}
 footer a:hover{color:var(--rose)}
 @media(max-width:620px){.hero{grid-template-columns:1fr;padding:50px 0;min-height:0}dl div{grid-template-columns:1fr;gap:2px}}
-@media(prefers-reduced-motion:reduce){.smoke{animation:none}h1:hover{text-shadow:none}}
-.go{display:inline-block;padding:11px 18px;background:var(--wine);color:var(--text);border:1px solid var(--rose);text-decoration:none;font-size:15px}
-.go:hover{background:#6b2842}
+@media(prefers-reduced-motion:reduce){.smoke{animation:none}h1:hover{text-shadow:none}.go,.top-links a,h1,button{transition:none}.go:hover{transform:none}}
+.go{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;background:var(--wine);color:var(--text);border:1px solid var(--rose);text-decoration:none;font-size:15px;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.go:hover{background:#6b2842;transform:translateY(-2px);box-shadow:0 6px 22px #501c3288}
 .go--ghost{background:var(--panel);border-color:#501c3288}
 .go--ghost:hover{border-color:var(--rose);background:#16254d}
+.ico{opacity:.9}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -57,10 +58,10 @@ footer a:hover{color:var(--rose)}
   <span>retoyes://home</span>
   <div class="header-right">
     <nav class="top-links" aria-label="Pages">
-      <a href="guestbook.html" data-t="navGuestbook"></a>
-      <a href="memories.html" data-t="navMemories"></a>
-      <a href="friends.html" data-t="navFriends"></a>
-      <a href="works.html" data-t="navWorks"></a>
+      <a href="guestbook.html"><span class="ico" aria-hidden="true">✎</span><span data-t="navGuestbook"></span></a>
+      <a href="memories.html"><span class="ico" aria-hidden="true">✦</span><span data-t="navMemories"></span></a>
+      <a href="friends.html"><span class="ico" aria-hidden="true">❖</span><span data-t="navFriends"></span></a>
+      <a href="works.html"><span class="ico" aria-hidden="true">◈</span><span data-t="navWorks"></span></a>
     </nav>
     <span data-auth-slot></span>
     <nav class="lang-nav" aria-label="Language">
@@ -76,11 +77,11 @@ footer a:hover{color:var(--rose)}
   <h1>RETOYES</h1>
   <p class="lead" data-t="lead"></p>
   <div class="actions">
-    <a class="go" href="music.html" data-t="music"></a>
-    <a class="go go--ghost" href="guestbook.html" data-t="guestbook"></a>
-    <a class="go go--ghost" href="memories.html" data-t="memories"></a>
-    <a class="go go--ghost" href="friends.html" data-t="friends"></a>
-    <a class="go go--ghost" href="works.html" data-t="works"></a>
+    <a class="go" href="music.html"><span class="ico" aria-hidden="true">♫</span><span data-t="music"></span></a>
+    <a class="go go--ghost" href="guestbook.html"><span class="ico" aria-hidden="true">✎</span><span data-t="guestbook"></span></a>
+    <a class="go go--ghost" href="memories.html"><span class="ico" aria-hidden="true">✦</span><span data-t="memories"></span></a>
+    <a class="go go--ghost" href="friends.html"><span class="ico" aria-hidden="true">❖</span><span data-t="friends"></span></a>
+    <a class="go go--ghost" href="works.html"><span class="ico" aria-hidden="true">◈</span><span data-t="works"></span></a>
   </div>
 </div>
 <svg class="night" viewBox="0 -25 310 365" aria-hidden="true">
@@ -116,9 +117,9 @@ window.RETOYES_SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
 window.RETOYES_SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
 
 const T={
-ru:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"♫ Музыка →",guestbook:"Гостевая →",memories:"Воспоминания →",friends:"Друзья →",works:"✦ Работы →",lead:"Тихий уголок, где остаётся то, что хочется помнить.",now:"Сейчас",doing:"Занимаюсь",dream:"сайтом мечты",listen:"Слушаю",play:"Играю",games:"прохожу Cyberpunk, играю в Dota",also:"А ещё",burn:"пытаюсь не выгореть",discord:"Дверь приоткрыта.",soon:"Приглашение скоро появится.",traces:"Последние следы",u1:"Появился первый макет новой главной.",u2:"Выбраны цвета ночи.",u3:"Старый сайт решено сохранить.",floor:"2-й этаж закрыт"},
-uk:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"♫ Музика →",guestbook:"Гостьова →",memories:"Спогади →",friends:"Друзі →",works:"✦ Роботи →",lead:"Тихий куточок, де лишається те, що хочеться пам'ятати.",now:"Зараз",doing:"Займаюся",dream:"сайтом мрії",listen:"Слухаю",play:"Граю",games:"проходжу Cyberpunk, граю в Dota",also:"А ще",burn:"намагаюся не вигоріти",discord:"Двері прочинені.",soon:"Запрошення скоро з'явиться.",traces:"Останні сліди",u1:"З'явився перший макет нової головної.",u2:"Обрано кольори ночі.",u3:"Старий сайт вирішено зберегти.",floor:"2-й поверх зачинено"},
-en:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"♫ Music →",guestbook:"Guestbook →",memories:"Memories →",friends:"Friends →",works:"✦ Works →",lead:"A quiet corner that keeps what we want to remember.",now:"Now",doing:"Working on",dream:"my dream website",listen:"Listening to",play:"Playing",games:"working through Cyberpunk, playing Dota",also:"Also",burn:"trying not to burn out",discord:"The door is ajar.",soon:"An invite is coming soon.",traces:"Latest traces",u1:"The first draft of the new home page appeared.",u2:"The colours of the night were chosen.",u3:"We decided to keep the old site.",floor:"2nd floor is closed"}};
+ru:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Музыка →",guestbook:"Гостевая →",memories:"Воспоминания →",friends:"Друзья →",works:"Работы →",lead:"Тихий уголок, где остаётся то, что хочется помнить.",now:"Сейчас",doing:"Занимаюсь",dream:"сайтом мечты",listen:"Слушаю",play:"Играю",games:"прохожу Cyberpunk, играю в Dota",also:"А ещё",burn:"пытаюсь не выгореть",discord:"Дверь приоткрыта.",soon:"Приглашение скоро появится.",traces:"Последние следы",u1:"Появился первый макет новой главной.",u2:"Выбраны цвета ночи.",u3:"Старый сайт решено сохранить.",floor:"2-й этаж закрыт"},
+uk:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Музика →",guestbook:"Гостьова →",memories:"Спогади →",friends:"Друзі →",works:"Роботи →",lead:"Тихий куточок, де лишається те, що хочеться пам'ятати.",now:"Зараз",doing:"Займаюся",dream:"сайтом мрії",listen:"Слухаю",play:"Граю",games:"проходжу Cyberpunk, граю в Dota",also:"А ще",burn:"намагаюся не вигоріти",discord:"Двері прочинені.",soon:"Запрошення скоро з'явиться.",traces:"Останні сліди",u1:"З'явився перший макет нової головної.",u2:"Обрано кольори ночі.",u3:"Старий сайт вирішено зберегти.",floor:"2-й поверх зачинено"},
+en:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Music →",guestbook:"Guestbook →",memories:"Memories →",friends:"Friends →",works:"Works →",lead:"A quiet corner that keeps what we want to remember.",now:"Now",doing:"Working on",dream:"my dream website",listen:"Listening to",play:"Playing",games:"working through Cyberpunk, playing Dota",also:"Also",burn:"trying not to burn out",discord:"The door is ajar.",soon:"An invite is coming soon.",traces:"Latest traces",u1:"The first draft of the new home page appeared.",u2:"The colours of the night were chosen.",u3:"We decided to keep the old site.",floor:"2nd floor is closed"}};
 function setLang(l){
 document.documentElement.lang=l;
 document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
