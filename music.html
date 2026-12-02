@@ -31,7 +31,7 @@ footer a:hover{color:var(--rose)}
 @media(prefers-reduced-motion:reduce){
   h1:hover{text-shadow:none}
   .spine,.face,.folded-note,.paper{transition:none!important;animation:none!important}
-  .open .reel,.deck-playing .reel,.deck-playing .deck-reel{animation:none!important}
+  .open .reel,.deck-playing .reel,.mini-deck.is-playing .deck-reel{animation:none!important}
 }
 
 main{padding-top:50px}
@@ -292,7 +292,7 @@ main{padding-top:50px}
   position:fixed;
   right:18px;
   bottom:18px;
-  width:min(368px,calc(100vw - 28px));
+  width:min(376px,calc(100vw - 28px));
   background:linear-gradient(180deg,#121f42,#0a1124);
   border:1px solid var(--rose);
   box-shadow:0 14px 36px #000c, 0 0 24px #501c3266;
@@ -357,14 +357,59 @@ main{padding-top:50px}
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.deck-controls{
+.deck-row{
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+/* Аналоговые клавиши источника YT / SP */
+.analog-keys{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:2px;
+  background:#060912;
+  border:1px solid #9a97ad33;
+  border-radius:6px;
+}
+.analog-key{
+  position:relative;
+  font-family:ui-monospace,Consolas,monospace!important;
+  font-size:11px!important;
+  font-weight:700;
+  letter-spacing:.06em;
+  padding:4px 9px!important;
+  color:var(--dim)!important;
+  background:linear-gradient(180deg,#1a2649,#0d152b)!important;
+  border:1px solid #435585!important;
+  border-bottom-width:3px!important;
+  border-radius:4px!important;
+  box-shadow:0 2px 4px #000a, inset 0 1px 0 #ffffff18;
+  transition:transform .08s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.analog-key:hover{
+  color:var(--text)!important;
+  border-color:var(--rose)!important;
+}
+.analog-key[aria-pressed="true"]{
+  color:#fff!important;
+  background:linear-gradient(180deg,#682341,#431429)!important;
+  border-color:var(--rose)!important;
+  border-bottom-width:1px!important;
+  transform:translateY(2px);
+  box-shadow:inset 0 2px 6px #000b, 0 0 10px #c9718f55;
+}
+
+.deck-controls{
+  display:flex;
+  align-items:center;
   gap:4px;
   flex-wrap:wrap;
 }
-.deck-controls button{
+.deck-controls button:not(.analog-key){
   color:var(--text);
   border:1px solid #501c32;
   background:#090d19aa;
@@ -372,7 +417,7 @@ main{padding-top:50px}
   padding:4px 8px;
   font-size:12px;
 }
-.deck-controls button:hover{border-color:var(--rose);color:var(--rose)}
+.deck-controls button:not(.analog-key):hover{border-color:var(--rose);color:var(--rose)}
 .deck-frame-wrap{
   margin-top:10px;
   border-top:1px solid #9a97ad26;
@@ -382,17 +427,25 @@ main{padding-top:50px}
 .deck-embed{
   position:relative;
   width:100%;
-  aspect-ratio:16 / 9;
   background:#060912;
   border:1px solid #501c32;
   border-radius:6px;
   overflow:hidden;
+}
+.deck-embed.is-yt{
+  aspect-ratio:16 / 9;
+}
+.deck-embed.is-sp{
+  min-height:152px;
 }
 .deck-embed iframe{
   width:100%;
   height:100%;
   border:0;
   display:block;
+}
+.deck-embed.is-sp iframe{
+  height:152px;
 }
 .deck-fallback{
   padding:12px;
@@ -469,8 +522,12 @@ main{padding-top:50px}
         <input id="cmsTitle" required placeholder="Например: [MV] ABM - '好きな隙間'...">
       </div>
       <div class="cms-field">
-        <label for="cmsUrl">Ссылка (YouTube или поиск)</label>
+        <label for="cmsUrl">Ссылка на YouTube (или поиск)</label>
         <input id="cmsUrl" required placeholder="https://youtu.be/...">
+      </div>
+      <div class="cms-field">
+        <label for="cmsSpotifyUrl">Ссылка на Spotify (опционально)</label>
+        <input id="cmsSpotifyUrl" placeholder="https://open.spotify.com/track/...">
       </div>
       <div class="cms-field">
         <label for="cmsChapter">Глава</label>
@@ -543,16 +600,22 @@ main{padding-top:50px}
         <span class="deck-reel" id="deckReelR"></span>
       </div>
     </div>
-    <div class="deck-controls">
-      <button type="button" id="deckPrevBtn" title="Previous">◀</button>
-      <button type="button" id="deckTogglePlayBtn">▶ / ❚❚</button>
-      <button type="button" id="deckNextBtn" title="Next">▶▶</button>
-      <button type="button" id="deckViewBtn">экран</button>
-      <button type="button" id="deckCloseBtn" title="Close">×</button>
+    <div class="deck-row">
+      <div class="analog-keys" role="group" aria-label="Source">
+        <button type="button" class="analog-key" id="keyYt" aria-pressed="true">YT</button>
+        <button type="button" class="analog-key" id="keySp" aria-pressed="false">SP</button>
+      </div>
+      <div class="deck-controls">
+        <button type="button" id="deckPrevBtn" title="Previous">◀</button>
+        <button type="button" id="deckTogglePlayBtn">▶ / ❚❚</button>
+        <button type="button" id="deckNextBtn" title="Next">▶▶</button>
+        <button type="button" id="deckViewBtn">экран</button>
+        <button type="button" id="deckCloseBtn" title="Close">×</button>
+      </div>
     </div>
   </div>
   <div id="deckFrameWrap" class="deck-frame-wrap" hidden>
-    <div id="deckStage" class="deck-embed"></div>
+    <div id="deckStage" class="deck-embed is-yt"></div>
   </div>
 </aside>
 
@@ -590,12 +653,12 @@ const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
 const TRANSLATE_FUNCTION_NAME = "translate-track";
 
 const FALLBACK_D = [
-  {"id": "fb-1", "t": "[MV] ABM - '好きな隙間' (My Lovely Nook) feat. 音街ウナ", "ru": ["Приятно удивил клип, который просто божественно играет с субтитрами YouTube.", "Музыка отлично описывает картинку и настроение.", "Приятно послушать в любом настроении: даже в подавленном состоянии она радовала."], "uk": ["Приємно здивував кліп, який просто божественно грає із субтитрами YouTube.", "Музика чудово передає картинку й настрій.", "Приємно послухати в будь-якому настрої: навіть у пригніченому стані вона тішила."], "en": ["A lovely surprise: the video plays with YouTube subtitles in a simply divine way.", "The music captures the picture and the mood perfectly.", "It is nice to hear in any mood: even when I felt low, it made me glad."], "u": "https://youtu.be/OlprURqnZw8", "ch": 1, "sort_order": 1, "is_published": true, "recommended_by": null, "created_at": null},
-  {"id": "fb-2", "t": "【ゼンゼロ】モエチャッカファイア / エレン・ジョー（CV：若山詩音）cover", "ru": ["Именно этот кавер запал в душу: клип идентичен оригиналу, но голос подходит под персонажа.", "Анимация в клипе невероятная, звучание песни на высоте.", "Нравятся маленькие хореографические движения из клипа.", "Нарисовано на высоте, и чувствуется и трепет, и величие песни."], "uk": ["Саме цей кавер запав у душу: кліп ідентичний оригіналу, але голос пасує персонажу.", "Анімація в кліпі неймовірна, звучання пісні на висоті.", "Подобаються маленькі хореографічні рухи з кліпу.", "Намальовано на висоті, і відчуваються і трепет, і велич пісні."], "en": ["This is the cover that stayed with me: the video is identical to the original, but the voice suits the character.", "The animation is incredible and the song sounds superb.", "I like the little choreographic moves in the video.", "The art is superb, and you can feel both the thrill and the grandeur of the song."], "u": "https://youtu.be/rTqYRWcA-Yw", "ch": 1, "sort_order": 2, "is_published": true, "recommended_by": null, "created_at": null},
-  {"id": "fb-3", "t": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]", "ru": ["Песня удивила тем, что по факту является вторым трейлером игры.", "Музыка подходит для более приподнятого состояния, чувствуется, что в песню вложили старания.", "Клип даёт дополнительный вайб «демонической» игры: есть разного рода искажения, рекурсии и помехи.", "Очень классно работает милая рисовка с тем «ужасом», который происходит в клипе."], "uk": ["Пісня здивувала тим, що фактично є другим трейлером гри.", "Музика пасує до піднесенішого настрою, відчувається, що в пісню вклали старання.", "Кліп додає вайбу «демонічної» гри: є різні спотворення, рекурсії та завади.", "Дуже класно працює мила малювка разом із тим «жахом», що відбувається в кліпі."], "en": ["The surprise is that the song is effectively the game's second trailer.", "The music suits a more upbeat mood, and you can feel the effort put into it.", "The video adds to the vibe of a “demonic” game with all kinds of distortion, recursion and glitches.", "The cute art style works really well against the “horror” happening in the video."], "u": "https://youtu.be/OWDcn7hl16A", "ch": 1, "sort_order": 3, "is_published": true, "recommended_by": null, "created_at": null},
-  {"id": "fb-4", "t": "東京真中 - ドゥーマー feat. 重音テト", "ru": ["Музыкальная составляющая на высоте.", "Ощущается некий ретро-стиль как в рисовке, так и в качестве песни, что является огромным плюсом.", "Но сама тема песни пугающая: там куча аллегорий на запретное."], "uk": ["Музична складова на висоті.", "Відчувається певний ретростиль і в малюванні, і в якості пісні, що є величезним плюсом.", "Але сама тема пісні лячна: там купа алегорій на заборонене."], "en": ["Musically it is superb.", "There is a retro feel in both the art and the sound of the song, which is a huge plus.", "But the theme itself is frightening: it is full of allegories about forbidden things."], "u": "https://youtu.be/YcO-MxPf_Vg", "ch": 1, "sort_order": 4, "is_published": true, "recommended_by": null, "created_at": null},
-  {"id": "fb-5", "t": "ヨルシカ - あぶく", "ru": ["Каждая нота подходит под видеоряд: приглушения, активность игры, лирика.", "Чувствуется одновременно и воодушевление, и страх перед неизбежным.", "Набор инструментов подобран на высшем уровне.", "Тяжело передать восхищение в полном спектре."], "uk": ["Кожна нота пасує до відеоряду: приглушення, активність гри, лірика.", "Водночас відчуваються і натхнення, і страх перед неминучим.", "Набір інструментів дібрано на найвищому рівні.", "Важко передати захоплення в повному спектрі."], "en": ["Every note fits the visuals: the muted moments, the energy of the playing, the lyrics.", "You feel both elation and fear of the inevitable at once.", "The choice of instruments is of the highest level.", "It is hard to convey the full range of my admiration."], "u": "https://youtu.be/OHAjc-ayhus", "ch": 1, "sort_order": 5, "is_published": true, "recommended_by": null, "created_at": null},
-  {"id": "fb-6", "t": "Tokyo Manaka - Brain Rot feat. Kasane Teto", "ru": ["Та самая dreamcore-песня, которая не пытается разным визуальным и музыкальным шумом доказать тебе, что она такая загадочная.", "Эта песня отлично смотрится, даже если не думать о том, что в каком-то плане она берёт начало из этой стилистики.", "Она спокойная и драйвовая, с ней не заскучать.", "Выбор для клипа, можно сказать, специфичный, но лучше будто и не придумаешь: песня отлично на этом играет."], "uk": ["Та сама dreamcore-пісня, яка не намагається різним візуальним і музичним шумом довести тобі, що вона така загадочна.", "Ця пісня чудово сприймається, навіть якщо не думати про те, що в певному сенсі вона бере початок із цієї стилістики.", "Вона спокійна й драйвова, з нею не занудьгуєш.", "Вибір для кліпу, можно сказать, специфічний, але кращого наче й не придумаєш: пісня чудово на цьому грає."], "en": ["This is that dreamcore song that doesn't try to prove how mysterious it is with all sorts of visual and musical noise.", "It works wonderfully even if you don't think about the fact that, in a way, it grew out of that style.", "It is calm yet driving, and you won't get bored with it.", "The choice for the video is, you could say, peculiar, but it's hard to imagine a better one: the song plays off it brilliantly."], "u": "https://www.youtube.com/results?search_query=Tokyo+Manaka+Brain+Rot+feat.+Kasane+Teto", "ch": 2, "sort_order": 6, "is_published": true, "recommended_by": null, "created_at": null}
+  {"id": "fb-1", "t": "[MV] ABM - '好きな隙間' (My Lovely Nook) feat. 音街ウナ", "ru": ["Приятно удивил клип, который просто божественно играет с субтитрами YouTube.", "Музыка отлично описывает картинку и настроение.", "Приятно послушать в любом настроении: даже в подавленном состоянии она радовала."], "uk": ["Приємно здивував кліп, який просто божественно грає із субтитрами YouTube.", "Музика чудово передає картинку й настрій.", "Приємно послухати в будь-якому настрої: навіть у пригніченому стані вона тішила."], "en": ["A lovely surprise: the video plays with YouTube subtitles in a simply divine way.", "The music captures the picture and the mood perfectly.", "It is nice to hear in any mood: even when I felt low, it made me glad."], "u": "https://youtu.be/OlprURqnZw8", "sp": "", "ch": 1, "sort_order": 1, "is_published": true, "recommended_by": null, "created_at": null},
+  {"id": "fb-2", "t": "【ゼンゼロ】モエチャッカファイア / エレン・ジョー（CV：若山詩音）cover", "ru": ["Именно этот кавер запал в душу: клип идентичен оригиналу, но голос подходит под персонажа.", "Анимация в клипе невероятная, звучание песни на высоте.", "Нравятся маленькие хореографические движения из клипа.", "Нарисовано на высоте, и чувствуется и трепет, и величие песни."], "uk": ["Саме цей кавер запав у душу: кліп ідентичний оригіналу, але голос пасує персонажу.", "Анімація в кліпі неймовірна, звучання пісні на висоті.", "Подобаються маленькі хореографічні рухи з кліпу.", "Намальовано на висоті, і відчуваються і трепет, і велич пісні."], "en": ["This is the cover that stayed with me: the video is identical to the original, but the voice suits the character.", "The animation is incredible and the song sounds superb.", "I like the little choreographic moves in the video.", "The art is superb, and you can feel both the thrill and the grandeur of the song."], "u": "https://youtu.be/rTqYRWcA-Yw", "sp": "", "ch": 1, "sort_order": 2, "is_published": true, "recommended_by": null, "created_at": null},
+  {"id": "fb-3", "t": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]", "ru": ["Песня удивила тем, что по факту является вторым трейлером игры.", "Музыка подходит для более приподнятого состояния, чувствуется, что в песню вложили старания.", "Клип даёт дополнительный вайб «демонической» игры: есть разного рода искажения, рекурсии и помехи.", "Очень классно работает милая рисовка с тем «ужасом», который происходит в клипе."], "uk": ["Пісня здивувала тим, що фактично є другим трейлером гри.", "Музика пасує до піднесенішого настрою, відчувається, що в пісню вклали старання.", "Кліп додає вайбу «демонічної» гри: є різні спотворення, рекурсії та завади.", "Дуже класно працює мила малювка разом із тим «жахом», що відбувається в кліпі."], "en": ["The surprise is that the song is effectively the game's second trailer.", "The music suits a more upbeat mood, and you can feel the effort put into it.", "The video adds to the vibe of a “demonic” game with all kinds of distortion, recursion and glitches.", "The cute art style works really well against the “horror” happening in the video."], "u": "https://youtu.be/OWDcn7hl16A", "sp": "", "ch": 1, "sort_order": 3, "is_published": true, "recommended_by": null, "created_at": null},
+  {"id": "fb-4", "t": "東京真中 - ドゥーマー feat. 重音テト", "ru": ["Музыкальная составляющая на высоте.", "Ощущается некий ретро-стиль как в рисовке, так и в качестве песни, что является огромным плюсом.", "Но сама тема песни пугающая: там куча аллегорий на запретное."], "uk": ["Музична складова на висоті.", "Відчувається певний ретростиль і в малюванні, і в якості пісні, що є величезним плюсом.", "Але сама тема пісні лячна: там купа алегорій на заборонене."], "en": ["Musically it is superb.", "There is a retro feel in both the art and the sound of the song, which is a huge plus.", "But the theme itself is frightening: it is full of allegories about forbidden things."], "u": "https://youtu.be/YcO-MxPf_Vg", "sp": "", "ch": 1, "sort_order": 4, "is_published": true, "recommended_by": null, "created_at": null},
+  {"id": "fb-5", "t": "ヨルシカ - あぶく", "ru": ["Каждая нота подходит под видеоряд: приглушения, активность игры, лирика.", "Чувствуется одновременно и воодушевление, и страх перед неизбежным.", "Набор инструментов подобран на высшем уровне.", "Тяжело передать восхищение в полном спектре."], "uk": ["Кожна нота пасує до відеоряду: приглушення, активність гри, лірика.", "Водночас відчуваються і натхнення, і страх перед неминучим.", "Набір інструментів дібрано на найвищому рівні.", "Важко передати захоплення в повному спектрі."], "en": ["Every note fits the visuals: the muted moments, the energy of the playing, the lyrics.", "You feel both elation and fear of the inevitable at once.", "The choice of instruments is of the highest level.", "It is hard to convey the full range of my admiration."], "u": "https://youtu.be/OHAjc-ayhus", "sp": "", "ch": 1, "sort_order": 5, "is_published": true, "recommended_by": null, "created_at": null},
+  {"id": "fb-6", "t": "Tokyo Manaka - Brain Rot feat. Kasane Teto", "ru": ["Та самая dreamcore-песня, которая не пытается разным визуальным и музыкальным шумом доказать тебе, что она такая загадочная.", "Эта песня отлично смотрится, даже если не думать о том, что в каком-то плане она берёт начало из этой стилистики.", "Она спокойная и драйвовая, с ней не заскучать.", "Выбор для клипа, можно сказать, специфичный, но лучше будто и не придумаешь: песня отлично на этом играет."], "uk": ["Та сама dreamcore-пісня, яка не намагається різним візуальним і музичним шумом довести тобі, що вона така загадочна.", "Ця пісня чудово сприймається, навіть якщо не думати про те, що в певному сенсі вона бере початок із цієї стилістики.", "Вона спокійна й драйвова, з нею не занудьгуєш.", "Вибір для кліпу, можно сказать, специфічний, але кращого наче й не придумаєш: пісня чудово на цьому грає."], "en": ["This is that dreamcore song that doesn't try to prove how mysterious it is with all sorts of visual and musical noise.", "It works wonderfully even if you don't think about the fact that, in a way, it grew out of that style.", "It is calm yet driving, and you won't get bored with it.", "The choice for the video is, you could say, peculiar, but it's hard to imagine a better one: the song plays off it brilliantly."], "u": "https://www.youtube.com/results?search_query=Tokyo+Manaka+Brain+Rot+feat.+Kasane+Teto", "sp": "", "ch": 2, "sort_order": 6, "is_published": true, "recommended_by": null, "created_at": null}
 ];
 
 const U = {
@@ -615,7 +678,9 @@ const U = {
     "addedAt": "Добавлено",
     "inDeck": "в деку",
     "deckScreen": "экран",
-    "deckNoEmbed": "Для этой ссылки нет прямого видео — можно открыть поиск YouTube."
+    "deckNoEmbed": "Для этой ссылки нет прямого видео — можно открыть поиск YouTube.",
+    "spNoLink": "Прямая ссылка на Spotify для трека не задана — можно найти в Spotify.",
+    "spSearch": "искать в Spotify ↗"
   },
   "uk": {
     "z": "закрити касету",
@@ -633,7 +698,9 @@ const U = {
     "addedAt": "Додано",
     "inDeck": "у деку",
     "deckScreen": "екран",
-    "deckNoEmbed": "Для цього посилання немає прямого відео — можна відкрити пошук YouTube."
+    "deckNoEmbed": "Для цього посилання немає прямого відео — можна відкрити пошук YouTube.",
+    "spNoLink": "Прямого посилання на Spotify для треку немає — можна знайти у Spotify.",
+    "spSearch": "шукати у Spotify ↗"
   },
   "en": {
     "z": "close tape",
@@ -651,7 +718,9 @@ const U = {
     "addedAt": "Added",
     "inDeck": "to deck",
     "deckScreen": "screen",
-    "deckNoEmbed": "No direct video ID in this link — open YouTube search instead."
+    "deckNoEmbed": "No direct video ID in this link — open YouTube search instead.",
+    "spNoLink": "No direct Spotify link set for this track — search Spotify instead.",
+    "spSearch": "search on Spotify ↗"
   }
 };
 
@@ -706,10 +775,13 @@ const deckFrameWrap = document.getElementById("deckFrameWrap");
 const deckStage = document.getElementById("deckStage");
 const deckTogglePlayBtn = document.getElementById("deckTogglePlayBtn");
 const deckViewBtn = document.getElementById("deckViewBtn");
+const keyYt = document.getElementById("keyYt");
+const keySp = document.getElementById("keySp");
 document.getElementById("deckReelL").innerHTML = DECK_BOBBIN_SVG;
 document.getElementById("deckReelR").innerHTML = DECK_BOBBIN_SVG;
 
 let deckIndex = -1;
+let deckSource = "yt"; // "yt" | "sp"
 let deckPlaying = false;
 let deckScreenOpen = false;
 
@@ -725,28 +797,71 @@ function extractYouTubeId(url) {
   return null;
 }
 
+function extractSpotifyEmbedPath(url) {
+  const s = String(url || "").trim();
+  if (!s) return null;
+  const m = s.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]+)/i);
+  if (!m) return null;
+  return `${m[1].toLowerCase()}/${m[2]}`;
+}
+
+function syncSourceKeys() {
+  keyYt.setAttribute("aria-pressed", String(deckSource === "yt"));
+  keySp.setAttribute("aria-pressed", String(deckSource === "sp"));
+  deckStage.classList.toggle("is-yt", deckSource === "yt");
+  deckStage.classList.toggle("is-sp", deckSource === "sp");
+}
+
 function renderDeckStage(item, autoPlay) {
-  const vid = extractYouTubeId(item.u);
+  syncSourceKeys();
   deckStage.innerHTML = "";
-  if (vid) {
-    deckPlaying = Boolean(autoPlay);
+  const dict = U[lang] || U.ru;
+
+  if (deckSource === "yt") {
+    const vid = extractYouTubeId(item.u);
+    if (vid) {
+      deckPlaying = Boolean(autoPlay);
+      const iframe = document.createElement("iframe");
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?enablejsapi=1&autoplay=${autoPlay ? 1 : 0}&rel=0`;
+      deckStage.appendChild(iframe);
+    } else {
+      deckPlaying = false;
+      const box = document.createElement("div");
+      box.className = "deck-fallback";
+      const msg = document.createElement("span");
+      msg.textContent = dict.deckNoEmbed;
+      const link = document.createElement("a");
+      link.href = item.u || "#";
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = dict.y;
+      box.append(msg, link);
+      deckStage.appendChild(box);
+    }
+    return;
+  }
+
+  const spPath = extractSpotifyEmbedPath(item.sp);
+  if (spPath) {
+    deckPlaying = true;
     const iframe = document.createElement("iframe");
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-    iframe.allowFullscreen = true;
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?enablejsapi=1&autoplay=${autoPlay ? 1 : 0}&rel=0`;
+    iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    iframe.loading = "lazy";
+    iframe.src = `https://open.spotify.com/embed/${spPath}?utm_source=generator&theme=0`;
     deckStage.appendChild(iframe);
   } else {
     deckPlaying = false;
-    const dict = U[lang] || U.ru;
     const box = document.createElement("div");
     box.className = "deck-fallback";
     const msg = document.createElement("span");
-    msg.textContent = dict.deckNoEmbed;
+    msg.textContent = dict.spNoLink;
     const link = document.createElement("a");
-    link.href = item.u || "#";
+    link.href = item.sp || `https://open.spotify.com/search/${encodeURIComponent(item.t || "")}`;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = dict.y;
+    link.textContent = dict.spSearch;
     box.append(msg, link);
     deckStage.appendChild(box);
   }
@@ -778,8 +893,9 @@ function loadIntoDeck(idx, autoPlay = true) {
   const item = D[safeIdx];
 
   miniDeck.hidden = false;
-  deckTag.textContent = `DECK // SIDE ${item.ch === 2 ? "B" : "A"} · #${String(safeIdx + 1).padStart(2, "0")}`;
+  deckTag.textContent = `DECK [${deckSource.toUpperCase()}] // SIDE ${item.ch === 2 ? "B" : "A"} · #${String(safeIdx + 1).padStart(2, "0")}`;
   deckTrack.textContent = item.t;
+  syncSourceKeys();
 
   deckFrameWrap.hidden = !deckScreenOpen;
   if (deckScreenOpen || autoPlay) {
@@ -791,9 +907,38 @@ function loadIntoDeck(idx, autoPlay = true) {
   syncDeckCassetteState();
 }
 
+keyYt.onclick = () => {
+  deckSource = "yt";
+  syncSourceKeys();
+  if (deckIndex < 0) return;
+  deckScreenOpen = true;
+  deckFrameWrap.hidden = false;
+  deckTag.textContent = `DECK [YT] // SIDE ${D[deckIndex].ch === 2 ? "B" : "A"} · #${String(deckIndex + 1).padStart(2, "0")}`;
+  renderDeckStage(D[deckIndex], true);
+  syncDeckCassetteState();
+};
+
+keySp.onclick = () => {
+  deckSource = "sp";
+  syncSourceKeys();
+  if (deckIndex < 0) return;
+  deckScreenOpen = true;
+  deckFrameWrap.hidden = false;
+  deckTag.textContent = `DECK [SP] // SIDE ${D[deckIndex].ch === 2 ? "B" : "A"} · #${String(deckIndex + 1).padStart(2, "0")}`;
+  renderDeckStage(D[deckIndex], true);
+  syncDeckCassetteState();
+};
+
 deckTogglePlayBtn.onclick = () => {
   if (deckIndex < 0) return;
   const item = D[deckIndex];
+  if (deckSource === "sp") {
+    deckScreenOpen = true;
+    deckFrameWrap.hidden = false;
+    renderDeckStage(item, true);
+    syncDeckCassetteState();
+    return;
+  }
   if (!extractYouTubeId(item?.u)) return;
   if (!deckStage.querySelector("iframe")) {
     deckScreenOpen = true;
@@ -883,6 +1028,7 @@ function mapRowToTrack(row) {
     id: row.id,
     t: row.title || "",
     u: row.youtube_url || "",
+    sp: String(row.spotify_url || "").trim(),
     ch: Number(row.chapter) === 2 ? 2 : 1,
     sort_order: Number(row.sort_order ?? 100),
     is_published: Boolean(row.is_published ?? true),
@@ -1143,6 +1289,7 @@ function resetCmsForm() {
   document.getElementById("cmsId").value = "";
   document.getElementById("cmsTitle").value = "";
   document.getElementById("cmsUrl").value = "";
+  document.getElementById("cmsSpotifyUrl").value = "";
   document.getElementById("cmsChapter").value = "1";
   document.getElementById("cmsRecommendedBy").value = "";
   document.getElementById("cmsSort").value = String(allTracks.length + 1);
@@ -1158,6 +1305,7 @@ function fillCmsForm(track) {
   document.getElementById("cmsId").value = track.id || "";
   document.getElementById("cmsTitle").value = track.t || "";
   document.getElementById("cmsUrl").value = track.u || "";
+  document.getElementById("cmsSpotifyUrl").value = track.sp || "";
   document.getElementById("cmsChapter").value = String(track.ch || 1);
   document.getElementById("cmsRecommendedBy").value = normalizeRecommender(track.recommended_by) || "";
   document.getElementById("cmsSort").value = String(track.sort_order ?? 100);
@@ -1224,7 +1372,8 @@ function renderCmsList() {
     const recPart = track.recommended_by ? ` • rec:${track.recommended_by}` : "";
     const datePart = formatCreatedAtDDMMYYYY(track.created_at);
     const createdPart = datePart ? ` • ${datePart}` : "";
-    meta.textContent = `гл.${track.ch} • порядок:${track.sort_order} • ${track.is_published ? "опубл." : "скрыто"}${recPart}${createdPart}`;
+    const spPart = track.sp ? " • SP" : "";
+    meta.textContent = `гл.${track.ch} • порядок:${track.sort_order} • ${track.is_published ? "опубл." : "скрыто"}${spPart}${recPart}${createdPart}`;
     info.append(title, meta);
 
     const btns = document.createElement("div");
@@ -1265,6 +1414,7 @@ cmsForm.onsubmit = async (e) => {
   const payload = {
     title: document.getElementById("cmsTitle").value.trim(),
     youtube_url: document.getElementById("cmsUrl").value.trim(),
+    spotify_url: document.getElementById("cmsSpotifyUrl").value.trim() || null,
     chapter: Number(document.getElementById("cmsChapter").value) === 2 ? 2 : 1,
     recommended_by: normalizeRecommender(document.getElementById("cmsRecommendedBy").value),
     sort_order: Number(document.getElementById("cmsSort").value) || 100,
