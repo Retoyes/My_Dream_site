@@ -7,8 +7,23 @@ body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-syst
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 main,header,footer{max-width:880px;margin:auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace;flex-wrap:wrap}
-button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer}
+.brand-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand-link{color:var(--text);text-decoration:none;letter-spacing:.04em}
+.brand-link:hover{color:var(--rose)}
+.route-tag{color:var(--dim);font-size:13px}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nav-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav-links a{font-size:13px;text-decoration:none;color:var(--dim)}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text)}
+.nav-links a[aria-current="page"]{border-bottom:1px solid var(--rose)}
+button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer;transition:color .2s,border-color .2s,background-color .2s}
+button:hover{color:var(--text)}
 button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
+.user-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #501c3275;background:#101b3899;color:var(--text);padding:5px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.user-btn:hover{border-color:var(--rose)}
+.user-btn.signed-in{border-color:var(--rose);background:var(--panel)}
+.user-avatar-dot{width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid var(--rose);display:none}
+.user-btn.signed-in .user-avatar-dot.has-img{display:inline-block}
 a{color:var(--rose);text-underline-offset:4px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em}
@@ -25,7 +40,7 @@ main{padding-top:46px}
 .lead{color:var(--dim);margin:14px 0 0;max-width:62ch;font-size:17px;line-height:1.65}
 
 .archive-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 22px;padding-bottom:12px;border-bottom:1px solid #9a97ad24}
-.filter-group{display:flex;flex-wrap:wrap;gap:6px;role:group}
+.filter-group{display:flex;flex-wrap:wrap;gap:6px}
 .filter-btn{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 10px;color:var(--dim);border:1px solid #501c3266;background:#101b3880;transition:border-color .2s,color .2s,background-color .2s}
 .filter-btn:hover{color:var(--text);border-color:var(--wine)}
 .filter-btn[aria-pressed="true"]{color:var(--text);background:var(--panel);border-color:var(--rose)}
@@ -62,6 +77,14 @@ main{padding-top:46px}
 .polaroid-people{overflow-wrap:anywhere}
 .polaroid-cat{color:#501c32}
 
+.card-owner-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed #241c2433;font-family:ui-monospace,Consolas,monospace;font-size:11px}
+.card-owner-badge{padding:2px 7px;border:1px solid #501c3266;background:#efe6dc;color:#501c32}
+.card-owner-badge.st-pending{border-color:#9a6b24;color:#6e4608;background:#f5e8cf}
+.card-owner-badge.st-rejected{border-color:#9e2a4b;color:#7a1330;background:#f7dce3}
+.card-owner-btns{display:flex;gap:6px;flex-wrap:wrap}
+.card-owner-btns button{padding:3px 8px;font-size:11px;color:var(--ink);border:1px solid #241c2455;background:#e6ddd3}
+.card-owner-btns button:hover{border-color:var(--wine);background:#fff}
+
 .status-box{margin:16px 0;padding:14px 18px;background:var(--panel);border:1px solid #501c32;color:var(--dim);font-size:14px}
 .status-box.err{border-color:var(--rose);color:var(--text)}
 .status-box button{margin-top:10px;border-color:var(--wine);color:var(--text)}
@@ -71,6 +94,7 @@ main{padding-top:46px}
 .cms-panel[hidden]{display:none}
 .cms-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .cms-head h2{margin:0;font-size:22px}
+.cms-note{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim);margin-bottom:14px;padding:9px 12px;background:#090D19;border-left:3px solid var(--rose)}
 .cms-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .cms-field{display:flex;flex-direction:column;gap:6px}
 .cms-field.full{grid-column:1 / -1}
@@ -80,6 +104,7 @@ main{padding-top:46px}
 .cms-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .cms-actions button{border-color:var(--wine);color:var(--text)}
 .cms-msg{margin-top:12px;font-size:13px;color:var(--rose);min-height:18px;overflow-wrap:anywhere}
+.cms-msg.ok{color:#e7b8c9}
 .cms-list{margin-top:20px;border-top:1px solid #9a97ad26;padding-top:14px;display:grid;gap:8px}
 .cms-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;background:#090D19;border:1px solid #501c3255;font-size:14px}
 .cms-row-title{overflow-wrap:anywhere}
@@ -89,8 +114,20 @@ main{padding-top:46px}
 
 .modal-backdrop{position:fixed;inset:0;background:#050811d9;display:flex;align-items:center;justify-content:center;padding:18px;z-index:50;overflow-y:auto}
 .modal-backdrop[hidden]{display:none}
-.modal-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--wine);padding:22px;box-shadow:0 18px 50px #000a;max-height:92vh;overflow-y:auto}
+.modal-card{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--wine);padding:22px;box-shadow:0 18px 50px #000a;max-height:92vh;overflow-y:auto}
 .modal-card h3{font:400 22px Georgia,serif;margin-bottom:14px}
+
+.corner-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.corner-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--rose);background:#090D19;flex-shrink:0}
+.corner-avatar-ph{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#090D19;border:2px solid var(--rose);font-family:ui-monospace,Consolas,monospace;font-size:20px;color:var(--rose);flex-shrink:0}
+.corner-nick{font:400 20px Georgia,serif;color:var(--text);overflow-wrap:anywhere}
+.corner-role{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose);text-transform:uppercase;letter-spacing:.06em}
+.corner-into{font-size:13px;color:var(--dim);margin-top:4px;overflow-wrap:anywhere}
+.corner-lines{display:grid;gap:6px;padding:12px;background:#090D19;border:1px solid #501c3255;font-size:13px;color:var(--dim);margin-bottom:14px}
+.corner-lines strong{color:var(--text);font-weight:500}
+.corner-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.corner-links a{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 9px;border:1px solid #501c3275;background:#090D19;text-decoration:none}
+.corner-links a:hover{border-color:var(--rose)}
 
 .viewer-card{width:100%;max-width:680px;background:var(--paper);color:var(--ink);border:1px solid var(--wine);padding:18px 20px 22px;box-shadow:0 22px 60px #000c;max-height:92vh;overflow-y:auto}
 .viewer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
@@ -119,12 +156,28 @@ main{padding-top:46px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head><body>
 <header>
-  <span>retoyes://memories</span>
-  <nav aria-label="Language">
-    <button type="button" data-l="ru">RU</button>
-    <button type="button" data-l="uk">UA</button>
-    <button type="button" data-l="en">EN</button>
-  </nav>
+  <div class="brand-group">
+    <a class="brand-link" href="index.html">RETOYES</a>
+    <span class="route-tag">retoyes://memories</span>
+  </div>
+  <div class="header-right">
+    <nav class="nav-links" aria-label="Sections">
+      <a href="memories.html" aria-current="page" data-t="navMemories"></a>
+      <a href="guestbook.html" data-t="navGuestbook"></a>
+      <a href="friends.html" data-t="navFriends"></a>
+      <a href="works.html" data-t="navWorks"></a>
+    </nav>
+    <button type="button" id="userCornerBtn" class="user-btn" aria-label="Account / Corner">
+      <img id="headerAvatarImg" class="user-avatar-dot" alt="">
+      <span aria-hidden="true">👤</span>
+      <span id="userCornerLabel" data-t="signInShort"></span>
+    </button>
+    <nav aria-label="Language">
+      <button type="button" data-l="ru">RU</button>
+      <button type="button" data-l="uk">UA</button>
+      <button type="button" data-l="en">EN</button>
+    </nav>
+  </div>
 </header>
 
 <main>
@@ -147,7 +200,7 @@ main{padding-top:46px}
 
   <section id="cmsPanel" class="cms-panel" hidden>
     <div class="cms-head">
-      <h2 data-t="cmsHeading"></h2>
+      <h2 id="cmsHeadingTitle" data-t="cmsHeading"></h2>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <span id="cmsUser" class="cms-row-meta"></span>
         <button type="button" id="cmsNewBtn" data-t="cmsNew"></button>
@@ -155,12 +208,14 @@ main{padding-top:46px}
       </div>
     </div>
 
+    <div id="cmsRoleNote" class="cms-note"></div>
+
     <form id="cmsForm">
       <input type="hidden" id="cmsId">
       <div class="cms-grid">
         <div class="cms-field full">
           <label for="cmsTitle" data-t="lblTitle"></label>
-          <input id="cmsTitle" required>
+          <input id="cmsTitle" required maxlength="140">
         </div>
 
         <div class="cms-field">
@@ -175,12 +230,12 @@ main{padding-top:46px}
 
         <div class="cms-field">
           <label for="cmsAuthor" data-t="lblAuthor"></label>
-          <input id="cmsAuthor">
+          <input id="cmsAuthor" maxlength="80">
         </div>
 
         <div class="cms-field">
           <label for="cmsParticipants" data-t="lblParticipants"></label>
-          <input id="cmsParticipants">
+          <input id="cmsParticipants" maxlength="160">
         </div>
 
         <div class="cms-field">
@@ -201,15 +256,15 @@ main{padding-top:46px}
 
         <div class="cms-field full">
           <label for="cmsDescription" data-t="lblDescription"></label>
-          <textarea id="cmsDescription"></textarea>
+          <textarea id="cmsDescription" maxlength="2000"></textarea>
         </div>
 
         <div class="cms-field">
           <label for="cmsCaption" data-t="lblCaption"></label>
-          <input id="cmsCaption">
+          <input id="cmsCaption" maxlength="180">
         </div>
 
-        <div class="cms-field" style="justify-content:flex-end">
+        <div id="cmsPublishWrap" class="cms-field" style="justify-content:flex-end">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text)">
             <input id="cmsPublished" type="checkbox" checked style="width:auto">
             <span data-t="lblPublished"></span>
@@ -221,7 +276,7 @@ main{padding-top:46px}
         <button type="submit" id="cmsSaveBtn" data-t="cmsSave"></button>
         <button type="button" id="cmsResetBtn" data-t="cmsReset"></button>
       </div>
-      <div id="cmsMsg" class="cms-msg"></div>
+      <div id="cmsMsg" class="cms-msg" role="status" aria-live="polite"></div>
     </form>
 
     <div id="cmsList" class="cms-list"></div>
@@ -230,7 +285,10 @@ main{padding-top:46px}
 
 <footer>
   <span>retoyes</span>
-  <button type="button" id="openAuthBtn">key</button>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <button type="button" id="footerCornerBtn" data-t="cornerBtn"></button>
+    <button type="button" id="openAuthBtn">key</button>
+  </div>
 </footer>
 
 <div id="memoryViewer" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
@@ -243,6 +301,17 @@ main{padding-top:46px}
     <div id="viewerMeta" class="viewer-meta"></div>
     <p id="viewerCaption" class="viewer-caption" hidden></p>
     <div id="viewerDesc" class="viewer-desc"></div>
+  </div>
+</div>
+
+<div id="cornerModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cornerHeading">
+  <div class="modal-card">
+    <h3 id="cornerHeading" data-t="cornerHeading"></h3>
+    <div id="cornerBody"></div>
+    <div class="cms-actions">
+      <button type="button" id="cornerSignOutBtn" data-t="cmsLogout"></button>
+      <button type="button" id="closeCornerBtn" data-t="close"></button>
+    </div>
   </div>
 </div>
 
@@ -264,7 +333,7 @@ main{padding-top:46px}
         <button type="submit" data-t="authSubmit"></button>
         <button type="button" id="closeAuthBtn" data-t="close"></button>
       </div>
-      <div id="authMsg" class="cms-msg"></div>
+      <div id="authMsg" class="cms-msg" role="alert"></div>
     </form>
   </div>
 </div>
@@ -278,6 +347,23 @@ const CATEGORIES = ["all", "friends", "games", "moments", "events", "other"];
 const I18N = {
   ru: {
     home: "← на главную",
+    navMemories: "Memories",
+    navGuestbook: "Guestbook",
+    navFriends: "Friends",
+    navWorks: "Our Works",
+    signInShort: "Войти",
+    cornerBtn: "Личный уголок",
+    cornerHeading: "Личный уголок",
+    cornerRoleOwner: "OWNER / ADMIN",
+    cornerRoleFriend: "FRIEND",
+    cornerCurrentlyInto: "Сейчас увлекаюсь",
+    cornerGames: "Игры",
+    cornerMusic: "Музыка",
+    cornerInterests: "Интересы",
+    cornerOpenFriends: "Профиль в Friends",
+    cornerOpenWorks: "Our Works",
+    cornerOpenMemories: "Memories",
+    cornerOpenGuestbook: "Guestbook",
     title: "Memories",
     lead: "Некоторые моменты не хочется оставлять только в прошлом.",
     catAll: "Все",
@@ -299,9 +385,12 @@ const I18N = {
     fallbackNotice: "Показан резервный локальный список воспоминаний (тестовые записи).",
     dbErrorPrefix: "Не удалось загрузить воспоминания из Supabase",
     emptyDbNotice: "В таблице memories пока нет опубликованных записей — показан резервный список.",
-    cmsHeading: "CMS — Воспоминания",
+    cmsHeading: "Архив — Воспоминания",
+    cmsFriendHeading: "Мои воспоминания (Friend)",
     cmsNew: "+ Новое воспоминание",
     cmsLogout: "Выйти",
+    friendNote: "Новые и отредактированные воспоминания отправляются на модерацию (статус: pending). Редактировать и удалять можно только свои записи.",
+    adminNote: "Режим администратора: доступны публикация/модерация, редактирование и удаление любых записей.",
     lblTitle: "Название",
     lblImageUrl: "Изображение (URL)",
     lblMemoryDate: "Дата воспоминания",
@@ -313,15 +402,17 @@ const I18N = {
     lblCaption: "Подпись к изображению",
     lblPublished: "Опубликовано",
     cmsSave: "Сохранить в Supabase",
+    cmsSubmitFriend: "Отправить на модерацию",
     cmsReset: "Очистить форму",
-    authTitle: "Вход в CMS",
+    authTitle: "Вход в аккаунт",
     authPassLabel: "Пароль",
     authSubmit: "Войти",
     needConfig: "Сначала укажи SUPABASE_URL и SUPABASE_ANON_KEY в коде.",
     authErrorPrefix: "Ошибка входа",
-    notAdmin: "Вход выполнен, но этот UID не добавлен в таблицу admin_users.",
+    noMemberAccess: "Вход выполнен, но у аккаунта нет прав администратора и не найден активный профиль друга.",
     saving: "Сохранение...",
     saved: "Сохранено в Supabase.",
+    savedFriendPending: "Отправлено на модерацию (pending). После проверки админом появится для всех.",
     saveErrorPrefix: "Ошибка сохранения",
     editingPrefix: "Редактируется",
     deleteConfirm: "Удалить воспоминание",
@@ -329,10 +420,35 @@ const I18N = {
     deleted: "Удалено.",
     pubState: "опубл.",
     hiddenState: "скрыто",
-    orderShort: "порядок"
+    statusPending: "на проверке",
+    statusApproved: "одобрено",
+    statusRejected: "отклонено",
+    btnApprove: "Approve",
+    btnReject: "Reject",
+    orderShort: "порядок",
+    editBtn: "Edit",
+    delBtn: "Del",
+    ownBadge: "моё"
   },
   uk: {
     home: "← на головну",
+    navMemories: "Memories",
+    navGuestbook: "Guestbook",
+    navFriends: "Friends",
+    navWorks: "Our Works",
+    signInShort: "Увійти",
+    cornerBtn: "Особистий куточок",
+    cornerHeading: "Особистий куточок",
+    cornerRoleOwner: "OWNER / ADMIN",
+    cornerRoleFriend: "FRIEND",
+    cornerCurrentlyInto: "Зараз захоплююсь",
+    cornerGames: "Ігри",
+    cornerMusic: "Музика",
+    cornerInterests: "Інтереси",
+    cornerOpenFriends: "Профіль у Friends",
+    cornerOpenWorks: "Our Works",
+    cornerOpenMemories: "Memories",
+    cornerOpenGuestbook: "Guestbook",
     title: "Memories",
     lead: "Деякі моменти не хочеться залишати лише в минулому.",
     catAll: "Усі",
@@ -354,9 +470,12 @@ const I18N = {
     fallbackNotice: "Показано резервний локальний список спогадів (тестові записи).",
     dbErrorPrefix: "Не вдалося завантажити спогади із Supabase",
     emptyDbNotice: "У таблиці memories поки немає опублікованих записів — показано резервний список.",
-    cmsHeading: "CMS — Спогади",
+    cmsHeading: "Архів — Спогади",
+    cmsFriendHeading: "Мої спогади (Friend)",
     cmsNew: "+ Новий спогад",
     cmsLogout: "Вийти",
+    friendNote: "Нові та відредаговані спогади йдуть на модерацію (статус: pending). Редагувати та видаляти можна лише власні записи.",
+    adminNote: "Режим адміністратора: доступна публікація/модерація, редагування та видалення будь-яких записів.",
     lblTitle: "Назва",
     lblImageUrl: "Зображення (URL)",
     lblMemoryDate: "Дата спогаду",
@@ -368,15 +487,17 @@ const I18N = {
     lblCaption: "Підпис до зображення",
     lblPublished: "Опубліковано",
     cmsSave: "Зберегти в Supabase",
+    cmsSubmitFriend: "Надіслати на модерацію",
     cmsReset: "Очистити форму",
-    authTitle: "Вхід у CMS",
+    authTitle: "Вхід в акаунт",
     authPassLabel: "Пароль",
     authSubmit: "Увійти",
     needConfig: "Спочатку вкажи SUPABASE_URL та SUPABASE_ANON_KEY у коді.",
     authErrorPrefix: "Помилка входу",
-    notAdmin: "Вхід виконано, але цей UID не додано до таблиці admin_users.",
+    noMemberAccess: "Вхід виконано, але акаунт не має прав адміністратора та активного профілю друга.",
     saving: "Збереження...",
     saved: "Збережено в Supabase.",
+    savedFriendPending: "Надіслано на модерацію (pending). Після перевірки з'явиться для всіх.",
     saveErrorPrefix: "Помилка збереження",
     editingPrefix: "Редагується",
     deleteConfirm: "Видалити спогад",
@@ -384,10 +505,35 @@ const I18N = {
     deleted: "Видалено.",
     pubState: "опубл.",
     hiddenState: "приховано",
-    orderShort: "порядок"
+    statusPending: "на перевірці",
+    statusApproved: "схвалено",
+    statusRejected: "відхилено",
+    btnApprove: "Approve",
+    btnReject: "Reject",
+    orderShort: "порядок",
+    editBtn: "Edit",
+    delBtn: "Del",
+    ownBadge: "моє"
   },
   en: {
     home: "← home",
+    navMemories: "Memories",
+    navGuestbook: "Guestbook",
+    navFriends: "Friends",
+    navWorks: "Our Works",
+    signInShort: "Sign in",
+    cornerBtn: "Personal corner",
+    cornerHeading: "Personal corner",
+    cornerRoleOwner: "OWNER / ADMIN",
+    cornerRoleFriend: "FRIEND",
+    cornerCurrentlyInto: "Currently into",
+    cornerGames: "Games",
+    cornerMusic: "Music",
+    cornerInterests: "Interests",
+    cornerOpenFriends: "Profile in Friends",
+    cornerOpenWorks: "Our Works",
+    cornerOpenMemories: "Memories",
+    cornerOpenGuestbook: "Guestbook",
     title: "Memories",
     lead: "Some moments are not meant to stay only in the past.",
     catAll: "All",
@@ -409,9 +555,12 @@ const I18N = {
     fallbackNotice: "Showing local fallback memories (sample test entries).",
     dbErrorPrefix: "Failed to load memories from Supabase",
     emptyDbNotice: "No published rows in memories yet — showing fallback entries.",
-    cmsHeading: "CMS — Memories",
+    cmsHeading: "Archive — Memories",
+    cmsFriendHeading: "My memories (Friend)",
     cmsNew: "+ New memory",
     cmsLogout: "Sign out",
+    friendNote: "New and edited memories go to moderation (status: pending). Friends can edit and delete only their own memories.",
+    adminNote: "Admin mode: publishing/moderation, editing, and deleting any memory are enabled.",
     lblTitle: "Title",
     lblImageUrl: "Image (URL)",
     lblMemoryDate: "Memory date",
@@ -423,15 +572,17 @@ const I18N = {
     lblCaption: "Image caption",
     lblPublished: "Published",
     cmsSave: "Save to Supabase",
+    cmsSubmitFriend: "Send for moderation",
     cmsReset: "Clear form",
-    authTitle: "CMS Sign In",
+    authTitle: "Account Sign In",
     authPassLabel: "Password",
     authSubmit: "Sign in",
     needConfig: "Set SUPABASE_URL and SUPABASE_ANON_KEY in the code first.",
     authErrorPrefix: "Sign-in error",
-    notAdmin: "Signed in, but this UID is not in admin_users.",
+    noMemberAccess: "Signed in, but this account has neither admin access nor an active friend profile.",
     saving: "Saving...",
     saved: "Saved to Supabase.",
+    savedFriendPending: "Sent for moderation (pending). It will appear publicly once approved.",
     saveErrorPrefix: "Save error",
     editingPrefix: "Editing",
     deleteConfirm: "Delete memory",
@@ -439,7 +590,15 @@ const I18N = {
     deleted: "Deleted.",
     pubState: "pub.",
     hiddenState: "hidden",
-    orderShort: "order"
+    statusPending: "pending",
+    statusApproved: "approved",
+    statusRejected: "rejected",
+    btnApprove: "Approve",
+    btnReject: "Reject",
+    orderShort: "order",
+    editBtn: "Edit",
+    delBtn: "Del",
+    ownBadge: "mine"
   }
 };
 
@@ -456,6 +615,8 @@ const FALLBACK_MEMORIES = [
     caption: "Тестовая подпись — можно удалить после добавления реальных записей",
     sort_order: 1,
     is_published: true,
+    moderation_status: "approved",
+    author_id: null,
     created_at: null,
     updated_at: null
   },
@@ -471,6 +632,8 @@ const FALLBACK_MEMORIES = [
     caption: "",
     sort_order: 2,
     is_published: true,
+    moderation_status: "approved",
+    author_id: null,
     created_at: null,
     updated_at: null
   },
@@ -486,6 +649,8 @@ const FALLBACK_MEMORIES = [
     caption: "Капли по стеклу",
     sort_order: 3,
     is_published: true,
+    moderation_status: "approved",
+    author_id: null,
     created_at: null,
     updated_at: null
   }
@@ -507,13 +672,22 @@ const categoryFilters = document.getElementById("categoryFilters");
 const archiveCount = document.getElementById("archiveCount");
 const statusEl = document.getElementById("status");
 const cmsPanel = document.getElementById("cmsPanel");
+const cmsHeadingTitle = document.getElementById("cmsHeadingTitle");
+const cmsRoleNote = document.getElementById("cmsRoleNote");
 const cmsUser = document.getElementById("cmsUser");
 const cmsForm = document.getElementById("cmsForm");
 const cmsMsg = document.getElementById("cmsMsg");
 const cmsList = document.getElementById("cmsList");
+const cmsPublishWrap = document.getElementById("cmsPublishWrap");
+const cmsSaveBtn = document.getElementById("cmsSaveBtn");
 const authModal = document.getElementById("authModal");
 const authForm = document.getElementById("authForm");
 const authMsg = document.getElementById("authMsg");
+const cornerModal = document.getElementById("cornerModal");
+const cornerBody = document.getElementById("cornerBody");
+const userCornerBtn = document.getElementById("userCornerBtn");
+const userCornerLabel = document.getElementById("userCornerLabel");
+const headerAvatarImg = document.getElementById("headerAvatarImg");
 const memoryViewer = document.getElementById("memoryViewer");
 const viewerTitle = document.getElementById("viewerTitle");
 const viewerMedia = document.getElementById("viewerMedia");
@@ -526,12 +700,25 @@ let activeCategory = "all";
 let allMemories = FALLBACK_MEMORIES.map(mapRowToMemory);
 let visibleMemories = [];
 let currentUser = null;
+let currentProfile = null;
 let isAdmin = false;
+let isFriend = false;
 let lastFocusedBeforeModal = null;
 
 function t(key) {
   const dict = I18N[lang] || I18N.ru;
   return dict[key] !== undefined ? dict[key] : (I18N.ru[key] || key);
+}
+
+function canManageMemories() {
+  return Boolean(currentUser && (isAdmin || isFriend));
+}
+
+function canEditOrDeleteMemory(mem) {
+  if (!currentUser || !mem || !mem.id || String(mem.id).startsWith("demo-")) return false;
+  if (isAdmin) return true;
+  if (isFriend && mem.author_id && mem.author_id === currentUser.id) return true;
+  return false;
 }
 
 function normalizeCategory(val) {
@@ -554,6 +741,10 @@ function categoryLabel(cat) {
 function cleanText(val) {
   const s = String(val ?? "").trim();
   return s || "";
+}
+
+function isSafeHttpUrl(url) {
+  return /^https?:\/\//i.test(String(url || "").trim());
 }
 
 function formatDateStamp(val) {
@@ -588,6 +779,11 @@ function formatDateInput(val) {
 }
 
 function mapRowToMemory(row) {
+  const isPub = Boolean(row.is_published ?? true);
+  let modStatus = String(row.moderation_status || "").trim().toLowerCase();
+  if (!["pending", "approved", "rejected"].includes(modStatus)) {
+    modStatus = isPub ? "approved" : "pending";
+  }
   return {
     id: row.id,
     title: cleanText(row.title),
@@ -599,10 +795,132 @@ function mapRowToMemory(row) {
     description: String(row.description ?? "").trim(),
     caption: cleanText(row.caption),
     sort_order: Number(row.sort_order ?? 100),
-    is_published: Boolean(row.is_published ?? true),
+    is_published: isPub,
+    moderation_status: modStatus,
+    author_id: row.author_id || null,
     created_at: row.created_at || null,
     updated_at: row.updated_at || null
   };
+}
+
+function statusLabel(st) {
+  if (st === "pending") return t("statusPending");
+  if (st === "rejected") return t("statusRejected");
+  return t("statusApproved");
+}
+
+function updateHeaderAccountUi() {
+  if (currentUser && (isAdmin || isFriend)) {
+    userCornerBtn.classList.add("signed-in");
+    const nick = cleanText(currentProfile?.nickname) || (isAdmin ? "OWNER" : "FRIEND");
+    userCornerLabel.textContent = nick;
+    const av = cleanText(currentProfile?.avatar_url);
+    if (av && isSafeHttpUrl(av)) {
+      headerAvatarImg.src = av;
+      headerAvatarImg.alt = nick;
+      headerAvatarImg.classList.add("has-img");
+    } else {
+      headerAvatarImg.removeAttribute("src");
+      headerAvatarImg.classList.remove("has-img");
+    }
+  } else {
+    userCornerBtn.classList.remove("signed-in");
+    userCornerLabel.textContent = t("signInShort");
+    headerAvatarImg.removeAttribute("src");
+    headerAvatarImg.classList.remove("has-img");
+  }
+}
+
+function renderCornerModal() {
+  cornerBody.innerHTML = "";
+  const nick = cleanText(currentProfile?.nickname) || currentUser?.email || "Member";
+  const roleText = isAdmin ? t("cornerRoleOwner") : t("cornerRoleFriend");
+  const avUrl = cleanText(currentProfile?.avatar_url);
+
+  const top = document.createElement("div");
+  top.className = "corner-top";
+
+  if (avUrl && isSafeHttpUrl(avUrl)) {
+    const img = document.createElement("img");
+    img.className = "corner-avatar";
+    img.src = avUrl;
+    img.alt = nick;
+    img.onerror = () => { img.style.display = "none"; };
+    top.appendChild(img);
+  } else {
+    const ph = document.createElement("div");
+    ph.className = "corner-avatar-ph";
+    ph.textContent = cleanText(currentProfile?.accent_symbol) || nick.slice(0, 1).toUpperCase();
+    top.appendChild(ph);
+  }
+
+  const info = document.createElement("div");
+  const roleEl = document.createElement("div");
+  roleEl.className = "corner-role";
+  roleEl.textContent = roleText;
+
+  const nickEl = document.createElement("div");
+  nickEl.className = "corner-nick";
+  nickEl.textContent = nick;
+
+  const intoEl = document.createElement("div");
+  intoEl.className = "corner-into";
+  const intoVal = cleanText(currentProfile?.currently_into);
+  intoEl.textContent = intoVal ? `${t("cornerCurrentlyInto")}: ${intoVal}` : (currentUser?.email || "");
+
+  info.append(roleEl, nickEl, intoEl);
+  top.appendChild(info);
+  cornerBody.appendChild(top);
+
+  const detailRows = [];
+  if (cleanText(currentProfile?.favorite_games)) detailRows.push([t("cornerGames"), currentProfile.favorite_games]);
+  if (cleanText(currentProfile?.favorite_music)) detailRows.push([t("cornerMusic"), currentProfile.favorite_music]);
+  if (cleanText(currentProfile?.interests)) detailRows.push([t("cornerInterests"), currentProfile.interests]);
+
+  if (detailRows.length) {
+    const linesBox = document.createElement("div");
+    linesBox.className = "corner-lines";
+    detailRows.forEach(([k, v]) => {
+      const line = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = `${k}: `;
+      line.append(strong, document.createTextNode(v));
+      linesBox.appendChild(line);
+    });
+    cornerBody.appendChild(linesBox);
+  }
+
+  const links = document.createElement("div");
+  links.className = "corner-links";
+  const quickLinks = [
+    ["friends.html", t("cornerOpenFriends")],
+    ["works.html", t("cornerOpenWorks")],
+    ["memories.html", t("cornerOpenMemories")],
+    ["guestbook.html", t("cornerOpenGuestbook")]
+  ];
+  quickLinks.forEach(([href, label]) => {
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = label;
+    links.appendChild(a);
+  });
+  cornerBody.appendChild(links);
+}
+
+function openCornerModal(triggerEl) {
+  lastFocusedBeforeModal = triggerEl || document.activeElement;
+  renderCornerModal();
+  cornerModal.hidden = false;
+  document.getElementById("closeCornerBtn").focus();
+}
+
+function closeCornerModal() {
+  if (cornerModal.hidden) return;
+  cornerModal.hidden = true;
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus({ preventScroll: true });
+    lastFocusedBeforeModal = null;
+  }
 }
 
 function showStatus(msg, isErr = false, withRetry = false) {
@@ -669,7 +987,7 @@ function buildPlaceholderElement(mem) {
 function attachImageWithFallback(container, mem, isModal) {
   container.innerHTML = "";
   const url = cleanText(mem.image_url);
-  if (!url || !/^https?:\/\//i.test(url)) {
+  if (!url || !isSafeHttpUrl(url)) {
     container.appendChild(buildPlaceholderElement(mem));
     return;
   }
@@ -733,8 +1051,23 @@ function closeMemoryViewer() {
   }
 }
 
+async function handleDeleteMemory(mem) {
+  if (!sb || !canEditOrDeleteMemory(mem)) return;
+  if (!confirm(`${t("deleteConfirm")} «${mem.title}»?`)) return;
+  const { error } = await sb.from("memories").delete().eq("id", mem.id);
+  if (error) {
+    cmsMsg.className = "cms-msg";
+    cmsMsg.textContent = `${t("deleteErrorPrefix")}: ${error.message}`;
+    return;
+  }
+  cmsMsg.className = "cms-msg ok";
+  cmsMsg.textContent = t("deleted");
+  if (document.getElementById("cmsId").value === String(mem.id)) resetCmsForm();
+  await loadMemories();
+}
+
 function renderArchive() {
-  const source = allMemories.filter(m => m.is_published);
+  const source = allMemories.filter(m => m.is_published && m.moderation_status === "approved");
   visibleMemories = activeCategory === "all"
     ? source
     : source.filter(m => m.category === activeCategory);
@@ -826,6 +1159,33 @@ function renderArchive() {
 
     btn.append(frame, captionBox);
     article.appendChild(btn);
+
+    if (canEditOrDeleteMemory(mem)) {
+      const bar = document.createElement("div");
+      bar.className = "card-owner-bar";
+
+      const badge = document.createElement("span");
+      badge.className = "card-owner-badge";
+      badge.textContent = isAdmin ? t("cornerRoleOwner") : t("ownBadge");
+
+      const barBtns = document.createElement("div");
+      barBtns.className = "card-owner-btns";
+
+      const editB = document.createElement("button");
+      editB.type = "button";
+      editB.textContent = t("editBtn");
+      editB.onclick = () => fillCmsForm(mem);
+
+      const delB = document.createElement("button");
+      delB.type = "button";
+      delB.textContent = t("delBtn");
+      delB.onclick = () => handleDeleteMemory(mem);
+
+      barBtns.append(editB, delB);
+      bar.append(badge, barBtns);
+      article.appendChild(bar);
+    }
+
     archiveGrid.appendChild(article);
   });
 }
@@ -838,6 +1198,11 @@ function bindArchiveKeyboard() {
         closeMemoryViewer();
         return;
       }
+      if (!cornerModal.hidden) {
+        e.preventDefault();
+        closeCornerModal();
+        return;
+      }
       if (!authModal.hidden) {
         e.preventDefault();
         authModal.hidden = true;
@@ -845,7 +1210,7 @@ function bindArchiveKeyboard() {
       }
     }
 
-    if (!memoryViewer.hidden || !authModal.hidden) return;
+    if (!memoryViewer.hidden || !cornerModal.hidden || !authModal.hidden) return;
     const active = document.activeElement;
     if (!active || !active.classList.contains("polaroid-btn")) return;
 
@@ -878,7 +1243,7 @@ async function loadMemories() {
     allMemories = FALLBACK_MEMORIES.map(mapRowToMemory);
     renderArchive();
     showStatus(t("fallbackNotice"), false, false);
-    if (isAdmin) renderCmsList();
+    if (canManageMemories()) renderCmsList();
     return;
   }
 
@@ -894,12 +1259,13 @@ async function loadMemories() {
     allMemories = FALLBACK_MEMORIES.map(mapRowToMemory);
     renderArchive();
     showStatus(`${t("dbErrorPrefix")} (${error.message}). ${t("fallbackNotice")}`, true, true);
-    if (isAdmin) renderCmsList();
+    if (canManageMemories()) renderCmsList();
     return;
   }
 
   const rows = (data || []).map(mapRowToMemory);
-  if (!rows.length && !isAdmin) {
+  const publicRows = rows.filter(m => m.is_published && m.moderation_status === "approved");
+  if (!publicRows.length && !canManageMemories()) {
     allMemories = FALLBACK_MEMORIES.map(mapRowToMemory);
     renderArchive();
     showStatus(t("emptyDbNotice"), false, true);
@@ -908,7 +1274,23 @@ async function loadMemories() {
 
   allMemories = rows;
   renderArchive();
-  if (isAdmin) renderCmsList();
+  if (canManageMemories()) renderCmsList();
+}
+
+function syncCmsRoleUi() {
+  if (!canManageMemories()) {
+    cmsPanel.hidden = true;
+    return;
+  }
+  cmsPanel.hidden = false;
+  cmsHeadingTitle.textContent = isAdmin ? t("cmsHeading") : t("cmsFriendHeading");
+  cmsRoleNote.textContent = isAdmin ? t("adminNote") : t("friendNote");
+  cmsPublishWrap.hidden = !isAdmin;
+  cmsSaveBtn.textContent = isAdmin ? t("cmsSave") : t("cmsSubmitFriend");
+
+  const nick = cleanText(currentProfile?.nickname);
+  const roleTag = isAdmin ? "OWNER/ADMIN" : "FRIEND";
+  cmsUser.textContent = `${nick ? `${nick} • ` : ""}${currentUser.email || currentUser.id} [${roleTag}]`;
 }
 
 function resetCmsForm() {
@@ -916,17 +1298,19 @@ function resetCmsForm() {
   document.getElementById("cmsTitle").value = "";
   document.getElementById("cmsImageUrl").value = "";
   document.getElementById("cmsMemoryDate").value = "";
-  document.getElementById("cmsAuthor").value = "";
+  document.getElementById("cmsAuthor").value = isFriend && !isAdmin ? (cleanText(currentProfile?.nickname) || "") : "";
   document.getElementById("cmsParticipants").value = "";
   document.getElementById("cmsCategory").value = "friends";
   document.getElementById("cmsSortOrder").value = String(allMemories.length + 1);
   document.getElementById("cmsDescription").value = "";
   document.getElementById("cmsCaption").value = "";
-  document.getElementById("cmsPublished").checked = true;
+  document.getElementById("cmsPublished").checked = isAdmin;
+  cmsMsg.className = "cms-msg";
   cmsMsg.textContent = "";
 }
 
 function fillCmsForm(mem) {
+  if (!canEditOrDeleteMemory(mem)) return;
   document.getElementById("cmsId").value = mem.id || "";
   document.getElementById("cmsTitle").value = mem.title || "";
   document.getElementById("cmsImageUrl").value = mem.image_url || "";
@@ -938,13 +1322,18 @@ function fillCmsForm(mem) {
   document.getElementById("cmsDescription").value = mem.description || "";
   document.getElementById("cmsCaption").value = mem.caption || "";
   document.getElementById("cmsPublished").checked = Boolean(mem.is_published);
+  cmsMsg.className = "cms-msg";
   cmsMsg.textContent = `${t("editingPrefix")}: ${mem.title || ""}`;
   cmsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderCmsList() {
   cmsList.innerHTML = "";
-  allMemories.forEach(mem => {
+  const listSource = isAdmin
+    ? allMemories.filter(m => !String(m.id).startsWith("demo-"))
+    : allMemories.filter(m => !String(m.id).startsWith("demo-") && m.author_id === currentUser?.id);
+
+  listSource.forEach(mem => {
     const row = document.createElement("div");
     row.className = "cms-row";
 
@@ -958,6 +1347,7 @@ function renderCmsList() {
     const dateStr = formatDateStamp(mem.memory_date);
     const parts = [
       mem.category,
+      statusLabel(mem.moderation_status),
       `${t("orderShort")}:${mem.sort_order}`,
       mem.is_published ? t("pubState") : t("hiddenState")
     ];
@@ -970,100 +1360,191 @@ function renderCmsList() {
     const btns = document.createElement("div");
     btns.className = "cms-row-btns";
 
-    const togglePubBtn = document.createElement("button");
-    togglePubBtn.type = "button";
-    togglePubBtn.textContent = mem.is_published ? t("hiddenState") : t("pubState");
-    togglePubBtn.onclick = async () => {
-      if (!sb || !mem.id) return;
-      const { error } = await sb
-        .from("memories")
-        .update({ is_published: !mem.is_published })
-        .eq("id", mem.id);
-      if (error) {
-        cmsMsg.textContent = `${t("saveErrorPrefix")}: ${error.message}`;
-      } else {
-        cmsMsg.textContent = t("saved");
-        await loadMemories();
-      }
-    };
+    if (isAdmin) {
+      const approveBtn = document.createElement("button");
+      approveBtn.type = "button";
+      approveBtn.textContent = t("btnApprove");
+      approveBtn.onclick = async () => {
+        if (!sb || !mem.id) return;
+        const { error } = await sb
+          .from("memories")
+          .update({ moderation_status: "approved", is_published: true })
+          .eq("id", mem.id);
+        if (error) {
+          cmsMsg.className = "cms-msg";
+          cmsMsg.textContent = `${t("saveErrorPrefix")}: ${error.message}`;
+        } else {
+          cmsMsg.className = "cms-msg ok";
+          cmsMsg.textContent = t("saved");
+          await loadMemories();
+        }
+      };
 
-    const editBtn = document.createElement("button");
-    editBtn.type = "button";
-    editBtn.textContent = "Edit";
-    editBtn.onclick = () => fillCmsForm(mem);
+      const rejectBtn = document.createElement("button");
+      rejectBtn.type = "button";
+      rejectBtn.textContent = t("btnReject");
+      rejectBtn.onclick = async () => {
+        if (!sb || !mem.id) return;
+        const { error } = await sb
+          .from("memories")
+          .update({ moderation_status: "rejected", is_published: false })
+          .eq("id", mem.id);
+        if (error) {
+          cmsMsg.className = "cms-msg";
+          cmsMsg.textContent = `${t("saveErrorPrefix")}: ${error.message}`;
+        } else {
+          cmsMsg.className = "cms-msg ok";
+          cmsMsg.textContent = t("saved");
+          await loadMemories();
+        }
+      };
 
-    const delBtn = document.createElement("button");
-    delBtn.type = "button";
-    delBtn.textContent = "Del";
-    delBtn.onclick = async () => {
-      if (!sb || !mem.id) return;
-      if (!confirm(`${t("deleteConfirm")} «${mem.title}»?`)) return;
-      const { error } = await sb.from("memories").delete().eq("id", mem.id);
-      if (error) {
-        cmsMsg.textContent = `${t("deleteErrorPrefix")}: ${error.message}`;
-      } else {
-        cmsMsg.textContent = t("deleted");
-        if (document.getElementById("cmsId").value === String(mem.id)) resetCmsForm();
-        await loadMemories();
-      }
-    };
+      const togglePubBtn = document.createElement("button");
+      togglePubBtn.type = "button";
+      togglePubBtn.textContent = mem.is_published ? t("hiddenState") : t("pubState");
+      togglePubBtn.onclick = async () => {
+        if (!sb || !mem.id) return;
+        const nextPub = !mem.is_published;
+        const { error } = await sb
+          .from("memories")
+          .update({
+            is_published: nextPub,
+            moderation_status: nextPub ? "approved" : mem.moderation_status
+          })
+          .eq("id", mem.id);
+        if (error) {
+          cmsMsg.className = "cms-msg";
+          cmsMsg.textContent = `${t("saveErrorPrefix")}: ${error.message}`;
+        } else {
+          cmsMsg.className = "cms-msg ok";
+          cmsMsg.textContent = t("saved");
+          await loadMemories();
+        }
+      };
 
-    btns.append(togglePubBtn, editBtn, delBtn);
+      btns.append(approveBtn, rejectBtn, togglePubBtn);
+    }
+
+    if (canEditOrDeleteMemory(mem)) {
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.textContent = t("editBtn");
+      editBtn.onclick = () => fillCmsForm(mem);
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.textContent = t("delBtn");
+      delBtn.onclick = () => handleDeleteMemory(mem);
+
+      btns.append(editBtn, delBtn);
+    }
+
     row.append(info, btns);
     cmsList.appendChild(row);
   });
 }
 
-async function checkAdminAccess(user) {
+async function resolveMemberState(user) {
   currentUser = user || null;
+  currentProfile = null;
   isAdmin = false;
+  isFriend = false;
+
   if (!sb || !currentUser) {
-    cmsPanel.hidden = true;
-    return;
+    updateHeaderAccountUi();
+    syncCmsRoleUi();
+    return false;
   }
 
-  const { data, error } = await sb
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", currentUser.id)
-    .maybeSingle();
+  try {
+    const [adminRes, profRes] = await Promise.all([
+      sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle(),
+      sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle()
+    ]);
 
-  if (!error && data) {
-    isAdmin = true;
-    cmsPanel.hidden = false;
-    cmsUser.textContent = currentUser.email || currentUser.id;
-    resetCmsForm();
-    await loadMemories();
-  } else {
-    isAdmin = false;
-    cmsPanel.hidden = true;
+    if (!adminRes.error && adminRes.data) {
+      isAdmin = true;
+    }
+    if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
+      currentProfile = profRes.data;
+      if (profRes.data.role === "friend" || !isAdmin) {
+        isFriend = true;
+      }
+    }
+  } catch (err) {
+    console.warn("Member role lookup warning:", err);
   }
+
+  if (!isAdmin && !isFriend) {
+    currentUser = null;
+    currentProfile = null;
+    try { await sb.auth.signOut(); } catch (e) {}
+    updateHeaderAccountUi();
+    syncCmsRoleUi();
+    return false;
+  }
+
+  updateHeaderAccountUi();
+  syncCmsRoleUi();
+  resetCmsForm();
+  await loadMemories();
+  return true;
 }
 
-document.getElementById("openAuthBtn").onclick = () => {
+function openAuthModal(triggerEl) {
+  lastFocusedBeforeModal = triggerEl || document.activeElement;
   authMsg.textContent = "";
   if (!sb) {
     authModal.hidden = false;
     authMsg.textContent = t("needConfig");
     return;
   }
-  if (isAdmin) {
+  authModal.hidden = false;
+  document.getElementById("authEmail").focus();
+}
+
+userCornerBtn.onclick = () => {
+  if (currentUser && (isAdmin || isFriend)) {
+    openCornerModal(userCornerBtn);
+  } else {
+    openAuthModal(userCornerBtn);
+  }
+};
+
+document.getElementById("footerCornerBtn").onclick = () => {
+  if (currentUser && (isAdmin || isFriend)) {
+    openCornerModal(document.getElementById("footerCornerBtn"));
+  } else {
+    openAuthModal(document.getElementById("footerCornerBtn"));
+  }
+};
+
+document.getElementById("openAuthBtn").onclick = () => {
+  if (!sb) {
+    openAuthModal(document.getElementById("openAuthBtn"));
+    return;
+  }
+  if (canManageMemories()) {
     cmsPanel.hidden = false;
     cmsPanel.scrollIntoView({ behavior: "smooth" });
     return;
   }
-  authModal.hidden = false;
-  document.getElementById("authEmail").focus();
+  openAuthModal(document.getElementById("openAuthBtn"));
 };
 
 document.getElementById("closeAuthBtn").onclick = () => {
   authModal.hidden = true;
 };
 
+document.getElementById("closeCornerBtn").onclick = closeCornerModal;
 document.getElementById("closeViewerBtn").onclick = closeMemoryViewer;
 
 memoryViewer.addEventListener("click", e => {
   if (e.target === memoryViewer) closeMemoryViewer();
+});
+
+cornerModal.addEventListener("click", e => {
+  if (e.target === cornerModal) closeCornerModal();
 });
 
 authModal.addEventListener("click", e => {
@@ -1081,29 +1562,37 @@ authForm.onsubmit = async e => {
     authMsg.textContent = `${t("authErrorPrefix")}: ${error.message}`;
     return;
   }
-  await checkAdminAccess(data.user);
-  if (!isAdmin) {
-    authMsg.textContent = t("notAdmin");
+  const ok = await resolveMemberState(data.user);
+  if (!ok) {
+    authMsg.textContent = t("noMemberAccess");
     return;
   }
   authModal.hidden = true;
   authForm.reset();
 };
 
-document.getElementById("cmsLogoutBtn").onclick = async () => {
+async function handleSignOut() {
   if (sb) await sb.auth.signOut();
   isAdmin = false;
+  isFriend = false;
   currentUser = null;
-  cmsPanel.hidden = true;
+  currentProfile = null;
+  cornerModal.hidden = true;
+  updateHeaderAccountUi();
+  syncCmsRoleUi();
   await loadMemories();
-};
+}
+
+document.getElementById("cmsLogoutBtn").onclick = handleSignOut;
+document.getElementById("cornerSignOutBtn").onclick = handleSignOut;
 
 document.getElementById("cmsNewBtn").onclick = resetCmsForm;
 document.getElementById("cmsResetBtn").onclick = resetCmsForm;
 
 cmsForm.onsubmit = async e => {
   e.preventDefault();
-  if (!sb || !isAdmin) return;
+  if (!sb || !canManageMemories()) return;
+  cmsMsg.className = "cms-msg";
   cmsMsg.textContent = t("saving");
 
   const idVal = document.getElementById("cmsId").value.trim();
@@ -1113,33 +1602,68 @@ cmsForm.onsubmit = async e => {
   const participantsRaw = document.getElementById("cmsParticipants").value.trim();
   const captionRaw = document.getElementById("cmsCaption").value.trim();
   const descRaw = document.getElementById("cmsDescription").value.trim();
+  const titleVal = document.getElementById("cmsTitle").value.trim();
 
-  const payload = {
-    title: document.getElementById("cmsTitle").value.trim(),
-    image_url: imgRaw || null,
-    memory_date: dateRaw || null,
-    author: authorRaw || null,
-    participants: participantsRaw || null,
-    category: normalizeCategory(document.getElementById("cmsCategory").value),
-    description: descRaw || "",
-    caption: captionRaw || null,
-    sort_order: Number(document.getElementById("cmsSortOrder").value) || 100,
-    is_published: document.getElementById("cmsPublished").checked
-  };
+  if (!titleVal) {
+    cmsMsg.textContent = `${t("saveErrorPrefix")}: title is required.`;
+    return;
+  }
+
+  let payload;
+  if (isAdmin) {
+    const pubChecked = document.getElementById("cmsPublished").checked;
+    payload = {
+      title: titleVal,
+      image_url: imgRaw || null,
+      memory_date: dateRaw || null,
+      author: authorRaw || cleanText(currentProfile?.nickname) || null,
+      participants: participantsRaw || null,
+      category: normalizeCategory(document.getElementById("cmsCategory").value),
+      description: descRaw || "",
+      caption: captionRaw || null,
+      sort_order: Number(document.getElementById("cmsSortOrder").value) || 100,
+      is_published: pubChecked,
+      moderation_status: pubChecked ? "approved" : "pending"
+    };
+    if (!idVal) {
+      payload.author_id = currentUser.id;
+    }
+  } else {
+    payload = {
+      title: titleVal,
+      image_url: imgRaw || null,
+      memory_date: dateRaw || null,
+      author: authorRaw || cleanText(currentProfile?.nickname) || null,
+      participants: participantsRaw || null,
+      category: normalizeCategory(document.getElementById("cmsCategory").value),
+      description: descRaw || "",
+      caption: captionRaw || null,
+      sort_order: Number(document.getElementById("cmsSortOrder").value) || 100,
+      is_published: false,
+      moderation_status: "pending"
+    };
+    if (!idVal) {
+      payload.author_id = currentUser.id;
+    }
+  }
 
   let res;
   if (idVal) {
-    res = await sb.from("memories").update(payload).eq("id", idVal).select().single();
+    let q = sb.from("memories").update(payload).eq("id", idVal);
+    if (!isAdmin) q = q.eq("author_id", currentUser.id);
+    res = await q.select().single();
   } else {
     res = await sb.from("memories").insert(payload).select().single();
   }
 
   if (res.error) {
+    cmsMsg.className = "cms-msg";
     cmsMsg.textContent = `${t("saveErrorPrefix")}: ${res.error.message}`;
     return;
   }
 
-  cmsMsg.textContent = t("saved");
+  cmsMsg.className = "cms-msg ok";
+  cmsMsg.textContent = isAdmin ? t("saved") : t("savedFriendPending");
   resetCmsForm();
   await loadMemories();
 };
@@ -1153,9 +1677,12 @@ function applyTranslations() {
   document.querySelectorAll("[data-l]").forEach(btn => {
     btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
   });
+  updateHeaderAccountUi();
+  syncCmsRoleUi();
   renderCategoryFilters();
   renderArchive();
-  if (isAdmin) renderCmsList();
+  if (canManageMemories()) renderCmsList();
+  if (!cornerModal.hidden) renderCornerModal();
 }
 
 function setLang(l) {
@@ -1190,8 +1717,8 @@ async function initPage() {
   try {
     const { data } = await sb.auth.getSession();
     if (data?.session?.user) {
-      await checkAdminAccess(data.session.user);
-      if (!isAdmin) {
+      const ok = await resolveMemberState(data.session.user);
+      if (!ok) {
         await loadMemories();
       }
       return;
