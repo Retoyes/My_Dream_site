@@ -38,8 +38,8 @@ main{padding-top:50px}
 .next{margin-top:54px}
 .intro{color:var(--dim);margin:12px 0 18px}
 
-/* Корпус аудиокассеты */
-.tape{margin-bottom:24px;position:relative}
+/* Корпус аудиокассеты (компактная ширина) */
+.tape{max-width:560px;width:100%;margin:0 0 26px;position:relative}
 .spine{
   display:block;
   position:relative;
@@ -90,7 +90,7 @@ main{padding-top:50px}
 /* Приклеенная сложенная бумажка (в закрытом состоянии) */
 .folded-note{
   margin:2px 0 -6px auto;
-  width:min(250px,84%);
+  width:min(230px,82%);
   padding:7px 11px 8px;
   background:linear-gradient(155deg,var(--note-paper),var(--note-fold));
   color:#241c24;
@@ -184,8 +184,8 @@ main{padding-top:50px}
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  padding:8px 18px;
-  margin:0 14px;
+  padding:8px 16px;
+  margin:0 12px;
   background:#070b15;
   border:1px solid #9a97ad38;
   border-radius:6px;
@@ -199,8 +199,8 @@ main{padding-top:50px}
   position:relative;
 }
 .reel{
-  width:28px;
-  height:28px;
+  width:26px;
+  height:26px;
   flex-shrink:0;
   color:var(--dim);
   transition:color .25s ease;
@@ -215,7 +215,7 @@ main{padding-top:50px}
 /* Нижний вырез под головку кассеты */
 .cassette-skirt{
   align-self:center;
-  width:min(220px,64%);
+  width:min(190px,62%);
   height:8px;
   margin-top:-6px;
   background:#090d19;
@@ -229,7 +229,7 @@ main{padding-top:50px}
   display:none;
   position:relative;
   z-index:3;
-  margin:-10px -14px 0;
+  margin:-10px -18px 0;
   padding:22px 26px 64px;
   background:
     linear-gradient(180deg,transparent 0 48%, #241c2414 49%, transparent 51%),
@@ -270,12 +270,14 @@ main{padding-top:50px}
 .acts button{color:#241c24;border:1px solid #501c3280;font:13px system-ui,sans-serif}
 .fold[hidden],.acts button[hidden]{display:none}
 
+@media(max-width:600px){
+  .paper{margin:-8px -6px 0;padding:20px 18px 62px}
+}
 @media(max-width:540px){
   .cassette-window{margin:0 4px;padding:7px 10px;gap:8px}
   .reel{width:22px;height:22px}
   .cassette-top{flex-direction:column;align-items:flex-start;gap:4px}
-  .folded-note{width:min(210px,86%);transform:translateX(6px) rotate(-2deg)}
-  .paper{margin:-8px -6px 0;padding:20px 18px 62px}
+  .folded-note{width:min(200px,84%);transform:translateX(6px) rotate(-2deg)}
 }
 
 .status-box{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px solid #501c32;color:var(--dim);font-size:14px}
@@ -431,7 +433,7 @@ const TRANSLATE_FUNCTION_NAME = "translate-track";
 const FALLBACK_D = [
   {"id": "fb-1", "t": "[MV] ABM - '好きな隙間' (My Lovely Nook) feat. 音街ウナ", "ru": ["Приятно удивил клип, который просто божественно играет с субтитрами YouTube.", "Музыка отлично описывает картинку и настроение.", "Приятно послушать в любом настроении: даже в подавленном состоянии она радовала."], "uk": ["Приємно здивував кліп, який просто божественно грає із субтитрами YouTube.", "Музика чудово передає картинку й настрій.", "Приємно послухати в будь-якому настрої: навіть у пригніченому стані вона тішила."], "en": ["A lovely surprise: the video plays with YouTube subtitles in a simply divine way.", "The music captures the picture and the mood perfectly.", "It is nice to hear in any mood: even when I felt low, it made me glad."], "u": "https://youtu.be/OlprURqnZw8", "ch": 1, "sort_order": 1, "is_published": true, "recommended_by": null, "created_at": null},
   {"id": "fb-2", "t": "【ゼンゼロ】モエチャッカファイア / エレン・ジョー（CV：若山詩音）cover", "ru": ["Именно этот кавер запал в душу: клип идентичен оригиналу, но голос подходит под персонажа.", "Анимация в клипе невероятная, звучание песни на высоте.", "Нравятся маленькие хореографические движения из клипа.", "Нарисовано на высоте, и чувствуется и трепет, и величие песни."], "uk": ["Саме цей кавер запав у душу: кліп ідентичний оригіналу, але голос пасує персонажу.", "Анімація в кліпі неймовірна, звучання пісні на висоті.", "Подобаються маленькі хореографічні рухи з кліпу.", "Намальовано на висоті, і відчуваються і трепет, і велич пісні."], "en": ["This is the cover that stayed with me: the video is identical to the original, but the voice suits the character.", "The animation is incredible and the song sounds superb.", "I like the little choreographic moves in the video.", "The art is superb, and you can feel both the thrill and the grandeur of the song."], "u": "https://youtu.be/rTqYRWcA-Yw", "ch": 1, "sort_order": 2, "is_published": true, "recommended_by": null, "created_at": null},
-  {"id": "fb-3", "t": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]", "ru": ["Песня удивила тем, что по факту является вторым трейлером игры.", "Музыка подходит для более приподнятого состояния, чувствуется, что в песню вложили старания.", "Клип даёт дополнительный вайб «демонической» игры: есть разного рода искажения, рекурсии и помехи.", "Очень классно работает милая рисовка с тем «ужасом», который происходит в клипе."], "uk": ["Пісня здивувала тим, що фактично є другим трейлером гри.", "Музика пасує до піднесенішого настрою, відчувається, що в пісню вклали старання.", "Кліп додає вайбу «демонічної» гри: є різні спотворення, рекурсії та завади.", "Дуже класно працює мила малювка разом із тим «жахом», що відбувається в кліпі."], "en": ["The surprise is that the song is effectively the game's second trailer.", "The music suits a more upbeat mood, and you can feel the effort put into it.", "The video adds to the vibe of a “demonic” game with all kinds of distortion, recursion and glitches.", "The cute art style works really well against the “horror” happening in the video."], "u": "https://youtu.be/OWDcn7hl16A", "ch": 1, "sort_order": 3, "is_published": true, "recommended_by": null, "created_at": null},
+  {"id": "fb-3", "t": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]", "ru": ["Песня удивила тем, что по факту является вторым трейлером игры.", "Музыка подходит для более приподнятого состояния, чувствуется, что в песню вложили старания.", "Клип даёт дополнительный вайб «демонической» игры: есть разного рода искажения, рекурсии и помехи.", "Очень классно работает милая рисовка с тем «ужасом», который происходит в клипе."], "uk": ["Пісня здивувала тим, що фактично є другим трейлером гри.", "Музика пасує до піднесенішого настрою, відчувається, що в пісню вклали старання.", "Кліп додає вайбу «демонічної» гри: є різні спотворення, рекурсії та завади.", "Дуже класно працює мила малювка разом із тим «жахом», що відбувається в клипі."], "en": ["The surprise is that the song is effectively the game's second trailer.", "The music suits a more upbeat mood, and you can feel the effort put into it.", "The video adds to the vibe of a “demonic” game with all kinds of distortion, recursion and glitches.", "The cute art style works really well against the “horror” happening in the video."], "u": "https://youtu.be/OWDcn7hl16A", "ch": 1, "sort_order": 3, "is_published": true, "recommended_by": null, "created_at": null},
   {"id": "fb-4", "t": "東京真中 - ドゥーマー feat. 重音テト", "ru": ["Музыкальная составляющая на высоте.", "Ощущается некий ретро-стиль как в рисовке, так и в качестве песни, что является огромным плюсом.", "Но сама тема песни пугающая: там куча аллегорий на запретное."], "uk": ["Музична складова на висоті.", "Відчувається певний ретростиль і в малюванні, і в якості пісні, що є величезним плюсом.", "Але сама тема пісні лячна: там купа алегорій на заборонене."], "en": ["Musically it is superb.", "There is a retro feel in both the art and the sound of the song, which is a huge plus.", "But the theme itself is frightening: it is full of allegories about forbidden things."], "u": "https://youtu.be/YcO-MxPf_Vg", "ch": 1, "sort_order": 4, "is_published": true, "recommended_by": null, "created_at": null},
   {"id": "fb-5", "t": "ヨルシカ - あぶく", "ru": ["Каждая нота подходит под видеоряд: приглушения, активность игры, лирика.", "Чувствуется одновременно и воодушевление, и страх перед неизбежным.", "Набор инструментов подобран на высшем уровне.", "Тяжело передать восхищение в полном спектре."], "uk": ["Кожна нота пасує до відеоряду: приглушення, активність гри, лірика.", "Водночас відчуваються і натхнення, і страх перед неминучим.", "Набір інструментів дібрано на найвищому рівні.", "Важко передати захоплення в повному спектрі."], "en": ["Every note fits the visuals: the muted moments, the energy of the playing, the lyrics.", "You feel both elation and fear of the inevitable at once.", "The choice of instruments is of the highest level.", "It is hard to convey the full range of my admiration."], "u": "https://youtu.be/OHAjc-ayhus", "ch": 1, "sort_order": 5, "is_published": true, "recommended_by": null, "created_at": null},
   {"id": "fb-6", "t": "Tokyo Manaka - Brain Rot feat. Kasane Teto", "ru": ["Та самая dreamcore-песня, которая не пытается разным визуальным и музыкальным шумом доказать тебе, что она такая загадочная.", "Эта песня отлично смотрится, даже если не думать о том, что в каком-то плане она берёт начало из этой стилистики.", "Она спокойная и драйвовая, с ней не заскучать.", "Выбор для клипа, можно сказать, специфичный, но лучше будто и не придумаешь: песня отлично на этом играет."], "uk": ["Та сама dreamcore-пісня, яка не намагається різним візуальним і музичним шумом довести тобі, що вона така загадочна.", "Ця пісня чудово сприймається, навіть якщо не думати про те, що в певному сенсі вона бере початок із цієї стилістики.", "Вона спокійна й драйвова, з нею не занудьгуєш.", "Вибір для кліпу, можно сказать, специфічний, але кращого наче й не придумаєш: пісня чудово на цьому грає."], "en": ["This is that dreamcore song that doesn't try to prove how mysterious it is with all sorts of visual and musical noise.", "It works wonderfully even if you don't think about the fact that, in a way, it grew out of that style.", "It is calm yet driving, and you won't get bored with it.", "The choice for the video is, you could say, peculiar, but it's hard to imagine a better one: the song plays off it brilliantly."], "u": "https://www.youtube.com/results?search_query=Tokyo+Manaka+Brain+Rot+feat.+Kasane+Teto", "ch": 2, "sort_order": 6, "is_published": true, "recommended_by": null, "created_at": null}
@@ -486,7 +488,7 @@ const U = {
 };
 
 const REEL_SVG =
-  '<svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">' +
+  '<svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">' +
     '<circle cx="16" cy="16" r="12.5" stroke-dasharray="5 3"/>' +
     '<circle cx="16" cy="16" r="6.5"/>' +
     '<circle cx="16" cy="16" r="2.2" fill="currentColor"/>' +
