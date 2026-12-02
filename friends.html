@@ -108,6 +108,61 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   font-size:13px;
 }
 
+.admin-requests-panel{
+  margin-bottom:22px;
+  padding:16px 18px;
+  background:linear-gradient(180deg,rgba(22,36,74,.92),rgba(11,17,36,.96));
+  border:1px solid var(--rose);
+  display:grid;
+  gap:12px;
+}
+.admin-requests-panel[hidden]{display:none}
+.admin-req-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  color:var(--rose);
+  text-transform:uppercase;
+}
+.admin-req-list{display:grid;gap:10px}
+.admin-req-item{
+  padding:12px 14px;
+  background:#090D19;
+  border:1px solid #501c3275;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.admin-req-meta{display:grid;gap:4px;min-width:0;flex:1}
+.admin-req-user{font:400 17px Georgia,serif;color:var(--text)}
+.admin-req-id{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--dim)}
+.admin-req-msg{font-size:14px;color:var(--text);white-space:pre-line;overflow-wrap:anywhere}
+.admin-req-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn-approve{
+  border:1px solid #4c9a78;
+  color:#bcead5;
+  background:#102922;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  padding:5px 10px;
+}
+.btn-approve:hover{border-color:#7ce0b4}
+.btn-reject{
+  border:1px solid var(--wine);
+  color:var(--text);
+  background:#24101c;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  padding:5px 10px;
+}
+.btn-reject:hover{border-color:var(--rose)}
+
 .status-banner{
   margin:14px 0 18px;
   padding:13px 16px;
@@ -301,6 +356,22 @@ footer a:hover{color:var(--rose)}
 .corner-links a{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 9px;border:1px solid #501c3275;background:#090D19;text-decoration:none}
 .corner-links a:hover{border-color:var(--rose)}
 
+.req-box{
+  padding:12px;
+  background:#090D19;
+  border:1px solid #501c3266;
+  margin-bottom:14px;
+  display:grid;
+  gap:8px;
+}
+.req-box-title{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--rose);
+  text-transform:uppercase;
+}
+.req-box-status{font-size:13px;color:var(--dim)}
+
 @media(max-width:680px){
   .friends-grid{grid-template-columns:1fr}
 }
@@ -346,6 +417,15 @@ footer a:hover{color:var(--rose)}
     <p class="lead" data-t="lead"></p>
   </section>
 
+  <section id="adminRequestsPanel" class="admin-requests-panel" hidden aria-label="Friend role requests">
+    <div class="admin-req-header">
+      <span data-t="adminReqTitle"></span>
+      <button type="button" id="refreshRequestsBtn" data-t="retry"></button>
+    </div>
+    <div id="adminRequestsList" class="admin-req-list"></div>
+    <div id="adminRequestsMsg" class="modal-msg" role="status" aria-live="polite"></div>
+  </section>
+
   <section aria-labelledby="friendsHeading">
     <div class="toolbar">
       <div class="filter-group" role="group" aria-label="Filter by role">
@@ -353,6 +433,7 @@ footer a:hover{color:var(--rose)}
         <button type="button" class="filter-chip" data-role-filter="all" aria-pressed="true" data-t="roleAll"></button>
         <button type="button" class="filter-chip" data-role-filter="owner" aria-pressed="false" data-t="roleOwner"></button>
         <button type="button" class="filter-chip" data-role-filter="friend" aria-pressed="false" data-t="roleFriend"></button>
+        <button type="button" class="filter-chip" data-role-filter="user" aria-pressed="false" data-t="roleUser"></button>
       </div>
       <div class="filter-group">
         <span id="friendsCount" class="filter-label"></span>
@@ -476,6 +557,7 @@ const I18N = {
     cornerHeading: "Личный уголок",
     cornerRoleOwner: "OWNER / ADMIN",
     cornerRoleFriend: "FRIEND",
+    cornerRoleUser: "USER",
     cornerCurrentlyInto: "Сейчас увлекаюсь",
     cornerGames: "Игры",
     cornerMusic: "Музыка",
@@ -490,6 +572,7 @@ const I18N = {
     roleAll: "Все",
     roleOwner: "Owner",
     roleFriend: "Friends",
+    roleUser: "Users",
     searchPlaceholder: "Поиск по нику, играм, музыке...",
     loading: "Загружаем профили...",
     empty: "Профилей по текущему фильтру пока нет.",
@@ -518,7 +601,18 @@ const I18N = {
     authPassLabel: "Пароль",
     authSubmit: "Войти",
     authErrorPrefix: "Ошибка входа",
-    noMemberAccess: "Аккаунт не найден в admin_users и не имеет активного профиля друга."
+    reqTitle: "Просьба о роли друга",
+    reqPlaceholder: "Напиши коротко о себе (необязательно)...",
+    reqSend: "Отправить просьбу",
+    reqPending: "Просьба отправлена и ждёт решения админа.",
+    reqRejected: "Прошлая просьба отклонена. Можешь отправить новую:",
+    reqError: "Не удалось отправить просьбу",
+    adminReqTitle: "Заявки на роль друга",
+    adminReqEmpty: "Новых заявок пока нет.",
+    btnApprove: "Принять",
+    btnReject: "Отклонить",
+    reqUpdated: "Решение применено.",
+    reqActionError: "Ошибка обработки заявки"
   },
   uk: {
     home: "← на головну",
@@ -532,6 +626,7 @@ const I18N = {
     cornerHeading: "Особистий куточок",
     cornerRoleOwner: "OWNER / ADMIN",
     cornerRoleFriend: "FRIEND",
+    cornerRoleUser: "USER",
     cornerCurrentlyInto: "Зараз захоплююсь",
     cornerGames: "Ігри",
     cornerMusic: "Музика",
@@ -546,6 +641,7 @@ const I18N = {
     roleAll: "Усі",
     roleOwner: "Owner",
     roleFriend: "Friends",
+    roleUser: "Users",
     searchPlaceholder: "Пошук за ніком, іграми, музикою...",
     loading: "Завантажуємо профілі...",
     empty: "Профілів за поточним фільтром поки немає.",
@@ -574,7 +670,18 @@ const I18N = {
     authPassLabel: "Пароль",
     authSubmit: "Увійти",
     authErrorPrefix: "Помилка входу",
-    noMemberAccess: "Акаунт не знайдено в admin_users та не має активного профілю друга."
+    reqTitle: "Запит на роль друга",
+    reqPlaceholder: "Напиши коротко про себе (необов'язково)...",
+    reqSend: "Надіслати запит",
+    reqPending: "Запит надіслано та очікує рішення адміна.",
+    reqRejected: "Минулий запит відхилено. Можеш надіслати новий:",
+    reqError: "Не вдалося надіслати запит",
+    adminReqTitle: "Заявки на роль друга",
+    adminReqEmpty: "Нових заявок немає.",
+    btnApprove: "Прийняти",
+    btnReject: "Відхилити",
+    reqUpdated: "Рішення застосовано.",
+    reqActionError: "Помилка обробки заявки"
   },
   en: {
     home: "← home",
@@ -588,6 +695,7 @@ const I18N = {
     cornerHeading: "Personal corner",
     cornerRoleOwner: "OWNER / ADMIN",
     cornerRoleFriend: "FRIEND",
+    cornerRoleUser: "USER",
     cornerCurrentlyInto: "Currently into",
     cornerGames: "Games",
     cornerMusic: "Music",
@@ -602,6 +710,7 @@ const I18N = {
     roleAll: "All",
     roleOwner: "Owner",
     roleFriend: "Friends",
+    roleUser: "Users",
     searchPlaceholder: "Search handle, games, music...",
     loading: "Loading profiles...",
     empty: "No profiles match the current filter yet.",
@@ -630,7 +739,18 @@ const I18N = {
     authPassLabel: "Password",
     authSubmit: "Sign in",
     authErrorPrefix: "Sign-in error",
-    noMemberAccess: "This account is not in admin_users and has no active friend profile."
+    reqTitle: "Friend role request",
+    reqPlaceholder: "Short note about yourself (optional)...",
+    reqSend: "Request friend role",
+    reqPending: "Request sent and waiting for admin review.",
+    reqRejected: "Previous request was rejected. You can send a new one:",
+    reqError: "Could not send request",
+    adminReqTitle: "Friend role requests",
+    adminReqEmpty: "No pending requests.",
+    btnApprove: "Approve",
+    btnReject: "Reject",
+    reqUpdated: "Request updated.",
+    reqActionError: "Could not update request"
   }
 };
 
@@ -648,6 +768,11 @@ const friendsGrid = document.getElementById("friendsGrid");
 const friendsStatus = document.getElementById("friendsStatus");
 const friendsCount = document.getElementById("friendsCount");
 const friendSearch = document.getElementById("friendSearch");
+
+const adminRequestsPanel = document.getElementById("adminRequestsPanel");
+const adminRequestsList = document.getElementById("adminRequestsList");
+const adminRequestsMsg = document.getElementById("adminRequestsMsg");
+const refreshRequestsBtn = document.getElementById("refreshRequestsBtn");
 
 const userCornerBtn = document.getElementById("userCornerBtn");
 const userCornerLabel = document.getElementById("userCornerLabel");
@@ -677,10 +802,13 @@ let lang = "ru";
 let roleFilter = "all";
 let searchQuery = "";
 let profiles = [];
+let pendingRequests = [];
+let myFriendRequest = null;
 let currentUser = null;
 let currentProfile = null;
 let isAdmin = false;
 let isFriend = false;
+let isRegularUser = false;
 let lastFocusedBeforeModal = null;
 
 function t(key) {
@@ -699,6 +827,19 @@ function isSafeHttpUrl(url) {
 function isSafeCssColor(color) {
   const c = cleanText(color);
   return /^#[0-9a-fA-F]{3,8}$/.test(c) || /^[a-zA-Z]{3,20}$/.test(c);
+}
+
+function classifyProfileRole(p) {
+  if (p.role === "owner") return "owner";
+  if (p.role === "friend" || Boolean(p.is_friend) === true) return "friend";
+  return "user";
+}
+
+function getRoleBadgeText(p) {
+  const kind = classifyProfileRole(p);
+  if (kind === "owner") return t("cornerRoleOwner");
+  if (kind === "friend") return t("cornerRoleFriend");
+  return t("cornerRoleUser");
 }
 
 function showStatus(msg, isErr = false, withRetry = false) {
@@ -723,9 +864,9 @@ function hideStatus() {
 }
 
 function updateHeaderAccountUi() {
-  if (currentUser && (isAdmin || isFriend)) {
+  if (currentUser) {
     userCornerBtn.classList.add("signed-in");
-    const nick = cleanText(currentProfile?.nickname) || (isAdmin ? "OWNER" : "FRIEND");
+    const nick = cleanText(currentProfile?.nickname) || currentUser.email?.split("@")[0] || "User";
     userCornerLabel.textContent = nick;
     const av = cleanText(currentProfile?.avatar_url);
     if (av && isSafeHttpUrl(av)) {
@@ -750,8 +891,8 @@ function updateHeaderAccountUi() {
 function getFilteredProfiles() {
   const q = searchQuery.trim().toLowerCase();
   return profiles.filter(p => {
-    const r = p.role === "owner" ? "owner" : "friend";
-    if (roleFilter !== "all" && r !== roleFilter) return false;
+    const kind = classifyProfileRole(p);
+    if (roleFilter !== "all" && kind !== roleFilter) return false;
     if (!q) return true;
     const hay = [
       p.nickname,
@@ -759,7 +900,8 @@ function getFilteredProfiles() {
       p.currently_into,
       p.favorite_games,
       p.favorite_music,
-      p.interests
+      p.interests,
+      kind
     ].filter(Boolean).join(" ").toLowerCase();
     return hay.includes(q);
   });
@@ -773,7 +915,7 @@ function buildFriendCard(p) {
     card.style.setProperty("--friend-accent", cleanText(p.accent_color));
   }
 
-  const nick = cleanText(p.nickname) || "Friend";
+  const nick = cleanText(p.nickname) || "User";
   const head = document.createElement("div");
   head.className = "friend-head";
 
@@ -798,7 +940,7 @@ function buildFriendCard(p) {
 
   const roleEl = document.createElement("div");
   roleEl.className = "friend-role";
-  roleEl.textContent = p.role === "owner" ? t("cornerRoleOwner") : t("cornerRoleFriend");
+  roleEl.textContent = getRoleBadgeText(p);
 
   const nickEl = document.createElement("h2");
   nickEl.className = "friend-nick";
@@ -846,7 +988,7 @@ function buildFriendCard(p) {
   foot.className = "friend-foot";
 
   const gbLink = document.createElement("a");
-  gbLink.href = `guestbook.html`;
+  gbLink.href = "guestbook.html";
   gbLink.textContent = t("viewGuestbookNotes");
   foot.appendChild(gbLink);
 
@@ -914,8 +1056,7 @@ async function loadProfiles() {
       return;
     }
 
-    const rows = Array.isArray(data) ? data : [];
-    profiles = rows.filter((p) => p.role === "owner" || Boolean(p.is_friend) === true);
+    profiles = Array.isArray(data) ? data : [];
     renderFriendsGrid();
   } catch (err) {
     console.error("Friends unexpected error:", err);
@@ -925,10 +1066,146 @@ async function loadProfiles() {
   }
 }
 
+async function loadMyFriendRequest() {
+  myFriendRequest = null;
+  if (!sb || !currentUser || !isRegularUser) return;
+  try {
+    const { data } = await sb
+      .from("friend_requests")
+      .select("id, status, message, created_at")
+      .eq("user_id", currentUser.id)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (data) myFriendRequest = data;
+  } catch (err) {
+    console.warn("Own friend request lookup skipped:", err);
+  }
+}
+
+async function loadAdminRequests() {
+  adminRequestsMsg.textContent = "";
+  adminRequestsMsg.className = "modal-msg";
+  if (!sb || !currentUser || !isAdmin) {
+    adminRequestsPanel.hidden = true;
+    pendingRequests = [];
+    return;
+  }
+
+  adminRequestsPanel.hidden = false;
+  try {
+    const { data, error } = await sb
+      .from("friend_requests")
+      .select("id, user_id, message, status, created_at")
+      .eq("status", "pending")
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      adminRequestsMsg.textContent = `${t("reqActionError")}: ${error.message}`;
+      return;
+    }
+
+    const reqRows = Array.isArray(data) ? data : [];
+    const profileById = new Map(profiles.map(p => [p.id, p]));
+    pendingRequests = reqRows.map(r => ({
+      ...r,
+      profile: profileById.get(r.user_id) || null
+    }));
+    renderAdminRequests();
+  } catch (err) {
+    adminRequestsMsg.textContent = `${t("reqActionError")}: ${err?.message || err}`;
+  }
+}
+
+async function reviewRequest(requestId, decision) {
+  if (!sb || !isAdmin) return;
+  adminRequestsMsg.textContent = "";
+  adminRequestsMsg.className = "modal-msg";
+
+  try {
+    const { error } = await sb.rpc("review_friend_request", {
+      p_request_id: requestId,
+      p_decision: decision
+    });
+    if (error) {
+      adminRequestsMsg.textContent = `${t("reqActionError")}: ${error.message}`;
+      return;
+    }
+    adminRequestsMsg.textContent = t("reqUpdated");
+    adminRequestsMsg.className = "modal-msg ok";
+    await loadProfiles();
+    await loadAdminRequests();
+  } catch (err) {
+    adminRequestsMsg.textContent = `${t("reqActionError")}: ${err?.message || err}`;
+  }
+}
+
+function renderAdminRequests() {
+  adminRequestsList.innerHTML = "";
+  if (!isAdmin) {
+    adminRequestsPanel.hidden = true;
+    return;
+  }
+  adminRequestsPanel.hidden = false;
+
+  if (!pendingRequests.length) {
+    const empty = document.createElement("div");
+    empty.className = "admin-req-msg";
+    empty.textContent = t("adminReqEmpty");
+    adminRequestsList.appendChild(empty);
+    return;
+  }
+
+  pendingRequests.forEach(req => {
+    const row = document.createElement("div");
+    row.className = "admin-req-item";
+
+    const meta = document.createElement("div");
+    meta.className = "admin-req-meta";
+
+    const nick = cleanText(req.profile?.nickname) || req.user_id;
+    const userEl = document.createElement("div");
+    userEl.className = "admin-req-user";
+    userEl.textContent = nick;
+
+    const idEl = document.createElement("div");
+    idEl.className = "admin-req-id";
+    idEl.textContent = req.user_id;
+
+    meta.append(userEl, idEl);
+
+    if (cleanText(req.message)) {
+      const msgEl = document.createElement("div");
+      msgEl.className = "admin-req-msg";
+      msgEl.textContent = cleanText(req.message);
+      meta.appendChild(msgEl);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "admin-req-actions";
+
+    const approveBtn = document.createElement("button");
+    approveBtn.type = "button";
+    approveBtn.className = "btn-approve";
+    approveBtn.textContent = t("btnApprove");
+    approveBtn.onclick = () => reviewRequest(req.id, "approved");
+
+    const rejectBtn = document.createElement("button");
+    rejectBtn.type = "button";
+    rejectBtn.className = "btn-reject";
+    rejectBtn.textContent = t("btnReject");
+    rejectBtn.onclick = () => reviewRequest(req.id, "rejected");
+
+    actions.append(approveBtn, rejectBtn);
+    row.append(meta, actions);
+    adminRequestsList.appendChild(row);
+  });
+}
+
 function renderCornerModal() {
   cornerBody.innerHTML = "";
-  const nick = cleanText(currentProfile?.nickname) || currentUser?.email || "Member";
-  const roleText = isAdmin ? t("cornerRoleOwner") : t("cornerRoleFriend");
+  const nick = cleanText(currentProfile?.nickname) || currentUser?.email || "User";
+  const roleText = isAdmin ? t("cornerRoleOwner") : (isFriend ? t("cornerRoleFriend") : t("cornerRoleUser"));
   const avUrl = cleanText(currentProfile?.avatar_url);
 
   const top = document.createElement("div");
@@ -963,6 +1240,74 @@ function renderCornerModal() {
   top.appendChild(info);
   cornerBody.appendChild(top);
 
+  if (currentUser && isRegularUser) {
+    const box = document.createElement("div");
+    box.className = "req-box";
+
+    const boxTitle = document.createElement("div");
+    boxTitle.className = "req-box-title";
+    boxTitle.textContent = t("reqTitle");
+    box.appendChild(boxTitle);
+
+    if (myFriendRequest?.status === "pending") {
+      const pendingText = document.createElement("div");
+      pendingText.className = "req-box-status";
+      pendingText.textContent = t("reqPending");
+      box.appendChild(pendingText);
+    } else {
+      if (myFriendRequest?.status === "rejected") {
+        const rejText = document.createElement("div");
+        rejText.className = "req-box-status";
+        rejText.textContent = t("reqRejected");
+        box.appendChild(rejText);
+      }
+
+      const ta = document.createElement("textarea");
+      ta.maxLength = 300;
+      ta.placeholder = t("reqPlaceholder");
+
+      const errEl = document.createElement("div");
+      errEl.className = "modal-msg";
+
+      const sendBtn = document.createElement("button");
+      sendBtn.type = "button";
+      sendBtn.style.border = "1px solid var(--wine)";
+      sendBtn.style.color = "var(--text)";
+      sendBtn.textContent = t("reqSend");
+
+      sendBtn.addEventListener("click", async () => {
+        if (!sb || !currentUser) return;
+        errEl.textContent = "";
+        sendBtn.disabled = true;
+        try {
+          const { data, error } = await sb
+            .from("friend_requests")
+            .insert({
+              user_id: currentUser.id,
+              message: cleanText(ta.value).slice(0, 300)
+            })
+            .select("id, status, message, created_at")
+            .single();
+
+          if (error) {
+            errEl.textContent = `${t("reqError")}: ${error.message}`;
+            sendBtn.disabled = false;
+            return;
+          }
+          myFriendRequest = data;
+          renderCornerModal();
+        } catch (err) {
+          errEl.textContent = `${t("reqError")}: ${err?.message || err}`;
+          sendBtn.disabled = false;
+        }
+      });
+
+      box.append(ta, sendBtn, errEl);
+    }
+
+    cornerBody.appendChild(box);
+  }
+
   const rows = [];
   if (cleanText(currentProfile?.favorite_games)) rows.push([t("cornerGames"), currentProfile.favorite_games]);
   if (cleanText(currentProfile?.favorite_music)) rows.push([t("cornerMusic"), currentProfile.favorite_music]);
@@ -996,8 +1341,9 @@ function renderCornerModal() {
   cornerBody.appendChild(links);
 }
 
-function openCornerModal(triggerEl) {
+async function openCornerModal(triggerEl) {
   lastFocusedBeforeModal = triggerEl || document.activeElement;
+  await loadMyFriendRequest();
   renderCornerModal();
   cornerModal.hidden = false;
   closeCornerBtn.focus();
@@ -1113,6 +1459,7 @@ editProfileForm.onsubmit = async e => {
       currentProfile = { ...currentProfile, ...payload };
     }
     await loadProfiles();
+    if (isAdmin) await loadAdminRequests();
     updateHeaderAccountUi();
     editProfileMsg.textContent = t("profileSaved");
     editProfileMsg.className = "modal-msg ok";
@@ -1130,8 +1477,12 @@ async function resolveMemberState(user) {
   currentProfile = null;
   isAdmin = false;
   isFriend = false;
+  isRegularUser = false;
+  myFriendRequest = null;
+  pendingRequests = [];
 
   if (!sb || !currentUser) {
+    adminRequestsPanel.hidden = true;
     updateHeaderAccountUi();
     renderFriendsGrid();
     return false;
@@ -1146,19 +1497,18 @@ async function resolveMemberState(user) {
     if (!adminRes.error && adminRes.data) isAdmin = true;
     if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
       currentProfile = profRes.data;
-      if (profRes.data.role === "friend" || !isAdmin) isFriend = true;
+      if (profRes.data.role === "owner") isAdmin = true;
+      if (profRes.data.role === "friend" || Boolean(profRes.data.is_friend) === true) {
+        isFriend = true;
+      }
     }
+
+    isRegularUser = !isAdmin && !isFriend;
+    if (isRegularUser) await loadMyFriendRequest();
+    if (isAdmin) await loadAdminRequests();
+    else adminRequestsPanel.hidden = true;
   } catch (err) {
     console.warn("Friends member lookup error:", err);
-  }
-
-  if (!isAdmin && !isFriend) {
-    currentUser = null;
-    currentProfile = null;
-    try { await sb.auth.signOut(); } catch (e) {}
-    updateHeaderAccountUi();
-    renderFriendsGrid();
-    return false;
   }
 
   updateHeaderAccountUi();
@@ -1167,14 +1517,15 @@ async function resolveMemberState(user) {
 }
 
 userCornerBtn.onclick = () => {
-  if (currentUser && (isAdmin || isFriend)) openCornerModal(userCornerBtn);
+  if (currentUser) openCornerModal(userCornerBtn);
   else openAuthModal(userCornerBtn);
 };
 document.getElementById("footerCornerBtn").onclick = () => {
-  if (currentUser && (isAdmin || isFriend)) openCornerModal(document.getElementById("footerCornerBtn"));
+  if (currentUser) openCornerModal(document.getElementById("footerCornerBtn"));
   else openAuthModal(document.getElementById("footerCornerBtn"));
 };
 openAuthBtn.onclick = () => openAuthModal(openAuthBtn);
+refreshRequestsBtn.onclick = () => loadAdminRequests();
 closeCornerBtn.onclick = closeCornerModal;
 closeAuthBtn.onclick = closeAuthModal;
 closeEditProfileBtn.onclick = closeEditProfileModal;
@@ -1200,11 +1551,7 @@ authForm.onsubmit = async e => {
       authMsg.textContent = `${t("authErrorPrefix")}: ${error.message}`;
       return;
     }
-    const allowed = await resolveMemberState(data.user);
-    if (!allowed) {
-      authMsg.textContent = t("noMemberAccess");
-      return;
-    }
+    await resolveMemberState(data.user);
     authModal.hidden = true;
     authForm.reset();
   } catch (err) {
@@ -1218,6 +1565,10 @@ async function handleSignOut() {
   currentProfile = null;
   isAdmin = false;
   isFriend = false;
+  isRegularUser = false;
+  myFriendRequest = null;
+  pendingRequests = [];
+  adminRequestsPanel.hidden = true;
   cornerModal.hidden = true;
   editProfileModal.hidden = true;
   updateHeaderAccountUi();
@@ -1253,6 +1604,7 @@ function applyTranslations() {
   });
   updateHeaderAccountUi();
   renderFriendsGrid();
+  if (isAdmin) renderAdminRequests();
   if (!cornerModal.hidden) renderCornerModal();
 }
 
@@ -1285,6 +1637,10 @@ async function initFriends() {
         currentProfile = null;
         isAdmin = false;
         isFriend = false;
+        isRegularUser = false;
+        myFriendRequest = null;
+        pendingRequests = [];
+        adminRequestsPanel.hidden = true;
         updateHeaderAccountUi();
         renderFriendsGrid();
       } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
@@ -1300,6 +1656,3 @@ initFriends();
 </script>
 </body>
 </html>
-```[cite: 12]
-
-Заливай в `friends.html` и проверяй — тот рандомный тестовый профиль (если у него `is_friend = false`) должен сразу исчезнуть из «Своих людей», а новые регистрации больше не будут падать туда автоматически[cite: 12]. Если у старого тестового юзера в базе успело проставиться `is_friend = true`, просто сними ему галочку в Table Editor или удали тестовый аккаунт.
