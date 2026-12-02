@@ -1440,12 +1440,14 @@ editProfileForm.onsubmit = async e => {
     bio: cleanText(document.getElementById("profBio").value) || ""
   };
 
-  const payload = {};
-  for (const [k, v] of Object.entries(rawPayload)) {
-    if (k === "nickname" || (currentProfile && Object.prototype.hasOwnProperty.call(currentProfile, k))) {
-      payload[k] = v;
-    }
+  const forbiddenProfileKeys = new Set(["id", "role", "is_friend", "is_active", "created_at"]);
+const payload = {};
+for (const [k, v] of Object.entries(rawPayload)) {
+  if (forbiddenProfileKeys.has(k)) continue;
+  if (k === "nickname" || (currentProfile && Object.prototype.hasOwnProperty.call(currentProfile, k))) {
+    payload[k] = v;
   }
+}
 
   try {
     const { error } = await sb
