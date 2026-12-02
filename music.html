@@ -24,12 +24,13 @@ footer a:hover{color:var(--rose)}
   to{transform:rotate(360deg)}
 }
 @keyframes paperUnfold{
-  0%{opacity:0;transform:translateY(-10px) rotate(-2.5deg) scaleY(.75)}
-  100%{opacity:1;transform:translateY(0) rotate(0deg) scaleY(1)}
+  0%{opacity:0;transform:translateY(-14px) rotate(-1.6deg) scaleX(.92) scaleY(.55)}
+  65%{opacity:1;transform:translateY(2px) rotate(.35deg) scaleX(1.01) scaleY(1.02)}
+  100%{opacity:1;transform:translateY(0) rotate(0deg) scaleX(1) scaleY(1)}
 }
 @media(prefers-reduced-motion:reduce){
   h1:hover{text-shadow:none}
-  .spine,.folded-note,.paper{transition:none!important;animation:none!important}
+  .spine,.face,.folded-note,.paper{transition:none!important;animation:none!important}
   .open .reel{animation:none!important}
 }
 
@@ -38,15 +39,13 @@ main{padding-top:50px}
 .intro{color:var(--dim);margin:12px 0 18px}
 
 /* Корпус аудиокассеты */
-.tape{margin-bottom:22px;perspective:1100px;position:relative}
+.tape{margin-bottom:24px;position:relative}
 .spine{
   display:block;
   position:relative;
   width:100%;
   padding:0;
   border:0;
-  transform-style:preserve-3d;
-  transition:transform .55s cubic-bezier(.22,1,.36,1);
   text-align:left;
   color:var(--text);
   font-size:15px;
@@ -62,7 +61,7 @@ main{padding-top:50px}
   border:1px solid #6a2844;
   border-radius:10px 10px 6px 6px;
   box-shadow:0 8px 22px #0008, inset 0 1px 0 #ffffff14;
-  backface-visibility:hidden;
+  transition:border-color .25s ease,box-shadow .3s ease,transform .35s cubic-bezier(.22,1,.36,1);
 }
 .face::before,.face::after{
   content:"";
@@ -82,11 +81,16 @@ main{padding-top:50px}
   border-color:var(--rose);
   box-shadow:0 10px 26px #000a, 0 0 18px #501c3255;
 }
+.open .face{
+  border-color:var(--rose);
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px #000b, 0 0 22px #501c3266;
+}
 
-/* Подвешенная сложенная бумажка на кассете */
+/* Приклеенная сложенная бумажка (в закрытом состоянии) */
 .folded-note{
-  margin:4px 0 0 auto;
-  width:min(240px,82%);
+  margin:2px 0 -6px auto;
+  width:min(250px,84%);
   padding:7px 11px 8px;
   background:linear-gradient(155deg,var(--note-paper),var(--note-fold));
   color:#241c24;
@@ -94,9 +98,9 @@ main{padding-top:50px}
   border-top:2px solid var(--rose);
   border-radius:2px 2px 8px 2px;
   box-shadow:0 6px 14px #0009;
-  transform:translateX(8px) rotate(-2.5deg);
+  transform:translateX(12px) rotate(-2.4deg);
   transform-origin:top right;
-  transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease,box-shadow .35s ease;
   display:flex;
   flex-direction:column;
   gap:4px;
@@ -128,23 +132,21 @@ main{padding-top:50px}
 }
 
 .spine:hover .folded-note{
-  transform:translateX(12px) translateY(2px) rotate(-1deg);
+  transform:translateX(16px) translateY(2px) rotate(-1.2deg);
   box-shadow:0 9px 18px #000b;
 }
 
-/* При раскрытии кассета откидывается, а бумажка разворачивается и выходит за края */
-.open .spine{
-  transform:rotateX(180deg) translateY(-4px);
-}
+/* Когда кассета открыта — маленькая сложенная бумажка развёрнута в большой лист снизу */
 .open .folded-note{
-  width:calc(100% + 28px);
-  margin-left:-14px;
-  margin-right:-14px;
-  transform:translateY(6px) rotate(0deg);
-  border-radius:4px;
-  box-shadow:0 12px 24px #000b;
+  opacity:0;
+  transform:translateY(8px) scale(1.06) rotate(0deg);
+  height:0;
+  padding-top:0;
+  padding-bottom:0;
+  margin:0;
+  border:0;
+  overflow:hidden;
 }
-.open .folded-lines span:nth-child(2){width:82%}
 
 /* Этикетка с названием трека */
 .cassette-top{
@@ -222,36 +224,40 @@ main{padding-top:50px}
   border-radius:6px 6px 0 0;
 }
 
-.back{
-  position:absolute;
-  inset:0;
-  justify-content:center;
-  transform:rotateX(180deg);
-  background:var(--note-paper);
-  color:#241c24;
-  font:italic 15px/1.45 Georgia,serif;
-  border-color:#b8a998;
-}
-
-/* Развёрнутый лист с историей, слегка выступающий за края кассеты */
+/* Развёрнутый бумажный лист, приклеенный к кассете и выходящий за её края */
 .paper{
   display:none;
   position:relative;
-  z-index:1;
-  margin:-4px -6px 0;
-  padding:24px 24px 64px;
-  background:linear-gradient(180deg,#e4dbd0,var(--note-paper) 22%,var(--note-fold));
+  z-index:3;
+  margin:-10px -14px 0;
+  padding:22px 26px 64px;
+  background:
+    linear-gradient(180deg,transparent 0 48%, #241c2414 49%, transparent 51%),
+    linear-gradient(180deg,#e7dfd4,var(--note-paper) 20%,var(--note-fold));
   color:#241c24;
   font:17px/1.7 Georgia,serif;
-  box-shadow:0 14px 34px #0009;
+  box-shadow:0 16px 36px #000b;
   border:1px solid #8f7e6c;
-  border-top:2px dashed #241c2455;
-  border-radius:2px 2px 8px 8px;
+  border-top:3px solid var(--rose);
+  border-radius:3px 3px 10px 10px;
   transform-origin:top center;
+}
+.paper::before{
+  content:"";
+  position:absolute;
+  top:-7px;
+  left:50%;
+  transform:translateX(-50%) rotate(-1.5deg);
+  width:74px;
+  height:12px;
+  background:#c9718fcc;
+  border:1px solid #501c3288;
+  border-radius:2px;
+  box-shadow:0 2px 5px #0005;
 }
 .open .paper{
   display:block;
-  animation:paperUnfold .42s cubic-bezier(.22,1,.36,1) both;
+  animation:paperUnfold .46s cubic-bezier(.22,1,.36,1) both;
 }
 .paper p+p{margin-top:12px}
 .paper a{color:#501C32;font:14px system-ui,sans-serif;display:inline-block;margin-top:14px}
@@ -268,8 +274,8 @@ main{padding-top:50px}
   .cassette-window{margin:0 4px;padding:7px 10px;gap:8px}
   .reel{width:22px;height:22px}
   .cassette-top{flex-direction:column;align-items:flex-start;gap:4px}
-  .folded-note{width:min(210px,86%);transform:translateX(4px) rotate(-2deg)}
-  .open .folded-note,.open .paper{margin-left:0;margin-right:0;width:100%}
+  .folded-note{width:min(210px,86%);transform:translateX(6px) rotate(-2deg)}
+  .paper{margin:-8px -6px 0;padding:20px 18px 62px}
 }
 
 .status-box{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px solid #501c32;color:var(--dim);font-size:14px}
@@ -653,7 +659,6 @@ function renderTapes() {
             '<span class="folded-caption"></span>' +
           '</span>' +
         '</span>' +
-        '<span class="face back" aria-hidden="true"></span>' +
       '</button>' +
       '<div class="paper" id="p' + i + '">' +
         '<div class="body-wrap"></div>' +
@@ -746,7 +751,6 @@ function setLang(l) {
   tapes.forEach((o, i) => {
     const item = D[i];
     if (!item) return;
-    o.el.querySelector(".back").textContent = item.t + " — " + U[lang].b;
     const cap = o.el.querySelector(".folded-caption");
     if (cap) cap.textContent = U[lang].b;
     o.el.querySelector("a").textContent = U[lang][(item.u || "").includes("results?") ? "y" : "w"];
