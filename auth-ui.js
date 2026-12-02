@@ -17,12 +17,23 @@
       cornerOpenMemories: "Memories",
       cornerOpenGuestbook: "Guestbook",
       authTitle: "Вход в аккаунт",
+      regTitle: "Регистрация",
+      tabLogin: "Войти",
+      tabSignup: "Регистрация",
+      authNickLabel: "Никнейм",
+      authNickPlaceholder: "Например, Retoyes (необязательно)",
       authPassLabel: "Пароль",
+      authPassConfirmLabel: "Повторите пароль",
       authSubmit: "Войти",
+      regSubmit: "Создать аккаунт",
       modLogout: "Выйти",
       close: "Закрыть",
       needConfig: "Не заданы параметры подключения Supabase.",
       authErrorPrefix: "Ошибка входа",
+      regErrorPrefix: "Ошибка регистрации",
+      passMismatch: "Пароли не совпадают.",
+      passTooShort: "Пароль должен быть не короче 6 символов.",
+      signupConfirmEmail: "Аккаунт создан! Проверь почту и подтверди email, чтобы войти.",
       noMemberAccess: "Аккаунт не найден в admin_users и не имеет активного профиля друга."
     },
     uk: {
@@ -39,12 +50,23 @@
       cornerOpenMemories: "Memories",
       cornerOpenGuestbook: "Guestbook",
       authTitle: "Вхід в акаунт",
+      regTitle: "Реєстрація",
+      tabLogin: "Увійти",
+      tabSignup: "Реєстрація",
+      authNickLabel: "Нікнейм",
+      authNickPlaceholder: "Наприклад, Retoyes (необов'язково)",
       authPassLabel: "Пароль",
+      authPassConfirmLabel: "Повторіть пароль",
       authSubmit: "Увійти",
+      regSubmit: "Створити акаунт",
       modLogout: "Вийти",
       close: "Закрити",
       needConfig: "Не вказано параметри підключення Supabase.",
       authErrorPrefix: "Помилка входу",
+      regErrorPrefix: "Помилка реєстрації",
+      passMismatch: "Паролі не збігаються.",
+      passTooShort: "Пароль має містити щонайменше 6 символів.",
+      signupConfirmEmail: "Акаунт створено! Перевір пошту та підтвердь email, щоб увійти.",
       noMemberAccess: "Акаунт не знайдено в admin_users та не має активного профілю друга."
     },
     en: {
@@ -61,12 +83,23 @@
       cornerOpenMemories: "Memories",
       cornerOpenGuestbook: "Guestbook",
       authTitle: "Account Sign In",
+      regTitle: "Create Account",
+      tabLogin: "Log in",
+      tabSignup: "Sign up",
+      authNickLabel: "Nickname",
+      authNickPlaceholder: "e.g. Retoyes (optional)",
       authPassLabel: "Password",
-      authSubmit: "Sign in",
+      authPassConfirmLabel: "Confirm password",
+      authSubmit: "Log in",
+      regSubmit: "Sign up",
       modLogout: "Sign out",
       close: "Close",
       needConfig: "Supabase connection settings are missing.",
       authErrorPrefix: "Sign-in error",
+      regErrorPrefix: "Sign-up error",
+      passMismatch: "Passwords do not match.",
+      passTooShort: "Password must be at least 6 characters.",
+      signupConfirmEmail: "Account created! Check your inbox and confirm your email to sign in.",
       noMemberAccess: "This account is not in admin_users and has no active friend profile."
     }
   };
@@ -117,8 +150,12 @@
       .r-modal-backdrop{position:fixed;inset:0;background:#050811d9;display:flex;align-items:center;justify-content:center;padding:18px;z-index:60;overflow-y:auto}
       .r-modal-backdrop[hidden]{display:none}
       .r-modal-card{width:100%;max-width:420px;background:var(--panel,#101B38);color:var(--text,#E8E1E6);border:1px solid var(--wine,#501C32);padding:22px;box-shadow:0 18px 50px #000000b8;max-height:92vh;overflow-y:auto}
-      .r-modal-card h3{font:400 22px Georgia,serif;margin:0 0 14px}
+      .r-modal-card h3{font:400 22px Georgia,serif;margin:0 0 12px}
+      .r-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+      .r-auth-tab{padding:6px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#090D19;color:var(--dim,#9A97AD);border:1px solid #501c3275;cursor:pointer}
+      .r-auth-tab.is-active{color:var(--text,#E8E1E6);border-color:var(--rose,#C9718F);background:#16244a}
       .r-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+      .r-field[hidden]{display:none}
       .r-field label{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim,#9A97AD)}
       .r-field input{width:100%;padding:9px 11px;background:#090D19;color:var(--text,#E8E1E6);border:1px solid #501c3275;font:15px/1.5 system-ui,-apple-system,sans-serif}
       .r-modal-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
@@ -144,6 +181,49 @@
   let currentProfile = null;
   let isAdmin = false;
   let isFriend = false;
+  let authMode = "login"; // "login" | "signup"
+
+  function syncAuthModeUI(aMod) {
+    const isSignup = authMode === "signup";
+    const titleEl = aMod.querySelector("#rAuthTitle");
+    const tabLogin = aMod.querySelector("#rTabLogin");
+    const tabSignup = aMod.querySelector("#rTabSignup");
+    const nickField = aMod.querySelector("#rAuthNickField");
+    const nickLbl = aMod.querySelector("#rAuthNickLbl");
+    const nickInput = aMod.querySelector("#rAuthNick");
+    const passInput = aMod.querySelector("#rAuthPass");
+    const passLbl = aMod.querySelector("#rAuthPassLbl");
+    const confirmField = aMod.querySelector("#rAuthPassConfirmField");
+    const confirmLbl = aMod.querySelector("#rAuthPassConfirmLbl");
+    const confirmInput = aMod.querySelector("#rAuthPassConfirm");
+    const submitBtn = aMod.querySelector("#rAuthSubmit");
+    const closeBtn = aMod.querySelector("#rAuthClose");
+
+    if (titleEl) titleEl.textContent = isSignup ? t("regTitle") : t("authTitle");
+    if (tabLogin) {
+      tabLogin.textContent = t("tabLogin");
+      tabLogin.classList.toggle("is-active", !isSignup);
+      tabLogin.setAttribute("aria-pressed", String(!isSignup));
+    }
+    if (tabSignup) {
+      tabSignup.textContent = t("tabSignup");
+      tabSignup.classList.toggle("is-active", isSignup);
+      tabSignup.setAttribute("aria-pressed", String(isSignup));
+    }
+    if (nickField) nickField.hidden = !isSignup;
+    if (nickLbl) nickLbl.textContent = t("authNickLabel");
+    if (nickInput) nickInput.placeholder = t("authNickPlaceholder");
+    if (passLbl) passLbl.textContent = t("authPassLabel");
+    if (passInput) passInput.autocomplete = isSignup ? "new-password" : "current-password";
+    if (confirmField) confirmField.hidden = !isSignup;
+    if (confirmLbl) confirmLbl.textContent = t("authPassConfirmLabel");
+    if (confirmInput) {
+      confirmInput.required = isSignup;
+      confirmInput.autocomplete = "new-password";
+    }
+    if (submitBtn) submitBtn.textContent = isSignup ? t("regSubmit") : t("authSubmit");
+    if (closeBtn) closeBtn.textContent = t("close");
+  }
 
   function ensureModals() {
     if (!document.getElementById("rSharedCornerModal")) {
@@ -189,14 +269,26 @@
       aMod.innerHTML = `
         <div class="r-modal-card">
           <h3 id="rAuthTitle">${t("authTitle")}</h3>
+          <div class="r-auth-tabs" role="tablist">
+            <button type="button" class="r-auth-tab is-active" id="rTabLogin" role="tab">${t("tabLogin")}</button>
+            <button type="button" class="r-auth-tab" id="rTabSignup" role="tab">${t("tabSignup")}</button>
+          </div>
           <form id="rAuthForm">
             <div class="r-field">
               <label for="rAuthEmail">Email</label>
               <input id="rAuthEmail" type="email" required autocomplete="username">
             </div>
+            <div class="r-field" id="rAuthNickField" hidden>
+              <label id="rAuthNickLbl" for="rAuthNick">${t("authNickLabel")}</label>
+              <input id="rAuthNick" type="text" maxlength="40" autocomplete="nickname">
+            </div>
             <div class="r-field">
               <label id="rAuthPassLbl" for="rAuthPass">${t("authPassLabel")}</label>
               <input id="rAuthPass" type="password" required autocomplete="current-password">
+            </div>
+            <div class="r-field" id="rAuthPassConfirmField" hidden>
+              <label id="rAuthPassConfirmLbl" for="rAuthPassConfirm">${t("authPassConfirmLabel")}</label>
+              <input id="rAuthPassConfirm" type="password" autocomplete="new-password">
             </div>
             <div class="r-modal-actions">
               <button type="submit" id="rAuthSubmit">${t("authSubmit")}</button>
@@ -206,9 +298,23 @@
           </form>
         </div>
       `;
+
+      aMod.querySelector("#rTabLogin").addEventListener("click", () => {
+        authMode = "login";
+        aMod.querySelector("#rAuthMsg").textContent = "";
+        syncAuthModeUI(aMod);
+      });
+
+      aMod.querySelector("#rTabSignup").addEventListener("click", () => {
+        authMode = "signup";
+        aMod.querySelector("#rAuthMsg").textContent = "";
+        syncAuthModeUI(aMod);
+      });
+
       aMod.addEventListener("click", (e) => {
         if (e.target === aMod || e.target.id === "rAuthClose") aMod.hidden = true;
       });
+
       aMod.querySelector("#rAuthForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const msgEl = aMod.querySelector("#rAuthMsg");
@@ -218,8 +324,53 @@
           msgEl.textContent = t("needConfig");
           return;
         }
+
         const email = aMod.querySelector("#rAuthEmail").value.trim();
         const password = aMod.querySelector("#rAuthPass").value;
+        const nickname = aMod.querySelector("#rAuthNick").value.trim();
+        const confirmPass = aMod.querySelector("#rAuthPassConfirm").value;
+
+        if (authMode === "signup") {
+          if (password.length < 6) {
+            msgEl.textContent = t("passTooShort");
+            return;
+          }
+          if (password !== confirmPass) {
+            msgEl.textContent = t("passMismatch");
+            return;
+          }
+
+          try {
+            const fallbackNick = nickname || email.split("@")[0] || "Friend";
+            const { data, error } = await sb.auth.signUp({
+              email,
+              password,
+              options: { data: { nickname: fallbackNick } }
+            });
+            if (error) {
+              msgEl.textContent = `${t("regErrorPrefix")}: ${error.message}`;
+              return;
+            }
+            if (!data?.session) {
+              msgEl.textContent = t("signupConfirmEmail");
+              return;
+            }
+            const ok = await resolveMember(data.user, {
+              createIfMissing: true,
+              nickname: fallbackNick
+            });
+            if (!ok) {
+              msgEl.textContent = t("noMemberAccess");
+              return;
+            }
+            aMod.hidden = true;
+            e.target.reset();
+          } catch (err) {
+            msgEl.textContent = `${t("regErrorPrefix")}: ${err?.message || err}`;
+          }
+          return;
+        }
+
         try {
           const { data, error } = await sb.auth.signInWithPassword({ email, password });
           if (error) {
@@ -237,6 +388,7 @@
           msgEl.textContent = `${t("authErrorPrefix")}: ${err?.message || err}`;
         }
       });
+
       document.body.appendChild(aMod);
     }
   }
@@ -327,14 +479,12 @@
     if (cMod) cMod.hidden = false;
   }
 
-  function openAuth() {
+  function openAuth(initialMode = "login") {
+    authMode = initialMode === "signup" ? "signup" : "login";
     ensureModals();
     const aMod = document.getElementById("rSharedAuthModal");
     if (!aMod) return;
-    aMod.querySelector("#rAuthTitle").textContent = t("authTitle");
-    aMod.querySelector("#rAuthPassLbl").textContent = t("authPassLabel");
-    aMod.querySelector("#rAuthSubmit").textContent = t("authSubmit");
-    aMod.querySelector("#rAuthClose").textContent = t("close");
+    syncAuthModeUI(aMod);
     aMod.querySelector("#rAuthMsg").textContent = "";
     aMod.hidden = false;
     aMod.querySelector("#rAuthEmail").focus();
@@ -364,12 +514,12 @@
       label.textContent = logged ? nick : t("signInShort");
 
       btn.append(img, icon, label);
-      btn.addEventListener("click", () => (logged ? openCorner() : openAuth()));
+      btn.addEventListener("click", () => (logged ? openCorner() : openAuth("login")));
       slot.appendChild(btn);
     });
   }
 
-  async function resolveMember(user) {
+  async function resolveMember(user, opts = {}) {
     currentUser = user || null;
     currentProfile = null;
     isAdmin = false;
@@ -386,10 +536,23 @@
         sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle(),
         sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle()
       ]);
+
       if (!adminRes.error && adminRes.data) isAdmin = true;
-      if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
-        currentProfile = profRes.data;
-        if (profRes.data.role === "friend" || !isAdmin) isFriend = true;
+
+      let prof = (!profRes.error && profRes.data) ? profRes.data : null;
+      if (!prof && opts.createIfMissing) {
+        const metaNick = cleanText(opts.nickname || currentUser.user_metadata?.nickname || currentUser.email?.split("@")[0] || "Friend");
+        const insRes = await sb
+          .from("profiles")
+          .insert({ id: currentUser.id, nickname: metaNick, role: "friend", is_active: true })
+          .select("*")
+          .maybeSingle();
+        if (!insRes.error && insRes.data) prof = insRes.data;
+      }
+
+      if (prof && prof.is_active !== false) {
+        currentProfile = prof;
+        if (prof.role === "friend" || !isAdmin) isFriend = true;
       }
     } catch (e) {}
 
