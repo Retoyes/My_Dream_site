@@ -39,8 +39,11 @@ footer a{color:var(--dim)}
 footer a:hover{color:var(--rose)}
 @media(max-width:620px){.hero{grid-template-columns:1fr;padding:50px 0;min-height:0}dl div{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){.smoke{animation:none}h1:hover{text-shadow:none}}
-.go{display:inline-block;margin-top:28px;padding:12px 24px;background:var(--wine);color:var(--text);border:1px solid var(--rose);text-decoration:none}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.go{display:inline-block;padding:12px 24px;background:var(--wine);color:var(--text);border:1px solid var(--rose);text-decoration:none}
 .go:hover{background:#6b2842}
+.go-secondary{background:var(--panel);border-color:#501c32}
+.go-secondary:hover{background:#182852;border-color:var(--rose)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -48,7 +51,7 @@ footer a:hover{color:var(--rose)}
 <header><span>retoyes://home</span><nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav></header>
 <main>
 <div class="hero">
-<div><h1>RETOYES</h1><p class="lead" data-t="lead"></p><a class="go" href="music.html" data-t="music"></a></div>
+<div><h1>RETOYES</h1><p class="lead" data-t="lead"></p><div class="hero-actions"><a class="go" href="music.html" data-t="music"></a><a class="go go-secondary" href="memories.html" data-t="memories"></a></div></div>
 <svg class="night" viewBox="0 -25 310 365" aria-hidden="true">
 <circle cx="205" cy="75" r="95" fill="#501C32" opacity=".22"/>
 <rect x="45" y="55" width="210" height="230" fill="#101B38"/>
@@ -84,6 +87,7 @@ const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 const T = {
   ru: {
     music: "♫ Музыка →",
+    memories: "✦ Воспоминания →",
     lead: "Тихий уголок, где остаётся то, что хочется помнить.",
     now: "Сейчас",
     doing: "Занимаюсь",
@@ -103,6 +107,7 @@ const T = {
   },
   uk: {
     music: "♫ Музика →",
+    memories: "✦ Спогади →",
     lead: "Тихий куточок, де лишається те, що хочеться пам'ятати.",
     now: "Зараз",
     doing: "Займаюся",
@@ -122,6 +127,7 @@ const T = {
   },
   en: {
     music: "♫ Music →",
+    memories: "✦ Memories →",
     lead: "A quiet corner that keeps what we want to remember.",
     now: "Now",
     doing: "Working on",
