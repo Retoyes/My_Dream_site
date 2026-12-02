@@ -3,7 +3,7 @@
 <style>
 :root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD;--cassette:#121d3d;--cassette-dark:#0b1227;--label:#1a2952;--note-paper:#dfd5c9;--note-fold:#c8b9a6}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;padding-bottom:96px}
+body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;padding-bottom:110px}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 main,header,footer{max-width:880px;margin:auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace}
@@ -287,31 +287,27 @@ main{padding-top:50px}
 .acts button{color:#241c24;border:1px solid #501c3280;font:13px system-ui,sans-serif}
 .fold[hidden],.acts button[hidden]{display:none}
 
-/* Мини-плеер дека */
+/* Мини-плеер дека — всегда приклеен справа снизу */
 .mini-deck{
   position:fixed;
-  left:50%;
-  bottom:14px;
-  transform:translateX(-50%);
-  width:min(836px,calc(100% - 24px));
+  right:18px;
+  bottom:18px;
+  width:min(368px,calc(100vw - 28px));
   background:linear-gradient(180deg,#121f42,#0a1124);
   border:1px solid var(--rose);
-  box-shadow:0 14px 36px #000c, 0 0 26px #501c3266;
+  box-shadow:0 14px 36px #000c, 0 0 24px #501c3266;
   border-radius:10px;
-  padding:10px 14px;
+  padding:10px 12px;
   z-index:40;
 }
 .mini-deck[hidden]{display:none}
 .deck-bar{
   display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
+  flex-direction:column;
+  gap:8px;
 }
 .deck-info{
   min-width:0;
-  flex:1 1 240px;
 }
 .deck-tag{
   font-family:ui-monospace,Consolas,monospace;
@@ -320,7 +316,7 @@ main{padding-top:50px}
   letter-spacing:.05em;
 }
 .deck-track{
-  font-size:14px;
+  font-size:13px;
   font-weight:500;
   color:var(--text);
   white-space:nowrap;
@@ -330,7 +326,8 @@ main{padding-top:50px}
 .deck-controls{
   display:flex;
   align-items:center;
-  gap:6px;
+  justify-content:space-between;
+  gap:4px;
   flex-wrap:wrap;
 }
 .deck-controls button{
@@ -338,7 +335,8 @@ main{padding-top:50px}
   border:1px solid #501c32;
   background:#090d19aa;
   border-radius:4px;
-  padding:5px 9px;
+  padding:4px 8px;
+  font-size:12px;
 }
 .deck-controls button:hover{border-color:var(--rose);color:var(--rose)}
 .deck-frame-wrap{
@@ -351,7 +349,6 @@ main{padding-top:50px}
   position:relative;
   width:100%;
   aspect-ratio:16 / 9;
-  max-height:240px;
   background:#060912;
   border:1px solid #501c32;
   border-radius:6px;
@@ -364,18 +361,17 @@ main{padding-top:50px}
   display:block;
 }
 .deck-fallback{
-  padding:14px;
-  font-size:13px;
+  padding:12px;
+  font-size:12px;
   color:var(--dim);
   display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
+  flex-direction:column;
+  gap:8px;
 }
 
 @media(max-width:600px){
   .paper{margin:-8px -6px 0;padding:20px 18px 62px}
+  .mini-deck{right:14px;bottom:14px;width:calc(100vw - 28px)}
 }
 @media(max-width:540px){
   .cassette-window{margin:0 4px;padding:7px 10px;gap:8px}
@@ -662,7 +658,7 @@ const deckViewBtn = document.getElementById("deckViewBtn");
 
 let deckIndex = -1;
 let deckPlaying = false;
-let deckScreenOpen = true;
+let deckScreenOpen = false;
 
 function extractYouTubeId(url) {
   const s = String(url || "").trim();
@@ -674,6 +670,33 @@ function extractYouTubeId(url) {
   const m3 = s.match(/youtube\.com\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{6,})/);
   if (m3) return m3[1];
   return null;
+}
+
+function renderDeckStage(item, autoPlay) {
+  const vid = extractYouTubeId(item.u);
+  deckStage.innerHTML = "";
+  if (vid) {
+    deckPlaying = Boolean(autoPlay);
+    const iframe = document.createElement("iframe");
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?enablejsapi=1&autoplay=${autoPlay ? 1 : 0}&rel=0`;
+    deckStage.appendChild(iframe);
+  } else {
+    deckPlaying = false;
+    const dict = U[lang] || U.ru;
+    const box = document.createElement("div");
+    box.className = "deck-fallback";
+    const msg = document.createElement("span");
+    msg.textContent = dict.deckNoEmbed;
+    const link = document.createElement("a");
+    link.href = item.u || "#";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = dict.y;
+    box.append(msg, link);
+    deckStage.appendChild(box);
+  }
 }
 
 function sendYtCommand(func) {
@@ -698,37 +721,18 @@ function loadIntoDeck(idx, autoPlay = true) {
   const safeIdx = ((idx % D.length) + D.length) % D.length;
   deckIndex = safeIdx;
   const item = D[safeIdx];
-  const vid = extractYouTubeId(item.u);
 
   miniDeck.hidden = false;
   deckTag.textContent = `DECK // SIDE ${item.ch === 2 ? "B" : "A"} · #${String(safeIdx + 1).padStart(2, "0")}`;
   deckTrack.textContent = item.t;
 
-  deckStage.innerHTML = "";
-  if (vid) {
-    deckPlaying = autoPlay;
-    const iframe = document.createElement("iframe");
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-    iframe.allowFullscreen = true;
-    iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(vid)}?enablejsapi=1&autoplay=${autoPlay ? 1 : 0}&rel=0`;
-    deckStage.appendChild(iframe);
-  } else {
-    deckPlaying = false;
-    const dict = U[lang] || U.ru;
-    const box = document.createElement("div");
-    box.className = "deck-fallback";
-    const msg = document.createElement("span");
-    msg.textContent = dict.deckNoEmbed;
-    const link = document.createElement("a");
-    link.href = item.u || "#";
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = dict.y;
-    box.append(msg, link);
-    deckStage.appendChild(box);
-  }
-
   deckFrameWrap.hidden = !deckScreenOpen;
+  if (deckScreenOpen || autoPlay) {
+    renderDeckStage(item, autoPlay);
+  } else {
+    deckStage.innerHTML = "";
+    deckPlaying = false;
+  }
   syncDeckCassetteState();
 }
 
@@ -736,6 +740,13 @@ deckTogglePlayBtn.onclick = () => {
   if (deckIndex < 0) return;
   const item = D[deckIndex];
   if (!extractYouTubeId(item?.u)) return;
+  if (!deckStage.querySelector("iframe")) {
+    deckScreenOpen = true;
+    deckFrameWrap.hidden = false;
+    renderDeckStage(item, true);
+    syncDeckCassetteState();
+    return;
+  }
   if (deckPlaying) {
     sendYtCommand("pauseVideo");
     deckPlaying = false;
@@ -748,17 +759,20 @@ deckTogglePlayBtn.onclick = () => {
 
 document.getElementById("deckPrevBtn").onclick = () => {
   if (!D.length) return;
-  loadIntoDeck(deckIndex - 1, true);
+  loadIntoDeck(deckIndex - 1, deckScreenOpen || deckPlaying);
 };
 
 document.getElementById("deckNextBtn").onclick = () => {
   if (!D.length) return;
-  loadIntoDeck(deckIndex + 1, true);
+  loadIntoDeck(deckIndex + 1, deckScreenOpen || deckPlaying);
 };
 
 deckViewBtn.onclick = () => {
   deckScreenOpen = !deckScreenOpen;
   deckFrameWrap.hidden = !deckScreenOpen;
+  if (deckScreenOpen && deckIndex >= 0 && !deckStage.querySelector("iframe")) {
+    renderDeckStage(D[deckIndex], false);
+  }
 };
 
 document.getElementById("deckCloseBtn").onclick = () => {
@@ -930,7 +944,7 @@ function renderTapes() {
     el.querySelector("a").href = d.u;
     el.querySelector(".deck-trigger").onclick = (ev) => {
       ev.stopPropagation();
-      loadIntoDeck(i, true);
+      loadIntoDeck(i, deckScreenOpen);
     };
     o.set = v => {
       el.classList.toggle("open", v);
