@@ -613,10 +613,11 @@
       ]);
 
       if (!adminRes.error && adminRes.data) isAdmin = true;
-      if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
-        currentProfile = profRes.data;
-        isFriend = isAdmin || profRes.data.role === "friend" || Boolean(profRes.data.is_friend);
-      }
+     if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
+  currentProfile = profRes.data;
+  if (profRes.data.role === "owner") isAdmin = true;
+  isFriend = isAdmin || profRes.data.role === "friend" || Boolean(profRes.data.is_friend) === true;
+}
       await loadMyFriendRequest();
     } catch (e) {}
 
