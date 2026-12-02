@@ -48,10 +48,18 @@ footer a:hover{color:var(--rose)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<header><span>retoyes://home</span><nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav></header>
+<header><span>retoyes://home</span><nav aria-label="Language"><button type="button" data-l="ru">RU</button><button type="button" data-l="uk">UA</button><button type="button" data-l="en">EN</button></nav></header>
 <main>
 <div class="hero">
-<div><h1>RETOYES</h1><p class="lead" data-t="lead"></p><div class="hero-actions"><a class="go" href="music.html" data-t="music"></a><a class="go go-secondary" href="memories.html" data-t="memories"></a><a class="go go-secondary" href="guestbook.html" data-t="guestbook"></a></div></div>
+<div>
+  <h1>RETOYES</h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="hero-actions">
+    <a class="go" href="music.html" data-t="music"></a>
+    <a class="go go-secondary" href="memories.html" data-t="memories"></a>
+    <a class="go go-secondary" href="guestbook.html" data-t="guestbook"></a>
+  </div>
+</div>
 <svg class="night" viewBox="0 -25 310 365" aria-hidden="true">
 <circle cx="205" cy="75" r="95" fill="#501C32" opacity=".22"/>
 <rect x="45" y="55" width="210" height="230" fill="#101B38"/>
@@ -81,8 +89,8 @@ footer a:hover{color:var(--rose)}
 </main>
 <footer><a href="https://retoyes.github.io/Special/" data-t="floor"></a></footer>
 <script>
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
 
 const T = {
   ru: {
@@ -110,4 +118,101 @@ const T = {
     music: "♫ Музика →",
     memories: "✦ Спогади →",
     guestbook: "✉ Гостьова →",
-    lead: "Тихий куточок, де лишається те, що хочеться пам'ятати
+    lead: "Тихий куточок, де лишається те, що хочеться пам'ятати.",
+    now: "Зараз",
+    doing: "Займаюся",
+    dream: "сайтом мрії",
+    listen: "Слухаю",
+    play: "Граю",
+    games: "проходжу Cyberpunk, граю в Dota",
+    also: "А ще",
+    burn: "намагаюся не вигоріти",
+    discord: "Двері прочинені.",
+    soon: "Запрошення скоро з'явиться.",
+    traces: "Останні сліди",
+    u1: "З'явився перший макет нової головної.",
+    u2: "Обрано кольори ночі.",
+    u3: "Старий сайт вирішено зберегти.",
+    floor: "2-й поверх зачинено"
+  },
+  en: {
+    music: "♫ Music →",
+    memories: "✦ Memories →",
+    guestbook: "✉ Guestbook →",
+    lead: "A quiet corner that keeps what we want to remember.",
+    now: "Now",
+    doing: "Working on",
+    dream: "my dream website",
+    listen: "Listening to",
+    play: "Playing",
+    games: "working through Cyberpunk, playing Dota",
+    also: "Also",
+    burn: "trying not to burn out",
+    discord: "The door is ajar.",
+    soon: "An invite is coming soon.",
+    traces: "Latest traces",
+    u1: "The first draft of the new home page appeared.",
+    u2: "The colours of the night were chosen.",
+    u3: "We decided to keep the old site.",
+    floor: "2nd floor is closed"
+  }
+};
+
+let currentLang = "ru";
+
+function getDict(l) {
+  return T[l] || T.ru;
+}
+
+function setLang(l) {
+  currentLang = T[l] ? l : "ru";
+  document.documentElement.lang = currentLang;
+  const dict = getDict(currentLang);
+  document.querySelectorAll("[data-t]").forEach(e => {
+    const k = e.dataset.t;
+    if (typeof dict[k] === "string" && dict[k].length > 0) {
+      e.textContent = dict[k];
+    }
+  });
+  document.querySelectorAll("[data-l]").forEach(b => {
+    b.setAttribute("aria-pressed", b.dataset.l === currentLang);
+  });
+  try { localStorage.setItem("lang", currentLang); } catch (e) {}
+}
+
+document.querySelectorAll("[data-l]").forEach(b => {
+  b.onclick = () => setLang(b.dataset.l);
+});
+
+window.addEventListener("storage", e => {
+  if (e.key === "lang" && T[e.newValue]) setLang(e.newValue);
+});
+
+let saved;
+try { saved = localStorage.getItem("lang"); } catch (e) {}
+setLang(T[saved] ? saved : "ru");
+
+const hasSb =
+  window.supabase &&
+  SUPABASE_URL && !SUPABASE_URL.includes("YOUR_SUPABASE_URL") &&
+  SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+
+if (hasSb) {
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  sb.from("site_texts")
+    .select("key, text_ru, text_uk, text_en")
+    .eq("page", "home")
+    .then(({ data, error }) => {
+      if (error || !Array.isArray(data) || !data.length) return;
+      data.forEach(row => {
+        if (!row.key) return;
+        if (typeof row.text_ru === "string" && row.text_ru.trim()) T.ru[row.key] = row.text_ru;
+        if (typeof row.text_uk === "string" && row.text_uk.trim()) T.uk[row.key] = row.text_uk;
+        if (typeof row.text_en === "string" && row.text_en.trim()) T.en[row.key] = row.text_en;
+      });
+      setLang(currentLang);
+    });
+}
+</script>
+</body>
+</html>
