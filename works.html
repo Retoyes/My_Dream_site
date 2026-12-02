@@ -1102,6 +1102,8 @@ function categoryLabel(cat) {
   const map = {
     programs: t("catCode"),
     art: t("catArt"),
+    memes: t("catMeme"),
+    ideas: t("catIdea"),
     music: t("catMusic"),
     other: t("catOther")
   };
@@ -1294,7 +1296,6 @@ function buildWorkCard(w, idx) {
   const accent = author && isSafeCssColor(author.accent_color) ? cleanText(author.accent_color) : "#C9718F";
   card.style.setProperty("--card-accent", accent);
 
-  // Top meta: Author + Category badge + Pinned
   const topMeta = document.createElement("div");
   topMeta.className = "work-top-meta";
 
@@ -1340,13 +1341,11 @@ function buildWorkCard(w, idx) {
 
   card.appendChild(topMeta);
 
-  // Title
   const titleEl = document.createElement("h2");
   titleEl.className = "work-title";
   titleEl.textContent = cleanText(w.title);
   card.appendChild(titleEl);
 
-  // Optional Image
   if (cleanText(w.image_url) && isSafeHttpUrl(w.image_url)) {
     const imgWrap = document.createElement("div");
     imgWrap.className = "work-img-wrap";
@@ -1361,7 +1360,6 @@ function buildWorkCard(w, idx) {
     card.appendChild(imgWrap);
   }
 
-  // Body
   if (cleanText(w.body)) {
     const bodyEl = document.createElement("p");
     bodyEl.className = "work-body";
@@ -1369,7 +1367,6 @@ function buildWorkCard(w, idx) {
     card.appendChild(bodyEl);
   }
 
-  // Optional Code / Text snippet
   if (cleanText(w.code_snippet)) {
     const pre = document.createElement("pre");
     pre.className = "work-code";
@@ -1377,7 +1374,6 @@ function buildWorkCard(w, idx) {
     card.appendChild(pre);
   }
 
-  // Optional External Link
   if (cleanText(w.link_url) && isSafeHttpUrl(w.link_url)) {
     const lRow = document.createElement("div");
     lRow.className = "work-link-row";
@@ -1391,7 +1387,6 @@ function buildWorkCard(w, idx) {
     card.appendChild(lRow);
   }
 
-  // Reactions bar (anyone can react)
   const reactBar = document.createElement("div");
   reactBar.className = "reactions-bar";
   const workReacts = reactionsList.filter(r => r.work_id === w.id);
@@ -1408,7 +1403,6 @@ function buildWorkCard(w, idx) {
   });
   card.appendChild(reactBar);
 
-  // Comments toggle & Admin/Author controls
   const workComments = commentsList.filter(c => c.work_id === w.id);
   const actionsRow = document.createElement("div");
   actionsRow.className = "work-actions-row";
@@ -1446,7 +1440,6 @@ function buildWorkCard(w, idx) {
   }
   card.appendChild(actionsRow);
 
-  // Comments panel
   const comBox = document.createElement("div");
   comBox.className = "comments-panel";
   comBox.hidden = !isOpen;
@@ -1491,7 +1484,6 @@ function buildWorkCard(w, idx) {
     comBox.appendChild(item);
   });
 
-  // Add comment form (open to anyone; pre-filled if signed in)
   const cForm = document.createElement("form");
   cForm.className = "comment-form";
 
@@ -1816,31 +1808,6 @@ async function resolveMemberState(user) {
     console.warn("Works member lookup error:", err);
   }
 
-  // Обычный залогиненный пользователь остаётся в сессии, просто не получает прав Friend/Admin
-  updateHeaderAccountUi();
-  renderBoard();
-  return true;
-}
-
-  try {
-    const [adminRes, profRes] = await Promise.all([
-      sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle(),
-      sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle()
-    ]);
-
-    if (!adminRes.error && adminRes.data) isAdmin = true;
-    if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
-      currentProfile = profRes.data;
-      if (profRes.data.role === "owner") isAdmin = true;
-      if (profRes.data.role === "friend" || Boolean(profRes.data.is_friend) === true) {
-        isFriend = true;
-      }
-    }
-  } catch (err) {
-    console.warn("Works member lookup error:", err);
-  }
-
-  // Обычный залогиненный пользователь остаётся в сессии, просто не получает прав Friend/Admin
   updateHeaderAccountUi();
   renderBoard();
   return true;
