@@ -48,6 +48,11 @@ header{
 .brand-link{color:var(--text);text-decoration:none;letter-spacing:.04em}
 .brand-link:hover{color:var(--rose)}
 .route-tag{color:var(--dim);font-size:13px}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nav-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav-links a{font-size:13px;text-decoration:none;color:var(--dim)}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text)}
+.nav-links a[aria-current="page"]{border-bottom:1px solid var(--rose)}
 button{
   font:inherit;
   font-size:13px;
@@ -58,6 +63,11 @@ button{
   cursor:pointer;
 }
 button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
+.user-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #501c3275;background:#101b3899;color:var(--text);padding:5px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.user-btn:hover{border-color:var(--rose)}
+.user-btn.signed-in{border-color:var(--rose);background:var(--panel)}
+.user-avatar-dot{width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid var(--rose);display:none}
+.user-btn.signed-in .user-avatar-dot.has-img{display:inline-block}
 a{color:var(--rose);text-underline-offset:4px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
   outline:2px solid var(--rose);
@@ -88,6 +98,63 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 .composer-title{font:400 22px Georgia,serif;color:var(--text)}
 .composer-hint{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
 
+.mode-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+  padding:10px 12px;
+  background:#090D19;
+  border:1px solid #501c3266;
+}
+.mode-switch{display:flex;gap:8px;flex-wrap:wrap}
+.mode-btn{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  padding:6px 12px;
+  color:var(--dim);
+  background:#0b1124;
+  border:1px solid #501c3266;
+}
+.mode-btn:hover:not(:disabled){color:var(--text);border-color:var(--wine)}
+.mode-btn[aria-pressed="true"]{
+  color:var(--text);
+  background:var(--panel);
+  border-color:var(--rose);
+}
+.mode-btn:disabled{opacity:.45;cursor:not-allowed}
+.member-identity-preview{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  color:var(--dim);
+}
+.member-identity-preview[hidden]{display:none}
+.member-preview-avatar{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--rose);
+  background:#101B38;
+}
+.member-preview-badge{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--rose);
+  background:#101B38;
+  color:var(--rose);
+  font-size:13px;
+}
+
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{display:flex;flex-direction:column;gap:6px;position:relative}
 .field.full{grid-column:1 / -1}
@@ -109,6 +176,7 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   font:15px/1.55 system-ui,-apple-system,sans-serif;
   transition:border-color .2s ease,background-color .2s ease;
 }
+.field input:read-only{opacity:.82;background:#0d1428;border-style:dashed}
 .field input:hover,.field select:hover,.field textarea:hover{border-color:#501c32}
 .field textarea{min-height:112px;resize:vertical}
 
@@ -567,6 +635,40 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   flex-wrap:wrap;
   margin-bottom:10px;
 }
+.note-author-wrap{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.note-member-avatar{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--rose);
+  background:#101B38;
+  flex-shrink:0;
+}
+.note-member-link{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:14px;
+  color:var(--text);
+  text-decoration:none;
+  border-bottom:1px dashed rgba(201,113,143,.65);
+}
+.note-member-link:hover{
+  color:var(--rose);
+  border-bottom-style:solid;
+}
+.note-member-pill{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:10px;
+  padding:1px 6px;
+  border:1px solid rgba(201,113,143,.55);
+  color:#f5d5e1;
+  background:rgba(80,28,50,.45);
+}
 .note-author{
   font-family:ui-monospace,Consolas,monospace;
   font-size:14px;
@@ -702,20 +804,35 @@ footer a:hover{color:var(--rose)}
   justify-content:center;
   padding:18px;
   z-index:50;
+  overflow-y:auto;
 }
 .modal-backdrop[hidden]{display:none}
 .modal-card{
   width:100%;
-  max-width:410px;
+  max-width:430px;
   background:var(--panel);
   border:1px solid var(--wine);
   padding:22px;
   box-shadow:0 18px 50px #000000b8;
+  max-height:92vh;
+  overflow-y:auto;
 }
 .modal-card h3{font:400 22px Georgia,serif;margin-bottom:14px}
 .modal-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .modal-actions button{border:1px solid var(--wine);color:var(--text)}
 .modal-msg{margin-top:10px;font-size:13px;color:var(--rose);min-height:18px;overflow-wrap:anywhere}
+
+.corner-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.corner-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--rose);background:#090D19;flex-shrink:0}
+.corner-avatar-ph{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#090D19;border:2px solid var(--rose);font-family:ui-monospace,Consolas,monospace;font-size:20px;color:var(--rose);flex-shrink:0}
+.corner-nick{font:400 20px Georgia,serif;color:var(--text);overflow-wrap:anywhere}
+.corner-role{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose);text-transform:uppercase;letter-spacing:.06em}
+.corner-into{font-size:13px;color:var(--dim);margin-top:4px;overflow-wrap:anywhere}
+.corner-lines{display:grid;gap:6px;padding:12px;background:#090D19;border:1px solid #501c3255;font-size:13px;color:var(--dim);margin-bottom:14px}
+.corner-lines strong{color:var(--text);font-weight:500}
+.corner-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.corner-links a{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 9px;border:1px solid #501c3275;background:#090D19;text-decoration:none}
+.corner-links a:hover{border-color:var(--rose)}
 
 @media(max-width:720px){
   .style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -742,11 +859,24 @@ footer a:hover{color:var(--rose)}
     <a class="brand-link" href="index.html">RETOYES</a>
     <span class="route-tag">retoyes://guestbook</span>
   </div>
-  <nav aria-label="Language">
-    <button type="button" data-l="ru">RU</button>
-    <button type="button" data-l="uk">UA</button>
-    <button type="button" data-l="en">EN</button>
-  </nav>
+  <div class="header-right">
+    <nav class="nav-links" aria-label="Sections">
+      <a href="memories.html" data-t="navMemories"></a>
+      <a href="guestbook.html" aria-current="page" data-t="navGuestbook"></a>
+      <a href="friends.html" data-t="navFriends"></a>
+      <a href="works.html" data-t="navWorks"></a>
+    </nav>
+    <button type="button" id="userCornerBtn" class="user-btn" aria-label="Account / Corner">
+      <img id="headerAvatarImg" class="user-avatar-dot" alt="">
+      <span aria-hidden="true">👤</span>
+      <span id="userCornerLabel" data-t="signInShort"></span>
+    </button>
+    <nav aria-label="Language">
+      <button type="button" data-l="ru">RU</button>
+      <button type="button" data-l="uk">UA</button>
+      <button type="button" data-l="en">EN</button>
+    </nav>
+  </div>
 </header>
 
 <main>
@@ -763,6 +893,18 @@ footer a:hover{color:var(--rose)}
     <div class="composer-top">
       <h2 id="composerTitle" class="composer-title" data-t="composeHeading"></h2>
       <span class="composer-hint" data-t="moderationHint"></span>
+    </div>
+
+    <div class="mode-bar">
+      <div class="mode-switch" role="group" aria-label="Posting mode">
+        <button type="button" id="modeGuestBtn" class="mode-btn" aria-pressed="true" data-t="modeGuest"></button>
+        <button type="button" id="modeMemberBtn" class="mode-btn" aria-pressed="false" data-t="modeMember"></button>
+      </div>
+      <div id="memberIdentityPreview" class="member-identity-preview" hidden>
+        <img id="memberPreviewAvatar" class="member-preview-avatar" alt="" hidden>
+        <span id="memberPreviewBadge" class="member-preview-badge" aria-hidden="true">✦</span>
+        <span id="memberPreviewText"></span>
+      </div>
     </div>
 
     <form id="guestbookForm" novalidate>
@@ -888,8 +1030,22 @@ footer a:hover{color:var(--rose)}
 
 <footer>
   <span>retoyes</span>
-  <button type="button" id="openAuthBtn">key</button>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <button type="button" id="footerCornerBtn" data-t="cornerBtn"></button>
+    <button type="button" id="openAuthBtn">key</button>
+  </div>
 </footer>
+
+<div id="cornerModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cornerHeading">
+  <div class="modal-card">
+    <h3 id="cornerHeading" data-t="cornerHeading"></h3>
+    <div id="cornerBody"></div>
+    <div class="modal-actions">
+      <button type="button" id="cornerSignOutBtn" data-t="modLogout"></button>
+      <button type="button" id="closeCornerBtn" data-t="close"></button>
+    </div>
+  </div>
+</div>
 
 <div id="authModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="authHeading">
   <div class="modal-card">
@@ -993,10 +1149,31 @@ const EMOJI_CATALOG = [
 const I18N = {
   ru: {
     home: "← на главную",
+    navMemories: "Memories",
+    navGuestbook: "Guestbook",
+    navFriends: "Friends",
+    navWorks: "Our Works",
+    signInShort: "Войти",
+    cornerBtn: "Личный уголок",
+    cornerHeading: "Личный уголок",
+    cornerRoleOwner: "OWNER / ADMIN",
+    cornerRoleFriend: "FRIEND",
+    cornerCurrentlyInto: "Сейчас увлекаюсь",
+    cornerGames: "Игры",
+    cornerMusic: "Музыка",
+    cornerInterests: "Интересы",
+    cornerOpenFriends: "Профиль в Friends",
+    cornerOpenWorks: "Our Works",
+    cornerOpenMemories: "Memories",
+    cornerOpenGuestbook: "Guestbook",
     title: "Оставь что-нибудь после себя.",
     lead: "Оставь здесь пару слов. Возможно, кто-то прочитает их спустя долгое время.",
     composeHeading: "Оставить записку",
     moderationHint: "После проверки появится на стене",
+    modeGuest: "Write as Guest",
+    modeMember: "Write as Myself",
+    memberPreviewText: "Как {nick} • аватар и ссылка на профиль",
+    memberNoProfileNotice: "Аккаунт вошёл, но профиль друга ещё не создан — доступен только режим гостя.",
     lblName: "Имя или псевдоним *",
     lblMessage: "Сообщение *",
     lblSignature: "Подпись / статус (необязательно)",
@@ -1061,6 +1238,7 @@ const I18N = {
     errInvalidStyle: "Выбрано недопустимое оформление карточки.",
     errTooManyDeco: "Можно выбрать не более 2 декоративных элементов.",
     errInvalidDeco: "Выбран недопустимый декоративный элемент.",
+    errMemberRequired: "Режим Write as Myself доступен только при входе в профиль друга/владельца.",
     sentPending: "Записка отправлена и ждёт модерации перед публикацией.",
     sendErrorPrefix: "Не удалось сохранить записку",
     modHeading: "Модерация гостевой книги",
@@ -1077,20 +1255,41 @@ const I18N = {
     modUpdated: "Статус обновлён.",
     modDeleted: "Запись удалена.",
     modErrorPrefix: "Ошибка модерации",
-    authTitle: "Вход модератора",
+    authTitle: "Вход в аккаунт",
     authPassLabel: "Пароль",
     authSubmit: "Войти",
     close: "Закрыть",
     needConfig: "Не заданы параметры подключения Supabase.",
     authErrorPrefix: "Ошибка входа",
-    notAdmin: "Этот аккаунт не найден в admin_users. Сессия завершена."
+    noMemberAccess: "Аккаунт не найден в admin_users и не имеет активного профиля друга."
   },
   uk: {
     home: "← на головну",
+    navMemories: "Memories",
+    navGuestbook: "Guestbook",
+    navFriends: "Friends",
+    navWorks: "Our Works",
+    signInShort: "Увійти",
+    cornerBtn: "Особистий куточок",
+    cornerHeading: "Особистий куточок",
+    cornerRoleOwner: "OWNER / ADMIN",
+    cornerRoleFriend: "FRIEND",
+    cornerCurrentlyInto: "Зараз захоплююсь",
+    cornerGames: "Ігри",
+    cornerMusic: "Музика",
+    cornerInterests: "Інтереси",
+    cornerOpenFriends: "Профіль у Friends",
+    cornerOpenWorks: "Our Works",
+    cornerOpenMemories: "Memories",
+    cornerOpenGuestbook: "Guestbook",
     title: "Залиш щось по собі.",
     lead: "Залиш тут кілька слів. Можливо, хтось прочитає їх через довгий час.",
     composeHeading: "Залишити записку",
     moderationHint: "Після перевірки з'явиться на стіні",
+    modeGuest: "Write as Guest",
+    modeMember: "Write as Myself",
+    memberPreviewText: "Як {nick} • аватар та посилання на профіль",
+    memberNoProfileNotice: "Вхід виконано, але профіль друга ще не створено — доступний лише режим гостя.",
     lblName: "Ім'я або псевдонім *",
     lblMessage: "Повідомлення *",
     lblSignature: "Підпис / статус (необов'язково)",
@@ -1155,6 +1354,7 @@ const I18N = {
     errInvalidStyle: "Обрано неприпустиме оформлення картки.",
     errTooManyDeco: "Можна обрати не більше 2 декоративних елементів.",
     errInvalidDeco: "Обрано неприпустимий декоративний елемент.",
+    errMemberRequired: "Режим Write as Myself доступний лише при вході у профіль друга/власника.",
     sentPending: "Записку надіслано й вона очікує на модерацію перед публікацією.",
     sendErrorPrefix: "Не вдалося зберегти записку",
     modHeading: "Модерація гостьової книги",
@@ -1171,20 +1371,41 @@ const I18N = {
     modUpdated: "Статус оновлено.",
     modDeleted: "Запис видалено.",
     modErrorPrefix: "Помилка модерації",
-    authTitle: "Вхід модератора",
+    authTitle: "Вхід в акаунт",
     authPassLabel: "Пароль",
     authSubmit: "Увійти",
     close: "Закрити",
     needConfig: "Не вказано параметри підключення Supabase.",
     authErrorPrefix: "Помилка входу",
-    notAdmin: "Цей акаунт не знайдено в admin_users. Сесію завершено."
+    noMemberAccess: "Акаунт не знайдено в admin_users та не має активного профілю друга."
   },
   en: {
     home: "← home",
+    navMemories: "Memories",
+    navGuestbook: "Guestbook",
+    navFriends: "Friends",
+    navWorks: "Our Works",
+    signInShort: "Sign in",
+    cornerBtn: "Personal corner",
+    cornerHeading: "Personal corner",
+    cornerRoleOwner: "OWNER / ADMIN",
+    cornerRoleFriend: "FRIEND",
+    cornerCurrentlyInto: "Currently into",
+    cornerGames: "Games",
+    cornerMusic: "Music",
+    cornerInterests: "Interests",
+    cornerOpenFriends: "Profile in Friends",
+    cornerOpenWorks: "Our Works",
+    cornerOpenMemories: "Memories",
+    cornerOpenGuestbook: "Guestbook",
     title: "Leave something behind.",
     lead: "Leave a few words here. Maybe someone will read them a long time from now.",
     composeHeading: "Leave a note",
     moderationHint: "Appears on the wall once approved",
+    modeGuest: "Write as Guest",
+    modeMember: "Write as Myself",
+    memberPreviewText: "As {nick} • avatar & profile link",
+    memberNoProfileNotice: "Signed in, but no friend profile is linked yet — guest mode is available.",
     lblName: "Name or handle *",
     lblMessage: "Message *",
     lblSignature: "Signature / status (optional)",
@@ -1249,6 +1470,7 @@ const I18N = {
     errInvalidStyle: "Selected card style is not allowed.",
     errTooManyDeco: "You can pick at most 2 decorations.",
     errInvalidDeco: "Selected decoration is not allowed.",
+    errMemberRequired: "Write as Myself is available only when signed in as a friend or owner.",
     sentPending: "Your note has been sent and is waiting for moderation before publishing.",
     sendErrorPrefix: "Could not save note",
     modHeading: "Guestbook Moderation",
@@ -1265,13 +1487,13 @@ const I18N = {
     modUpdated: "Status updated.",
     modDeleted: "Entry deleted.",
     modErrorPrefix: "Moderation error",
-    authTitle: "Moderator Sign In",
+    authTitle: "Account Sign In",
     authPassLabel: "Password",
     authSubmit: "Sign in",
     close: "Close",
     needConfig: "Supabase connection settings are missing.",
     authErrorPrefix: "Sign-in error",
-    notAdmin: "This account is not in admin_users. Session signed out."
+    noMemberAccess: "This account is not in admin_users and has no active friend profile."
   }
 };
 
@@ -1300,6 +1522,13 @@ const styleGrid = document.getElementById("styleGrid");
 const decoRow = document.getElementById("decoRow");
 const decoCounter = document.getElementById("decoCounter");
 
+const modeGuestBtn = document.getElementById("modeGuestBtn");
+const modeMemberBtn = document.getElementById("modeMemberBtn");
+const memberIdentityPreview = document.getElementById("memberIdentityPreview");
+const memberPreviewAvatar = document.getElementById("memberPreviewAvatar");
+const memberPreviewBadge = document.getElementById("memberPreviewBadge");
+const memberPreviewText = document.getElementById("memberPreviewText");
+
 const emojiToggleBtn = document.getElementById("emojiToggleBtn");
 const emojiPicker = document.getElementById("emojiPicker");
 const emojiSearchInput = document.getElementById("emojiSearchInput");
@@ -1318,6 +1547,11 @@ const modFeedback = document.getElementById("modFeedback");
 const modList = document.getElementById("modList");
 
 const openAuthBtn = document.getElementById("openAuthBtn");
+const userCornerBtn = document.getElementById("userCornerBtn");
+const userCornerLabel = document.getElementById("userCornerLabel");
+const headerAvatarImg = document.getElementById("headerAvatarImg");
+const cornerModal = document.getElementById("cornerModal");
+const cornerBody = document.getElementById("cornerBody");
 const authModal = document.getElementById("authModal");
 const authForm = document.getElementById("authForm");
 const authEmailInput = document.getElementById("authEmail");
@@ -1329,20 +1563,38 @@ let lang = "ru";
 let selectedMood = "";
 let selectedStyle = "classic";
 let selectedDecorations = [];
+let authorMode = "guest";
+let savedGuestName = "";
 let emojiActiveCat = "all";
 let emojiSearchQuery = "";
 let isSubmitting = false;
 let approvedEntries = [];
 let totalApprovedCount = 0;
 let isLoadingWall = false;
+let profilesById = new Map();
 let currentUser = null;
+let currentProfile = null;
 let isAdmin = false;
+let isFriend = false;
 let activeModTab = "pending";
 let modEntries = [];
+let lastFocusedBeforeModal = null;
 
 function t(key) {
   const dict = I18N[lang] || I18N.ru;
   return dict[key] !== undefined ? dict[key] : (I18N.ru[key] || key);
+}
+
+function cleanText(val) {
+  return String(val ?? "").trim();
+}
+
+function isSafeHttpUrl(url) {
+  return /^https?:\/\//i.test(cleanText(url));
+}
+
+function canUseMemberMode() {
+  return Boolean(currentUser && (isAdmin || isFriend) && currentProfile);
 }
 
 function moodLabel(mood) {
@@ -1400,6 +1652,175 @@ function syncCounters() {
   updateCounter(gbName, nameCounter, 30);
   updateCounter(gbSignature, sigCounter, 50);
   updateCounter(gbMessage, msgCounter, 500);
+}
+
+function syncAuthorModeUi() {
+  const memberReady = canUseMemberMode();
+  if (!memberReady && authorMode === "member") {
+    authorMode = "guest";
+  }
+
+  modeGuestBtn.setAttribute("aria-pressed", String(authorMode === "guest"));
+  modeMemberBtn.setAttribute("aria-pressed", String(authorMode === "member"));
+  modeMemberBtn.disabled = !memberReady;
+
+  if (authorMode === "member" && memberReady) {
+    const nick = cleanText(currentProfile.nickname).slice(0, 30);
+    gbName.value = nick;
+    gbName.readOnly = true;
+    memberIdentityPreview.hidden = false;
+    memberPreviewText.textContent = t("memberPreviewText").replace("{nick}", nick);
+    memberPreviewBadge.textContent = cleanText(currentProfile.accent_symbol) || "✦";
+    const av = cleanText(currentProfile.avatar_url);
+    if (av && isSafeHttpUrl(av)) {
+      memberPreviewAvatar.src = av;
+      memberPreviewAvatar.alt = nick;
+      memberPreviewAvatar.hidden = false;
+    } else {
+      memberPreviewAvatar.removeAttribute("src");
+      memberPreviewAvatar.hidden = true;
+    }
+  } else {
+    gbName.readOnly = false;
+    if (gbName.value === cleanText(currentProfile?.nickname).slice(0, 30) && savedGuestName !== undefined) {
+      gbName.value = savedGuestName;
+    }
+    memberIdentityPreview.hidden = true;
+    memberPreviewAvatar.removeAttribute("src");
+    memberPreviewAvatar.hidden = true;
+  }
+  updateCounter(gbName, nameCounter, 30);
+}
+
+modeGuestBtn.onclick = () => {
+  if (authorMode === "member") {
+    savedGuestName = gbName.value;
+  }
+  authorMode = "guest";
+  gbName.value = savedGuestName || "";
+  setFeedback(gbFeedback, "");
+  syncAuthorModeUi();
+};
+
+modeMemberBtn.onclick = () => {
+  if (!canUseMemberMode()) return;
+  savedGuestName = gbName.value;
+  authorMode = "member";
+  setFeedback(gbFeedback, "");
+  syncAuthorModeUi();
+};
+
+function updateHeaderAccountUi() {
+  if (currentUser && (isAdmin || isFriend)) {
+    userCornerBtn.classList.add("signed-in");
+    const nick = cleanText(currentProfile?.nickname) || (isAdmin ? "OWNER" : "FRIEND");
+    userCornerLabel.textContent = nick;
+    const av = cleanText(currentProfile?.avatar_url);
+    if (av && isSafeHttpUrl(av)) {
+      headerAvatarImg.src = av;
+      headerAvatarImg.alt = nick;
+      headerAvatarImg.classList.add("has-img");
+    } else {
+      headerAvatarImg.removeAttribute("src");
+      headerAvatarImg.classList.remove("has-img");
+    }
+  } else {
+    userCornerBtn.classList.remove("signed-in");
+    userCornerLabel.textContent = t("signInShort");
+    headerAvatarImg.removeAttribute("src");
+    headerAvatarImg.classList.remove("has-img");
+  }
+}
+
+function renderCornerModal() {
+  cornerBody.innerHTML = "";
+  const nick = cleanText(currentProfile?.nickname) || currentUser?.email || "Member";
+  const roleText = isAdmin ? t("cornerRoleOwner") : t("cornerRoleFriend");
+  const avUrl = cleanText(currentProfile?.avatar_url);
+
+  const top = document.createElement("div");
+  top.className = "corner-top";
+
+  if (avUrl && isSafeHttpUrl(avUrl)) {
+    const img = document.createElement("img");
+    img.className = "corner-avatar";
+    img.src = avUrl;
+    img.alt = nick;
+    img.onerror = () => { img.style.display = "none"; };
+    top.appendChild(img);
+  } else {
+    const ph = document.createElement("div");
+    ph.className = "corner-avatar-ph";
+    ph.textContent = cleanText(currentProfile?.accent_symbol) || nick.slice(0, 1).toUpperCase();
+    top.appendChild(ph);
+  }
+
+  const info = document.createElement("div");
+  const roleEl = document.createElement("div");
+  roleEl.className = "corner-role";
+  roleEl.textContent = roleText;
+
+  const nickEl = document.createElement("div");
+  nickEl.className = "corner-nick";
+  nickEl.textContent = nick;
+
+  const intoEl = document.createElement("div");
+  intoEl.className = "corner-into";
+  const intoVal = cleanText(currentProfile?.currently_into);
+  intoEl.textContent = intoVal ? `${t("cornerCurrentlyInto")}: ${intoVal}` : (currentUser?.email || "");
+
+  info.append(roleEl, nickEl, intoEl);
+  top.appendChild(info);
+  cornerBody.appendChild(top);
+
+  const detailRows = [];
+  if (cleanText(currentProfile?.favorite_games)) detailRows.push([t("cornerGames"), currentProfile.favorite_games]);
+  if (cleanText(currentProfile?.favorite_music)) detailRows.push([t("cornerMusic"), currentProfile.favorite_music]);
+  if (cleanText(currentProfile?.interests)) detailRows.push([t("cornerInterests"), currentProfile.interests]);
+
+  if (detailRows.length) {
+    const linesBox = document.createElement("div");
+    linesBox.className = "corner-lines";
+    detailRows.forEach(([k, v]) => {
+      const line = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = `${k}: `;
+      line.append(strong, document.createTextNode(v));
+      linesBox.appendChild(line);
+    });
+    cornerBody.appendChild(linesBox);
+  }
+
+  const links = document.createElement("div");
+  links.className = "corner-links";
+  [
+    ["friends.html", t("cornerOpenFriends")],
+    ["works.html", t("cornerOpenWorks")],
+    ["memories.html", t("cornerOpenMemories")],
+    ["guestbook.html", t("cornerOpenGuestbook")]
+  ].forEach(([href, label]) => {
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = label;
+    links.appendChild(a);
+  });
+  cornerBody.appendChild(links);
+}
+
+function openCornerModal(triggerEl) {
+  lastFocusedBeforeModal = triggerEl || document.activeElement;
+  renderCornerModal();
+  cornerModal.hidden = false;
+  document.getElementById("closeCornerBtn").focus();
+}
+
+function closeCornerModal() {
+  if (cornerModal.hidden) return;
+  cornerModal.hidden = true;
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus({ preventScroll: true });
+    lastFocusedBeforeModal = null;
+  }
 }
 
 function renderMoodChips() {
@@ -1615,6 +2036,32 @@ function updateWallCountLabel() {
   wallCount.textContent = `${t("shownCount")} ${shown} ${t("ofCount")} ${total}`;
 }
 
+async function hydrateProfilesForEntries(rows) {
+  if (!sb || !Array.isArray(rows) || !rows.length) return;
+  const ids = Array.from(
+    new Set(
+      rows
+        .filter(r => r.author_mode === "member" && r.author_user_id && !profilesById.has(r.author_user_id))
+        .map(r => r.author_user_id)
+    )
+  );
+  if (!ids.length) return;
+
+  try {
+    const { data, error } = await sb
+      .from("profiles")
+      .select("id, nickname, avatar_url, accent_color, accent_symbol, role, is_active")
+      .in("id", ids)
+      .eq("is_active", true);
+
+    if (!error && Array.isArray(data)) {
+      data.forEach(p => profilesById.set(p.id, p));
+    }
+  } catch (err) {
+    console.warn("Guestbook profile lookup skipped:", err);
+  }
+}
+
 function renderApprovedStream() {
   notesStream.innerHTML = "";
   updateWallCountLabel();
@@ -1631,6 +2078,8 @@ function renderApprovedStream() {
   approvedEntries.forEach((entry, idx) => {
     const styleId = normalizeStyle(entry.card_style);
     const decos = normalizeDecorations(entry.decorations);
+    const isMemberEntry = entry.author_mode === "member" && Boolean(entry.author_user_id);
+    const linkedProfile = isMemberEntry ? profilesById.get(entry.author_user_id) : null;
 
     const article = document.createElement("article");
     article.className = `note-card style-${styleId}`;
@@ -1666,9 +2115,37 @@ function renderApprovedStream() {
     const top = document.createElement("div");
     top.className = "note-top";
 
-    const author = document.createElement("span");
-    author.className = "note-author";
-    author.textContent = entry.name;
+    const authorWrap = document.createElement("div");
+    authorWrap.className = "note-author-wrap";
+
+    if (isMemberEntry) {
+      const displayNick = cleanText(linkedProfile?.nickname) || entry.name;
+      const avUrl = cleanText(linkedProfile?.avatar_url);
+      if (avUrl && isSafeHttpUrl(avUrl)) {
+        const avImg = document.createElement("img");
+        avImg.className = "note-member-avatar";
+        avImg.src = avUrl;
+        avImg.alt = displayNick;
+        avImg.onerror = () => { avImg.style.display = "none"; };
+        authorWrap.appendChild(avImg);
+      }
+
+      const link = document.createElement("a");
+      link.className = "note-member-link";
+      link.href = `friends.html#friend-${encodeURIComponent(entry.author_user_id)}`;
+      link.textContent = displayNick;
+      authorWrap.appendChild(link);
+
+      const pill = document.createElement("span");
+      pill.className = "note-member-pill";
+      pill.textContent = linkedProfile?.role === "owner" ? t("cornerRoleOwner") : t("cornerRoleFriend");
+      authorWrap.appendChild(pill);
+    } else {
+      const author = document.createElement("span");
+      author.className = "note-author";
+      author.textContent = entry.name;
+      authorWrap.appendChild(author);
+    }
 
     const right = document.createElement("div");
     right.className = "note-top-right";
@@ -1689,7 +2166,7 @@ function renderApprovedStream() {
       right.appendChild(timeEl);
     }
 
-    top.append(author, right);
+    top.append(authorWrap, right);
     article.appendChild(top);
 
     const body = document.createElement("div");
@@ -1737,7 +2214,7 @@ async function loadApprovedEntries(reset = false) {
 
     const { data, error, count } = await sb
       .from("guestbook_entries")
-      .select("id, name, message, signature, mood, card_style, decorations, status, created_at, published_at", { count: "exact" })
+      .select("id, name, message, signature, mood, card_style, decorations, status, created_at, published_at, author_mode, author_user_id", { count: "exact" })
       .eq("status", "approved")
       .order("published_at", { ascending: false, nullsFirst: false })
       .order("created_at", { ascending: false })
@@ -1756,6 +2233,8 @@ async function loadApprovedEntries(reset = false) {
 
     hideWallStatus();
     const rows = Array.isArray(data) ? data : [];
+    await hydrateProfilesForEntries(rows);
+
     if (reset) {
       approvedEntries = rows;
     } else {
@@ -1780,7 +2259,14 @@ async function loadApprovedEntries(reset = false) {
 }
 
 function validateFormInput() {
-  const nameVal = (gbName.value || "").trim();
+  const isMember = authorMode === "member" && canUseMemberMode();
+  if (authorMode === "member" && !memberReadyCheck()) {
+    return { ok: false, error: t("errMemberRequired") };
+  }
+
+  const nameVal = isMember
+    ? cleanText(currentProfile.nickname).slice(0, 30)
+    : (gbName.value || "").trim();
   const msgVal = (gbMessage.value || "").trim();
   const sigVal = (gbSignature.value || "").trim();
 
@@ -1811,9 +2297,15 @@ function validateFormInput() {
       mood: selectedMood || null,
       card_style: selectedStyle,
       decorations: [...selectedDecorations],
-      status: "pending"
+      status: "pending",
+      author_mode: isMember ? "member" : "guest",
+      author_user_id: isMember ? currentUser.id : null
     }
   };
+}
+
+function memberReadyCheck() {
+  return Boolean(currentUser && (isAdmin || isFriend) && currentProfile);
 }
 
 gbForm.onsubmit = async e => {
@@ -1848,13 +2340,18 @@ gbForm.onsubmit = async e => {
       return;
     }
 
+    const keepMemberMode = authorMode === "member" && canUseMemberMode();
     gbForm.reset();
+    if (!keepMemberMode) {
+      savedGuestName = "";
+    }
     selectedMood = "";
     selectedStyle = "classic";
     selectedDecorations = [];
     renderMoodChips();
     renderStyleGrid();
     renderDecoRow();
+    syncAuthorModeUi();
     syncCounters();
     setFeedback(gbFeedback, t("sentPending"), "ok");
 
@@ -1871,7 +2368,12 @@ gbForm.onsubmit = async e => {
   }
 };
 
-gbName.addEventListener("input", () => updateCounter(gbName, nameCounter, 30));
+gbName.addEventListener("input", () => {
+  if (authorMode === "guest") {
+    savedGuestName = gbName.value;
+  }
+  updateCounter(gbName, nameCounter, 30);
+});
 gbSignature.addEventListener("input", () => updateCounter(gbSignature, sigCounter, 50));
 gbMessage.addEventListener("input", () => updateCounter(gbMessage, msgCounter, 500));
 
@@ -1884,7 +2386,7 @@ async function loadModerationEntries() {
   try {
     const { data, error } = await sb
       .from("guestbook_entries")
-      .select("id, name, message, signature, mood, card_style, decorations, status, created_at, published_at")
+      .select("id, name, message, signature, mood, card_style, decorations, status, created_at, published_at, author_mode, author_user_id")
       .eq("status", activeModTab)
       .order("created_at", { ascending: false });
 
@@ -1926,7 +2428,11 @@ function renderModerationList() {
 
     const meta = document.createElement("span");
     meta.className = "mod-item-meta";
-    const parts = [item.status, normalizeStyle(item.card_style)];
+    const parts = [
+      item.status,
+      item.author_mode === "member" ? "myself" : "guest",
+      normalizeStyle(item.card_style)
+    ];
     const decs = normalizeDecorations(item.decorations);
     if (decs.length) parts.push(`deco:${decs.length}`);
     if (item.mood) parts.push(moodLabel(item.mood));
@@ -2041,52 +2547,76 @@ document.querySelectorAll("[data-mod-tab]").forEach(btn => {
 
 document.getElementById("modRefreshBtn").onclick = () => loadModerationEntries();
 
-async function checkAdminAccess(user) {
+async function resolveMemberState(user) {
   currentUser = user || null;
+  currentProfile = null;
   isAdmin = false;
+  isFriend = false;
+  modPanel.hidden = true;
+
   if (!sb || !currentUser) {
-    modPanel.hidden = true;
+    updateHeaderAccountUi();
+    syncAuthorModeUi();
     return false;
   }
 
   try {
-    const { data, error } = await sb
-      .from("admin_users")
-      .select("user_id")
-      .eq("user_id", currentUser.id)
-      .maybeSingle();
+    const [adminRes, profRes] = await Promise.all([
+      sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle(),
+      sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle()
+    ]);
 
-    if (!error && data) {
+    if (!adminRes.error && adminRes.data) {
       isAdmin = true;
-      modPanel.hidden = false;
-      modUser.textContent = currentUser.email || currentUser.id;
-      await loadModerationEntries();
-      return true;
+    }
+    if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
+      currentProfile = profRes.data;
+      profilesById.set(profRes.data.id, profRes.data);
+      if (profRes.data.role === "friend" || !isAdmin) {
+        isFriend = true;
+      }
     }
   } catch (err) {
-    console.warn("Admin check error:", err);
+    console.warn("Guestbook member lookup error:", err);
   }
 
-  isAdmin = false;
-  currentUser = null;
-  modPanel.hidden = true;
-  try {
-    await sb.auth.signOut();
-  } catch (e) {}
-  return false;
+  if (!isAdmin && !isFriend) {
+    currentUser = null;
+    currentProfile = null;
+    try { await sb.auth.signOut(); } catch (e) {}
+    updateHeaderAccountUi();
+    syncAuthorModeUi();
+    return false;
+  }
+
+  if (isAdmin) {
+    modPanel.hidden = false;
+    modUser.textContent = currentUser.email || currentUser.id;
+    await loadModerationEntries();
+  }
+
+  if (canUseMemberMode()) {
+    if (authorMode === "guest" && !gbName.value.trim()) {
+      savedGuestName = gbName.value;
+      authorMode = "member";
+    }
+  } else if (!isAdmin) {
+    setFeedback(gbFeedback, t("memberNoProfileNotice"), "");
+  }
+
+  updateHeaderAccountUi();
+  syncAuthorModeUi();
+  renderApprovedStream();
+  return true;
 }
 
-function openAuthModal() {
+function openAuthModal(triggerEl) {
+  lastFocusedBeforeModal = triggerEl || document.activeElement;
   authMsg.textContent = "";
   if (!sb) {
     authModal.hidden = false;
     authMsg.textContent = t("needConfig");
     closeAuthBtn.focus();
-    return;
-  }
-  if (isAdmin) {
-    modPanel.hidden = false;
-    modPanel.scrollIntoView({ behavior: "smooth" });
     return;
   }
   authModal.hidden = false;
@@ -2096,11 +2626,43 @@ function openAuthModal() {
 function closeAuthModal() {
   if (authModal.hidden) return;
   authModal.hidden = true;
-  openAuthBtn.focus();
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus({ preventScroll: true });
+    lastFocusedBeforeModal = null;
+  }
 }
 
-openAuthBtn.onclick = openAuthModal;
+userCornerBtn.onclick = () => {
+  if (currentUser && (isAdmin || isFriend)) {
+    openCornerModal(userCornerBtn);
+  } else {
+    openAuthModal(userCornerBtn);
+  }
+};
+
+document.getElementById("footerCornerBtn").onclick = () => {
+  if (currentUser && (isAdmin || isFriend)) {
+    openCornerModal(document.getElementById("footerCornerBtn"));
+  } else {
+    openAuthModal(document.getElementById("footerCornerBtn"));
+  }
+};
+
+openAuthBtn.onclick = () => {
+  if (isAdmin) {
+    modPanel.hidden = false;
+    modPanel.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  openAuthModal(openAuthBtn);
+};
+
 closeAuthBtn.onclick = closeAuthModal;
+document.getElementById("closeCornerBtn").onclick = closeCornerModal;
+
+cornerModal.addEventListener("click", e => {
+  if (e.target === cornerModal) closeCornerModal();
+});
 
 authModal.addEventListener("click", e => {
   if (e.target === authModal) closeAuthModal();
@@ -2145,28 +2707,38 @@ authForm.onsubmit = async e => {
       return;
     }
 
-    const allowed = await checkAdminAccess(data.user);
+    const allowed = await resolveMemberState(data.user);
     if (!allowed) {
-      authMsg.textContent = t("notAdmin");
+      authMsg.textContent = t("noMemberAccess");
       return;
     }
 
     authModal.hidden = true;
     authForm.reset();
-    openAuthBtn.focus();
   } catch (err) {
     authMsg.textContent = `${t("authErrorPrefix")}: ${err?.message || err}`;
   }
 };
 
-document.getElementById("modLogoutBtn").onclick = async () => {
+async function handleSignOut() {
   if (sb) {
     try { await sb.auth.signOut(); } catch (e) {}
   }
   isAdmin = false;
+  isFriend = false;
   currentUser = null;
+  currentProfile = null;
+  authorMode = "guest";
+  gbName.value = savedGuestName || "";
   modPanel.hidden = true;
-};
+  cornerModal.hidden = true;
+  updateHeaderAccountUi();
+  syncAuthorModeUi();
+  renderApprovedStream();
+}
+
+document.getElementById("modLogoutBtn").onclick = handleSignOut;
+document.getElementById("cornerSignOutBtn").onclick = handleSignOut;
 
 function applyTranslations() {
   document.documentElement.lang = lang;
@@ -2180,6 +2752,8 @@ function applyTranslations() {
   document.querySelectorAll("[data-l]").forEach(btn => {
     btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
   });
+  updateHeaderAccountUi();
+  syncAuthorModeUi();
   renderMoodChips();
   renderStyleGrid();
   renderDecoRow();
@@ -2189,6 +2763,7 @@ function applyTranslations() {
   }
   renderApprovedStream();
   if (isAdmin) renderModerationList();
+  if (!cornerModal.hidden) renderCornerModal();
 }
 
 function setLang(l) {
@@ -2222,7 +2797,7 @@ async function initGuestbook() {
   try {
     const { data } = await sb.auth.getSession();
     if (data?.session?.user) {
-      await checkAdminAccess(data.session.user);
+      await resolveMemberState(data.session.user);
     }
   } catch (err) {
     console.warn("Session check skipped:", err);
