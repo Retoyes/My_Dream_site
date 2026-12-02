@@ -1078,7 +1078,7 @@ editProfileForm.onsubmit = async e => {
   editProfileMsg.textContent = "";
   editProfileMsg.className = "modal-msg";
 
-  const payload = {
+  const rawPayload = {
     nickname: nick,
     avatar_url: cleanText(document.getElementById("profAvatarUrl").value) || "",
     accent_symbol: cleanText(document.getElementById("profSymbol").value) || "",
@@ -1089,6 +1089,14 @@ editProfileForm.onsubmit = async e => {
     interests: cleanText(document.getElementById("profInterests").value) || "",
     bio: cleanText(document.getElementById("profBio").value) || ""
   };
+
+  // Only include columns that actually exist on the current profile row so missing columns aren't sent as null/unknown
+  const payload = {};
+  for (const [k, v] of Object.entries(rawPayload)) {
+    if (k === "nickname" || (currentProfile && Object.prototype.hasOwnProperty.call(currentProfile, k))) {
+      payload[k] = v;
+    }
+  }
 
   try {
     const { error } = await sb
