@@ -14,6 +14,10 @@
   --dim:#9A97AD;
   --note:#0d162e;
   --note-alt:#131f3f;
+  --sticky:#2d192b;
+  --postcard:#122042;
+  --ticket:#141a33;
+  --archive:#0b1122;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -85,10 +89,15 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 .composer-hint{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
 
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:6px}
+.field{display:flex;flex-direction:column;gap:6px;position:relative}
 .field.full{grid-column:1 / -1}
-.field-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.field label{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
+fieldset.field{border:0;padding:0;margin:0;min-width:0}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.field label,.field legend{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  color:var(--dim);
+}
 .char-count{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--dim)}
 .char-count.near{color:var(--rose)}
 .field input,.field select,.field textarea{
@@ -118,6 +127,221 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   color:var(--text);
   background:var(--panel);
   border-color:var(--rose);
+}
+
+/* Пресеты оформления */
+.style-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:2px;
+}
+.style-option{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  text-align:left;
+  padding:10px 11px;
+  background:#090D19;
+  border:1px solid #501c3260;
+  color:var(--dim);
+  transition:border-color .2s ease,background-color .2s ease,color .2s ease;
+}
+.style-option:hover{color:var(--text);border-color:var(--wine)}
+.style-option[aria-pressed="true"]{
+  color:var(--text);
+  background:var(--panel);
+  border-color:var(--rose);
+  box-shadow:0 0 0 1px #c9718f33;
+}
+.style-mini{
+  width:100%;
+  height:28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 8px;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:10px;
+  color:var(--dim);
+  background:var(--note);
+  border:1px solid #9a97ad29;
+  border-left:2px solid var(--wine);
+}
+.style-mini.s-sticky_note{
+  background:var(--sticky);
+  border-color:#c9718f66;
+  border-left-width:2px;
+  color:#e8c9a8;
+}
+.style-mini.s-postcard{
+  background:var(--postcard);
+  border:1px double #c9718f88;
+  border-left-style:double;
+}
+.style-mini.s-torn_paper{
+  background:#121d3b;
+  border:1px dashed #9a97ad66;
+  border-top:2px solid #c9718f88;
+  border-left-width:1px;
+}
+.style-mini.s-ticket{
+  background:var(--ticket);
+  border:1px dashed #c9718f77;
+  border-radius:4px;
+  border-left-style:dashed;
+}
+.style-mini.s-old_message{
+  background:var(--archive);
+  border:1px solid #4668b566;
+  color:#9fb4e0;
+}
+.style-name{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  color:var(--text);
+}
+.style-sub{
+  font-size:11px;
+  line-height:1.35;
+  color:var(--dim);
+}
+
+/* Декоративные элементы (макс 2) */
+.deco-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:4px;
+}
+.deco-limit{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--dim);
+}
+.deco-limit.at-limit{color:var(--rose)}
+.deco-row{display:flex;flex-wrap:wrap;gap:6px}
+.deco-chip{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  padding:5px 9px;
+  color:var(--dim);
+  background:#090D19;
+  border:1px solid #501c3260;
+  transition:color .2s ease,border-color .2s ease,background-color .2s ease;
+}
+.deco-chip:hover:not(:disabled){color:var(--text);border-color:var(--wine)}
+.deco-chip[aria-pressed="true"]{
+  color:var(--text);
+  background:var(--panel);
+  border-color:var(--rose);
+}
+.deco-chip:disabled{opacity:.42;cursor:not-allowed}
+
+/* Панель выбора эмодзи */
+.textarea-tools{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:4px;
+  flex-wrap:wrap;
+}
+.emoji-toggle-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  color:var(--text);
+  background:#090D19;
+  border:1px solid #501c3288;
+  padding:5px 10px;
+}
+.emoji-toggle-btn:hover,.emoji-toggle-btn[aria-expanded="true"]{
+  border-color:var(--rose);
+  background:var(--panel);
+}
+.emoji-picker{
+  margin-top:8px;
+  padding:12px;
+  background:#0b1124;
+  border:1px solid var(--wine);
+  box-shadow:0 12px 32px #00000099;
+}
+.emoji-picker[hidden]{display:none}
+.emoji-picker-top{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-bottom:10px;
+}
+.emoji-search{
+  flex:1;
+  min-width:0;
+  padding:7px 10px;
+  background:#090D19;
+  color:var(--text);
+  border:1px solid #501c3275;
+  font-size:13px;
+}
+.emoji-close-btn{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  color:var(--dim);
+  border:1px solid #501c3266;
+  padding:6px 10px;
+}
+.emoji-close-btn:hover{color:var(--text);border-color:var(--rose)}
+.emoji-cats{
+  display:flex;
+  gap:4px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.emoji-cat-btn{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  padding:4px 8px;
+  color:var(--dim);
+  border:1px solid transparent;
+}
+.emoji-cat-btn[aria-pressed="true"]{
+  color:var(--text);
+  border-color:var(--wine);
+  background:var(--panel);
+}
+.emoji-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(36px,1fr));
+  gap:4px;
+  max-height:164px;
+  overflow-y:auto;
+}
+.emoji-item{
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  line-height:1;
+  padding:0;
+  border:1px solid transparent;
+  border-radius:3px;
+}
+.emoji-item:hover{
+  background:var(--panel);
+  border-color:#501c32;
+}
+.emoji-empty{
+  grid-column:1 / -1;
+  padding:14px 8px;
+  text-align:center;
+  font-size:12px;
+  color:var(--dim);
 }
 
 .form-foot{
@@ -172,13 +396,14 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 .status-banner.err{border-color:var(--rose);color:var(--text)}
 .status-banner button{margin-top:10px;border-color:var(--wine);color:var(--text)}
 
-.notes-stream{display:grid;gap:14px}
+.notes-stream{display:grid;gap:16px}
 
 @keyframes noteAppear{
   from{opacity:0;transform:translateY(8px)}
   to{opacity:1;transform:translateY(0)}
 }
 
+/* Базовая карточка и стили пресетов */
 .note-card{
   position:relative;
   padding:18px 20px;
@@ -201,1132 +426,77 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   transform:translateY(-2px);
 }
 
+.note-card.style-sticky_note{
+  background:linear-gradient(160deg,#341c32,#241427);
+  border:1px solid #c9718f66;
+  border-left:3px solid var(--rose);
+  box-shadow:0 10px 26px #00000066;
+}
+.note-card.style-postcard{
+  background:linear-gradient(180deg,#122144,#0d1730);
+  border:2px double #c9718f75;
+  border-left:4px double var(--rose);
+  padding:20px 22px;
+}
+.note-card.style-torn_paper{
+  background:#111c39;
+  border:1px dashed #9a97ad66;
+  border-top:2px solid #c9718f88;
+  border-left:2px dashed var(--wine);
+}
+.note-card.style-ticket{
+  background:#121933;
+  border:1px dashed #c9718f77;
+  border-left:4px solid var(--rose);
+  border-radius:5px;
+}
+.note-card.style-old_message{
+  background:#0a1020;
+  border:1px solid #4668b559;
+  border-left:3px solid #4668b5;
+  font-family:ui-monospace,Consolas,monospace;
+}
+.note-card.style-old_message .note-body{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:15px;
+  line-height:1.62;
+  color:#dce3f2;
+}
+
+/* Аккуратный ряд декораций вверху карточки, не перекрывающий текст */
+.note-deco-strip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.note-deco-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  line-height:1.2;
+  padding:2px 7px;
+  border-radius:2px;
+  color:#e8c9a8;
+  background:#501c3238;
+  border:1px solid #c9718f4d;
+}
+.note-card.style-old_message .note-deco-badge{
+  color:#9fb4e0;
+  background:#4668b524;
+  border-color:#4668b555;
+}
+.note-card.style-ticket .note-deco-badge{
+  border-style:dashed;
+}
+
 .note-top{
   display:flex;
   justify-content:space-between;
   align-items:baseline;
   gap:12px;
   flex-wrap:wrap;
-  margin-bottom:10px;
-}
-.note-author{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:14px;
-  color:var(--text);
-  overflow-wrap:anywhere;
-}
-.note-top-right{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-.note-mood{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  color:var(--rose);
-  padding:2px 7px;
-  border:1px solid #c9718f55;
-  background:#501c3224;
-}
-.note-date{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  color:var(--dim);
-}
-.note-body{
-  font:400 17px/1.68 Georgia,serif;
-  color:var(--text);
-  white-space:pre-line;
-  overflow-wrap:anywhere;
-}
-.note-signature{
-  margin-top:11px;
-  padding-top:9px;
-  border-top:1px solid #9a97ad1f;
-  font:italic 14px/1.5 Georgia,serif;
-  color:var(--dim);
-  overflow-wrap:anywhere;
-}
-
-.empty-wall{
-  padding:32px 22px;
-  background:var(--panel);
-  border:1px dashed #501c3288;
-  color:var(--dim);
-  text-align:center;
-  font-size:15px;
-}
-
-.more-wrap{margin-top:20px;display:flex;justify-content:center}
-.more-btn{
-  padding:8px 18px;
-  border:1px solid var(--wine);
-  background:var(--panel);
-  color:var(--text);
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-}
-.more-btn:hover:not(:disabled){border-color:var(--rose)}
-.more-btn[hidden]{display:none}
-
-.mod-panel{
-  margin-top:52px;
-  padding:22px 24px;
-  background:var(--panel);
-  border:1px solid var(--wine);
-  box-shadow:0 0 50px #501c323d;
-}
-.mod-panel[hidden]{display:none}
-.mod-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:16px;
-}
-.mod-head h2{font:400 22px Georgia,serif}
-.mod-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.mod-tab{border:1px solid #501c3270;color:var(--dim);font-family:ui-monospace,Consolas,monospace;font-size:12px}
-.mod-tab[aria-pressed="true"]{color:var(--text);border-color:var(--rose);background:#090D19}
-.mod-list{display:grid;gap:10px}
-.mod-item{
-  padding:12px 14px;
-  background:#090D19;
-  border:1px solid #501c3260;
-  display:grid;
-  gap:8px;
-}
-.mod-item-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  gap:10px;
-  flex-wrap:wrap;
-}
-.mod-item-meta{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  color:var(--dim);
-  overflow-wrap:anywhere;
-}
-.mod-item-msg{
-  font-size:14px;
-  color:var(--text);
-  white-space:pre-line;
-  overflow-wrap:anywhere;
-}
-.mod-item-actions{display:flex;gap:8px;flex-wrap:wrap}
-.mod-item-actions button{border:1px solid #501c3288;color:var(--text);font-size:12px;padding:4px 10px}
-.mod-item-actions button.approve-btn:hover{border-color:#78b896}
-.mod-item-actions button.reject-btn:hover,.mod-item-actions button.del-btn:hover{border-color:var(--rose)}
-
-footer{
-  padding-top:56px;
-  padding-bottom:40px;
-  font-size:14px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:16px;
-  flex-wrap:wrap;
-}
-footer a{color:var(--dim)}
-footer a:hover{color:var(--rose)}
-
-.modal-backdrop{
-  position:fixed;
-  inset:0;
-  background:#050811d9;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  z-index:50;
-}
-.modal-backdrop[hidden]{display:none}
-.modal-card{
-  width:100%;
-  max-width:410px;
-  background:var(--panel);
-  border:1px solid var(--wine);
-  padding:22px;
-  box-shadow:0 18px 50px #000000b8;
-}
-.modal-card h3{font:400 22px Georgia,serif;margin-bottom:14px}
-.modal-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.modal-actions button{border:1px solid var(--wine);color:var(--text)}
-.modal-msg{margin-top:10px;font-size:13px;color:var(--rose);min-height:18px;overflow-wrap:anywhere}
-
-@media(max-width:640px){
-  .form-grid{grid-template-columns:1fr}
-  .note-card.inset-left,.note-card.inset-right{margin-left:0;margin-right:0}
-}
-@media(prefers-reduced-motion:reduce){
-  h1:hover,.note-card,.note-card:hover,.submit-btn,.field input,.field select,.field textarea,.mood-chip{
-    animation:none;
-    transition:none;
-    transform:none;
-  }
-}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
-<body>
-<header>
-  <div class="brand-group">
-    <a class="brand-link" href="index.html">RETOYES</a>
-    <span class="route-tag">retoyes://guestbook</span>
-  </div>
-  <nav aria-label="Language">
-    <button type="button" data-l="ru">RU</button>
-    <button type="button" data-l="uk">UA</button>
-    <button type="button" data-l="en">EN</button>
-  </nav>
-</header>
-
-<main>
-  <div class="top-nav">
-    <a href="index.html" data-t="home"></a>
-  </div>
-
-  <section class="hero-head">
-    <h1 data-t="title"></h1>
-    <p class="lead" data-t="lead"></p>
-  </section>
-
-  <section class="guestbook-composer" aria-labelledby="composerTitle">
-    <div class="composer-top">
-      <h2 id="composerTitle" class="composer-title" data-t="composeHeading"></h2>
-      <span class="composer-hint" data-t="moderationHint"></span>
-    </div>
-
-    <form id="guestbookForm" novalidate>
-      <div class="form-grid">
-        <div class="field">
-          <div class="field-head">
-            <label for="gbName" data-t="lblName"></label>
-            <span id="nameCounter" class="char-count">0 / 30</span>
-          </div>
-          <input id="gbName" name="name" type="text" maxlength="30" required autocomplete="nickname">
-        </div>
-
-        <div class="field">
-          <div class="field-head">
-            <label for="gbSignature" data-t="lblSignature"></label>
-            <span id="sigCounter" class="char-count">0 / 50</span>
-          </div>
-          <input id="gbSignature" name="signature" type="text" maxlength="50">
-        </div>
-
-        <div class="field full">
-          <span class="field-head" style="margin-bottom:2px">
-            <label for="moodChips" data-t="lblMood"></label>
-          </span>
-          <div id="moodChips" class="mood-row" role="group"></div>
-        </div>
-
-        <div class="field full">
-          <div class="field-head">
-            <label for="gbMessage" data-t="lblMessage"></label>
-            <span id="msgCounter" class="char-count">0 / 500</span>
-          </div>
-          <textarea id="gbMessage" name="message" maxlength="500" required></textarea>
-        </div>
-      </div>
-
-      <div class="form-foot">
-        <button type="submit" id="gbSubmitBtn" class="submit-btn" data-t="submitBtn"></button>
-        <div id="gbFeedback" class="feedback" role="status" aria-live="polite"></div>
-      </div>
-    </form>
-  </section>
-
-  <section class="wall-section" aria-labelledby="wallTitle">
-    <div class="wall-head">
-      <h2 id="wallTitle" data-t="wallHeading"></h2>
-      <span id="wallCount" class="wall-meta"></span>
-    </div>
-
-    <div id="wallStatus" class="status-banner" hidden></div>
-    <div id="notesStream" class="notes-stream" tabindex="-1"></div>
-
-    <div class="more-wrap">
-      <button type="button" id="loadMoreBtn" class="more-btn" hidden data-t="loadMore"></button>
-    </div>
-  </section>
-
-  <section id="modPanel" class="mod-panel" hidden aria-labelledby="modTitle">
-    <div class="mod-head">
-      <h2 id="modTitle" data-t="modHeading"></h2>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <span id="modUser" class="mod-item-meta"></span>
-        <button type="button" id="modRefreshBtn" data-t="modRefresh"></button>
-        <button type="button" id="modLogoutBtn" data-t="modLogout"></button>
-      </div>
-    </div>
-
-    <div class="mod-tabs">
-      <button type="button" class="mod-tab" data-mod-tab="pending" aria-pressed="true" data-t="tabPending"></button>
-      <button type="button" class="mod-tab" data-mod-tab="approved" aria-pressed="false" data-t="tabApproved"></button>
-      <button type="button" class="mod-tab" data-mod-tab="rejected" aria-pressed="false" data-t="tabRejected"></button>
-    </div>
-
-    <div id="modFeedback" class="feedback" style="margin-bottom:10px"></div>
-    <div id="modList" class="mod-list"></div>
-  </section>
-</main>
-
-<footer>
-  <span>retoyes</span>
-  <button type="button" id="openAuthBtn">key</button>
-</footer>
-
-<div id="authModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="authHeading">
-  <div class="modal-card">
-    <h3 id="authHeading" data-t="authTitle"></h3>
-    <form id="authForm">
-      <div class="form-grid" style="grid-template-columns:1fr">
-        <div class="field">
-          <label for="authEmail">Email</label>
-          <input id="authEmail" type="email" required autocomplete="username">
-        </div>
-        <div class="field">
-          <label for="authPass" data-t="authPassLabel"></label>
-          <input id="authPass" type="password" required autocomplete="current-password">
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="submit" data-t="authSubmit"></button>
-        <button type="button" id="closeAuthBtn" data-t="close"></button>
-      </div>
-      <div id="authMsg" class="modal-msg"></div>
-    </form>
-  </div>
-</div>
-
-<script>
-const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
-
-const PAGE_SIZE = 10;
-const MOODS = ["", "Calm", "Nostalgic", "Happy", "Tired", "Random"];
-
-const I18N = {
-  ru: {
-    home: "← на главную",
-    title: "Leave something behind.",
-    lead: "Оставь здесь пару слов. Возможно, кто-то прочитает их спустя долгое время.",
-    composeHeading: "Оставить записку",
-    moderationHint: "После проверки появится на стене",
-    lblName: "Имя или псевдоним *",
-    lblMessage: "Сообщение *",
-    lblSignature: "Подпись / статус (необязательно)",
-    lblMood: "Настроение (необязательно)",
-    moodNone: "Без настроения",
-    moodCalm: "Calm",
-    moodNostalgic: "Nostalgic",
-    moodHappy: "Happy",
-    moodTired: "Tired",
-    moodRandom: "Random",
-    submitBtn: "Отправить записку",
-    sendingBtn: "Отправка...",
-    wallHeading: "Записки на стене",
-    shownCount: "показано",
-    ofCount: "из",
-    loadingWall: "Загружаем записки...",
-    emptyWall: "Пока здесь тихо — опубликованных записок ещё нет.",
-    loadMore: "Загрузить ещё",
-    retry: "Повторить",
-    dbUnavailable: "Supabase сейчас недоступен. Отправка записей временно невозможна.",
-    dbLoadError: "Не удалось загрузить записки из Supabase",
-    errNameRequired: "Укажи имя или псевдоним.",
-    errNameMax: "Имя не должно превышать 30 символов.",
-    errMessageRequired: "Напиши текст сообщения.",
-    errMessageMax: "Сообщение не должно превышать 500 символов.",
-    errSignatureMax: "Подпись не должна превышать 50 символов.",
-    errInvalidMood: "Выбрано недопустимое настроение.",
-    sentPending: "Записка отправлена и ждёт модерации перед публикацией.",
-    sendErrorPrefix: "Не удалось сохранить записку",
-    modHeading: "Модерация гостевой книги",
-    modRefresh: "Обновить",
-    modLogout: "Выйти",
-    tabPending: "Ожидают",
-    tabApproved: "Опубликованы",
-    tabRejected: "Отклонены",
-    btnApprove: "Approve",
-    btnReject: "Reject",
-    btnDelete: "Удалить",
-    confirmDelete: "Удалить эту записку безвозвратно?",
-    modEmpty: "В этом разделе пока нет записей.",
-    modUpdated: "Статус обновлён.",
-    modDeleted: "Запись удалена.",
-    modErrorPrefix: "Ошибка модерации",
-    authTitle: "Вход модератора",
-    authPassLabel: "Пароль",
-    authSubmit: "Войти",
-    close: "Закрыть",
-    needConfig: "Не заданы параметры подключения Supabase.",
-    authErrorPrefix: "Ошибка входа",
-    notAdmin: "Вход выполнен, но этот пользователь не найден в admin_users."
-  },
-  uk: {
-    home: "← на головну",
-    title: "Leave something behind.",
-    lead: "Залиш тут кілька слів. Можливо, хтось прочитає їх через довгий час.",
-    composeHeading: "Залишити записку",
-    moderationHint: "Після перевірки з'явиться на стіні",
-    lblName: "Ім'я або псевдонім *",
-    lblMessage: "Повідомлення *",
-    lblSignature: "Підпис / статус (необов'язково)",
-    lblMood: "Настрій (необов'язково)",
-    moodNone: "Без настрою",
-    moodCalm: "Calm",
-    moodNostalgic: "Nostalgic",
-    moodHappy: "Happy",
-    moodTired: "Tired",
-    moodRandom: "Random",
-    submitBtn: "Надіслати записку",
-    sendingBtn: "Надсилання...",
-    wallHeading: "Записки на стіні",
-    shownCount: "показано",
-    ofCount: "з",
-    loadingWall: "Завантажуємо записки...",
-    emptyWall: "Поки тут тихо — опублікованих записок ще немає.",
-    loadMore: "Завантажити ще",
-    retry: "Повторити",
-    dbUnavailable: "Supabase зараз недоступний. Надсилання записів тимчасово неможливе.",
-    dbLoadError: "Не вдалося завантажити записки із Supabase",
-    errNameRequired: "Вкажи ім'я або псевдонім.",
-    errNameMax: "Ім'я не має перевищувати 30 символів.",
-    errMessageRequired: "Напиши текст повідомлення.",
-    errMessageMax: "Повідомлення не має перевищувати 500 символів.",
-    errSignatureMax: "Підпис не має перевищувати 50 символів.",
-    errInvalidMood: "Обрано неприпустимий настрій.",
-    sentPending: "Записку надіслано й вона очікує на модерацію перед публікацією.",
-    sendErrorPrefix: "Не вдалося зберегти записку",
-    modHeading: "Модерація гостьової книги",
-    modRefresh: "Оновити",
-    modLogout: "Вийти",
-    tabPending: "Очікують",
-    tabApproved: "Опубліковані",
-    tabRejected: "Відхилені",
-    btnApprove: "Approve",
-    btnReject: "Reject",
-    btnDelete: "Видалити",
-    confirmDelete: "Видалити цей запис назавжди?",
-    modEmpty: "У цьому розділі поки немає записів.",
-    modUpdated: "Статус оновлено.",
-    modDeleted: "Запис видалено.",
-    modErrorPrefix: "Помилка модерації",
-    authTitle: "Вхід модератора",
-    authPassLabel: "Пароль",
-    authSubmit: "Увійти",
-    close: "Закрити",
-    needConfig: "Не вказано параметри підключення Supabase.",
-    authErrorPrefix: "Помилка входу",
-    notAdmin: "Вхід виконано, але цього користувача немає в admin_users."
-  },
-  en: {
-    home: "← home",
-    title: "Leave something behind.",
-    lead: "Leave a few words here. Maybe someone will read them a long time from now.",
-    composeHeading: "Leave a note",
-    moderationHint: "Appears on the wall once approved",
-    lblName: "Name or handle *",
-    lblMessage: "Message *",
-    lblSignature: "Signature / status (optional)",
-    lblMood: "Mood (optional)",
-    moodNone: "No mood",
-    moodCalm: "Calm",
-    moodNostalgic: "Nostalgic",
-    moodHappy: "Happy",
-    moodTired: "Tired",
-    moodRandom: "Random",
-    submitBtn: "Send note",
-    sendingBtn: "Sending...",
-    wallHeading: "Notes on the wall",
-    shownCount: "showing",
-    ofCount: "of",
-    loadingWall: "Loading notes...",
-    emptyWall: "Quiet here for now — no approved notes yet.",
-    loadMore: "Load more",
-    retry: "Retry",
-    dbUnavailable: "Supabase is currently unreachable. Sending notes is temporarily unavailable.",
-    dbLoadError: "Failed to load notes from Supabase",
-    errNameRequired: "Please enter a name or handle.",
-    errNameMax: "Name must be 30 characters or fewer.",
-    errMessageRequired: "Please write a message.",
-    errMessageMax: "Message must be 500 characters or fewer.",
-    errSignatureMax: "Signature must be 50 characters or fewer.",
-    errInvalidMood: "Selected mood is not allowed.",
-    sentPending: "Your note has been sent and is waiting for moderation before publishing.",
-    sendErrorPrefix: "Could not save note",
-    modHeading: "Guestbook Moderation",
-    modRefresh: "Refresh",
-    modLogout: "Sign out",
-    tabPending: "Pending",
-    tabApproved: "Approved",
-    tabRejected: "Rejected",
-    btnApprove: "Approve",
-    btnReject: "Reject",
-    btnDelete: "Delete",
-    confirmDelete: "Permanently delete this entry?",
-    modEmpty: "No entries in this tab.",
-    modUpdated: "Status updated.",
-    modDeleted: "Entry deleted.",
-    modErrorPrefix: "Moderation error",
-    authTitle: "Moderator Sign In",
-    authPassLabel: "Password",
-    authSubmit: "Sign in",
-    close: "Close",
-    needConfig: "Supabase connection settings are missing.",
-    authErrorPrefix: "Sign-in error",
-    notAdmin: "Signed in, but this user is not listed in admin_users."
-  }
-};
-
-const cleanUrl = String(SUPABASE_URL || "").trim();
-const cleanKey = String(SUPABASE_ANON_KEY || "").trim();
-const hasSupabaseConfig =
-  Boolean(window.supabase) &&
-  /^https?:\/\//i.test(cleanUrl) &&
-  !cleanUrl.includes("YOUR_SUPABASE_URL") &&
-  cleanKey.length > 0 &&
-  !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
-
-const sb = hasSupabaseConfig ? window.supabase.createClient(cleanUrl, cleanKey) : null;
-
-const gbForm = document.getElementById("guestbookForm");
-const gbName = document.getElementById("gbName");
-const gbSignature = document.getElementById("gbSignature");
-const gbMessage = document.getElementById("gbMessage");
-const gbSubmitBtn = document.getElementById("gbSubmitBtn");
-const gbFeedback = document.getElementById("gbFeedback");
-const nameCounter = document.getElementById("nameCounter");
-const sigCounter = document.getElementById("sigCounter");
-const msgCounter = document.getElementById("msgCounter");
-const moodChips = document.getElementById("moodChips");
-
-const wallStatus = document.getElementById("wallStatus");
-const wallCount = document.getElementById("wallCount");
-const notesStream = document.getElementById("notesStream");
-const loadMoreBtn = document.getElementById("loadMoreBtn");
-
-const modPanel = document.getElementById("modPanel");
-const modUser = document.getElementById("modUser");
-const modFeedback = document.getElementById("modFeedback");
-const modList = document.getElementById("modList");
-
-const authModal = document.getElementById("authModal");
-const authForm = document.getElementById("authForm");
-const authMsg = document.getElementById("authMsg");
-
-let lang = "ru";
-let selectedMood = "";
-let isSubmitting = false;
-let approvedEntries = [];
-let totalApprovedCount = 0;
-let isLoadingWall = false;
-let currentUser = null;
-let isAdmin = false;
-let activeModTab = "pending";
-let modEntries = [];
-
-function t(key) {
-  const dict = I18N[lang] || I18N.ru;
-  return dict[key] !== undefined ? dict[key] : (I18N.ru[key] || key);
-}
-
-function moodLabel(mood) {
-  const map = {
-    "": "moodNone",
-    Calm: "moodCalm",
-    Nostalgic: "moodNostalgic",
-    Happy: "moodHappy",
-    Tired: "moodTired",
-    Random: "moodRandom"
-  };
-  return t(map[mood] || "moodNone");
-}
-
-function formatEntryDate(val) {
-  if (!val) return "";
-  const d = new Date(val);
-  if (Number.isNaN(d.getTime())) return "";
-  const dd = String(d.getDate()).padStart(2, "0");
-  const mm = String(d.getMonth() + 1).padStart(2, "0");
-  const yyyy = String(d.getFullYear()).padStart(4, "0");
-  const hh = String(d.getHours()).padStart(2, "0");
-  const min = String(d.getMinutes()).padStart(2, "0");
-  return `${dd}.${mm}.${yyyy} ${hh}:${min}`;
-}
-
-function setFeedback(el, text, type = "") {
-  el.textContent = text || "";
-  el.className = "feedback" + (type ? ` ${type}` : "");
-}
-
-function updateCounter(inputEl, counterEl, max) {
-  const len = (inputEl.value || "").length;
-  counterEl.textContent = `${len} / ${max}`;
-  counterEl.classList.toggle("near", len >= Math.floor(max * 0.9));
-}
-
-function syncCounters() {
-  updateCounter(gbName, nameCounter, 30);
-  updateCounter(gbSignature, sigCounter, 50);
-  updateCounter(gbMessage, msgCounter, 500);
-}
-
-function renderMoodChips() {
-  moodChips.innerHTML = "";
-  MOODS.forEach(m => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "mood-chip";
-    btn.setAttribute("aria-pressed", String(selectedMood === m));
-    btn.textContent = moodLabel(m);
-    btn.onclick = () => {
-      selectedMood = m;
-      renderMoodChips();
-    };
-    moodChips.appendChild(btn);
-  });
-}
-
-function showWallStatus(msg, isErr = false, withRetry = false) {
-  wallStatus.hidden = false;
-  wallStatus.className = "status-banner" + (isErr ? " err" : "");
-  wallStatus.innerHTML = "";
-  const div = document.createElement("div");
-  div.textContent = msg;
-  wallStatus.appendChild(div);
-  if (withRetry) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = t("retry");
-    btn.onclick = () => loadApprovedEntries(true);
-    wallStatus.appendChild(btn);
-  }
-}
-
-function hideWallStatus() {
-  wallStatus.hidden = true;
-  wallStatus.textContent = "";
-}
-
-function updateWallCountLabel() {
-  if (!totalApprovedCount && !approvedEntries.length) {
-    wallCount.textContent = "";
-    return;
-  }
-  const shown = approvedEntries.length;
-  const total = Math.max(totalApprovedCount, shown);
-  wallCount.textContent = `${t("shownCount")} ${shown} ${t("ofCount")} ${total}`;
-}
-
-function renderApprovedStream() {
-  notesStream.innerHTML = "";
-  updateWallCountLabel();
-
-  if (!approvedEntries.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty-wall";
-    empty.textContent = t("emptyWall");
-    notesStream.appendChild(empty);
-    loadMoreBtn.hidden = true;
-    return;
-  }
-
-  approvedEntries.forEach((entry, idx) => {
-    const article = document.createElement("article");
-    article.className = "note-card";
-    if (idx % 2 === 1) article.classList.add("tone-alt");
-    if (idx % 4 === 1) article.classList.add("inset-left");
-    if (idx % 4 === 3) article.classList.add("inset-right");
-    article.style.animationDelay = `${Math.min(idx, 6) * 45}ms`;
-
-    const top = document.createElement("div");
-    top.className = "note-top";
-
-    const author = document.createElement("span");
-    author.className = "note-author";
-    author.textContent = entry.name;
-
-    const right = document.createElement("div");
-    right.className = "note-top-right";
-
-    if (entry.mood && MOODS.includes(entry.mood)) {
-      const moodBadge = document.createElement("span");
-      moodBadge.className = "note-mood";
-      moodBadge.textContent = entry.mood;
-      right.appendChild(moodBadge);
-    }
-
-    const dtText = formatEntryDate(entry.published_at || entry.created_at);
-    if (dtText) {
-      const timeEl = document.createElement("time");
-      timeEl.className = "note-date";
-      timeEl.dateTime = entry.published_at || entry.created_at;
-      timeEl.textContent = dtText;
-      right.appendChild(timeEl);
-    }
-
-    top.append(author, right);
-    article.appendChild(top);
-
-    const body = document.createElement("div");
-    body.className = "note-body";
-    body.textContent = entry.message;
-    article.appendChild(body);
-
-    if (entry.signature) {
-      const sig = document.createElement("div");
-      sig.className = "note-signature";
-      sig.textContent = `— ${entry.signature}`;
-      article.appendChild(sig);
-    }
-
-    notesStream.appendChild(article);
-  });
-
-  loadMoreBtn.hidden = approvedEntries.length >= totalApprovedCount;
-}
-
-async function loadApprovedEntries(reset = false) {
-  if (isLoadingWall) return;
-
-  if (!sb) {
-    approvedEntries = [];
-    totalApprovedCount = 0;
-    renderApprovedStream();
-    showWallStatus(t("dbUnavailable"), true, false);
-    return;
-  }
-
-  isLoadingWall = true;
-  if (reset) {
-    approvedEntries = [];
-    totalApprovedCount = 0;
-    hideWallStatus();
-    wallCount.textContent = t("loadingWall");
-    notesStream.innerHTML = "";
-    loadMoreBtn.hidden = true;
-  }
-
-  const from = reset ? 0 : approvedEntries.length;
-  const to = from + PAGE_SIZE - 1;
-
-  const { data, error, count } = await sb
-    .from("guestbook_entries")
-    .select("id, name, message, signature, mood, status, created_at, published_at", { count: "exact" })
-    .eq("status", "approved")
-    .order("published_at", { ascending: false, nullsFirst: false })
-    .order("created_at", { ascending: false })
-    .range(from, to);
-
-  isLoadingWall = false;
-
-  if (error) {
-    console.error("Supabase loadApprovedEntries error:", error);
-    if (reset) {
-      approvedEntries = [];
-      totalApprovedCount = 0;
-      renderApprovedStream();
-    }
-    showWallStatus(`${t("dbLoadError")} (${error.message}).`, true, true);
-    return;
-  }
-
-  hideWallStatus();
-  const rows = Array.isArray(data) ? data : [];
-  if (reset) {
-    approvedEntries = rows;
-  } else {
-    const existingIds = new Set(approvedEntries.map(r => r.id));
-    rows.forEach(r => {
-      if (!existingIds.has(r.id)) approvedEntries.push(r);
-    });
-  }
-  totalApprovedCount = typeof count === "number" ? count : approvedEntries.length;
-  renderApprovedStream();
-}
-
-function validateFormInput() {
-  const nameVal = (gbName.value || "").trim();
-  const msgVal = (gbMessage.value || "").trim();
-  const sigVal = (gbSignature.value || "").trim();
-
-  if (!nameVal) return { ok: false, error: t("errNameRequired") };
-  if (nameVal.length > 30) return { ok: false, error: t("errNameMax") };
-  if (!msgVal) return { ok: false, error: t("errMessageRequired") };
-  if (msgVal.length > 500) return { ok: false, error: t("errMessageMax") };
-  if (sigVal.length > 50) return { ok: false, error: t("errSignatureMax") };
-  if (selectedMood && !MOODS.includes(selectedMood)) {
-    return { ok: false, error: t("errInvalidMood") };
-  }
-
-  return {
-    ok: true,
-    payload: {
-      name: nameVal,
-      message: msgVal,
-      signature: sigVal || null,
-      mood: selectedMood || null,
-      status: "pending"
-    }
-  };
-}
-
-gbForm.onsubmit = async e => {
-  e.preventDefault();
-  if (isSubmitting) return;
-
-  setFeedback(gbFeedback, "");
-
-  if (!sb) {
-    setFeedback(gbFeedback, t("dbUnavailable"), "err");
-    return;
-  }
-
-  const check = validateFormInput();
-  if (!check.ok) {
-    setFeedback(gbFeedback, check.error, "err");
-    return;
-  }
-
-  isSubmitting = true;
-  gbSubmitBtn.disabled = true;
-  gbSubmitBtn.textContent = t("sendingBtn");
-
-  try {
-    const { error } = await sb
-      .from("guestbook_entries")
-      .insert(check.payload);
-
-    if (error) {
-      console.error("Guestbook insert error:", error);
-      setFeedback(gbFeedback, `${t("sendErrorPrefix")}: ${error.message}`, "err");
-      return;
-    }
-
-    gbForm.reset();
-    selectedMood = "";
-    renderMoodChips();
-    syncCounters();
-    setFeedback(gbFeedback, t("sentPending"), "ok");
-
-    if (isAdmin) {
-      await loadModerationEntries();
-    }
-  } catch (err) {
-    console.error("Guestbook unexpected error:", err);
-    setFeedback(gbFeedback, `${t("sendErrorPrefix")}: ${err?.message || err}`, "err");
-  } finally {
-    isSubmitting = false;
-    gbSubmitBtn.disabled = false;
-    gbSubmitBtn.textContent = t("submitBtn");
-  }
-};
-
-gbName.addEventListener("input", () => updateCounter(gbName, nameCounter, 30));
-gbSignature.addEventListener("input", () => updateCounter(gbSignature, sigCounter, 50));
-gbMessage.addEventListener("input", () => updateCounter(gbMessage, msgCounter, 500));
-
-loadMoreBtn.onclick = () => loadApprovedEntries(false);
-
-async function loadModerationEntries() {
-  if (!sb || !isAdmin) return;
-  setFeedback(modFeedback, "");
-
-  const { data, error } = await sb
-    .from("guestbook_entries")
-    .select("id, name, message, signature, mood, status, created_at, published_at")
-    .eq("status", activeModTab)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error("Moderation load error:", error);
-    setFeedback(modFeedback, `${t("modErrorPrefix")}: ${error.message}`, "err");
-    return;
-  }
-
-  modEntries = Array.isArray(data) ? data : [];
-  renderModerationList();
-}
-
-function renderModerationList() {
-  modList.innerHTML = "";
-  if (!modEntries.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty-wall";
-    empty.textContent = t("modEmpty");
-    modList.appendChild(empty);
-    return;
-  }
-
-  modEntries.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "mod-item";
-
-    const top = document.createElement("div");
-    top.className = "mod-item-top";
-
-    const author = document.createElement("strong");
-    author.style.fontWeight = "500";
-    author.style.fontSize = "14px";
-    author.textContent = item.name;
-
-    const meta = document.createElement("span");
-    meta.className = "mod-item-meta";
-    const parts = [item.status];
-    if (item.mood) parts.push(item.mood);
-    const dt = formatEntryDate(item.created_at);
-    if (dt) parts.push(dt);
-    meta.textContent = parts.join(" • ");
-
-    top.append(author, meta);
-    card.appendChild(top);
-
-    const msg = document.createElement("div");
-    msg.className = "mod-item-msg";
-    msg.textContent = item.message;
-    card.appendChild(msg);
-
-    if (item.signature) {
-      const sig = document.createElement("div");
-      sig.className = "mod-item-meta";
-      sig.textContent = `— ${item.signature}`;
-      card.appendChild(sig);
-    }
-
-    const actions = document.createElement("div");
-    actions.className = "mod-item-actions";
-
-    if (item.status !== "approved") {
-      const approveBtn = document.createElement("button");
-      approveBtn.type = "button";
-      approveBtn.className = "approve-btn";
-      approveBtn.textContent = t("btnApprove");
-      approveBtn.onclick = () => moderateStatus(item.id, "approved");
-      actions.appendChild(approveBtn);
-    }
-
-    if (item.status !== "rejected") {
-      const rejectBtn = document.createElement("button");
-      rejectBtn.type = "button";
-      rejectBtn.className = "reject-btn";
-      rejectBtn.textContent = t("btnReject");
-      rejectBtn.onclick = () => moderateStatus(item.id, "rejected");
-      actions.appendChild(rejectBtn);
-    }
-
-    const delBtn = document.createElement("button");
-    delBtn.type = "button";
-    delBtn.className = "del-btn";
-    delBtn.textContent = t("btnDelete");
-    delBtn.onclick = () => deleteEntry(item.id);
-    actions.appendChild(delBtn);
-
-    card.appendChild(actions);
-    modList.appendChild(card);
-  });
-}
-
-async function moderateStatus(id, nextStatus) {
-  if (!sb || !isAdmin || !id) return;
-  const updatePayload = {
-    status: nextStatus,
-    published_at: nextStatus === "approved" ? new Date().toISOString() : null
-  };
-
-  const { error } = await sb
-    .from("guestbook_entries")
-    .update(updatePayload)
-    .eq("id", id);
-
-  if (error) {
-    setFeedback(modFeedback, `${t("modErrorPrefix")}: ${error.message}`, "err");
-    return;
-  }
-
-  setFeedback(modFeedback, t("modUpdated"), "ok");
-  await Promise.all([loadModerationEntries(), loadApprovedEntries(true)]);
-}
-
-async function deleteEntry(id) {
-  if (!sb || !isAdmin || !id) return;
-  if (!confirm(t("confirmDelete"))) return;
-
-  const { error } = await sb
-    .from("guestbook_entries")
-    .delete()
-    .eq("id", id);
-
-  if (error) {
-    setFeedback(modFeedback, `${t("modErrorPrefix")}: ${error.message}`, "err");
-    return;
-  }
-
-  setFeedback(modFeedback, t("modDeleted"), "ok");
-  await Promise.all([loadModerationEntries(), loadApprovedEntries(true)]);
-}
-
-document.querySelectorAll("[data-mod-tab]").forEach(btn => {
-  btn.onclick = async () => {
-    activeModTab = btn.dataset.modTab;
-    document.querySelectorAll("[data-mod-tab]").forEach(b => {
-      b.setAttribute("aria-pressed", String(b.dataset.modTab === activeModTab));
-    });
-    await loadModerationEntries();
-  };
-});
-
-document.getElementById("modRefreshBtn").onclick = () => loadModerationEntries();
-
-async function checkAdminAccess(user) {
-  currentUser = user || null;
-  isAdmin = false;
-  if (!sb || !currentUser) {
-    modPanel.hidden = true;
-    return;
-  }
-
-  const { data, error } = await sb
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", currentUser.id)
-    .maybeSingle();
-
-  if (!error && data) {
-    isAdmin = true;
-    modPanel.hidden = false;
-    modUser.textContent = currentUser.email || currentUser.id;
-    await loadModerationEntries();
-  } else {
-    isAdmin = false;
-    modPanel.hidden = true;
-  }
-}
-
-document.getElementById("openAuthBtn").onclick = () => {
-  authMsg.textContent = "";
-  if (!sb) {
-    authModal.hidden = false;
-    authMsg.textContent = t("needConfig");
-    return;
-  }
-  if (isAdmin) {
-    modPanel.hidden = false;
-    modPanel.scrollIntoView({ behavior: "smooth" });
-    return;
-  }
-  authModal.hidden = false;
-  document.getElementById("authEmail").focus();
-};
-
-document.getElementById("closeAuthBtn").onclick = () => {
-  authModal.hidden = true;
-};
-
-authModal.addEventListener("click", e => {
-  if (e.target === authModal) authModal.hidden = true;
-});
-
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && !authModal.hidden) {
-    authModal.hidden = true;
-  }
-});
-
-authForm.onsubmit = async e => {
-  e.preventDefault();
-  authMsg.textContent = "";
-  if (!sb) return;
-
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPass").value;
-  const { data, error } = await sb.auth.signInWithPassword({ email, password });
-
-  if (error) {
-    authMsg.textContent = `${t("authErrorPrefix")}: ${error.message}`;
-    return;
-  }
-
-  await checkAdminAccess(data.user);
-  if (!isAdmin) {
-    authMsg.textContent = t("notAdmin");
-    return;
-  }
-
-  authModal.hidden = true;
-  authForm.reset();
-};
-
-document.getElementById("modLogoutBtn").onclick = async () => {
-  if (sb) await sb.auth.signOut();
-  isAdmin = false;
-  currentUser = null;
-  modPanel.hidden = true;
-};
-
-function applyTranslations() {
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-t]").forEach(el => {
-    const key = el.dataset.t;
-    if (key && !(key === "submitBtn" && isSubmitting)) {
-      el.textContent = t(key);
-    }
-  });
-  document.querySelectorAll("[data-l]").forEach(btn => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
-  });
-  renderMoodChips();
-  renderApprovedStream();
-  if (isAdmin) renderModerationList();
-}
-
-function setLang(l) {
-  lang = I18N[l] ? l : "ru";
-  try { localStorage.setItem("lang", lang); } catch (e) {}
-  applyTranslations();
-}
-
-document.querySelectorAll("[data-l]").forEach(btn => {
-  btn.onclick = () => setLang(btn.dataset.l);
-});
-
-window.addEventListener("storage", e => {
-  if (e.key === "lang" && I18N[e.newValue]) {
-    lang = e.newValue;
-    applyTranslations();
-  }
-});
-
-let savedLang = null;
-try {
-  savedLang = localStorage.getItem("lang");
-} catch (e) {}
-lang = savedLang && I18N[savedLang] ? savedLang : "ru";
-syncCounters();
-applyTranslations();
-
-async function initGuestbook() {
-  await loadApprovedEntries(true);
-  if (!sb) return;
-  try {
-    const { data } = await sb.auth.getSession();
-    if (data?.session?.user) {
-      await checkAdminAccess(data.session.user);
-    }
-  } catch (err) {
-    console.warn("Session check skipped:", err);
-  }
-}
-
-initGuestbook();
-</script>
-</body>
-</html>
+  margin-bottom:10
