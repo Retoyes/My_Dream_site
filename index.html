@@ -2,127 +2,145 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RETOYES — Главная</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RETOYES</title>
   <style>
-    :root {
-      --bg: #0e1017;
-      --card: #161924;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #6366f1;
-      --border: rgba(255, 255, 255, 0.12);
+    :root{
+      --bg:#090D19;
+      --panel:#101B38;
+      --wine:#501C32;
+      --rose:#C9718F;
+      --text:#E8E1E6;
+      --dim:#9A97AD;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.16), transparent 45%), var(--bg);
-      color: var(--text);
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;
+      overflow-x:hidden;
     }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border);
+    main,header,footer{max-width:880px;margin:auto;padding:0 22px}
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding-top:22px;
+      gap:12px;
+      font-family:ui-monospace,Consolas,monospace;
+      flex-wrap:wrap;
     }
-    .brand {
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 18px;
+    .brand-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .brand-link{color:var(--text);text-decoration:none;letter-spacing:.04em}
+    .brand-link:hover{color:var(--rose)}
+    .route-tag{color:var(--dim);font-size:13px}
+    .header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .nav-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .nav-links a{font-size:13px;text-decoration:none;color:var(--dim)}
+    .nav-links a:hover{color:var(--text)}
+    .lang-nav button{
+      font:inherit;font-size:13px;background:none;color:var(--dim);
+      border:1px solid transparent;padding:5px 8px;cursor:pointer;
     }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .lang-nav button[aria-pressed="true"]{color:var(--text);border-color:var(--wine)}
+    main{padding-top:52px}
+    h1{font:400 clamp(42px,8.2vw,78px)/1.08 Georgia,serif;letter-spacing:.04em}
+    .lead{color:var(--dim);font:italic 19px/1.6 Georgia,serif;margin-top:14px;max-width:44ch}
+    .quick-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .quick-btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 16px;text-decoration:none;
+      background:var(--panel);color:var(--text);
+      border:1px solid var(--wine);
+      font-family:ui-monospace,Consolas,monospace;font-size:13px;
     }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      text-decoration: none;
-      font: inherit;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .btn:hover { background: rgba(255, 255, 255, 0.12); }
-    .btn--primary {
-      background: var(--accent);
-      border-color: #818cf8;
-      color: #fff;
-      font-weight: 600;
-    }
-    .btn--primary:hover { background: #4f46e5; }
-    .hero {
-      max-width: 1040px;
-      margin: 48px auto;
-      padding: 0 20px;
-    }
-    .hero-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-    }
-    .hero-card h1 {
-      margin: 0 0 12px;
-      font-size: clamp(26px, 4vw, 40px);
-    }
-    .hero-card p {
-      margin: 0 0 24px;
-      color: var(--muted);
-      max-width: 62ch;
-      line-height: 1.6;
-    }
-    .hero-buttons {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+    .quick-btn:hover{border-color:var(--rose)}
+    footer{
+      padding-top:64px;padding-bottom:40px;font-size:14px;
+      display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+      color:var(--dim);
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="index.html">RETOYES</a>
-    <div class="nav-actions">
-      <a class="btn btn--primary" href="works.html">Работы / Доска</a>
+  <header>
+    <div class="brand-group">
+      <a class="brand-link" href="index.html">RETOYES</a>
+      <span class="route-tag">retoyes://home</span>
+    </div>
+    <div class="header-right">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="memories.html">Memories</a>
+        <a href="guestbook.html">Guestbook</a>
+        <a href="friends.html">Friends</a>
+        <a href="works.html">Our Works</a>
+      </nav>
       <span data-auth-slot></span>
+      <nav class="lang-nav" aria-label="Language">
+        <button type="button" data-l="ru">RU</button>
+        <button type="button" data-l="uk">UA</button>
+        <button type="button" data-l="en">EN</button>
+      </nav>
     </div>
   </header>
 
-  <main class="hero">
-    <section class="hero-card">
-      <h1>RETOYES</h1>
-      <p>
-        Главная страница проекта. Заглядывай на доску работ, оставляй реакции и комментарии
-        или войди в аккаунт, чтобы публиковать карточки.
-      </p>
-      <div class="hero-buttons">
-        <a class="btn btn--primary" href="works.html">Открыть доску работ</a>
-        <button type="button" class="btn" onclick="window.RetoyesAuth?.openModal('login')">Войти в аккаунт</button>
-      </div>
-    </section>
+  <main>
+    <h1 id="heroTitle">RETOYES</h1>
+    <p class="lead" id="heroLead">Тихая страница с записками, друзьями, воспоминаниями и нашими работами.</p>
+    <div class="quick-links">
+      <a class="quick-btn" href="works.html" id="worksLinkBtn">✦ Our Works</a>
+      <a class="quick-btn" href="guestbook.html">Guestbook</a>
+      <a class="quick-btn" href="friends.html">Friends</a>
+      <a class="quick-btn" href="memories.html">Memories</a>
+    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <footer>
+    <span>retoyes</span>
+  </footer>
+
   <script>
-    window.RETOYES_SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
-    window.RETOYES_SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    window.RETOYES_SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
+    window.RETOYES_SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+
+    const HOME_TEXT = {
+      ru: {
+        lead: "Тихая страница с записками, друзьями, воспоминаниями и нашими работами.",
+        works: "✦ Our Works"
+      },
+      uk: {
+        lead: "Тиха сторінка із записками, друзями, спогадами та нашими роботами.",
+        works: "✦ Our Works"
+      },
+      en: {
+        lead: "A quiet space for notes, friends, memories, and our works.",
+        works: "✦ Our Works"
+      }
+    };
+
+    function applyHomeLang(l) {
+      const lang = HOME_TEXT[l] ? l : "ru";
+      document.documentElement.lang = lang;
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+      document.getElementById("heroLead").textContent = HOME_TEXT[lang].lead;
+      document.getElementById("worksLinkBtn").textContent = HOME_TEXT[lang].works;
+      document.querySelectorAll("[data-l]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.l === lang));
+      });
+      window.dispatchEvent(new Event("languagechange"));
+    }
+
+    document.querySelectorAll("[data-l]").forEach((btn) => {
+      btn.addEventListener("click", () => applyHomeLang(btn.dataset.l));
+    });
+
+    let initLang = "ru";
+    try {
+      const s = localStorage.getItem("lang");
+      if (s && HOME_TEXT[s]) initLang = s;
+    } catch (e) {}
+    applyHomeLang(initLang);
   </script>
   <script src="auth-ui.js"></script>
 </body>
