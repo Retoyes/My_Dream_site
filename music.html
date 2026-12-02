@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RETOYES — Music</title>
 <style>
-:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD;--cassette:#121d3d;--cassette-dark:#0b1227;--label:#1a2952}
+:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD;--cassette:#121d3d;--cassette-dark:#0b1227;--label:#1a2952;--note-paper:#dfd5c9;--note-fold:#c8b9a6}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -23,9 +23,13 @@ footer a:hover{color:var(--rose)}
   from{transform:rotate(0deg)}
   to{transform:rotate(360deg)}
 }
+@keyframes paperUnfold{
+  0%{opacity:0;transform:translateY(-10px) rotate(-2.5deg) scaleY(.75)}
+  100%{opacity:1;transform:translateY(0) rotate(0deg) scaleY(1)}
+}
 @media(prefers-reduced-motion:reduce){
   h1:hover{text-shadow:none}
-  .spine{transition:none}
+  .spine,.folded-note,.paper{transition:none!important;animation:none!important}
   .open .reel{animation:none!important}
 }
 
@@ -34,7 +38,7 @@ main{padding-top:50px}
 .intro{color:var(--dim);margin:12px 0 18px}
 
 /* Корпус аудиокассеты */
-.tape{margin-bottom:16px;perspective:950px}
+.tape{margin-bottom:22px;perspective:1100px;position:relative}
 .spine{
   display:block;
   position:relative;
@@ -42,10 +46,11 @@ main{padding-top:50px}
   padding:0;
   border:0;
   transform-style:preserve-3d;
-  transition:transform .5s ease;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
   text-align:left;
   color:var(--text);
   font-size:15px;
+  z-index:2;
 }
 .face{
   position:relative;
@@ -58,7 +63,6 @@ main{padding-top:50px}
   border-radius:10px 10px 6px 6px;
   box-shadow:0 8px 22px #0008, inset 0 1px 0 #ffffff14;
   backface-visibility:hidden;
-  overflow:hidden;
 }
 .face::before,.face::after{
   content:"";
@@ -78,6 +82,69 @@ main{padding-top:50px}
   border-color:var(--rose);
   box-shadow:0 10px 26px #000a, 0 0 18px #501c3255;
 }
+
+/* Подвешенная сложенная бумажка на кассете */
+.folded-note{
+  margin:4px 0 0 auto;
+  width:min(240px,82%);
+  padding:7px 11px 8px;
+  background:linear-gradient(155deg,var(--note-paper),var(--note-fold));
+  color:#241c24;
+  border:1px solid #8f7e6c;
+  border-top:2px solid var(--rose);
+  border-radius:2px 2px 8px 2px;
+  box-shadow:0 6px 14px #0009;
+  transform:translateX(8px) rotate(-2.5deg);
+  transform-origin:top right;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  pointer-events:none;
+}
+.folded-crease{
+  height:1px;
+  width:100%;
+  background:repeating-linear-gradient(90deg,#241c2444 0 4px,transparent 4px 8px);
+}
+.folded-lines{
+  display:grid;
+  gap:3px;
+}
+.folded-lines span{
+  display:block;
+  height:2px;
+  border-radius:2px;
+  background:#241c2438;
+}
+.folded-lines span:nth-child(1){width:88%}
+.folded-lines span:nth-child(2){width:64%}
+.folded-caption{
+  font:italic 11px/1.2 Georgia,serif;
+  color:#43323a;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.spine:hover .folded-note{
+  transform:translateX(12px) translateY(2px) rotate(-1deg);
+  box-shadow:0 9px 18px #000b;
+}
+
+/* При раскрытии кассета откидывается, а бумажка разворачивается и выходит за края */
+.open .spine{
+  transform:rotateX(180deg) translateY(-4px);
+}
+.open .folded-note{
+  width:calc(100% + 28px);
+  margin-left:-14px;
+  margin-right:-14px;
+  transform:translateY(6px) rotate(0deg);
+  border-radius:4px;
+  box-shadow:0 12px 24px #000b;
+}
+.open .folded-lines span:nth-child(2){width:82%}
 
 /* Этикетка с названием трека */
 .cassette-top{
@@ -160,15 +227,32 @@ main{padding-top:50px}
   inset:0;
   justify-content:center;
   transform:rotateX(180deg);
-  background:#d9cfc4;
+  background:var(--note-paper);
   color:#241c24;
   font:italic 15px/1.45 Georgia,serif;
   border-color:#b8a998;
 }
-.open .spine{transform:rotateX(180deg)}
 
-.paper{display:none;margin:0 12px;padding:20px 22px 62px;position:relative;background:#d9cfc4;color:#241c24;font:17px/1.7 Georgia,serif;box-shadow:0 12px 30px #0008;border-radius:0 0 6px 6px}
-.open .paper{display:block}
+/* Развёрнутый лист с историей, слегка выступающий за края кассеты */
+.paper{
+  display:none;
+  position:relative;
+  z-index:1;
+  margin:-4px -6px 0;
+  padding:24px 24px 64px;
+  background:linear-gradient(180deg,#e4dbd0,var(--note-paper) 22%,var(--note-fold));
+  color:#241c24;
+  font:17px/1.7 Georgia,serif;
+  box-shadow:0 14px 34px #0009;
+  border:1px solid #8f7e6c;
+  border-top:2px dashed #241c2455;
+  border-radius:2px 2px 8px 8px;
+  transform-origin:top center;
+}
+.open .paper{
+  display:block;
+  animation:paperUnfold .42s cubic-bezier(.22,1,.36,1) both;
+}
 .paper p+p{margin-top:12px}
 .paper a{color:#501C32;font:14px system-ui,sans-serif;display:inline-block;margin-top:14px}
 .tape-meta{margin-top:14px;padding-top:10px;border-top:1px solid #241c242e;color:#4a3b42;font:13px/1.55 system-ui,-apple-system,sans-serif}
@@ -184,6 +268,8 @@ main{padding-top:50px}
   .cassette-window{margin:0 4px;padding:7px 10px;gap:8px}
   .reel{width:22px;height:22px}
   .cassette-top{flex-direction:column;align-items:flex-start;gap:4px}
+  .folded-note{width:min(210px,86%);transform:translateX(4px) rotate(-2deg)}
+  .open .folded-note,.open .paper{margin-left:0;margin-right:0;width:100%}
 }
 
 .status-box{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px solid #501c32;color:var(--dim);font-size:14px}
@@ -561,6 +647,11 @@ function renderTapes() {
             '<span class="reel">' + REEL_SVG + '</span>' +
           '</span>' +
           '<span class="cassette-skirt" aria-hidden="true"></span>' +
+          '<span class="folded-note" aria-hidden="true">' +
+            '<span class="folded-crease"></span>' +
+            '<span class="folded-lines"><span></span><span></span></span>' +
+            '<span class="folded-caption"></span>' +
+          '</span>' +
         '</span>' +
         '<span class="face back" aria-hidden="true"></span>' +
       '</button>' +
@@ -656,6 +747,8 @@ function setLang(l) {
     const item = D[i];
     if (!item) return;
     o.el.querySelector(".back").textContent = item.t + " — " + U[lang].b;
+    const cap = o.el.querySelector(".folded-caption");
+    if (cap) cap.textContent = U[lang].b;
     o.el.querySelector("a").textContent = U[lang][(item.u || "").includes("results?") ? "y" : "w"];
     draw(o, item);
   });
