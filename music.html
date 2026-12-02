@@ -8,10 +8,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;ba
 main,header,footer{max-width:940px;margin:auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace;flex-wrap:wrap}
 .header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.account-chip{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 5px;background:rgba(16,27,56,.92);border:1px solid rgba(201,113,143,.45);border-radius:999px;font-size:12px;color:var(--text)}
+.account-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 6px 3px 5px;background:rgba(16,27,56,.92);border:1px solid rgba(201,113,143,.45);border-radius:999px;font-size:12px;color:var(--text)}
+.auth-user-btn{display:inline-flex;align-items:center;gap:7px;padding:2px 6px 2px 2px;border-radius:999px;border:1px solid transparent;color:var(--text);font-size:12px}
+.auth-user-btn:hover{border-color:rgba(201,113,143,.45);background:rgba(80,28,50,.28)}
+.auth-guest-btn{padding:3px 9px;border-radius:999px;border:1px solid rgba(201,113,143,.35);color:var(--text);font-size:12px}
+.auth-guest-btn:hover{border-color:var(--rose);background:rgba(80,28,50,.35)}
 .mini-ava{width:22px;height:22px;border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;background:#1a2952;color:var(--rose);border:1px solid rgba(201,113,143,.5);font-size:11px;font-weight:700;flex-shrink:0;overflow:hidden}
-.account-chip button{padding:2px 7px;font-size:11px;border-radius:999px;border:1px solid rgba(154,151,173,.3);color:var(--dim)}
-.account-chip button:hover{color:var(--text);border-color:var(--rose)}
+.auth-exit-btn{padding:2px 7px!important;font-size:11px!important;border-radius:999px!important;border:1px solid rgba(154,151,173,.3)!important;color:var(--dim)!important}
+.auth-exit-btn:hover{color:var(--text)!important;border-color:var(--rose)!important}
 button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer}
 button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
 a{color:var(--rose);text-underline-offset:4px}
@@ -219,11 +223,7 @@ main{padding-top:50px}
   <div class="header-right">
     <nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav>
     <div id="accountChip" class="account-chip" aria-live="polite">
-      <span id="headerAva" class="mini-ava">?</span>
-      <span id="accountLabel">guest</span>
       <span data-auth-slot></span>
-      <button type="button" id="profileBtn" hidden>профиль</button>
-      <button type="button" id="topLogoutBtn" hidden>exit</button>
     </div>
   </div>
 </header>
@@ -476,9 +476,9 @@ const U = {
     "branchTitle": "ЛИСТОЧЕК-ВЕТКА", "branchCollapse": "свернуть лист",
     "branchEmpty": "Пока тут тихо — добавь первую реплику на этот листочек.",
     "branchNamePh": "Имя (если не вошёл — будет гость)", "branchTextPh": "Написать реплику в ветку...",
-    "branchSend": "прикрепить репліку", "branchNeedText": "Напиши текст реплики.",
+    "branchSend": "прикрепить реплику", "branchNeedText": "Напиши текст реплики.",
     "branchSaved": "Реплика добавлена.", "guest": "гость",
-    "loginBtn": "войти / рег", "profileBtn": "профиль"
+    "loginBtn": "войти / рег"
   },
   "uk": {
     "z": "закрити касету", "h": "Музика", "c": "Розділ 1. Нещодавні відкриття",
@@ -495,7 +495,7 @@ const U = {
     "branchNamePh": "Ім'я (якщо не увійшов — буде гість)", "branchTextPh": "Написати репліку в гілку...",
     "branchSend": "прикріпити репліку", "branchNeedText": "Напиши текст репліки.",
     "branchSaved": "Репліку додано.", "guest": "гість",
-    "loginBtn": "увійти / реєстр", "profileBtn": "профіль"
+    "loginBtn": "увійти / реєстр"
   },
   "en": {
     "z": "close tape", "h": "Music", "c": "Chapter 1. Recent discoveries",
@@ -512,10 +512,9 @@ const U = {
     "branchNamePh": "Name (or guest if signed out)", "branchTextPh": "Write a reply in this branch...",
     "branchSend": "pin reply", "branchNeedText": "Write a reply first.",
     "branchSaved": "Reply pinned.", "guest": "guest",
-    "loginBtn": "sign in / reg", "profileBtn": "profile"
+    "loginBtn": "sign in / reg"
   }
 };
-U.ru.branchSend = "прикрепить реплику";
 
 const REEL_SVG = '<svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="12.5" stroke-dasharray="5 3"/><circle cx="16" cy="16" r="6.5"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/></svg>';
 const DECK_BOBBIN_SVG = '<svg viewBox="0 0 40 40" width="26" height="26" fill="none"><circle cx="20" cy="20" r="18.2" fill="#090d19" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="20" r="14.5" stroke="currentColor" stroke-width="4.2" opacity=".42"/><path d="M20 3.2 A16.8 16.8 0 0 1 34.5 11.6 L24.6 17.3 A5.3 5.3 0 0 0 20 14.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/><path d="M34.5 28.4 A16.8 16.8 0 0 1 20 36.8 L20 25.3 A5.3 5.3 0 0 0 24.6 22.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 28.4 A16.8 16.8 0 0 1 5.5 11.6 L15.4 17.3 A5.3 5.3 0 0 0 15.4 22.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="6.4" fill="#121d3d" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/></svg>';
@@ -528,10 +527,6 @@ const shelf2 = document.getElementById("shelf2");
 const ch1Count = document.getElementById("ch1Count");
 const ch2Count = document.getElementById("ch2Count");
 const statusEl = document.getElementById("status");
-const headerAva = document.getElementById("headerAva");
-const accountLabel = document.getElementById("accountLabel");
-const profileBtn = document.getElementById("profileBtn");
-const topLogoutBtn = document.getElementById("topLogoutBtn");
 
 const hasSupabaseConfig = Boolean(window.supabase) && /^https?:\/\//i.test(cleanUrl) && !cleanUrl.includes("YOUR_SUPABASE_URL") && cleanKey.length > 0 && !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
 const sb = window.supabaseClient || (hasSupabaseConfig ? (window.supabaseClient = window.supabase.createClient(cleanUrl, cleanKey)) : null);
@@ -1089,7 +1084,7 @@ function setLang(l) {
   ch1Count.textContent = `${D.filter(d => d.ch !== 2).length} ${U[lang].tapesUnit}`;
   ch2Count.textContent = `${D.filter(d => d.ch === 2).length} ${U[lang].tapesUnit}`;
   deckViewBtn.textContent = U[lang].deckScreen;
-  updateAccountChip();
+  renderAuthSlots();
   tapes.forEach(({ el, o, i }) => {
     const item = D[i]; if (!item) return;
     const cap = el.querySelector(".folded-caption"); if (cap) cap.textContent = U[lang].b;
@@ -1222,31 +1217,37 @@ function renderAuthSlots() {
   const nick = pickProfileName(currentProfile) || currentUser?.email?.split("@")[0] || "User";
   document.querySelectorAll("[data-auth-slot]").forEach(slot => {
     slot.innerHTML = "";
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = logged ? nick : dict.loginBtn;
-    btn.onclick = () => (logged ? openProfileModal() : openAuthModal("login"));
-    slot.appendChild(btn);
+    if (!logged) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "auth-guest-btn";
+      btn.textContent = dict.loginBtn;
+      btn.onclick = () => openAuthModal("login");
+      slot.appendChild(btn);
+      return;
+    }
+
+    const wrap = document.createElement("span");
+    wrap.style.display = "inline-flex";
+    wrap.style.alignItems = "center";
+    wrap.style.gap = "6px";
+
+    const profBtn = document.createElement("button");
+    profBtn.type = "button";
+    profBtn.className = "auth-user-btn";
+    profBtn.title = "Профиль и аватарка";
+    profBtn.append(renderAvatarNode(currentProfile?.avatar_url, nick, 22), document.createTextNode(nick));
+    profBtn.onclick = openProfileModal;
+
+    const exitBtn = document.createElement("button");
+    exitBtn.type = "button";
+    exitBtn.className = "auth-exit-btn";
+    exitBtn.textContent = "exit";
+    exitBtn.onclick = logoutUser;
+
+    wrap.append(profBtn, exitBtn);
+    slot.appendChild(wrap);
   });
-}
-
-function updateAccountChip() {
-  const dict = U[lang] || U.ru;
-  profileBtn.textContent = dict.profileBtn;
-  const freshAva = renderAvatarNode(currentProfile?.avatar_url, pickProfileName(currentProfile) || currentUser?.email || dict.guest, 22);
-  headerAva.replaceWith(freshAva);
-  freshAva.id = "headerAva";
-
-  if (currentUser) {
-    accountLabel.textContent = pickProfileName(currentProfile) || currentUser.email || "user";
-    profileBtn.hidden = false;
-    topLogoutBtn.hidden = false;
-  } else {
-    accountLabel.textContent = dict.guest;
-    profileBtn.hidden = true;
-    topLogoutBtn.hidden = true;
-  }
-  renderAuthSlots();
 }
 
 async function ensureUserProfile(user, preferredUsername) {
@@ -1277,7 +1278,7 @@ async function syncUserState(user, preferredUsername) {
   if (!sb || !currentUser) {
     cmsDrawerTab.hidden = true;
     closeCmsDrawer();
-    updateAccountChip();
+    renderAuthSlots();
     tapes.forEach(({ el, i }) => { if (D[i]) renderBranchSheet(el, D[i]); });
     return;
   }
@@ -1294,7 +1295,7 @@ async function syncUserState(user, preferredUsername) {
     closeCmsDrawer();
   }
 
-  updateAccountChip();
+  renderAuthSlots();
   tapes.forEach(({ el, i }) => { if (D[i]) renderBranchSheet(el, D[i]); });
 }
 
@@ -1410,7 +1411,6 @@ function openProfileModal() {
   profUsername.focus();
 }
 
-profileBtn.onclick = openProfileModal;
 document.getElementById("closeProfileBtn").onclick = () => { profileModal.hidden = true; };
 
 profileForm.onsubmit = async (e) => {
@@ -1447,7 +1447,7 @@ profileForm.onsubmit = async (e) => {
 
   currentProfile = { ...(currentProfile || {}), ...updated, username: pickProfileName(updated) || nextName };
   profilesMap.set(currentUser.id, currentProfile);
-  updateAccountChip();
+  renderAuthSlots();
   tapes.forEach(({ el, i }) => { if (D[i]) renderBranchSheet(el, D[i]); });
   profileMsg.textContent = "Профиль обновлён.";
   setTimeout(() => { profileModal.hidden = true; }, 350);
@@ -1459,7 +1459,6 @@ async function logoutUser() {
   await loadTracks();
 }
 document.getElementById("cmsLogoutBtn").onclick = logoutUser;
-topLogoutBtn.onclick = logoutUser;
 
 document.querySelectorAll("[data-l]").forEach(btn => { btn.onclick = () => setLang(btn.dataset.l); });
 
