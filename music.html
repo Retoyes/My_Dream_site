@@ -375,7 +375,25 @@ main{padding-top:50px}
   <span>retoyes</span>
   <button type="button" id="openAuthBtn">key</button>
 </footer>
-
+<!-- Модалка: Личный уголок -->
+<div id="cornerModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cornerHeading">
+  <div class="modal-card" style="max-width:440px">
+    <h3 id="cornerHeading" style="font:400 26px Georgia,serif;margin-bottom:14px">Личный уголок</h3>
+    <div id="cornerTop" style="display:flex;align-items:center;gap:14px;margin-bottom:14px"></div>
+    <div id="cornerBox" style="background:#090D19;border:1px solid #501c3275;border-radius:4px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.65;color:var(--dim)"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+      <a href="friends.html" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:6px 10px;background:#090D19;border:1px solid #501c3288;border-radius:4px;text-decoration:none">Профиль в Friends</a>
+      <a href="works.html" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:6px 10px;background:#090D19;border:1px solid #501c3288;border-radius:4px;text-decoration:none">Our Works</a>
+      <a href="memories.html" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:6px 10px;background:#090D19;border:1px solid #501c3288;border-radius:4px;text-decoration:none">Memories</a>
+      <a href="guestbook.html" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:6px 10px;background:#090D19;border:1px solid #501c3288;border-radius:4px;text-decoration:none">Guestbook</a>
+    </div>
+    <div class="cms-actions" style="margin-top:6px">
+      <button type="button" id="cornerLogoutBtn" style="background:#090D19;padding:6px 12px">Выйти</button>
+      <button type="button" id="cornerEditBtn" style="background:#090D19;padding:6px 12px">Ник и аватарка</button>
+      <button type="button" id="cornerCloseBtn" style="background:#090D19;padding:6px 12px">Закрыть</button>
+    </div>
+  </div>
+</div>
 <!-- Модалка входа / регистрации -->
 <div id="authModal" class="modal-backdrop" hidden>
   <div class="modal-card">
