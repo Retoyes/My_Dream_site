@@ -1,12 +1,18 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RETOYES — Music</title>
 <style>
-:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD;--cassette:#121d3d;--cassette-dark:#0b1227;--label:#1a2952;--note-paper:#dfd5c9;--note-fold:#c8b9a6;--cabinet:#0d162f;--cabinet-deep:#080e1f;--shelf-wood:#2a1829}
+:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD;--cassette:#121d3d;--cassette-dark:#0b1227;--label:#1a2952;--note-paper:#dfd5c9;--note-fold:#c8b9a6;--branch-paper:#e9e0d4;--branch-fold:#d1c3b0;--cabinet:#0d162f;--cabinet-deep:#080e1f;--shelf-wood:#2a1829}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;padding-bottom:110px}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 main,header,footer{max-width:940px;margin:auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace;flex-wrap:wrap}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.account-chip{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;background:rgba(16,27,56,.88);border:1px solid rgba(201,113,143,.45);border-radius:999px;font-size:12px;color:var(--text)}
+.account-dot{width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.account-chip.is-auth .account-dot{background:#6ee7b7;box-shadow:0 0 8px #6ee7b788}
+.account-chip button{padding:2px 7px;font-size:11px;border-radius:999px;border:1px solid rgba(154,151,173,.3);color:var(--dim)}
+.account-chip button:hover{color:var(--text);border-color:var(--rose)}
 button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer}
 button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
 a{color:var(--rose);text-underline-offset:4px}
@@ -27,9 +33,14 @@ footer a:hover{color:var(--rose)}
   65%{opacity:1;transform:translateY(2px) rotate(.35deg) scaleX(1.01) scaleY(1.02)}
   100%{opacity:1;transform:translateY(0) rotate(0deg) scaleX(1) scaleY(1)}
 }
+@keyframes branchUnfold{
+  0%{opacity:0;transform:translateY(-10px) rotate(1.4deg) scaleY(.88)}
+  70%{opacity:1;transform:translateY(2px) rotate(.25deg) scaleY(1.01)}
+  100%{opacity:1;transform:translateY(0) rotate(.4deg) scaleY(1)}
+}
 @media(prefers-reduced-motion:reduce){
   h1:hover{text-shadow:none}
-  .spine,.face,.folded-note,.paper{transition:none!important;animation:none!important}
+  .spine,.face,.folded-note,.paper,.branch-sheet,.cms-drawer,.cms-tab{transition:none!important;animation:none!important}
   .open .reel,.deck-playing .reel,.mini-deck.is-playing .deck-reel{animation:none!important}
 }
 
@@ -345,14 +356,15 @@ main{padding-top:50px}
 .paper p+p{margin-top:11px}
 .paper-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 .paper a{color:#501C32;font:13px system-ui,sans-serif;display:inline-block}
-.deck-trigger{
+.deck-trigger,.branch-toggle-btn{
   color:#241c24!important;
   border:1px solid #501c3299!important;
   background:#e8dfd4!important;
   border-radius:4px;
   padding:4px 10px!important;
+  font-size:12px!important;
 }
-.deck-trigger:hover{background:#501c32!important;color:var(--text)!important}
+.deck-trigger:hover,.branch-toggle-btn:hover,.branch-toggle-btn[aria-expanded="true"]{background:#501c32!important;color:var(--text)!important}
 .tape-meta{margin-top:14px;padding-top:10px;border-top:1px solid #241c242e;color:#4a3b42;font:13px/1.55 system-ui,-apple-system,sans-serif}
 .tape-meta-line+.tape-meta-line{margin-top:2px}
 .tape-meta-val{overflow-wrap:anywhere}
@@ -361,6 +373,137 @@ main{padding-top:50px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-right:50px}
 .acts button{color:#241c24;border:1px solid #501c3280;font:13px system-ui,sans-serif}
 .fold[hidden],.acts button[hidden]{display:none}
+
+/* Отдельный разворачивающийся листочек-ветка */
+.branch-wrap{margin-top:14px}
+.branch-sheet{
+  position:relative;
+  margin-top:10px;
+  margin-left:8px;
+  padding:14px 16px 16px;
+  background:linear-gradient(162deg,#f1e9de,var(--branch-paper) 58%,var(--branch-fold));
+  color:#241c24;
+  border:1px solid #8c7a67;
+  border-left:3px solid var(--rose);
+  border-radius:2px 8px 10px 4px;
+  box-shadow:0 12px 24px #0008;
+  transform:rotate(.4deg);
+  transform-origin:top left;
+  animation:branchUnfold .36s cubic-bezier(.22,1,.36,1) both;
+}
+.branch-sheet[hidden]{display:none}
+.branch-sheet::before{
+  content:"";
+  position:absolute;
+  top:-6px;
+  left:26px;
+  width:46px;
+  height:10px;
+  background:#c9718fb8;
+  border:1px solid #501c3277;
+  border-radius:2px;
+  transform:rotate(-2deg);
+}
+.branch-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font:600 12px/1.3 ui-monospace,Consolas,monospace;
+  color:#501C32;
+  margin-bottom:10px;
+  padding-bottom:6px;
+  border-bottom:1px dashed #241c2433;
+}
+.branch-collapse{
+  color:#501C32!important;
+  border:1px solid #501c3255!important;
+  padding:1px 7px!important;
+  font-size:11px!important;
+  border-radius:3px;
+}
+.branch-list{display:grid;gap:8px;margin-bottom:12px}
+.branch-empty{font:italic 13px/1.4 Georgia,serif;color:#524249}
+.branch-item{
+  padding:8px 10px;
+  background:#fffaf3a6;
+  border:1px solid #241c2424;
+  border-radius:4px;
+  font:13px/1.48 system-ui,-apple-system,sans-serif;
+}
+.branch-item-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:3px;
+  font-size:11px;
+  color:#501C32;
+  font-family:ui-monospace,Consolas,monospace;
+}
+.branch-item-body{color:#241c24;white-space:pre-line;overflow-wrap:anywhere}
+.branch-del{color:#501C32!important;border:1px solid #501c3255!important;padding:1px 6px!important;font-size:11px!important;border-radius:3px}
+.branch-form{display:grid;gap:8px}
+.branch-form input,.branch-form textarea{
+  width:100%;
+  padding:7px 9px;
+  background:#fcf8f2;
+  color:#241c24;
+  border:1px solid #501c3275;
+  border-radius:4px;
+  font:13px/1.45 system-ui,-apple-system,sans-serif;
+}
+.branch-form textarea{min-height:60px;resize:vertical}
+.branch-submit-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.branch-submit-row button{
+  color:#fff!important;
+  background:#501c32!important;
+  border:1px solid #501c32!important;
+  border-radius:4px;
+  padding:5px 12px!important;
+  font-size:12px!important;
+}
+.branch-submit-row button:hover{background:#6b2543!important}
+.branch-status{font-size:12px;color:#501C32}
+
+/* Боковая выдвижная кнопка и панель CMS */
+.cms-tab{
+  position:fixed;
+  right:0;
+  top:34%;
+  transform:translateY(-50%);
+  z-index:45;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  padding:14px 9px;
+  background:linear-gradient(180deg,#182752,#29142c);
+  color:var(--text);
+  border:1px solid var(--rose);
+  border-right:0;
+  border-radius:10px 0 0 10px;
+  box-shadow:-6px 8px 24px #000a, 0 0 18px #501c3266;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  letter-spacing:.12em;
+}
+.cms-tab[hidden]{display:none}
+.cms-tab:hover{background:linear-gradient(180deg,#233873,#3f1b3f);padding-right:13px}
+.cms-backdrop{position:fixed;inset:0;background:#05081199;z-index:55}
+.cms-backdrop[hidden]{display:none}
+.cms-drawer{
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  width:min(470px,100vw);
+  background:linear-gradient(180deg,#101c3b,#0a1124);
+  border-left:1px solid var(--rose);
+  box-shadow:-18px 0 48px #000d;
+  z-index:60;
+  padding:20px;
+  overflow-y:auto;
+}
+.cms-drawer[hidden]{display:none}
 
 /* Мини-плеер дека */
 .mini-deck{
@@ -453,44 +596,56 @@ main{padding-top:50px}
 @media(max-width:720px){
   .cabinet{padding:26px 14px 18px}
   .cabinet-shelf{grid-template-columns:1fr;gap:16px}
+  .cms-tab{top:auto;bottom:84px;transform:none;writing-mode:horizontal-tb;border-radius:10px 0 0 10px;padding:8px 12px}
 }
 @media(max-width:600px){
   .paper{margin:8px -2px 0;padding:18px 16px 56px}
   .mini-deck{right:14px;bottom:14px;width:calc(100vw - 28px)}
 }
 
-.status-box{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px solid #501c32;color:var(--dim);font-size:14px}
+.status-box{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px solid #501c32;color:var(--dim);font-size:14px;border-radius:8px}
 .status-box.err{border-color:var(--rose);color:var(--text)}
 .status-box button{margin-top:10px;border-color:var(--wine);color:var(--text)}
-.cms-panel{margin-top:56px;padding:22px;background:var(--panel);border:1px solid var(--wine);box-shadow:0 0 50px #501c3244}
-.cms-panel[hidden]{display:none}
-.cms-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.cms-head h2{margin:0;font-size:22px}
-.cms-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cms-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #c9718f38}
+.cms-head h2{margin:0;font:400 20px Georgia,serif}
+.cms-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cms-field{display:flex;flex-direction:column;gap:6px}
 .cms-field.full{grid-column:1 / -1}
-.cms-field label{font:12px ui-monospace,Consolas,monospace;color:var(--dim)}
-.cms-field input,.cms-field select,.cms-field textarea{width:100%;padding:9px 11px;background:#090D19;color:var(--text);border:1px solid #501c32;font:14px/1.5 system-ui,-apple-system,sans-serif}
-.cms-field textarea{min-height:84px;resize:vertical}
-.tr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;background:#090D19;border:1px solid #501c3270}
-.tr-bar select{width:auto;padding:5px 8px}
+.cms-field label{font:11px ui-monospace,Consolas,monospace;color:var(--dim)}
+.cms-field input,.cms-field select,.cms-field textarea{width:100%;padding:8px 10px;background:#090D19;color:var(--text);border:1px solid #501c32;border-radius:4px;font:13px/1.45 system-ui,-apple-system,sans-serif}
+.cms-field textarea{min-height:76px;resize:vertical}
+.tr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:#090D19;border:1px solid #501c3270;border-radius:4px}
+.tr-bar select{width:auto;padding:4px 7px}
 .tr-bar button{border-color:var(--wine);color:var(--text)}
-.cms-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.cms-actions button{border-color:var(--wine);color:var(--text)}
-.cms-msg{margin-top:12px;font-size:13px;color:var(--rose);min-height:18px}
-.cms-list{margin-top:20px;border-top:1px solid #9a97ad26;padding-top:14px;display:grid;gap:8px}
-.cms-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;background:#090D19;border:1px solid #501c3255;font-size:14px}
-.cms-row-meta{color:var(--dim);font-size:12px;font-family:ui-monospace,Consolas,monospace}
-.cms-row-btns{display:flex;gap:6px;flex-shrink:0}
-.cms-row-btns button{border-color:#501c3280;color:var(--text);padding:4px 8px;font-size:12px}
-.modal-backdrop{position:fixed;inset:0;background:#050811cc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.cms-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cms-actions button{border-color:var(--wine);color:var(--text);border-radius:4px}
+.cms-msg{margin-top:10px;font-size:12px;color:var(--rose);min-height:16px}
+.cms-list{margin-top:18px;border-top:1px solid #9a97ad26;padding-top:12px;display:grid;gap:8px}
+.cms-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;background:#090D19;border:1px solid #501c3255;border-radius:4px;font-size:13px}
+.cms-row-meta{color:var(--dim);font-size:11px;font-family:ui-monospace,Consolas,monospace}
+.cms-row-btns{display:flex;gap:5px;flex-shrink:0}
+.cms-row-btns button{border-color:#501c3280;color:var(--text);padding:3px 7px;font-size:11px;border-radius:3px}
+.modal-backdrop{position:fixed;inset:0;background:#050811cc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:70}
 .modal-backdrop[hidden]{display:none}
-.modal-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--wine);padding:22px;box-shadow:0 18px 50px #000a}
+.modal-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--wine);border-radius:10px;padding:22px;box-shadow:0 18px 50px #000a}
 .modal-card h3{font:400 22px Georgia,serif;margin-bottom:14px}
 @media(max-width:620px){.cms-grid{grid-template-columns:1fr}.cms-row{flex-direction:column;align-items:flex-start}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head><body><header><span>retoyes://music</span><nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav></header>
+</head><body>
+<header>
+  <span>retoyes://music</span>
+  <div class="header-right">
+    <nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav>
+    <div id="accountChip" class="account-chip" aria-live="polite">
+      <span class="account-dot" aria-hidden="true"></span>
+      <span id="accountLabel">guest</span>
+      <button type="button" id="topAuthBtn">key</button>
+      <button type="button" id="topLogoutBtn" hidden>exit</button>
+    </div>
+  </div>
+</header>
+
 <main>
 <a href="index.html" data-t="home"></a>
 <section><h1 data-t="h"></h1><p class="intro" data-t="i"></p></section>
@@ -516,13 +671,18 @@ main{padding-top:50px}
 </div>
 
 <div id="status" class="status-box" hidden></div>
+</main>
 
-<section id="cmsPanel" class="cms-panel" hidden>
+<!-- Боковая кнопочка и выдвижное окно CMS -->
+<button type="button" id="cmsDrawerTab" class="cms-tab" aria-expanded="false" aria-controls="cmsDrawer" hidden>CMS // TAPES</button>
+<div id="cmsBackdrop" class="cms-backdrop" hidden></div>
+<aside id="cmsDrawer" class="cms-drawer" aria-label="CMS Кассеты" hidden>
   <div class="cms-head">
     <h2>CMS — Кассеты</h2>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <span id="cmsUser" class="cms-row-meta"></span>
       <button type="button" id="cmsNewBtn">+ Новая кассета</button>
+      <button type="button" id="cmsDrawerCloseBtn">✕</button>
       <button type="button" id="cmsLogoutBtn">Выйти</button>
     </div>
   </div>
@@ -597,8 +757,7 @@ main{padding-top:50px}
     <div id="cmsMsg" class="cms-msg"></div>
   </form>
   <div id="cmsList" class="cms-list"></div>
-</section>
-</main>
+</aside>
 
 <aside id="miniDeck" class="mini-deck" aria-label="Mini cassette deck" hidden>
   <div class="deck-bar">
@@ -678,7 +837,7 @@ const U = {
     "z": "закрыть кассету",
     "h": "Музыка",
     "c": "Глава 1. Недавние открытия",
-    "i": "Кассеты расставлены по полкам шкафчиков — нажми на любую, чтобы развернуть заметку.",
+    "i": "Кассеты расставлены по полкам шкафчиков — нажми на любую, чтобы развернуть заметку и листочек-ветку.",
     "c2": "Глава 2. Проверенное временем искусство",
     "tapesUnit": "кассет",
     "w": "смотреть на YouTube ↗",
@@ -693,13 +852,23 @@ const U = {
     "deckScreen": "экран",
     "deckNoEmbed": "Для этой ссылки нет прямого видео — можно открыть поиск YouTube.",
     "spNoLink": "Прямая ссылка на Spotify для трека не задана — можно найти в Spotify.",
-    "spSearch": "искать в Spotify ↗"
+    "spSearch": "искать в Spotify ↗",
+    "branchBtn": "листочек-ветка",
+    "branchTitle": "ЛИСТОЧЕК-ВЕТКА",
+    "branchCollapse": "свернуть лист",
+    "branchEmpty": "Пока тут тихо — добавь первую реплику на этот листочек.",
+    "branchNamePh": "Имя (необязательно, по умолчанию гость)",
+    "branchTextPh": "Написать реплику в ветку...",
+    "branchSend": "прикрепить реплику",
+    "branchNeedText": "Напиши текст реплики.",
+    "branchSaved": "Реплика добавлена.",
+    "guest": "гость"
   },
   "uk": {
     "z": "закрити касету",
     "h": "Музика",
     "c": "Розділ 1. Нещодавні відкриття",
-    "i": "Касети розставлені на полицях шафок — натисни на будь-яку, щоб розгорнути нотатку.",
+    "i": "Касети розставлені на полицях шафок — натисни на будь-яку, щоб розгорнути нотатку й аркуш-гілку.",
     "c2": "Розділ 2. Перевірене часом мистецтво",
     "tapesUnit": "касет",
     "w": "дивитися на YouTube ↗",
@@ -714,13 +883,23 @@ const U = {
     "deckScreen": "екран",
     "deckNoEmbed": "Для цього посилання немає прямого відео — можна відкрити пошук YouTube.",
     "spNoLink": "Прямого посилання на Spotify для треку немає — можна знайти у Spotify.",
-    "spSearch": "шукати у Spotify ↗"
+    "spSearch": "шукати у Spotify ↗",
+    "branchBtn": "аркуш-гілка",
+    "branchTitle": "АРКУШ-ГІЛКА",
+    "branchCollapse": "згорнути аркуш",
+    "branchEmpty": "Поки тут тихо — додай першу репліку на цей аркуш.",
+    "branchNamePh": "Ім'я (необов'язково, за замовчуванням гість)",
+    "branchTextPh": "Написати репліку в гілку...",
+    "branchSend": "прикріпити репліку",
+    "branchNeedText": "Напиши текст репліки.",
+    "branchSaved": "Репліку додано.",
+    "guest": "гість"
   },
   "en": {
     "z": "close tape",
     "h": "Music",
     "c": "Chapter 1. Recent discoveries",
-    "i": "Tapes sit on cabinet shelves — click any cassette to unfold its note.",
+    "i": "Tapes sit on cabinet shelves — click any cassette to unfold its note and branch sheet.",
     "c2": "Chapter 2. Art that stood the test of time",
     "tapesUnit": "tapes",
     "w": "watch on YouTube ↗",
@@ -735,7 +914,17 @@ const U = {
     "deckScreen": "screen",
     "deckNoEmbed": "No direct video ID in this link — open YouTube search instead.",
     "spNoLink": "No direct Spotify link set for this track — search Spotify instead.",
-    "spSearch": "search on Spotify ↗"
+    "spSearch": "search on Spotify ↗",
+    "branchBtn": "branch sheet",
+    "branchTitle": "BRANCH SHEET",
+    "branchCollapse": "fold sheet",
+    "branchEmpty": "Quiet so far — pin the first reply onto this sheet.",
+    "branchNamePh": "Name (optional, defaults to guest)",
+    "branchTextPh": "Write a reply in this branch...",
+    "branchSend": "pin reply",
+    "branchNeedText": "Write a reply first.",
+    "branchSaved": "Reply pinned.",
+    "guest": "guest"
   }
 };
 
@@ -765,6 +954,10 @@ const shelf2 = document.getElementById("shelf2");
 const ch1Count = document.getElementById("ch1Count");
 const ch2Count = document.getElementById("ch2Count");
 const statusEl = document.getElementById("status");
+const accountChip = document.getElementById("accountChip");
+const accountLabel = document.getElementById("accountLabel");
+const topAuthBtn = document.getElementById("topAuthBtn");
+const topLogoutBtn = document.getElementById("topLogoutBtn");
 
 const hasSupabaseConfig =
   Boolean(window.supabase) &&
@@ -783,6 +976,9 @@ let tapes = [];
 let lang = "ru";
 let currentUser = null;
 let isAdmin = false;
+let hasTrackRepliesTable = true;
+const repliesByTrack = new Map();
+const localRepliesStore = new Map();
 
 const miniDeck = document.getElementById("miniDeck");
 const deckTag = document.getElementById("deckTag");
@@ -1052,6 +1248,111 @@ function mapRowToTrack(row) {
   };
 }
 
+function getTrackReplies(trackId) {
+  const key = String(trackId);
+  if (repliesByTrack.has(key)) return repliesByTrack.get(key);
+  return localRepliesStore.get(key) || [];
+}
+
+function setTrackReplies(trackId, list) {
+  const key = String(trackId);
+  repliesByTrack.set(key, list);
+  localRepliesStore.set(key, list);
+}
+
+async function loadTrackReplies(trackId) {
+  const key = String(trackId);
+  if (!sb || !hasTrackRepliesTable || key.startsWith("fb-")) return;
+  const { data, error } = await sb
+    .from("track_replies")
+    .select("*")
+    .eq("track_id", key)
+    .order("created_at", { ascending: true });
+  if (error) {
+    if (error.code === "42P01" || String(error.message || "").includes("does not exist")) {
+      hasTrackRepliesTable = false;
+    }
+    return;
+  }
+  setTrackReplies(key, data || []);
+}
+
+function renderBranchSheet(el, track) {
+  const dict = U[lang] || U.ru;
+  const titleEl = el.querySelector(".branch-title");
+  const collapseBtn = el.querySelector(".branch-collapse");
+  const listEl = el.querySelector(".branch-list");
+  const nameInput = el.querySelector(".branch-name");
+  const textInput = el.querySelector(".branch-text");
+  const sendBtn = el.querySelector(".branch-send");
+  const toggleBtn = el.querySelector(".branch-toggle-btn");
+
+  const items = getTrackReplies(track.id);
+  toggleBtn.textContent = `${dict.branchBtn} (${items.length})`;
+  titleEl.textContent = `${dict.branchTitle} · ${items.length}`;
+  collapseBtn.textContent = dict.branchCollapse;
+  nameInput.placeholder = dict.branchNamePh;
+  textInput.placeholder = dict.branchTextPh;
+  sendBtn.textContent = dict.branchSend;
+
+  listEl.innerHTML = "";
+  if (!items.length) {
+    const empty = document.createElement("div");
+    empty.className = "branch-empty";
+    empty.textContent = dict.branchEmpty;
+    listEl.appendChild(empty);
+    return;
+  }
+
+  items.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "branch-item";
+
+    const top = document.createElement("div");
+    top.className = "branch-item-top";
+
+    const who = document.createElement("span");
+    who.textContent = item.author_name || dict.guest;
+
+    const right = document.createElement("span");
+    right.style.display = "inline-flex";
+    right.style.alignItems = "center";
+    right.style.gap = "6px";
+
+    const dateText = formatCreatedAtDDMMYYYY(item.created_at);
+    if (dateText) {
+      const dt = document.createElement("span");
+      dt.textContent = dateText;
+      right.appendChild(dt);
+    }
+
+    if (isAdmin && sb && hasTrackRepliesTable && !String(item.id || "").startsWith("loc-")) {
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "branch-del";
+      del.textContent = "×";
+      del.onclick = async () => {
+        const { error } = await sb.from("track_replies").delete().eq("id", item.id);
+        if (!error) {
+          const next = getTrackReplies(track.id).filter(r => r.id !== item.id);
+          setTrackReplies(track.id, next);
+          renderBranchSheet(el, track);
+        }
+      };
+      right.appendChild(del);
+    }
+
+    top.append(who, right);
+
+    const body = document.createElement("div");
+    body.className = "branch-item-body";
+    body.textContent = item.message;
+
+    row.append(top, body);
+    listEl.appendChild(row);
+  });
+}
+
 function showStatus(msg, isErr = false, withRetry = false) {
   statusEl.hidden = false;
   statusEl.className = "status-box" + (isErr ? " err" : "");
@@ -1142,6 +1443,21 @@ function buildTapeElement(d, i) {
       '<div class="paper-links">' +
         '<a target="_blank" rel="noopener"></a>' +
         '<button type="button" class="deck-trigger"></button>' +
+        '<button type="button" class="branch-toggle-btn" aria-expanded="false"></button>' +
+      '</div>' +
+      '<div class="branch-wrap">' +
+        '<div class="branch-sheet" hidden>' +
+          '<div class="branch-head"><span class="branch-title"></span><button type="button" class="branch-collapse"></button></div>' +
+          '<div class="branch-list"></div>' +
+          '<form class="branch-form">' +
+            '<input type="text" class="branch-name" maxlength="30">' +
+            '<textarea class="branch-text" maxlength="400"></textarea>' +
+            '<div class="branch-submit-row">' +
+              '<button type="submit" class="branch-send"></button>' +
+              '<span class="branch-status"></span>' +
+            '</div>' +
+          '</form>' +
+        '</div>' +
       '</div>' +
       '<div class="acts"><button type="button" class="less"></button><button type="button" class="shut"></button></div>' +
       '<button type="button" class="fold"></button>' +
@@ -1155,6 +1471,78 @@ function buildTapeElement(d, i) {
     ev.stopPropagation();
     loadIntoDeck(i, deckScreenOpen);
   };
+
+  const branchBtn = el.querySelector(".branch-toggle-btn");
+  const branchSheet = el.querySelector(".branch-sheet");
+  const branchCollapse = el.querySelector(".branch-collapse");
+  const branchForm = el.querySelector(".branch-form");
+  const branchStatus = el.querySelector(".branch-status");
+
+  async function toggleBranchSheet(forceOpen) {
+    const nextOpen = typeof forceOpen === "boolean" ? forceOpen : branchSheet.hidden;
+    branchSheet.hidden = !nextOpen;
+    branchBtn.setAttribute("aria-expanded", String(nextOpen));
+    if (nextOpen) {
+      await loadTrackReplies(d.id);
+      renderBranchSheet(el, d);
+    }
+  }
+
+  branchBtn.onclick = async (ev) => {
+    ev.stopPropagation();
+    await toggleBranchSheet();
+  };
+
+  branchCollapse.onclick = (ev) => {
+    ev.stopPropagation();
+    toggleBranchSheet(false);
+    branchBtn.focus({ preventScroll: true });
+  };
+
+  branchForm.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const dict = U[lang] || U.ru;
+    const nameInput = el.querySelector(".branch-name");
+    const textInput = el.querySelector(".branch-text");
+    const authorName = nameInput.value.trim() || dict.guest;
+    const msg = textInput.value.trim();
+    if (!msg) {
+      branchStatus.textContent = dict.branchNeedText;
+      return;
+    }
+    branchStatus.textContent = "...";
+
+    if (sb && hasTrackRepliesTable && !String(d.id).startsWith("fb-")) {
+      const { data, error } = await sb
+        .from("track_replies")
+        .insert({ track_id: String(d.id), author_name: authorName, message: msg })
+        .select("*")
+        .single();
+      if (!error && data) {
+        setTrackReplies(d.id, [...getTrackReplies(d.id), data]);
+        textInput.value = "";
+        renderBranchSheet(el, d);
+        branchStatus.textContent = dict.branchSaved;
+        return;
+      }
+      if (error && (error.code === "42P01" || String(error.message || "").includes("does not exist"))) {
+        hasTrackRepliesTable = false;
+      }
+    }
+
+    const localItem = {
+      id: "loc-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      track_id: String(d.id),
+      author_name: authorName,
+      message: msg,
+      created_at: new Date().toISOString()
+    };
+    setTrackReplies(d.id, [...getTrackReplies(d.id), localItem]);
+    textInput.value = "";
+    renderBranchSheet(el, d);
+    branchStatus.textContent = dict.branchSaved;
+  };
+
   o.set = v => {
     el.classList.toggle("open", v);
     s.setAttribute("aria-expanded", String(v));
@@ -1222,9 +1610,13 @@ function bindTapeKeyboard() {
   const spines = () => Array.from(document.querySelectorAll("#shelf .spine, #shelf2 .spine"));
 
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !cmsDrawer.hidden) {
+      closeCmsDrawer();
+      return;
+    }
     const active = document.activeElement;
     if (!active || !active.classList.contains("spine")) return;
-    if (active.closest("#cmsPanel") || active.closest("#authModal")) return;
+    if (active.closest("#cmsDrawer") || active.closest("#authModal")) return;
 
     const list = spines();
     const idx = list.indexOf(active);
@@ -1283,6 +1675,8 @@ function setLang(l) {
   ch2Count.textContent = `${ch2Total} ${U[lang].tapesUnit}`;
 
   deckViewBtn.textContent = U[lang].deckScreen;
+  updateAccountChip();
+
   tapes.forEach(({ el, o, i }) => {
     const item = D[i];
     if (!item) return;
@@ -1292,6 +1686,7 @@ function setLang(l) {
     if (trig) trig.textContent = U[lang].inDeck;
     el.querySelector("a").textContent = U[lang][(item.u || "").includes("results?") ? "y" : "w"];
     draw(o, item);
+    renderBranchSheet(el, item);
   });
   document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
   try { localStorage.setItem("lang", lang); } catch (e) {}
@@ -1332,7 +1727,9 @@ async function loadTracks() {
   if (isAdmin) renderCmsList();
 }
 
-const cmsPanel = document.getElementById("cmsPanel");
+const cmsDrawerTab = document.getElementById("cmsDrawerTab");
+const cmsDrawer = document.getElementById("cmsDrawer");
+const cmsBackdrop = document.getElementById("cmsBackdrop");
 const cmsUser = document.getElementById("cmsUser");
 const cmsForm = document.getElementById("cmsForm");
 const cmsMsg = document.getElementById("cmsMsg");
@@ -1343,6 +1740,23 @@ const authMsg = document.getElementById("authMsg");
 const trSourceLang = document.getElementById("trSourceLang");
 const trRunBtn = document.getElementById("trRunBtn");
 const trStatus = document.getElementById("trStatus");
+
+function openCmsDrawer() {
+  if (!isAdmin) return;
+  cmsDrawer.hidden = false;
+  cmsBackdrop.hidden = false;
+  cmsDrawerTab.setAttribute("aria-expanded", "true");
+}
+
+function closeCmsDrawer() {
+  cmsDrawer.hidden = true;
+  cmsBackdrop.hidden = true;
+  cmsDrawerTab.setAttribute("aria-expanded", "false");
+}
+
+cmsDrawerTab.onclick = openCmsDrawer;
+cmsBackdrop.onclick = closeCmsDrawer;
+document.getElementById("cmsDrawerCloseBtn").onclick = closeCmsDrawer;
 
 function resetCmsForm() {
   document.getElementById("cmsId").value = "";
@@ -1361,6 +1775,7 @@ function resetCmsForm() {
 }
 
 function fillCmsForm(track) {
+  openCmsDrawer();
   document.getElementById("cmsId").value = track.id || "";
   document.getElementById("cmsTitle").value = track.t || "";
   document.getElementById("cmsUrl").value = track.u || "";
@@ -1374,7 +1789,7 @@ function fillCmsForm(track) {
   document.getElementById("cmsEn").value = (track.en || []).join("\n");
   trStatus.textContent = "";
   cmsMsg.textContent = "Редактируется: " + (track.t || "");
-  cmsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  cmsDrawer.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 trRunBtn.onclick = async () => {
@@ -1500,11 +1915,29 @@ cmsForm.onsubmit = async (e) => {
 document.getElementById("cmsNewBtn").onclick = resetCmsForm;
 document.getElementById("cmsResetBtn").onclick = resetCmsForm;
 
+function updateAccountChip() {
+  const dict = U[lang] || U.ru;
+  if (currentUser) {
+    accountChip.classList.add("is-auth");
+    accountLabel.textContent = currentUser.email || currentUser.id;
+    topAuthBtn.hidden = true;
+    topLogoutBtn.hidden = false;
+  } else {
+    accountChip.classList.remove("is-auth");
+    accountLabel.textContent = dict.guest;
+    topAuthBtn.hidden = false;
+    topLogoutBtn.hidden = true;
+  }
+}
+
 async function checkAdmin(user) {
   currentUser = user || null;
   isAdmin = false;
+  updateAccountChip();
+
   if (!sb || !currentUser) {
-    cmsPanel.hidden = true;
+    cmsDrawerTab.hidden = true;
+    closeCmsDrawer();
     return;
   }
   const { data, error } = await sb
@@ -1515,24 +1948,27 @@ async function checkAdmin(user) {
 
   if (!error && data) {
     isAdmin = true;
-    cmsPanel.hidden = false;
+    cmsDrawerTab.hidden = false;
     cmsUser.textContent = currentUser.email || currentUser.id;
     renderCmsList();
   } else {
-    cmsPanel.hidden = true;
+    cmsDrawerTab.hidden = true;
+    closeCmsDrawer();
   }
 }
 
-document.getElementById("openAuthBtn").onclick = () => {
+function openAuthModal() {
   authMsg.textContent = "";
   if (isAdmin) {
-    cmsPanel.hidden = false;
-    cmsPanel.scrollIntoView({ behavior: "smooth" });
+    openCmsDrawer();
     return;
   }
   authModal.hidden = false;
   document.getElementById("authEmail").focus();
-};
+}
+
+document.getElementById("openAuthBtn").onclick = openAuthModal;
+topAuthBtn.onclick = openAuthModal;
 
 document.getElementById("closeAuthBtn").onclick = () => {
   authModal.hidden = true;
@@ -1554,20 +1990,26 @@ authForm.onsubmit = async (e) => {
     authModal.hidden = true;
     authForm.reset();
     await loadTracks();
+    openCmsDrawer();
   } else {
     authMsg.textContent = "Нет прав администратора.";
   }
 };
 
-document.getElementById("cmsLogoutBtn").onclick = async () => {
+async function logoutUser() {
   if (sb) {
     try { await sb.auth.signOut(); } catch (e) {}
   }
   isAdmin = false;
   currentUser = null;
-  cmsPanel.hidden = true;
+  cmsDrawerTab.hidden = true;
+  closeCmsDrawer();
+  updateAccountChip();
   await loadTracks();
-};
+}
+
+document.getElementById("cmsLogoutBtn").onclick = logoutUser;
+topLogoutBtn.onclick = logoutUser;
 
 document.querySelectorAll("[data-l]").forEach(btn => {
   btn.onclick = () => setLang(btn.dataset.l);
