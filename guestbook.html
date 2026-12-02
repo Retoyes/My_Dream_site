@@ -34,7 +34,7 @@ body::after{
   opacity:.06;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-main,header,footer{max-width:880px;margin:auto;padding:0 22px}
+main,header,footer{max-width:920px;margin:auto;padding:0 22px}
 header{
   display:flex;
   justify-content:space-between;
@@ -80,19 +80,83 @@ h1{font:400 clamp(42px,8.2vw,78px)/1.08 Georgia,serif;letter-spacing:.04em}
 h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 .lead{color:var(--dim);font:italic 19px/1.6 Georgia,serif;margin-top:16px;max-width:42ch}
 
+/* Компоновщик с загнутым уголком для скрытия бланка */
 .guestbook-composer{
+  position:relative;
   margin:10px 0 46px;
   padding:22px 24px;
-  background:linear-gradient(180deg,rgba(16,27,56,.95),rgba(10,16,34,.96));
+  background:linear-gradient(180deg,rgba(16,27,56,.96),rgba(10,16,34,.98));
   border:1px solid #501c3288;
   box-shadow:0 14px 42px #00000075;
+  overflow:hidden;
+  transition:padding .25s ease,border-color .25s ease,background .25s ease;
 }
+.corner-fold-btn{
+  position:absolute;
+  top:0;
+  right:0;
+  width:46px;
+  height:46px;
+  padding:0;
+  border:0;
+  background:linear-gradient(225deg,#c9718f 0%,#6b2842 48%,rgba(16,27,56,0) 52%);
+  clip-path:polygon(0 0,100% 0,100% 100%);
+  box-shadow:-3px 3px 10px rgba(0,0,0,.55);
+  z-index:3;
+  transition:width .22s ease,height .22s ease,filter .22s ease;
+}
+.corner-fold-btn:hover{
+  width:52px;
+  height:52px;
+  filter:brightness(1.15);
+}
+.corner-fold-glyph{
+  position:absolute;
+  top:6px;
+  right:7px;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  line-height:1;
+  color:#fff2f7;
+  pointer-events:none;
+}
+.guestbook-composer.is-collapsed .corner-fold-btn{
+  width:42px;
+  height:42px;
+  background:linear-gradient(225deg,#e8c9a8 0%,#7a3551 50%,rgba(16,27,56,0) 54%);
+}
+.composer-body{
+  display:grid;
+  grid-template-rows:1fr;
+  opacity:1;
+  transition:grid-template-rows .28s ease,opacity .22s ease,margin-top .25s ease;
+}
+.composer-body-inner{
+  overflow:hidden;
+  min-height:0;
+}
+.guestbook-composer.is-collapsed{
+  padding-bottom:16px;
+  border-color:rgba(201,113,143,.45);
+}
+.guestbook-composer.is-collapsed .composer-top{
+  margin-bottom:0;
+  padding-right:42px;
+}
+.guestbook-composer.is-collapsed .composer-body{
+  grid-template-rows:0fr;
+  opacity:0;
+  margin-top:0;
+  pointer-events:none;
+}
+
 .composer-top{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:12px;
   margin-bottom:16px;
+  padding-right:36px;
   flex-wrap:wrap;
 }
 .composer-title{font:400 22px Georgia,serif;color:var(--text)}
@@ -197,7 +261,6 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   border-color:var(--rose);
 }
 
-/* Пресеты оформления */
 .style-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -286,7 +349,6 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   color:var(--dim);
 }
 
-/* Декоративные элементы (макс 2) */
 .deco-bar{
   display:flex;
   align-items:center;
@@ -319,7 +381,6 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 }
 .deco-chip:disabled{opacity:.42;cursor:not-allowed}
 
-/* Панель выбора эмодзи */
 .textarea-tools{
   display:flex;
   justify-content:space-between;
@@ -461,7 +522,153 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   flex-wrap:wrap;
 }
 .wall-head h2{font:400 28px Georgia,serif}
+.wall-head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .wall-meta{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
+.view-mode-switch{display:inline-flex;gap:4px}
+.view-mode-btn{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  padding:4px 9px;
+  color:var(--dim);
+  background:#090D19;
+  border:1px solid #501c3260;
+}
+.view-mode-btn[aria-pressed="true"]{
+  color:var(--text);
+  background:var(--panel);
+  border-color:var(--rose);
+}
+
+/* Формат открытой книги */
+.open-book-wrap{
+  position:relative;
+  padding-top:10px;
+}
+.book-ribbon{
+  position:absolute;
+  top:-2px;
+  right:34px;
+  width:22px;
+  height:34px;
+  background:linear-gradient(180deg,var(--rose),var(--wine));
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+  box-shadow:0 4px 12px rgba(0,0,0,.55);
+  z-index:2;
+  pointer-events:none;
+}
+.open-book{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  background:linear-gradient(180deg,#121e3e 0%,#0b1329 100%);
+  border:2px solid #501c32;
+  border-radius:10px;
+  box-shadow:
+    0 18px 46px rgba(0,0,0,.78),
+    inset 0 0 0 1px rgba(232,201,168,.12);
+  overflow:hidden;
+}
+.open-book::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:28px;
+  transform:translateX(-50%);
+  background:linear-gradient(
+    90deg,
+    rgba(5,8,17,.65) 0%,
+    rgba(80,28,50,.48) 38%,
+    rgba(232,201,168,.14) 50%,
+    rgba(80,28,50,.48) 62%,
+    rgba(5,8,17,.65) 100%
+  );
+  pointer-events:none;
+  z-index:2;
+}
+.book-page{
+  position:relative;
+  padding:24px 26px 22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+  min-height:360px;
+}
+.book-page.left-page{
+  background:linear-gradient(90deg,rgba(9,13,25,.22) 0%,rgba(16,27,56,.42) 88%,rgba(5,8,17,.38) 100%);
+  border-right:1px solid rgba(154,151,173,.14);
+}
+.book-page.right-page{
+  background:linear-gradient(270deg,rgba(9,13,25,.22) 0%,rgba(16,27,56,.42) 88%,rgba(5,8,17,.38) 100%);
+  border-left:1px solid rgba(154,151,173,.14);
+}
+.book-page-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding-bottom:8px;
+  border-bottom:1px dashed rgba(154,151,173,.22);
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--dim);
+}
+.book-page-slot{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.book-page-slot .note-card{
+  flex:1;
+  margin-left:0 !important;
+  margin-right:0 !important;
+  transform:none !important;
+}
+.book-page-blank{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:28px 16px;
+  border:1px dashed rgba(154,151,173,.2);
+  color:var(--dim);
+  font:italic 15px/1.6 Georgia,serif;
+}
+.book-page-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:11px;
+  color:var(--dim);
+  padding-top:6px;
+}
+.book-nav-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+.book-nav-btn{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  padding:7px 14px;
+  color:var(--text);
+  background:var(--panel);
+  border:1px solid #501c3288;
+}
+.book-nav-btn:hover:not(:disabled){border-color:var(--rose);background:#16254d}
+.book-nav-btn:disabled{opacity:.38;cursor:not-allowed}
+.book-spread-indicator{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:12px;
+  color:var(--dim);
+}
 
 .status-banner{
   margin:14px 0 18px;
@@ -481,7 +688,6 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   to{opacity:1;transform:translateY(0)}
 }
 
-/* Базовая карточка и заметные стили пресетов */
 .note-card{
   position:relative;
   padding:18px 20px;
@@ -580,7 +786,6 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   color:#9bb2e0;
 }
 
-/* Выразительная полоса декораций без перекрытия текста */
 .note-deco-strip{
   display:flex;
   align-items:center;
@@ -969,7 +1174,14 @@ footer a:hover{color:var(--rose)}
 .corner-links a{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 9px;border:1px solid #501c3275;background:#090D19;text-decoration:none}
 .corner-links a:hover{border-color:var(--rose)}
 
-@media(max-width:720px){
+@media(max-width:780px){
+  .open-book{grid-template-columns:1fr}
+  .open-book::before{display:none}
+  .book-page.left-page{
+    border-right:0;
+    border-bottom:1px dashed rgba(154,151,173,.25);
+  }
+  .book-page.right-page{border-left:0}
   .style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:640px){
@@ -979,7 +1191,7 @@ footer a:hover{color:var(--rose)}
   .note-card.style-sticky_note,.note-card.style-sticky_note:hover{transform:none}
 }
 @media(prefers-reduced-motion:reduce){
-  h1:hover,.note-card,.note-card:hover,.note-card.style-sticky_note,.note-card.style-sticky_note:hover,.submit-btn,.field input,.field select,.field textarea,.mood-chip,.style-option,.deco-chip{
+  h1:hover,.note-card,.note-card:hover,.note-card.style-sticky_note,.note-card.style-sticky_note:hover,.submit-btn,.field input,.field select,.field textarea,.mood-chip,.style-option,.deco-chip,.guestbook-composer,.composer-body,.corner-fold-btn{
     animation:none;
     transition:none;
     transform:none;
@@ -1024,122 +1236,142 @@ footer a:hover{color:var(--rose)}
     <p class="lead" data-t="lead"></p>
   </section>
 
-  <section class="guestbook-composer" aria-labelledby="composerTitle">
+  <section id="guestbookComposer" class="guestbook-composer" aria-labelledby="composerTitle">
+    <button
+      type="button"
+      id="cornerFoldBtn"
+      class="corner-fold-btn"
+      aria-expanded="true"
+      aria-controls="composerBody"
+    >
+      <span id="cornerFoldGlyph" class="corner-fold-glyph" aria-hidden="true">▾</span>
+    </button>
+
     <div class="composer-top">
       <h2 id="composerTitle" class="composer-title" data-t="composeHeading"></h2>
-      <span class="composer-hint" data-t="moderationHint"></span>
+      <span id="composerHint" class="composer-hint" data-t="moderationHint"></span>
     </div>
 
-    <div class="mode-bar">
-      <div class="mode-switch" role="group" aria-label="Posting mode">
-        <button type="button" id="modeGuestBtn" class="mode-btn" aria-pressed="true" data-t="modeGuest"></button>
-        <button type="button" id="modeMemberBtn" class="mode-btn" aria-pressed="false" data-t="modeMember"></button>
-      </div>
-      <div id="memberIdentityPreview" class="member-identity-preview" hidden>
-        <img id="memberPreviewAvatar" class="member-preview-avatar" alt="" hidden>
-        <span id="memberPreviewBadge" class="member-preview-badge" aria-hidden="true">✦</span>
-        <span id="memberPreviewText"></span>
-      </div>
-    </div>
-
-    <form id="guestbookForm" novalidate>
-      <div class="form-grid">
-        <div class="field">
-          <div class="field-head">
-            <label for="gbName" data-t="lblName"></label>
-            <span id="nameCounter" class="char-count">0 / 30</span>
+    <div id="composerBody" class="composer-body">
+      <div class="composer-body-inner">
+        <div class="mode-bar">
+          <div class="mode-switch" role="group" aria-label="Posting mode">
+            <button type="button" id="modeGuestBtn" class="mode-btn" aria-pressed="true" data-t="modeGuest"></button>
+            <button type="button" id="modeMemberBtn" class="mode-btn" aria-pressed="false" data-t="modeMember"></button>
           </div>
-          <input id="gbName" name="name" type="text" maxlength="30" required autocomplete="nickname">
+          <div id="memberIdentityPreview" class="member-identity-preview" hidden>
+            <img id="memberPreviewAvatar" class="member-preview-avatar" alt="" hidden>
+            <span id="memberPreviewBadge" class="member-preview-badge" aria-hidden="true">✦</span>
+            <span id="memberPreviewText"></span>
+          </div>
         </div>
 
-        <div class="field">
-          <div class="field-head">
-            <label for="gbSignature" data-t="lblSignature"></label>
-            <span id="sigCounter" class="char-count">0 / 50</span>
-          </div>
-          <input id="gbSignature" name="signature" type="text" maxlength="50">
-        </div>
-
-        <fieldset class="field full">
-          <legend data-t="lblMood"></legend>
-          <div id="moodChips" class="mood-row"></div>
-        </fieldset>
-
-        <fieldset class="field full">
-          <legend data-t="lblStyle"></legend>
-          <div id="styleGrid" class="style-grid"></div>
-        </fieldset>
-
-        <fieldset class="field full">
-          <div class="deco-bar">
-            <legend data-t="lblDeco"></legend>
-            <span id="decoCounter" class="deco-limit"></span>
-          </div>
-          <div id="decoRow" class="deco-row"></div>
-        </fieldset>
-
-        <div class="field full">
-          <div class="field-head">
-            <label for="gbMessage" data-t="lblMessage"></label>
-            <span id="msgCounter" class="char-count">0 / 500</span>
-          </div>
-          <textarea id="gbMessage" name="message" maxlength="500" required></textarea>
-
-          <div class="textarea-tools">
-            <button
-              type="button"
-              id="emojiToggleBtn"
-              class="emoji-toggle-btn"
-              aria-expanded="false"
-              aria-controls="emojiPicker"
-            >
-              <span aria-hidden="true">☺</span>
-              <span data-t="emojiBtn"></span>
-            </button>
-          </div>
-
-          <div
-            id="emojiPicker"
-            class="emoji-picker"
-            hidden
-            role="region"
-            aria-labelledby="emojiSearchLabel"
-          >
-            <div class="emoji-picker-top">
-              <label id="emojiSearchLabel" for="emojiSearchInput" class="char-count" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-t="emojiSearchLabel"></label>
-              <input
-                id="emojiSearchInput"
-                class="emoji-search"
-                type="search"
-                autocomplete="off"
-              >
-              <button type="button" id="emojiCloseBtn" class="emoji-close-btn" data-t="close"></button>
+        <form id="guestbookForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <div class="field-head">
+                <label for="gbName" data-t="lblName"></label>
+                <span id="nameCounter" class="char-count">0 / 30</span>
+              </div>
+              <input id="gbName" name="name" type="text" maxlength="30" required autocomplete="nickname">
             </div>
-            <div id="emojiCats" class="emoji-cats" role="group"></div>
-            <div id="emojiGrid" class="emoji-grid" role="group"></div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="gbSignature" data-t="lblSignature"></label>
+                <span id="sigCounter" class="char-count">0 / 50</span>
+              </div>
+              <input id="gbSignature" name="signature" type="text" maxlength="50">
+            </div>
+
+            <fieldset class="field full">
+              <legend data-t="lblMood"></legend>
+              <div id="moodChips" class="mood-row"></div>
+            </fieldset>
+
+            <fieldset class="field full">
+              <legend data-t="lblStyle"></legend>
+              <div id="styleGrid" class="style-grid"></div>
+            </fieldset>
+
+            <fieldset class="field full">
+              <div class="deco-bar">
+                <legend data-t="lblDeco"></legend>
+                <span id="decoCounter" class="deco-limit"></span>
+              </div>
+              <div id="decoRow" class="deco-row"></div>
+            </fieldset>
+
+            <div class="field full">
+              <div class="field-head">
+                <label for="gbMessage" data-t="lblMessage"></label>
+                <span id="msgCounter" class="char-count">0 / 500</span>
+              </div>
+              <textarea id="gbMessage" name="message" maxlength="500" required></textarea>
+
+              <div class="textarea-tools">
+                <button
+                  type="button"
+                  id="emojiToggleBtn"
+                  class="emoji-toggle-btn"
+                  aria-expanded="false"
+                  aria-controls="emojiPicker"
+                >
+                  <span aria-hidden="true">☺</span>
+                  <span data-t="emojiBtn"></span>
+                </button>
+              </div>
+
+              <div
+                id="emojiPicker"
+                class="emoji-picker"
+                hidden
+                role="region"
+                aria-labelledby="emojiSearchLabel"
+              >
+                <div class="emoji-picker-top">
+                  <label id="emojiSearchLabel" for="emojiSearchInput" class="char-count" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-t="emojiSearchLabel"></label>
+                  <input
+                    id="emojiSearchInput"
+                    class="emoji-search"
+                    type="search"
+                    autocomplete="off"
+                  >
+                  <button type="button" id="emojiCloseBtn" class="emoji-close-btn" data-t="close"></button>
+                </div>
+                <div id="emojiCats" class="emoji-cats" role="group"></div>
+                <div id="emojiGrid" class="emoji-grid" role="group"></div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="live-preview-box" aria-labelledby="livePreviewTitle">
-        <div class="live-preview-head">
-          <span id="livePreviewTitle" class="live-preview-label" data-t="previewHeading"></span>
-          <span class="live-preview-sub" data-t="previewHint"></span>
-        </div>
-        <div id="livePreviewCardWrap"></div>
-      </div>
+          <div class="live-preview-box" aria-labelledby="livePreviewTitle">
+            <div class="live-preview-head">
+              <span id="livePreviewTitle" class="live-preview-label" data-t="previewHeading"></span>
+              <span class="live-preview-sub" data-t="previewHint"></span>
+            </div>
+            <div id="livePreviewCardWrap"></div>
+          </div>
 
-      <div class="form-foot">
-        <button type="submit" id="gbSubmitBtn" class="submit-btn" data-t="submitBtn"></button>
-        <div id="gbFeedback" class="feedback" role="status" aria-live="polite"></div>
+          <div class="form-foot">
+            <button type="submit" id="gbSubmitBtn" class="submit-btn" data-t="submitBtn"></button>
+            <div id="gbFeedback" class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </form>
       </div>
-    </form>
+    </div>
   </section>
 
   <section class="wall-section" aria-labelledby="wallTitle">
     <div class="wall-head">
       <h2 id="wallTitle" data-t="wallHeading"></h2>
-      <span id="wallCount" class="wall-meta"></span>
+      <div class="wall-head-right">
+        <div class="view-mode-switch" role="group" aria-label="Display mode">
+          <button type="button" id="viewBookBtn" class="view-mode-btn" aria-pressed="true" data-t="viewBook"></button>
+          <button type="button" id="viewStreamBtn" class="view-mode-btn" aria-pressed="false" data-t="viewStream"></button>
+        </div>
+        <span id="wallCount" class="wall-meta"></span>
+      </div>
     </div>
 
     <div id="wallFilters" class="wall-filters" role="region" aria-label="Wall filters">
@@ -1152,7 +1384,41 @@ footer a:hover{color:var(--rose)}
     </div>
 
     <div id="wallStatus" class="status-banner" hidden></div>
-    <div id="notesStream" class="notes-stream" tabindex="-1"></div>
+
+    <div id="openBookWrap" class="open-book-wrap">
+      <span class="book-ribbon" aria-hidden="true"></span>
+      <div id="openBook" class="open-book" role="region" aria-label="Open book">
+        <div class="book-page left-page">
+          <div class="book-page-head">
+            <span data-t="leftPage"></span>
+            <span id="leftPageNum">p. 1</span>
+          </div>
+          <div id="leftPageSlot" class="book-page-slot"></div>
+          <div class="book-page-foot">
+            <span>retoyes // folio</span>
+            <span id="leftPageMood"></span>
+          </div>
+        </div>
+        <div class="book-page right-page">
+          <div class="book-page-head">
+            <span data-t="rightPage"></span>
+            <span id="rightPageNum">p. 2</span>
+          </div>
+          <div id="rightPageSlot" class="book-page-slot"></div>
+          <div class="book-page-foot">
+            <span id="rightPageMood"></span>
+            <span>retoyes // folio</span>
+          </div>
+        </div>
+      </div>
+      <div id="bookNavBar" class="book-nav-bar">
+        <button type="button" id="bookPrevBtn" class="book-nav-btn" data-t="prevSpread"></button>
+        <span id="bookSpreadIndicator" class="book-spread-indicator"></span>
+        <button type="button" id="bookNextBtn" class="book-nav-btn" data-t="nextSpread"></button>
+      </div>
+    </div>
+
+    <div id="notesStream" class="notes-stream" tabindex="-1" hidden></div>
 
     <div class="more-wrap">
       <button type="button" id="loadMoreBtn" class="more-btn" hidden data-t="loadMore"></button>
@@ -1321,7 +1587,18 @@ const I18N = {
     title: "Оставь что-нибудь после себя.",
     lead: "Оставь здесь пару слов. Возможно, кто-то прочитает их спустя долгое время.",
     composeHeading: "Оставить записку",
-    moderationHint: "После проверки появится на стене",
+    moderationHint: "После проверки появится на стене • кликни уголок, чтобы скрыть бланк",
+    collapsedHint: "Бланк свёрнут • нажми на уголок, чтобы открыть снова",
+    foldAriaCollapse: "Свернуть бланк за уголок",
+    foldAriaExpand: "Развернуть бланк за уголок",
+    viewBook: "Книга",
+    viewStream: "Лента",
+    leftPage: "Левая страница",
+    rightPage: "Правая страница",
+    blankPage: "Чистая страница...",
+    prevSpread: "← Назад",
+    nextSpread: "Вперёд →",
+    spreadInfo: "Разворот {cur} из {total}",
     modeGuest: "Write as Guest",
     modeMember: "Write as Myself",
     memberPreviewText: "Как {nick} • аватар и ссылка на профиль",
@@ -1372,7 +1649,7 @@ const I18N = {
     catSymbols: "Символы",
     submitBtn: "Отправить записку",
     sendingBtn: "Отправка...",
-    wallHeading: "Записки на стене",
+    wallHeading: "Открытая книга",
     shownCount: "показано",
     ofCount: "из",
     loadingWall: "Загружаем записки...",
@@ -1415,7 +1692,7 @@ const I18N = {
     authErrorPrefix: "Ошибка входа",
     noMemberAccess: "Аккаунт не найден в admin_users и не имеет активного профиля друга.",
     previewHeading: 'Живой предпросмотр',
-    previewHint: 'Так записка будет выглядеть на стене',
+    previewHint: 'Так записка будет выглядеть на странице',
     previewPlaceholderName: 'Аноним',
     previewPlaceholderMsg: 'Здесь появится текст твоей записки, когда ты начнёшь писать...',
     previewNow: 'сейчас',
@@ -1459,7 +1736,18 @@ const I18N = {
     title: "Залиш щось по собі.",
     lead: "Залиш тут кілька слів. Можливо, хтось прочитає їх через довгий час.",
     composeHeading: "Залишити записку",
-    moderationHint: "Після перевірки з'явиться на стіні",
+    moderationHint: "Після перевірки з'явиться в книзі • клікни куточок, щоб сховати бланк",
+    collapsedHint: "Бланк згорнуто • натисни на куточок, щоб відкрити знову",
+    foldAriaCollapse: "Згорнути бланк за куточок",
+    foldAriaExpand: "Розгорнути бланк за куточок",
+    viewBook: "Книга",
+    viewStream: "Стрічка",
+    leftPage: "Ліва сторінка",
+    rightPage: "Права сторінка",
+    blankPage: "Чиста сторінка...",
+    prevSpread: "← Назад",
+    nextSpread: "Вперед →",
+    spreadInfo: "Розворот {cur} з {total}",
     modeGuest: "Write as Guest",
     modeMember: "Write as Myself",
     memberPreviewText: "Як {nick} • аватар та посилання на профіль",
@@ -1510,7 +1798,7 @@ const I18N = {
     catSymbols: "Символи",
     submitBtn: "Надіслати записку",
     sendingBtn: "Надсилання...",
-    wallHeading: "Записки на стіні",
+    wallHeading: "Відкрита книга",
     shownCount: "показано",
     ofCount: "з",
     loadingWall: "Завантажуємо записки...",
@@ -1553,7 +1841,7 @@ const I18N = {
     authErrorPrefix: "Помилка входу",
     noMemberAccess: "Акаунт не знайдено в admin_users та не має активного профілю друга.",
     previewHeading: 'Живий попередній перегляд',
-    previewHint: 'Так записка виглядатиме на стіні',
+    previewHint: 'Так записка виглядатиме на сторінці',
     previewPlaceholderName: 'Анонім',
     previewPlaceholderMsg: "Тут з'явиться текст твоєї записки, коли ти почнеш писати...",
     previewNow: 'зараз',
@@ -1597,7 +1885,18 @@ const I18N = {
     title: "Leave something behind.",
     lead: "Leave a few words here. Maybe someone will read them a long time from now.",
     composeHeading: "Leave a note",
-    moderationHint: "Appears on the wall once approved",
+    moderationHint: "Appears in the book once approved • click the corner to hide the form",
+    collapsedHint: "Form folded • click the corner to open it again",
+    foldAriaCollapse: "Fold form by corner",
+    foldAriaExpand: "Unfold form by corner",
+    viewBook: "Open Book",
+    viewStream: "Stream",
+    leftPage: "Left page",
+    rightPage: "Right page",
+    blankPage: "Blank page...",
+    prevSpread: "← Previous",
+    nextSpread: "Next →",
+    spreadInfo: "Spread {cur} of {total}",
     modeGuest: "Write as Guest",
     modeMember: "Write as Myself",
     memberPreviewText: "As {nick} • avatar & profile link",
@@ -1648,7 +1947,7 @@ const I18N = {
     catSymbols: "Symbols",
     submitBtn: "Send note",
     sendingBtn: "Sending...",
-    wallHeading: "Notes on the wall",
+    wallHeading: "Open Book",
     shownCount: "showing",
     ofCount: "of",
     loadingWall: "Loading notes...",
@@ -1691,7 +1990,7 @@ const I18N = {
     authErrorPrefix: "Sign-in error",
     noMemberAccess: "This account is not in admin_users and has no active friend profile.",
     previewHeading: 'Live preview',
-    previewHint: 'How your note will look on the wall',
+    previewHint: 'How your note will look on the page',
     previewPlaceholderName: 'Anonymous',
     previewPlaceholderMsg: 'Your note preview will appear here as you type...',
     previewNow: 'just now',
@@ -1725,6 +2024,11 @@ const hasSupabaseConfig =
   !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
 
 const sb = hasSupabaseConfig ? window.supabase.createClient(cleanUrl, cleanKey) : null;
+
+const guestbookComposer = document.getElementById("guestbookComposer");
+const cornerFoldBtn = document.getElementById("cornerFoldBtn");
+const cornerFoldGlyph = document.getElementById("cornerFoldGlyph");
+const composerHint = document.getElementById("composerHint");
 
 const gbForm = document.getElementById("guestbookForm");
 const gbName = document.getElementById("gbName");
@@ -1761,6 +2065,18 @@ const authorFilterRow = document.getElementById("authorFilterRow");
 const sortFilterRow = document.getElementById("sortFilterRow");
 const wallStatus = document.getElementById("wallStatus");
 const wallCount = document.getElementById("wallCount");
+const viewBookBtn = document.getElementById("viewBookBtn");
+const viewStreamBtn = document.getElementById("viewStreamBtn");
+const openBookWrap = document.getElementById("openBookWrap");
+const leftPageSlot = document.getElementById("leftPageSlot");
+const rightPageSlot = document.getElementById("rightPageSlot");
+const leftPageNum = document.getElementById("leftPageNum");
+const rightPageNum = document.getElementById("rightPageNum");
+const leftPageMood = document.getElementById("leftPageMood");
+const rightPageMood = document.getElementById("rightPageMood");
+const bookPrevBtn = document.getElementById("bookPrevBtn");
+const bookNextBtn = document.getElementById("bookNextBtn");
+const bookSpreadIndicator = document.getElementById("bookSpreadIndicator");
 const notesStream = document.getElementById("notesStream");
 const loadMoreBtn = document.getElementById("loadMoreBtn");
 
@@ -1783,6 +2099,9 @@ const closeAuthBtn = document.getElementById("closeAuthBtn");
 const authMsg = document.getElementById("authMsg");
 
 let lang = "ru";
+let isComposerCollapsed = false;
+let displayMode = "book";
+let currentSpreadIndex = 0;
 let selectedMood = "";
 let selectedStyle = "classic";
 let selectedDecorations = [];
@@ -1814,6 +2133,42 @@ let filterAuthor = "all";
 let sortOrder = "newest";
 let reactionsState = loadReactionsState();
 let reactionSyncInFlight = new Set();
+
+function syncComposerFoldUi() {
+  guestbookComposer.classList.toggle("is-collapsed", isComposerCollapsed);
+  cornerFoldBtn.setAttribute("aria-expanded", String(!isComposerCollapsed));
+  cornerFoldBtn.setAttribute("aria-label", t(isComposerCollapsed ? "foldAriaExpand" : "foldAriaCollapse"));
+  cornerFoldBtn.title = t(isComposerCollapsed ? "foldAriaExpand" : "foldAriaCollapse");
+  cornerFoldGlyph.textContent = isComposerCollapsed ? "▴" : "▾";
+  composerHint.textContent = t(isComposerCollapsed ? "collapsedHint" : "moderationHint");
+}
+
+cornerFoldBtn.onclick = () => {
+  isComposerCollapsed = !isComposerCollapsed;
+  if (isComposerCollapsed && !emojiPicker.hidden) {
+    setEmojiPickerOpen(false);
+  }
+  syncComposerFoldUi();
+};
+
+function syncDisplayModeUi() {
+  viewBookBtn.setAttribute("aria-pressed", String(displayMode === "book"));
+  viewStreamBtn.setAttribute("aria-pressed", String(displayMode === "stream"));
+  openBookWrap.hidden = displayMode !== "book";
+  notesStream.hidden = displayMode !== "stream";
+}
+
+viewBookBtn.onclick = () => {
+  displayMode = "book";
+  syncDisplayModeUi();
+  renderApprovedStream();
+};
+
+viewStreamBtn.onclick = () => {
+  displayMode = "stream";
+  syncDisplayModeUi();
+  renderApprovedStream();
+};
 
 function loadReactionsState() {
   try {
@@ -2285,7 +2640,7 @@ function renderDecoRow() {
 }
 
 function buildNoteCardElement(entry, idx = 0, options = {}) {
-  const { isPreview = false } = options;
+  const { isPreview = false, inBook = false } = options;
   const styleId = normalizeStyle(entry.card_style);
   const decos = normalizeDecorations(entry.decorations);
   const isMemberEntry = entry.author_mode === "member" && Boolean(entry.author_user_id);
@@ -2293,7 +2648,7 @@ function buildNoteCardElement(entry, idx = 0, options = {}) {
 
   const article = document.createElement("article");
   article.className = `note-card style-${styleId}`;
-  if (!isPreview && styleId === "classic") {
+  if (!isPreview && !inBook && styleId === "classic") {
     if (idx % 2 === 1) article.classList.add("tone-alt");
     if (idx % 4 === 1) article.classList.add("inset-left");
     if (idx % 4 === 3) article.classList.add("inset-right");
@@ -2676,6 +3031,7 @@ function renderWallFilters() {
     btn.textContent = opt.label;
     btn.onclick = () => {
       filterMood = opt.val;
+      currentSpreadIndex = 0;
       renderWallFilters();
       renderApprovedStream();
     };
@@ -2694,6 +3050,7 @@ function renderWallFilters() {
   allStyleBtn.textContent = t("filterAll");
   allStyleBtn.onclick = () => {
     filterStyle = "all";
+    currentSpreadIndex = 0;
     renderWallFilters();
     renderApprovedStream();
   };
@@ -2707,6 +3064,7 @@ function renderWallFilters() {
     btn.textContent = t(st.nameKey);
     btn.onclick = () => {
       filterStyle = st.id;
+      currentSpreadIndex = 0;
       renderWallFilters();
       renderApprovedStream();
     };
@@ -2730,6 +3088,7 @@ function renderWallFilters() {
     btn.textContent = opt.label;
     btn.onclick = () => {
       filterAuthor = opt.val;
+      currentSpreadIndex = 0;
       renderWallFilters();
       renderApprovedStream();
     };
@@ -2752,6 +3111,7 @@ function renderWallFilters() {
     btn.textContent = opt.label;
     btn.onclick = () => {
       sortOrder = opt.val;
+      currentSpreadIndex = 0;
       renderWallFilters();
       renderApprovedStream();
     };
@@ -2768,17 +3128,107 @@ function renderWallFilters() {
     filterStyle = "all";
     filterAuthor = "all";
     sortOrder = "newest";
+    currentSpreadIndex = 0;
     renderWallFilters();
     renderApprovedStream();
   };
   sortFilterRow.appendChild(resetBtn);
 }
 
-function renderApprovedStream() {
-  notesStream.innerHTML = "";
-  updateWallCountLabel();
+function renderBookSpread(visibleEntries) {
+  leftPageSlot.innerHTML = "";
+  rightPageSlot.innerHTML = "";
+  leftPageMood.textContent = "";
+  rightPageMood.textContent = "";
 
+  const totalSpreads = Math.max(1, Math.ceil(visibleEntries.length / 2));
+  if (currentSpreadIndex >= totalSpreads) {
+    currentSpreadIndex = totalSpreads - 1;
+  }
+  if (currentSpreadIndex < 0) {
+    currentSpreadIndex = 0;
+  }
+
+  const leftIdx = currentSpreadIndex * 2;
+  const rightIdx = leftIdx + 1;
+  leftPageNum.textContent = `p. ${leftIdx + 1}`;
+  rightPageNum.textContent = `p. ${rightIdx + 1}`;
+
+  const leftEntry = visibleEntries[leftIdx];
+  const rightEntry = visibleEntries[rightIdx];
+
+  if (leftEntry) {
+    leftPageSlot.appendChild(buildNoteCardElement(leftEntry, leftIdx, { inBook: true }));
+    if (leftEntry.mood && MOODS.includes(leftEntry.mood)) {
+      leftPageMood.textContent = moodLabel(leftEntry.mood);
+    }
+  } else {
+    const blankL = document.createElement("div");
+    blankL.className = "book-page-blank";
+    blankL.textContent = hasActiveWallFilters() && approvedEntries.length
+      ? t("emptyFilteredWall")
+      : t("emptyWall");
+    leftPageSlot.appendChild(blankL);
+  }
+
+  if (rightEntry) {
+    rightPageSlot.appendChild(buildNoteCardElement(rightEntry, rightIdx, { inBook: true }));
+    if (rightEntry.mood && MOODS.includes(rightEntry.mood)) {
+      rightPageMood.textContent = moodLabel(rightEntry.mood);
+    }
+  } else {
+    const blankR = document.createElement("div");
+    blankR.className = "book-page-blank";
+    blankR.textContent = t("blankPage");
+    rightPageSlot.appendChild(blankR);
+  }
+
+  bookPrevBtn.disabled = currentSpreadIndex <= 0;
+  const canGoNext = currentSpreadIndex < totalSpreads - 1 || approvedEntries.length < totalApprovedCount;
+  bookNextBtn.disabled = !canGoNext;
+  bookSpreadIndicator.textContent = t("spreadInfo")
+    .replace("{cur}", String(currentSpreadIndex + 1))
+    .replace("{total}", String(totalSpreads));
+}
+
+bookPrevBtn.onclick = () => {
+  if (currentSpreadIndex > 0) {
+    currentSpreadIndex -= 1;
+    renderApprovedStream();
+  }
+};
+
+bookNextBtn.onclick = async () => {
   const visibleEntries = getFilteredApprovedEntries();
+  const totalSpreads = Math.max(1, Math.ceil(visibleEntries.length / 2));
+  if (currentSpreadIndex < totalSpreads - 1) {
+    currentSpreadIndex += 1;
+    renderApprovedStream();
+    return;
+  }
+  if (approvedEntries.length < totalApprovedCount && !isLoadingWall) {
+    const prevLen = approvedEntries.length;
+    await loadApprovedEntries(false);
+    const updatedVisible = getFilteredApprovedEntries();
+    const updatedSpreads = Math.max(1, Math.ceil(updatedVisible.length / 2));
+    if (updatedVisible.length > prevLen && currentSpreadIndex < updatedSpreads - 1) {
+      currentSpreadIndex += 1;
+      renderApprovedStream();
+    }
+  }
+};
+
+function renderApprovedStream() {
+  updateWallCountLabel();
+  const visibleEntries = getFilteredApprovedEntries();
+
+  if (displayMode === "book") {
+    renderBookSpread(visibleEntries);
+    loadMoreBtn.hidden = approvedEntries.length >= totalApprovedCount;
+    return;
+  }
+
+  notesStream.innerHTML = "";
   if (!visibleEntries.length) {
     const empty = document.createElement("div");
     empty.className = "empty-wall";
@@ -2791,7 +3241,7 @@ function renderApprovedStream() {
   }
 
   visibleEntries.forEach((entry, idx) => {
-    notesStream.appendChild(buildNoteCardElement(entry, idx, { isPreview: false }));
+    notesStream.appendChild(buildNoteCardElement(entry, idx, { isPreview: false, inBook: false }));
   });
 
   loadMoreBtn.hidden = approvedEntries.length >= totalApprovedCount;
@@ -2812,6 +3262,7 @@ async function loadApprovedEntries(reset = false) {
   if (reset) {
     approvedEntries = [];
     totalApprovedCount = 0;
+    currentSpreadIndex = 0;
     hideWallStatus();
     wallCount.textContent = t("loadingWall");
     notesStream.innerHTML = "";
@@ -3379,6 +3830,8 @@ function applyTranslations() {
   document.querySelectorAll("[data-l]").forEach(btn => {
     btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
   });
+  syncComposerFoldUi();
+  syncDisplayModeUi();
   updateHeaderAccountUi();
   syncAuthorModeUi();
   renderMoodChips();
@@ -3454,3 +3907,6 @@ initGuestbook();
 </script>
 </body>
 </html>
+```[cite: 5]
+
+Проверяй на сайте — кликаешь в правый верхний угол бланка, он плавно сворачивается/разворачивается, а ниже записи лежат на левой и правой страницах открытой книги с перелистыванием.
