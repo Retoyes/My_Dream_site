@@ -746,14 +746,15 @@ const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
 const REACTION_EMOJIS = ["🔥", "❤️", "💀", "✨", "👀"];
 
 const ALLOWED_DB_CATEGORIES = new Set([
-  "games", "mods", "websites", "art", "3d_models", "music", "programs", "experiments", "other"
+  "games", "mods", "websites", "art", "3d_models", "music", "programs", "experiments", "memes", "ideas", "other"
 ]);
 
 function normalizeDbCategory(val) {
   const v = String(val || "").trim().toLowerCase();
   if (ALLOWED_DB_CATEGORIES.has(v)) return v;
   if (v === "code") return "programs";
-  if (v === "meme" || v === "memes" || v === "idea" || v === "ideas") return "other";
+  if (v === "meme") return "memes";
+  if (v === "idea") return "ideas";
   return "other";
 }
 
@@ -761,10 +762,11 @@ function uiCategoryKey(dbCat) {
   const v = String(dbCat || "").trim().toLowerCase();
   if (v === "programs" || v === "code") return "programs";
   if (v === "art") return "art";
+  if (v === "memes" || v === "meme") return "memes";
+  if (v === "ideas" || v === "idea") return "ideas";
   if (v === "music") return "music";
   return "other";
 }
-
 const I18N = {
   ru: {
     home: "← на главную",
@@ -1805,21 +1807,37 @@ async function resolveMemberState(user) {
     if (!adminRes.error && adminRes.data) isAdmin = true;
     if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
       currentProfile = profRes.data;
-      if (profRes.data.role === "friend" || !isAdmin) isFriend = true;
-    }
-  } catch (err) {
-    console.warn("Works member lookup error:", err);
-  }
+async function resolveMemberState(user) {
+  currentUser = user || null;
+  currentProfile = null;
+  isAdmin = false;
+  isFriend = false;
 
-  if (!isAdmin && !isFriend) {
-    currentUser = null;
-    currentProfile = null;
-    try { await sb.auth.signOut(); } catch (e) {}
+  if (!sb || !currentUser) {
     updateHeaderAccountUi();
     renderBoard();
     return false;
   }
 
+  try {
+    const [adminRes, profRes] = await Promise.all([
+      sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle(),
+      sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle()
+    ]);
+
+    if (!adminRes.error && adminRes.data) isAdmin = true;
+    if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
+      currentProfile = profRes.data;
+      if (profRes.data.role === "owner") isAdmin = true;
+      if (profRes.data.role === "friend" || Boolean(profRes.data.is_friend) === true) {
+        isFriend = true;
+      }
+    }
+  } catch (err) {
+    console.warn("Works member lookup error:", err);
+  }
+
+  // Обычный залогиненный пользователь остаётся в сессии, просто не получает прав Friend/Admin
   updateHeaderAccountUi();
   renderBoard();
   return true;
