@@ -177,6 +177,25 @@ main{padding-top:46px}
 .viewer-meta{display:flex;flex-wrap:wrap;gap:12px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#501c32;padding-bottom:10px;border-bottom:1px solid #241c2426;margin-bottom:12px}
 .viewer-caption{font:italic 15px/1.5 Georgia,serif;color:#3d2f36;margin-bottom:10px;overflow-wrap:anywhere}
 .viewer-desc{font:16px/1.7 Georgia,serif;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+.memory-comments{margin-top:22px;padding-top:15px;border-top:1px solid #241c2440}
+.memory-comments-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.memory-comments-head h4{font:400 19px Georgia,serif;color:var(--ink)}
+.memory-comment-count{font:11px ui-monospace,Consolas,monospace;color:#6d5660}
+.memory-comments-list{display:grid;gap:9px}
+.memory-comment-item{padding:10px 12px;background:#eee5dc;border:1px solid #241c2420}
+.memory-comment-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font:12px ui-monospace,Consolas,monospace;color:#501c32}
+.memory-comment-date{font-size:10px;color:#78656d}
+.memory-comment-body{margin-top:5px;font:14px/1.55 system-ui,sans-serif;color:#2c2228;white-space:pre-wrap;overflow-wrap:anywhere}
+.memory-comment-empty{font-size:13px;color:#705e65;padding:8px 0}
+.memory-comment-form{display:grid;gap:8px;margin-top:14px}
+.memory-comment-form input,.memory-comment-form textarea{width:100%;padding:9px 11px;background:#f4ece4;color:#241c24;border:1px solid #8e6c78;font:14px/1.5 system-ui,sans-serif}
+.memory-comment-form textarea{min-height:76px;resize:vertical}
+.memory-comment-form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.memory-comment-form-foot span{font-size:12px;color:#6b4d5a}
+.memory-comment-form button{border:1px solid #501c32;background:#501c32;color:#fff;padding:7px 13px}
+.memory-comment-form button:disabled{opacity:.5;cursor:wait}
+.memory-comment-form [hidden]{display:none!important}
+.cms-comment-body{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:5px;color:var(--text);font-size:13px;line-height:1.5}
 
 @media(max-width:720px){
   .album-grid{grid-template-columns:1fr;gap:18px}
@@ -253,11 +272,21 @@ main{padding-top:46px}
         <button type="button" id="cmsLogoutBtn" data-t="cmsLogout"></button>
       </div>
     </div>
+    <div id="cmsContentTabs" class="memories-cms-tabs" hidden>
+      <button type="button" data-cms-content="memories" aria-pressed="true">Воспоминания</button>
+      <button type="button" data-cms-content="comments" aria-pressed="false">Комментарии</button>
+    </div>
     <div id="cmsModerationTabs" class="memories-cms-tabs" hidden>
       <button type="button" data-memory-status="pending" aria-pressed="true">На проверке</button>
       <button type="button" data-memory-status="approved" aria-pressed="false">Опубликовано</button>
       <button type="button" data-memory-status="rejected" aria-pressed="false">Отклонено</button>
       <button type="button" data-memory-status="all" aria-pressed="false">Все</button>
+    </div>
+    <div id="cmsCommentStatusTabs" class="memories-cms-tabs" hidden>
+      <button type="button" data-comment-status="pending" aria-pressed="true">На проверке</button>
+      <button type="button" data-comment-status="approved" aria-pressed="false">Опубликовано</button>
+      <button type="button" data-comment-status="rejected" aria-pressed="false">Отклонено</button>
+      <button type="button" data-comment-status="all" aria-pressed="false">Все</button>
     </div>
     <div id="cmsList" class="cms-list"></div>
   </aside>
@@ -356,6 +385,21 @@ main{padding-top:46px}
     <div id="viewerMeta" class="viewer-meta"></div>
     <p id="viewerCaption" class="viewer-caption" hidden></p>
     <div id="viewerDesc" class="viewer-desc"></div>
+    <section id="memoryComments" class="memory-comments">
+      <div class="memory-comments-head">
+        <h4 data-t="commentsTitle">Комментарии</h4>
+        <span id="memoryCommentCount" class="memory-comment-count"></span>
+      </div>
+      <div id="memoryCommentsList" class="memory-comments-list"></div>
+      <form id="memoryCommentForm" class="memory-comment-form">
+        <input id="memoryCommentName" type="text" maxlength="40" required data-t-placeholder="commentNamePh" placeholder="Ваше имя" hidden>
+        <textarea id="memoryCommentBody" maxlength="600" required data-t-placeholder="commentBodyPh" placeholder="Оставить комментарий..."></textarea>
+        <div class="memory-comment-form-foot">
+          <span id="memoryCommentFeedback" role="status" aria-live="polite"></span>
+          <button id="memoryCommentSend" type="submit" data-t="commentSend">Отправить</button>
+        </div>
+      </form>
+    </section>
   </div>
 </div>
 
@@ -460,7 +504,9 @@ const I18N = {
     orderShort: "порядок",
     editBtn: "Edit",
     delBtn: "Del",
-    ownBadge: "моё"
+    ownBadge: "моё",
+    commentsTitle: "Комментарии", commentCountLabel: "комментариев", commentNamePh: "Ваше имя", commentBodyPh: "Оставить комментарий...", commentSend: "Отправить", commentEmpty: "Пока никто не оставил комментарий.", commentPending: "Комментарий отправлен на проверку.", commentPublished: "Комментарий опубликован.", commentLoadError: "Не удалось загрузить комментарии.", commentDelete: "Удалить", commentDeleteConfirm: "Удалить этот комментарий?", cmsMemoriesTab: "Воспоминания", cmsCommentsTab: "Комментарии", commentGuest: "Гость", commentNoMemory: "Воспоминание удалено", commentStatusPending: "На проверке", commentStatusApproved: "Опубликован", commentStatusRejected: "Отклонён"
+  },    ownBadge: "моё"
   },
   uk: {
     home: "← на головну",
@@ -550,7 +596,9 @@ const I18N = {
     orderShort: "порядок",
     editBtn: "Edit",
     delBtn: "Del",
-    ownBadge: "моє"
+    ownBadge: "моє",
+    commentsTitle: "Коментарі", commentCountLabel: "коментарів", commentNamePh: "Ваше ім’я", commentBodyPh: "Залишити коментар...", commentSend: "Надіслати", commentEmpty: "Поки ніхто не залишив коментар.", commentPending: "Коментар надіслано на перевірку.", commentPublished: "Коментар опубліковано.", commentLoadError: "Не вдалося завантажити коментарі.", commentDelete: "Видалити", commentDeleteConfirm: "Видалити цей коментар?", cmsMemoriesTab: "Спогади", cmsCommentsTab: "Коментарі", commentGuest: "Гість", commentNoMemory: "Спогад видалено", commentStatusPending: "На перевірці", commentStatusApproved: "Опубліковано", commentStatusRejected: "Відхилено"
+  },    ownBadge: "моє"
   },
   en: {
     home: "← home",
@@ -640,7 +688,9 @@ const I18N = {
     orderShort: "order",
     editBtn: "Edit",
     delBtn: "Del",
-    ownBadge: "mine"
+    ownBadge: "mine",
+    commentsTitle: "Comments", commentCountLabel: "comments", commentNamePh: "Your name", commentBodyPh: "Leave a comment...", commentSend: "Send", commentEmpty: "No comments yet.", commentPending: "Your comment was sent for moderation.", commentPublished: "Comment published.", commentLoadError: "Could not load comments.", commentDelete: "Delete", commentDeleteConfirm: "Delete this comment?", cmsMemoriesTab: "Memories", cmsCommentsTab: "Comments", commentGuest: "Guest", commentNoMemory: "Memory deleted", commentStatusPending: "Pending", commentStatusApproved: "Published", commentStatusRejected: "Rejected"
+  }    ownBadge: "mine"
   }
 };
 
@@ -750,6 +800,10 @@ const cmsSortWrap=document.getElementById("cmsSortWrap");
 const memoriesCmsTab=document.getElementById("memoriesCmsTab"),memoriesCmsBackdrop=document.getElementById("memoriesCmsBackdrop");
 const memoryEditorDrawer=document.getElementById("memoryEditorDrawer"),memoryEditorBackdrop=document.getElementById("memoryEditorBackdrop");
 let cmsMemoryStatus="pending";
+let cmsContentTab="memories";
+let cmsCommentStatus="pending";
+let memoryComments=[];
+let activeMemory=null;
 const cmsHeadingTitle = document.getElementById("cmsHeadingTitle");
 const cmsUser = document.getElementById("cmsUser");
 const cmsForm = document.getElementById("cmsForm");
@@ -763,6 +817,13 @@ const viewerMedia = document.getElementById("viewerMedia");
 const viewerMeta = document.getElementById("viewerMeta");
 const viewerCaption = document.getElementById("viewerCaption");
 const viewerDesc = document.getElementById("viewerDesc");
+const memoryCommentsListEl=document.getElementById("memoryCommentsList");
+const memoryCommentCountEl=document.getElementById("memoryCommentCount");
+const memoryCommentForm=document.getElementById("memoryCommentForm");
+const memoryCommentName=document.getElementById("memoryCommentName");
+const memoryCommentBody=document.getElementById("memoryCommentBody");
+const memoryCommentFeedback=document.getElementById("memoryCommentFeedback");
+const memoryCommentSend=document.getElementById("memoryCommentSend");
 
 let lang = "ru";
 let activeCategory = "all";
@@ -954,6 +1015,7 @@ function attachImageWithFallback(container, mem, isViewer = false) {
 
 function openMemoryViewer(mem, trigger) {
   if (!mem) return;
+  activeMemory=mem;
 
   lastFocusedBeforeModal = trigger || document.activeElement;
   viewerTitle.textContent = mem.title || t("title");
@@ -977,6 +1039,13 @@ function openMemoryViewer(mem, trigger) {
 
   attachImageWithFallback(viewerMedia, mem, true);
   memoryViewer.hidden = false;
+  memoryCommentName.hidden=Boolean(currentUser);
+  memoryCommentName.required=!currentUser;
+  memoryCommentName.value="";
+  memoryCommentBody.value="";
+  memoryCommentFeedback.textContent="";
+  memoryCommentFeedback.className="";
+  loadMemoryComments(mem.id);
   document.getElementById("closeViewerBtn").focus();
 }
 
@@ -1003,6 +1072,7 @@ function closeMemoryViewer() {
   if (memoryViewer.hidden) return;
   memoryViewer.hidden = true;
   viewerMedia.innerHTML = "";
+  activeMemory=null;
   if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
     lastFocusedBeforeModal.focus({ preventScroll: true });
     lastFocusedBeforeModal = null;
@@ -1232,11 +1302,13 @@ async function loadMemories() {
   }
 
   hideStatus();
-  const { data, error } = await sb
-    .from("memories")
-    .select("*")
-    .order("sort_order", { ascending: true })
-    .order("created_at", { ascending: false });
+  const [memoriesRes, commentsRes] = await Promise.all([
+    sb.from("memories").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: false }),
+    sb.from("memory_comments").select("*").order("created_at", { ascending: true })
+  ]);
+  const { data, error } = memoriesRes;
+  memoryComments = !commentsRes.error && Array.isArray(commentsRes.data) ? commentsRes.data : [];
+  if (commentsRes.error) console.warn("Memory comments load error:", commentsRes.error);
 
   if (error) {
     console.error("Supabase loadMemories error:", error);
@@ -1259,6 +1331,7 @@ async function loadMemories() {
   allMemories = rows;
   renderArchive();
   if (canManageMemories()) renderCmsList();
+  if (activeMemory && !memoryViewer.hidden) renderMemoryComments(activeMemory.id);
 }
 
 function openMemoriesCms(){if(!canManageMemories())return;cmsPanel.hidden=false;memoriesCmsBackdrop.hidden=false;memoriesCmsTab.setAttribute("aria-expanded","true");renderCmsList();}
@@ -1318,8 +1391,115 @@ function fillCmsForm(mem) {
   openMemoryEditor();
 }
 
+async function loadMemoryComments(memoryId) {
+  if (!sb || !memoryId) { memoryComments=[]; renderMemoryComments(memoryId); return; }
+  const { data, error } = await sb.from("memory_comments").select("*").eq("memory_id",memoryId).order("created_at",{ascending:true});
+  if (error) {
+    console.error("Memory comments query error:",error);
+    memoryCommentsListEl.innerHTML="";
+    const msg=document.createElement("p");msg.className="memory-comment-empty";msg.textContent=t("commentLoadError");memoryCommentsListEl.appendChild(msg);
+    memoryCommentCountEl.textContent="";
+    return;
+  }
+  memoryComments=data||[];
+  renderMemoryComments(memoryId);
+}
+function renderMemoryComments(memoryId) {
+  const rows=memoryComments.filter(c=>c.memory_id===memoryId && (c.status||"approved")==="approved");
+  memoryCommentsListEl.innerHTML="";
+  memoryCommentCountEl.textContent=`${rows.length} ${t("commentCountLabel")}`;
+  if(!rows.length){const empty=document.createElement("p");empty.className="memory-comment-empty";empty.textContent=t("commentEmpty");memoryCommentsListEl.appendChild(empty);}
+  rows.forEach(c=>{
+    const item=document.createElement("article");item.className="memory-comment-item";
+    const head=document.createElement("div");head.className="memory-comment-head";
+    const author=document.createElement("strong");author.textContent=cleanText(c.author_name)||t("commentGuest");
+    const right=document.createElement("span");right.style.display="inline-flex";right.style.alignItems="center";right.style.gap="8px";
+    const date=document.createElement("span");date.className="memory-comment-date";date.textContent=formatDateStamp(c.created_at);
+    right.appendChild(date);
+    if(currentUser&&(isAdmin||c.user_id===currentUser.id)){const del=document.createElement("button");del.type="button";del.textContent=t("commentDelete");del.onclick=()=>deleteMemoryComment(c.id);right.appendChild(del);}
+    head.append(author,right);
+    const body=document.createElement("p");body.className="memory-comment-body";body.textContent=cleanText(c.body);
+    item.append(head,body);memoryCommentsListEl.appendChild(item);
+  });
+}
+async function submitMemoryComment(e) {
+  e.preventDefault();
+  if(!sb||!activeMemory||String(activeMemory.id).startsWith("demo-"))return;
+  const body=cleanText(memoryCommentBody.value);
+  const name=cleanText(memoryCommentName.value);
+  if(!body||body.length>600||(!currentUser&&(!name||name.length>40)))return;
+  memoryCommentSend.disabled=true;
+  memoryCommentFeedback.textContent="";
+  const {error}=await sb.from("memory_comments").insert({memory_id:activeMemory.id,author_name:currentUser?"":name,body});
+  memoryCommentSend.disabled=false;
+  if(error){memoryCommentFeedback.textContent=error.message;return;}
+  memoryCommentBody.value="";
+  if(currentUser){
+    memoryCommentFeedback.textContent=t("commentPublished");
+    await loadMemoryComments(activeMemory.id);
+  }else{
+    memoryCommentName.value="";
+    memoryCommentFeedback.textContent=t("commentPending");
+  }
+  if(isAdmin)renderCmsList();
+}
+async function deleteMemoryComment(commentId) {
+  if(!sb||!currentUser)return;
+  if(!confirm(t("commentDeleteConfirm")))return;
+  const {error}=await sb.from("memory_comments").delete().eq("id",commentId);
+  if(error){memoryCommentFeedback.textContent=error.message;return;}
+  memoryComments=memoryComments.filter(c=>c.id!==commentId);
+  if(activeMemory)renderMemoryComments(activeMemory.id);
+  if(isAdmin)renderCmsList();
+}
+async function moderateMemoryComment(commentId,status) {
+  if(!sb||!isAdmin)return;
+  const {error}=await sb.from("memory_comments").update({status}).eq("id",commentId);
+  if(error){cmsMsg.className="cms-msg";cmsMsg.textContent=error.message;return;}
+  await loadMemories();
+  renderCmsList();
+}
+async function deleteModeratedMemoryComment(commentId) {
+  if(!sb||!isAdmin)return;
+  if(!confirm(t("commentDeleteConfirm")))return;
+  const {error}=await sb.from("memory_comments").delete().eq("id",commentId);
+  if(error){cmsMsg.className="cms-msg";cmsMsg.textContent=error.message;return;}
+  await loadMemories();
+  renderCmsList();
+}
+function renderMemoryCommentModeration() {
+  cmsList.innerHTML="";
+  const rows=memoryComments.filter(c=>cmsCommentStatus==="all"||(c.status||"approved")===cmsCommentStatus);
+  if(!rows.length){const empty=document.createElement("div");empty.className="cms-row";empty.textContent=t("commentEmpty");cmsList.appendChild(empty);return;}
+  rows.forEach(c=>{
+    const row=document.createElement("article");row.className="cms-row";
+    const info=document.createElement("div");info.style.minWidth="0";info.style.flex="1";
+    const title=document.createElement("div");title.className="cms-row-title";title.textContent=cleanText(c.author_name)||t("commentGuest");
+    const memory=allMemories.find(m=>m.id===c.memory_id);
+    const meta=document.createElement("div");meta.className="cms-row-meta";
+    meta.textContent=`${memory?.title||t("commentNoMemory")} • ${formatDateStamp(c.created_at)} • ${c.user_id?"участник":"гость"} • ${t(c.status==="pending"?"commentStatusPending":c.status==="rejected"?"commentStatusRejected":"commentStatusApproved")}`;
+    const body=document.createElement("p");body.className="cms-comment-body";body.textContent=c.body||"";
+    info.append(title,meta,body);
+    const actions=document.createElement("div");actions.className="cms-row-btns";
+    const add=(label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;actions.appendChild(b);};
+    if(c.status!=="approved")add(t("btnApprove"),()=>moderateMemoryComment(c.id,"approved"));
+    if(c.status!=="rejected")add(t("btnReject"),()=>moderateMemoryComment(c.id,"rejected"));
+    if(c.status!=="pending")add(t("commentStatusPending"),()=>moderateMemoryComment(c.id,"pending"));
+    add(t("commentDelete"),()=>deleteModeratedMemoryComment(c.id));
+    row.append(info,actions);cmsList.appendChild(row);
+  });
+}
 function renderCmsList() {
   cmsList.innerHTML = "";
+  const contentTabs=document.getElementById("cmsContentTabs");
+  const memoryTabs=document.getElementById("cmsModerationTabs");
+  const commentTabs=document.getElementById("cmsCommentStatusTabs");
+  contentTabs.hidden=!isAdmin;
+  contentTabs.querySelectorAll("[data-cms-content]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cmsContent===cmsContentTab)));
+  memoryTabs.hidden=!isAdmin || cmsContentTab!=="memories";
+  commentTabs.hidden=!isAdmin || cmsContentTab!=="comments";
+  commentTabs.querySelectorAll("[data-comment-status]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.commentStatus===cmsCommentStatus)));
+  if(isAdmin && cmsContentTab==="comments"){renderMemoryCommentModeration();return;}
   const tabs=document.getElementById("cmsModerationTabs");
   tabs.hidden=!isAdmin;
   tabs.querySelectorAll("[data-memory-status]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.memoryStatus===cmsMemoryStatus)));
@@ -1479,6 +1659,9 @@ memoriesCmsTab.onclick=openMemoriesCms;memoriesCmsBackdrop.onclick=closeMemories
 document.getElementById("cmsCloseBtn").onclick=closeMemoriesCms;
 document.getElementById("cmsRefreshBtn").onclick=()=>loadMemories();
 document.querySelectorAll("[data-memory-status]").forEach(b=>b.onclick=()=>{cmsMemoryStatus=b.dataset.memoryStatus;renderCmsList();});
+document.querySelectorAll("[data-cms-content]").forEach(b=>b.onclick=()=>{cmsContentTab=b.dataset.cmsContent;renderCmsList();});
+document.querySelectorAll("[data-comment-status]").forEach(b=>b.onclick=()=>{cmsCommentStatus=b.dataset.commentStatus;renderCmsList();});
+memoryCommentForm.onsubmit=submitMemoryComment;
 document.getElementById("cmsNewBtn").onclick=()=>{resetCmsForm();openMemoryEditor();};
 suggestMemoryBtn.onclick=()=>{if(!currentUser){window.RetoyesAuth?.openAuth("login");return;}if(!canManageMemories()){showStatus(t("noMemberAccess"),true,false);return;}resetCmsForm();openMemoryEditor();};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!memoryEditorDrawer.hidden)closeMemoryEditor();else if(e.key==="Escape"&&!cmsPanel.hidden)closeMemoriesCms();});
