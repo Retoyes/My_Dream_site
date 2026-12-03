@@ -1079,7 +1079,9 @@ function setLang(l) {
   ch1Count.textContent = `${D.filter(d => d.ch !== 2).length} ${U[lang].tapesUnit}`;
   ch2Count.textContent = `${D.filter(d => d.ch === 2).length} ${U[lang].tapesUnit}`;
   deckViewBtn.textContent = U[lang].deckScreen;
-  renderAuthSlots();
+  if (window.RetoyesAuth?.refresh) {
+  window.RetoyesAuth.refresh();
+}
   tapes.forEach(({ el, o, i }) => {
     const item = D[i]; if (!item) return;
     const cap = el.querySelector(".folded-caption"); if (cap) cap.textContent = U[lang].b;
