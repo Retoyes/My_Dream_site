@@ -419,6 +419,36 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 }
 .mini-btn:hover{border-color:var(--rose);color:var(--text)}
 .mini-btn.danger:hover{border-color:#ff6b8b;color:#ff9eb5}
+.work-status-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 7px;
+  border:1px solid #9a97ad66;
+  background:#090D19;
+  color:var(--dim);
+  font:10px/1.5 ui-monospace,Consolas,monospace;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.work-status-badge.pending{border-color:#d6a85b;color:#f0ca83}
+.work-status-badge.approved{border-color:#6da88a;color:#9bd4b2}
+.work-status-badge.rejected{border-color:#c9718f;color:#e6a0b6}
+.moderation-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:9px;
+  padding-top:9px;
+  border-top:1px dashed #501c3266;
+}
+.moderation-label{
+  color:var(--dim);
+  font:10px ui-monospace,Consolas,monospace;
+  margin-right:3px;
+}
+.mini-btn.approve:hover{border-color:#6da88a;color:#9bd4b2}
+.mini-btn.moderate-reject:hover{border-color:#ff6b8b;color:#ff9eb5}
 
 /* Comments section inside card */
 .comments-box{
@@ -785,6 +815,15 @@ const I18N = {
     commentDelete: "×",
     editBtn: "Править",
     deleteBtn: "Убрать",
+    statusPending: "На модерации",
+    statusApproved: "Одобрено",
+    statusRejected: "Отклонено",
+    moderationLabel: "МОДЕРАЦИЯ",
+    approveBtn: "Одобрить",
+    rejectBtn: "Отклонить",
+    returnPendingBtn: "Вернуть в очередь",
+    confirmRejectWork: "Отклонить эту публикацию?",
+    moderationError: "Не удалось изменить статус модерации",
     confirmDeleteWork: "Убрать эту карточку с доски?",
     newWorkTitle: "Прикрепить на доску",
     editWorkTitle: "Редактировать карточку",
@@ -860,6 +899,15 @@ const I18N = {
     commentDelete: "×",
     editBtn: "Змінити",
     deleteBtn: "Прибрати",
+    statusPending: "На модерації",
+    statusApproved: "Схвалено",
+    statusRejected: "Відхилено",
+    moderationLabel: "МОДЕРАЦІЯ",
+    approveBtn: "Схвалити",
+    rejectBtn: "Відхилити",
+    returnPendingBtn: "Повернути в чергу",
+    confirmRejectWork: "Відхилити цю публікацію?",
+    moderationError: "Не вдалося змінити статус модерації",
     confirmDeleteWork: "Прибрати цю картку з дошки?",
     newWorkTitle: "Прикріпити на дошку",
     editWorkTitle: "Редагувати картку",
@@ -935,6 +983,15 @@ const I18N = {
     commentDelete: "×",
     editBtn: "Edit",
     deleteBtn: "Remove",
+    statusPending: "Pending review",
+    statusApproved: "Approved",
+    statusRejected: "Rejected",
+    moderationLabel: "MODERATION",
+    approveBtn: "Approve",
+    rejectBtn: "Reject",
+    returnPendingBtn: "Return to queue",
+    confirmRejectWork: "Reject this submission?",
+    moderationError: "Could not update moderation status",
     confirmDeleteWork: "Remove this card from the board?",
     newWorkTitle: "Pin to board",
     editWorkTitle: "Edit card",
@@ -1202,6 +1259,25 @@ async function deleteComment(commentId) {
   renderBoard();
 }
 
+async function moderateWork(workId, nextStatus, confirmKey = null) {
+  if (!sb || !currentUser || !isAdmin) return;
+  if (!["pending", "approved", "rejected"].includes(nextStatus)) return;
+  if (confirmKey && !window.confirm(t(confirmKey))) return;
+
+  const { error } = await sb
+    .from("works")
+    .update({ moderation_status: nextStatus })
+    .eq("id", workId);
+
+  if (error) {
+    console.error("Work moderation error:", error);
+    alert(`${t("moderationError")}: ${error.message}`);
+    return;
+  }
+
+  await loadBoard();
+}
+
 async function deleteWork(workId) {
   if (!sb || !currentUser) return;
   if (!window.confirm(t("confirmDeleteWork"))) return;
@@ -1270,6 +1346,20 @@ function buildWorkCard(w, idx) {
   catB.className = "cat-badge";
   catB.textContent = categoryLabel(w.category);
   badges.appendChild(catB);
+
+  if (currentUser && (isAdmin || currentUser.id === w.author_id)) {
+    const statusBadge = document.createElement("span");
+    const status = ["pending", "approved", "rejected"].includes(w.moderation_status)
+      ? w.moderation_status
+      : "pending";
+    statusBadge.className = `work-status-badge ${status}`;
+    statusBadge.textContent = t(
+      status === "approved" ? "statusApproved" :
+      status === "rejected" ? "statusRejected" : "statusPending"
+    );
+    badges.appendChild(statusBadge);
+  }
+
   topMeta.appendChild(badges);
 
   card.appendChild(topMeta);
@@ -1372,6 +1462,39 @@ function buildWorkCard(w, idx) {
     actionsRow.appendChild(adminBtns);
   }
   card.appendChild(actionsRow);
+
+  if (isAdmin) {
+    const moderationRow = document.createElement("div");
+    moderationRow.className = "moderation-row";
+
+    const moderationLabel = document.createElement("span");
+    moderationLabel.className = "moderation-label";
+    moderationLabel.textContent = t("moderationLabel");
+    moderationRow.appendChild(moderationLabel);
+
+    const addModerationButton = (labelKey, nextStatus, className, confirmKey = null) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `mini-btn ${className || ""}`.trim();
+      btn.textContent = t(labelKey);
+      btn.disabled = w.moderation_status === nextStatus;
+      btn.onclick = () => moderateWork(w.id, nextStatus, confirmKey);
+      moderationRow.appendChild(btn);
+    };
+
+    if (w.moderation_status === "pending") {
+      addModerationButton("approveBtn", "approved", "approve");
+      addModerationButton("rejectBtn", "rejected", "moderate-reject", "confirmRejectWork");
+    } else if (w.moderation_status === "approved") {
+      addModerationButton("returnPendingBtn", "pending", "");
+      addModerationButton("rejectBtn", "rejected", "moderate-reject", "confirmRejectWork");
+    } else {
+      addModerationButton("approveBtn", "approved", "approve");
+      addModerationButton("returnPendingBtn", "pending", "");
+    }
+
+    card.appendChild(moderationRow);
+  }
 
   const comBox = document.createElement("div");
   comBox.className = "comments-panel";
@@ -1597,6 +1720,7 @@ workForm.onsubmit = async e => {
       const insertPayload = {
         ...payload,
         author_id: currentProfile.id,
+        moderation_status: isAdmin ? "approved" : "pending",
         tilt_deg: randomBoardTilt()
       };
       const res = await sb.from("works").insert(insertPayload);
