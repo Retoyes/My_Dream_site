@@ -138,6 +138,7 @@ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset
 let saved;try{saved=localStorage.getItem("lang")}catch(e){}
 setLang(T[saved]?saved:"ru");
 </script>
+<script src="navigation.js"></script>
 <script src="auth-ui.js"></script>
 </body>
 </html>
