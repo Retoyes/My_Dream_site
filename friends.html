@@ -1107,6 +1107,24 @@ async function loadAdminRequests() {
 
     const reqRows = Array.isArray(data) ? data : [];
     const profileById = new Map(profiles.map(p => [p.id, p]));
+    const missingIds = Array.from(new Set(
+      reqRows.map(r => r.user_id).filter(uid => uid && !profileById.has(uid))
+    ));
+    if (missingIds.length) {
+      try {
+        const { data: extraProfs } = await sb
+          .from("profiles")
+          .select("id, nickname, avatar_url, role, is_friend, is_active")
+          .in("id", missingIds);
+        if (Array.isArray(extraProfs)) {
+          extraProfs.forEach(ep => {
+            if (ep && ep.id && !profileById.has(ep.id)) {
+              profileById.set(ep.id, ep);
+            }
+          });
+        }
+      } catch (e) {}
+    }
     pendingRequests = reqRows.map(r => ({
       ...r,
       profile: profileById.get(r.user_id) || null
@@ -1543,6 +1561,24 @@ cornerModal.addEventListener("click", e => { if (e.target === cornerModal) close
 authModal.addEventListener("click", e => { if (e.target === authModal) closeAuthModal(); });
 editProfileModal.addEventListener("click", e => { if (e.target === editProfileModal) closeEditProfileModal(); });
 
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!editProfileModal.hidden) {
+    e.preventDefault();
+    closeEditProfileModal();
+    return;
+  }
+  if (!cornerModal.hidden) {
+    e.preventDefault();
+    closeCornerModal();
+    return;
+  }
+  if (!authModal.hidden) {
+    e.preventDefault();
+    closeAuthModal();
+  }
+});
+
 authForm.onsubmit = async e => {
   e.preventDefault();
   authMsg.textContent = "";
@@ -1648,7 +1684,7 @@ async function initFriends() {
         adminRequestsPanel.hidden = true;
         updateHeaderAccountUi();
         renderFriendsGrid();
-      } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+      } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") {
         if (session?.user) await resolveMemberState(session.user);
       }
     });
