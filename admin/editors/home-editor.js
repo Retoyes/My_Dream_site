@@ -146,14 +146,15 @@
   }
 
   function applyAuth(state) {
+    const wasAdmin=isAdmin;
     isAdmin=Boolean(state?.isAdmin);
     if(isAdmin)renderCmsList();
     renderFeed();
+    if(wasAdmin!==isAdmin)load();
   }
 
   window.addEventListener("languagechange",()=>{renderFeed();renderCmsList();});
   window.RetoyesAdmin.registerEditor({id:"home",title:"CMS — Последние следы",mount(root){disposed=false;buildEditor(root);load();},unmount(){disposed=true;}});
   if(window.RetoyesAuth?.onChange)window.RetoyesAuth.onChange(applyAuth);
   else window.addEventListener("retoyes:auth-changed",event=>applyAuth(event.detail));
-  load();
 })();
