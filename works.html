@@ -609,6 +609,7 @@ footer a:hover{color:var(--rose)}
 .works-cms-meta{font:11px ui-monospace,Consolas,monospace;color:var(--dim)}
 .works-cms-body{font-size:13px;white-space:pre-line;overflow-wrap:anywhere}
 .modal-backdrop.work-modal-drawer{position:fixed;inset:0 0 0 auto;width:min(520px,100vw);display:block;padding:0;background:#05081199;z-index:75}
+#workModal[hidden]{display:none!important}
 .modal-backdrop.work-modal-drawer .modal-card{width:100%;max-width:none;min-height:100%;border:0;border-left:1px solid var(--rose);border-radius:0;padding:24px;background:linear-gradient(180deg,#101c3b,#0a1124);box-shadow:-18px 0 48px #000d}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1794,6 +1795,7 @@ openAuthBtn.onclick = () => {
 };
 
 openNewWorkBtn.onclick=()=>openWorkModal(null,openNewWorkBtn);
+closeWorkModalBtn.onclick=closeWorkModal;
 workModal.addEventListener("click", e => { if (e.target === workModal) closeWorkModal(); });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && !workModal.hidden) { e.preventDefault(); closeWorkModal(); }
@@ -1842,5 +1844,9 @@ initWorks();
 </script>
 <script src="navigation.js"></script>
 <script src="auth-ui.js"></script>
+<script>
+// auth-ui.js loads after the page script; attach once it has initialized so the Works CMS receives the current role.
+if (window.RetoyesAuth) window.RetoyesAuth.onChange(applySharedAuthState);
+</script>
 </body>
 </html>
