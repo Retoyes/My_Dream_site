@@ -1,0 +1,63 @@
+(() => {
+  "use strict";
+
+  const pages = [
+    { href: "memories.html", icon: "✦", labels: { ru: "Воспоминания", uk: "Спогади", en: "Memories" } },
+    { href: "guestbook.html", icon: "✎", labels: { ru: "Гостевая", uk: "Гостьова", en: "Guestbook" } },
+    { href: "friends.html", icon: "❖", labels: { ru: "Друзья", uk: "Друзі", en: "Friends" } },
+    { href: "works.html", icon: "◈", labels: { ru: "Работы", uk: "Роботи", en: "Works" } },
+    { href: "music.html", icon: "♫", labels: { ru: "Музыка", uk: "Музика", en: "Music" } }
+  ];
+
+  function renderNavigation() {
+    const headerRight = document.querySelector("header .header-right");
+    if (!headerRight) return;
+
+    let nav = headerRight.querySelector('nav[aria-label="Pages"], nav[aria-label="Sections"]');
+    if (!nav) {
+      nav = document.createElement("nav");
+      nav.className = "nav-links";
+      nav.setAttribute("aria-label", "Sections");
+      const authSlot = headerRight.querySelector("[data-auth-slot]");
+      headerRight.insertBefore(nav, authSlot || headerRight.firstChild);
+    }
+
+    const lang = document.documentElement.lang || localStorage.getItem("lang") || "ru";
+    const language = ["ru", "uk", "en"].includes(lang) ? lang : "ru";
+    const currentPage = location.pathname.split("/").pop().toLowerCase() || "index.html";
+    const isHomeStyle = nav.classList.contains("top-links");
+
+    nav.replaceChildren();
+    for (const page of pages) {
+      const link = document.createElement("a");
+      link.href = page.href;
+      if (currentPage === page.href) {
+        link.setAttribute("aria-current", "page");
+      }
+      if (isHomeStyle) {
+        const icon = document.createElement("span");
+        icon.className = "ico";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = page.icon;
+        link.append(icon);
+      }
+      const label = document.createElement("span");
+      label.textContent = page.labels[language];
+      link.append(label);
+      nav.append(link);
+    }
+  }
+
+  function init() {
+    renderNavigation();
+    const observer = new MutationObserver(renderNavigation);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    window.addEventListener("languagechange", renderNavigation);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
