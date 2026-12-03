@@ -1217,6 +1217,14 @@ footer a:hover{color:var(--rose)}
     transform:none;
   }
 }
+
+/* Guestbook moderation drawer, matching the Music CMS */
+.gb-cms-tab{position:fixed;right:0;top:42%;z-index:55;padding:12px 9px;background:linear-gradient(180deg,#682341,#241535);border:1px solid var(--rose);border-right:0;color:var(--text);writing-mode:vertical-rl;font:11px ui-monospace,Consolas,monospace;letter-spacing:.12em;cursor:pointer}
+.gb-cms-tab[hidden],.gb-cms-backdrop[hidden],.mod-panel[hidden]{display:none}
+.gb-cms-backdrop{position:fixed;inset:0;background:#05081199;z-index:55}
+.mod-panel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);margin:0;padding:20px;background:linear-gradient(180deg,#101c3b,#0a1124);border:0;border-left:1px solid var(--rose);box-shadow:-18px 0 48px #000d;z-index:60;overflow-y:auto}
+.mod-head{padding-bottom:12px;border-bottom:1px solid #c9718f38}
+@media(max-width:600px){.mod-panel{padding:14px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1438,13 +1446,14 @@ footer a:hover{color:var(--rose)}
     </div>
   </section>
 
-  <!-- 3. Панель модерации -->
+  <!-- Admin moderation drawer -->
   <section id="modPanel" class="mod-panel" hidden aria-labelledby="modTitle">
     <div class="mod-head">
       <h2 id="modTitle" data-t="modHeading"></h2>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <span id="modUser" class="mod-item-meta"></span>
         <button type="button" id="modRefreshBtn" data-t="modRefresh"></button>
+        <button type="button" id="modDrawerCloseBtn" aria-label="Закрыть">✕</button>
         <button type="button" id="modLogoutBtn" data-t="modLogout"></button>
       </div>
     </div>
@@ -1468,9 +1477,8 @@ footer a:hover{color:var(--rose)}
   </div>
 </footer>
 
-
-
-
+<button type="button" id="gbCmsTab" class="gb-cms-tab" aria-expanded="false" aria-controls="modPanel" hidden>CMS // GUESTBOOK</button>
+<div id="gbCmsBackdrop" class="gb-cms-backdrop" hidden></div>
 
 <script>
 const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
@@ -2091,6 +2099,9 @@ const modPanel = document.getElementById("modPanel");
 const modUser = document.getElementById("modUser");
 const modFeedback = document.getElementById("modFeedback");
 const modList = document.getElementById("modList");
+const gbCmsTab=document.getElementById("gbCmsTab");
+const gbCmsBackdrop=document.getElementById("gbCmsBackdrop");
+const modDrawerCloseBtn=document.getElementById("modDrawerCloseBtn");
 
 const openAuthBtn = document.getElementById("openAuthBtn");
 const closeAuthBtn = document.getElementById("closeAuthBtn");
@@ -2198,6 +2209,17 @@ function formatEntryDate(val) {
   const min = String(d.getMinutes()).padStart(2, "0");
   return `${dd}.${mm}.${yyyy} ${hh}:${min}`;
 }
+
+function openGuestbookCms(){
+  if(!isAdmin)return;
+  modPanel.hidden=false;gbCmsBackdrop.hidden=false;gbCmsTab.setAttribute("aria-expanded","true");
+}
+function closeGuestbookCms(){
+  modPanel.hidden=true;gbCmsBackdrop.hidden=true;gbCmsTab.setAttribute("aria-expanded","false");
+}
+gbCmsTab.onclick=openGuestbookCms;
+gbCmsBackdrop.onclick=closeGuestbookCms;
+modDrawerCloseBtn.onclick=closeGuestbookCms;
 
 function setFeedback(el, text, type = "") {
   el.textContent = text || "";
@@ -3859,7 +3881,8 @@ async function applySharedAuthState(st) {
   currentProfile = st?.profile || null;
   isAdmin = Boolean(st?.isAdmin);
   isFriend = Boolean(st?.isFriend);
-  modPanel.hidden = true;
+  closeGuestbookCms();
+  gbCmsTab.hidden = !isAdmin;
 
   if (!sb || !currentUser) {
     authorMode = "guest";
@@ -3875,7 +3898,6 @@ async function applySharedAuthState(st) {
   }
 
   if (isAdmin) {
-    modPanel.hidden = false;
     modUser.textContent = currentUser.email || currentUser.id;
     await loadModerationEntries();
   }
@@ -3896,12 +3918,13 @@ document.getElementById("footerCornerBtn").onclick = () => {
 
 openAuthBtn.onclick = () => {
   if (isAdmin) {
-    modPanel.hidden = false;
-    modPanel.scrollIntoView({ behavior: "smooth" });
+    openGuestbookCms();
     return;
   }
   if (window.RetoyesAuth) window.RetoyesAuth.openAuth("login");
 };
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modPanel.hidden)closeGuestbookCms();});
 
 document.getElementById("modLogoutBtn").onclick = () => {
   if (window.RetoyesAuth) window.RetoyesAuth.signOut();
