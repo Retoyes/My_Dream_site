@@ -726,7 +726,8 @@ function categoryLabel(cat) {
     events: "catEvents",
     other: "catOther"
   };
-  return t(map[normalizeCategory(cat)] || "catOther");
+  const key = String(cat || "other").trim().toLowerCase();
+  return t(map[key] || "catOther");
 }
 
 function cleanText(val) {
@@ -801,6 +802,119 @@ function statusLabel(st) {
 }
 
 function updateHeaderAccountUi() {}
+
+function showStatus(message, isError = false, showRetry = false) {
+  statusEl.innerHTML = "";
+  statusEl.hidden = false;
+  statusEl.className = "status-box" + (isError ? " err" : "");
+
+  const messageEl = document.createElement("div");
+  messageEl.textContent = String(message || "");
+  statusEl.appendChild(messageEl);
+
+  if (showRetry) {
+    const retryBtn = document.createElement("button");
+    retryBtn.type = "button";
+    retryBtn.textContent = t("retry");
+    retryBtn.onclick = () => loadMemories();
+    statusEl.appendChild(retryBtn);
+  }
+}
+
+function hideStatus() {
+  statusEl.hidden = true;
+  statusEl.innerHTML = "";
+  statusEl.className = "status-box";
+}
+
+function renderMemoryPlaceholder(container, mem) {
+  const placeholder = document.createElement("div");
+  placeholder.className = "memory-placeholder";
+
+  const tag = document.createElement("div");
+  tag.className = "memory-placeholder-tag";
+  tag.textContent = t("noImage");
+
+  const content = document.createElement("div");
+  const title = document.createElement("div");
+  title.className = "memory-placeholder-title";
+  title.textContent = mem?.title || t("title");
+
+  const hint = document.createElement("div");
+  hint.className = "memory-placeholder-sub";
+  hint.textContent = t("noImageHint");
+
+  content.append(title, hint);
+  placeholder.append(tag, content);
+  container.replaceChildren(placeholder);
+}
+
+function attachImageWithFallback(container, mem, isViewer = false) {
+  const imageUrl = cleanText(mem?.image_url);
+
+  if (!imageUrl || !isSafeHttpUrl(imageUrl)) {
+    renderMemoryPlaceholder(container, mem);
+    return;
+  }
+
+  const img = document.createElement("img");
+  img.alt = mem?.title || t("title");
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.src = imageUrl;
+
+  img.addEventListener("error", () => {
+    renderMemoryPlaceholder(container, mem);
+  }, { once: true });
+
+  container.replaceChildren(img);
+}
+
+function openMemoryViewer(mem, trigger) {
+  if (!mem) return;
+
+  lastFocusedBeforeModal = trigger || document.activeElement;
+  viewerTitle.textContent = mem.title || t("title");
+  viewerMeta.innerHTML = "";
+
+  const metaParts = [];
+  if (mem.memory_date) metaParts.push(`${t("dateLabel")}: ${formatDateStamp(mem.memory_date)}`);
+  if (mem.author) metaParts.push(`${t("authorLabel")}: ${mem.author}`);
+  if (mem.participants) metaParts.push(`${t("participantsLabel")}: ${mem.participants}`);
+  metaParts.push(`${t("categoryLabel")}: ${categoryLabel(mem.category)}`);
+
+  metaParts.forEach(value => {
+    const item = document.createElement("span");
+    item.textContent = value;
+    viewerMeta.appendChild(item);
+  });
+
+  viewerCaption.textContent = mem.caption || "";
+  viewerCaption.hidden = !mem.caption;
+  viewerDesc.textContent = mem.description || "";
+
+  attachImageWithFallback(viewerMedia, mem, true);
+  memoryViewer.hidden = false;
+  document.getElementById("closeViewerBtn").focus();
+}
+
+function renderCategoryFilters() {
+  categoryFilters.innerHTML = "";
+
+  CATEGORIES.forEach(category => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "filter-btn";
+    button.textContent = categoryLabel(category);
+    button.setAttribute("aria-pressed", String(activeCategory === category));
+    button.onclick = () => {
+      activeCategory = category;
+      renderCategoryFilters();
+      renderArchive();
+    };
+    categoryFilters.appendChild(button);
+  });
+}
 
 function closeMemoryViewer() {
   if (memoryViewer.hidden) return;
@@ -1252,6 +1366,7 @@ function applyTranslations() {
     btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
   });
 
+  renderCategoryFilters();
   renderArchive();
   renderCmsList();
 }
