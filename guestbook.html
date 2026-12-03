@@ -2153,7 +2153,7 @@ function isSafeHttpUrl(url) {
 }
 
 function canUseMemberMode() {
-  return Boolean(currentUser && (isAdmin || isFriend) && currentProfile);
+  return Boolean(currentUser && currentProfile);
 }
 
 function moodLabel(mood) {
@@ -2937,9 +2937,16 @@ function buildNoteCardElement(entry, idx = 0, options = {}) {
       authorWrap.appendChild(link);
     }
 
+    const profileRole = cleanText(linkedProfile?.role).toLowerCase();
+    const isOwnerEntry = profileRole === "owner" || (entry.author_user_id === currentUser?.id && isAdmin);
+    const isFriendEntry = profileRole === "friend" || Boolean(linkedProfile?.is_friend);
     const pill = document.createElement("span");
     pill.className = "note-member-pill";
-    pill.textContent = linkedProfile?.role === "owner" ? t("cornerRoleOwner") : t("cornerRoleFriend");
+    pill.textContent = isOwnerEntry
+      ? t("cornerRoleOwner")
+      : isFriendEntry
+        ? t("cornerRoleFriend")
+        : t("cornerRoleUser");
     authorWrap.appendChild(pill);
   } else {
     const author = document.createElement("span");
@@ -3567,7 +3574,7 @@ function validateFormInput() {
 }
 
 function memberReadyCheck() {
-  return Boolean(currentUser && (isAdmin || isFriend) && currentProfile);
+  return Boolean(currentUser && currentProfile);
 }
 
 gbForm.onsubmit = async e => {
@@ -3870,11 +3877,7 @@ async function applySharedAuthState(st) {
     await loadModerationEntries();
   }
 
-  if (isAdmin || isFriend) {
-    if (authorMode !== "guest") authorMode = "member";
-  } else {
-    authorMode = "guest";
-  }
+  authorMode = "member";
 
   syncAuthorModeUi();
   renderLivePreview();
