@@ -593,6 +593,23 @@ footer a:hover{color:var(--rose)}
 @media(prefers-reduced-motion:reduce){
   h1:hover,.work-card,.work-card:hover{animation:none;transition:none;transform:none}
 }
+
+.works-cms-tab{position:fixed;right:0;top:42%;z-index:55;padding:12px 9px;background:linear-gradient(180deg,#682341,#241535);border:1px solid var(--rose);border-right:0;color:var(--text);writing-mode:vertical-rl;font:11px ui-monospace,Consolas,monospace;letter-spacing:.12em}
+.works-cms-tab[hidden],.works-cms-backdrop[hidden],.works-cms-drawer[hidden]{display:none}
+.works-cms-backdrop{position:fixed;inset:0;background:#05081199;z-index:55}
+.works-cms-drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);padding:20px;background:linear-gradient(180deg,#101c3b,#0a1124);border-left:1px solid var(--rose);box-shadow:-18px 0 48px #000d;z-index:60;overflow-y:auto}
+.works-cms-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #c9718f38}
+.works-cms-head h2{font:400 21px Georgia,serif}
+.works-cms-tabs,.works-cms-filter,.works-cms-actions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.works-cms-tabs button,.works-cms-filter button,.works-cms-actions button{border:1px solid #501c3288;background:#090d19;color:var(--text);padding:5px 9px;font:11px ui-monospace,Consolas,monospace}
+.works-cms-tabs button[aria-pressed="true"],.works-cms-filter button[aria-pressed="true"]{border-color:var(--rose);background:#501c3266}
+.works-cms-list{display:grid;gap:9px}
+.works-cms-row{padding:11px;background:#090d19;border:1px solid #501c3260;display:grid;gap:7px}
+.works-cms-row strong{font-size:14px;font-weight:500}
+.works-cms-meta{font:11px ui-monospace,Consolas,monospace;color:var(--dim)}
+.works-cms-body{font-size:13px;white-space:pre-line;overflow-wrap:anywhere}
+.modal-backdrop.work-modal-drawer{position:fixed;inset:0 0 0 auto;width:min(520px,100vw);display:block;padding:0;background:#05081199;z-index:75}
+.modal-backdrop.work-modal-drawer .modal-card{width:100%;max-width:none;min-height:100%;border:0;border-left:1px solid var(--rose);border-radius:0;padding:24px;background:linear-gradient(180deg,#101c3b,#0a1124);box-shadow:-18px 0 48px #000d}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -659,9 +676,17 @@ footer a:hover{color:var(--rose)}
     <button type="button" id="openAuthBtn">key</button>
   </div>
 </footer>
+<button type="button" id="worksCmsTab" class="works-cms-tab" aria-expanded="false" aria-controls="worksCmsDrawer" hidden>CMS // WORKS</button>
+<div id="worksCmsBackdrop" class="works-cms-backdrop" hidden></div>
+<aside id="worksCmsDrawer" class="works-cms-drawer" aria-label="CMS Works" hidden>
+<div class="works-cms-head"><h2>CMS — Our Works</h2><span id="worksCmsUser" class="works-cms-meta"></span><button type="button" id="worksCmsRefresh">↻</button><button type="button" id="worksCmsClose">✕</button></div>
+<div class="works-cms-tabs"><button type="button" data-cms-kind="works" aria-pressed="true">Работы</button><button type="button" data-cms-kind="comments" aria-pressed="false">Комментарии</button></div>
+<div class="works-cms-filter"><button type="button" data-cms-status="pending" aria-pressed="true">На модерации</button><button type="button" data-cms-status="approved" aria-pressed="false">Одобрено</button><button type="button" data-cms-status="rejected" aria-pressed="false">Отклонено</button></div>
+<div id="worksCmsList" class="works-cms-list"></div><div id="worksCmsFeedback" class="modal-msg"></div>
+</aside>
 
 <!-- Create / Edit Work Modal -->
-<div id="workModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="workModalHeading">
+<div id="workModal" class="modal-backdrop work-modal-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="workModalHeading">
   <div class="modal-card">
     <h3 id="workModalHeading" data-t="newWorkTitle"></h3>
     <form id="workForm">
@@ -1049,6 +1074,8 @@ const workSearch = document.getElementById("workSearch");
 const openNewWorkBtn = document.getElementById("openNewWorkBtn");
 
 const openAuthBtn = document.getElementById("openAuthBtn");
+const worksCmsTab=document.getElementById("worksCmsTab"),worksCmsDrawer=document.getElementById("worksCmsDrawer"),worksCmsBackdrop=document.getElementById("worksCmsBackdrop"),worksCmsList=document.getElementById("worksCmsList"),worksCmsFeedback=document.getElementById("worksCmsFeedback"),worksCmsUser=document.getElementById("worksCmsUser");
+let worksCmsKind="works",worksCmsStatus="pending";
 
 const workModal = document.getElementById("workModal");
 const workModalHeading = document.getElementById("workModalHeading");
@@ -1226,7 +1253,6 @@ async function submitComment(workId, nameInput, bodyInput, submitBtn) {
       .from("work_comments")
       .insert({
         work_id: workId,
-        user_id: currentUser?.id || null,
         author_name: authorName,
         body: text
       })
@@ -1238,9 +1264,8 @@ async function submitComment(workId, nameInput, bodyInput, submitBtn) {
       return;
     }
 
-    if (data) {
-      commentsList.push(data);
-    }
+    if (data && data.status === "approved") commentsList.push(data);
+    if (data && data.status === "pending") alert("Комментарий отправлен на модерацию.");
     openCommentsSet.add(workId);
     renderBoard();
   } finally {
@@ -1277,6 +1302,45 @@ async function moderateWork(workId, nextStatus, confirmKey = null) {
 
   await loadBoard();
 }
+
+async function moderateComment(id,status){
+ if(!sb||!isAdmin||!["pending","approved","rejected"].includes(status))return;
+ const {error}=await sb.from("work_comments").update({status}).eq("id",id);
+ if(error){worksCmsFeedback.textContent=error.message;return;} await loadBoard();
+}
+function openWorksCms(){if(!isAdmin)return;worksCmsDrawer.hidden=false;worksCmsBackdrop.hidden=false;worksCmsTab.setAttribute("aria-expanded","true");renderWorksCms();}
+function closeWorksCms(){worksCmsDrawer.hidden=true;worksCmsBackdrop.hidden=true;worksCmsTab.setAttribute("aria-expanded","false");}
+function renderWorksCms(){
+ if(!isAdmin)return;worksCmsList.innerHTML="";
+ document.querySelectorAll("[data-cms-kind]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cmsKind===worksCmsKind)));
+ document.querySelectorAll("[data-cms-status]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cmsStatus===worksCmsStatus)));
+ const rows=worksCmsKind==="works"?works.filter(x=>(x.moderation_status||"pending")===worksCmsStatus):commentsList.filter(x=>(x.status||"approved")===worksCmsStatus);
+ if(!rows.length){const e=document.createElement("div");e.className="works-cms-row";e.textContent="В этой очереди пока пусто.";worksCmsList.appendChild(e);return;}
+ rows.forEach(item=>{
+  const row=document.createElement("article"),title=document.createElement("strong"),meta=document.createElement("div"),body=document.createElement("div"),actions=document.createElement("div");
+  row.className="works-cms-row";meta.className="works-cms-meta";body.className="works-cms-body";actions.className="works-cms-actions";
+  const add=(label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;actions.appendChild(b);};
+  if(worksCmsKind==="works"){
+   title.textContent=item.title||"Без названия";meta.textContent=(profilesMap.get(item.author_id)?.nickname||"Автор")+" · "+formatShortDate(item.created_at);body.textContent=item.body||item.description||"";
+   if(worksCmsStatus!=="approved")add("Одобрить",()=>moderateWork(item.id,"approved"));
+   if(worksCmsStatus!=="rejected")add("Отклонить",()=>moderateWork(item.id,"rejected","confirmRejectWork"));
+   if(worksCmsStatus!=="pending")add("В очередь",()=>moderateWork(item.id,"pending"));
+   add("Редактировать",()=>openWorkModal(item,worksCmsTab));
+  }else{
+   title.textContent=item.author_name||"Гость";meta.textContent=(works.find(w=>w.id===item.work_id)?.title||"Работа удалена")+" · "+formatShortDate(item.created_at)+" · "+(item.user_id?"участник":"гость");body.textContent=item.body||"";
+   if(worksCmsStatus!=="approved")add("Одобрить",()=>moderateComment(item.id,"approved"));
+   if(worksCmsStatus!=="rejected")add("Отклонить",()=>moderateComment(item.id,"rejected"));
+   if(worksCmsStatus!=="pending")add("В очередь",()=>moderateComment(item.id,"pending"));
+   add("Удалить",()=>deleteComment(item.id));
+  }
+  row.append(title,meta,body,actions);worksCmsList.appendChild(row);
+ });
+}
+worksCmsTab.onclick=openWorksCms;worksCmsBackdrop.onclick=closeWorksCms;
+document.getElementById("worksCmsClose").onclick=closeWorksCms;
+document.getElementById("worksCmsRefresh").onclick=()=>loadBoard();
+document.querySelectorAll("[data-cms-kind]").forEach(b=>b.onclick=()=>{worksCmsKind=b.dataset.cmsKind;renderWorksCms();});
+document.querySelectorAll("[data-cms-status]").forEach(b=>b.onclick=()=>{worksCmsStatus=b.dataset.cmsStatus;renderWorksCms();});
 
 async function deleteWork(workId) {
   if (!sb || !currentUser) return;
@@ -1426,7 +1490,7 @@ function buildWorkCard(w, idx) {
   });
   card.appendChild(reactBar);
 
-  const workComments = commentsList.filter(c => c.work_id === w.id);
+  const workComments = commentsList.filter(c => c.work_id === w.id && (c.status || "approved") === "approved");
   const actionsRow = document.createElement("div");
   actionsRow.className = "work-actions-row";
 
@@ -1462,39 +1526,6 @@ function buildWorkCard(w, idx) {
     actionsRow.appendChild(adminBtns);
   }
   card.appendChild(actionsRow);
-
-  if (isAdmin) {
-    const moderationRow = document.createElement("div");
-    moderationRow.className = "moderation-row";
-
-    const moderationLabel = document.createElement("span");
-    moderationLabel.className = "moderation-label";
-    moderationLabel.textContent = t("moderationLabel");
-    moderationRow.appendChild(moderationLabel);
-
-    const addModerationButton = (labelKey, nextStatus, className, confirmKey = null) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `mini-btn ${className || ""}`.trim();
-      btn.textContent = t(labelKey);
-      btn.disabled = w.moderation_status === nextStatus;
-      btn.onclick = () => moderateWork(w.id, nextStatus, confirmKey);
-      moderationRow.appendChild(btn);
-    };
-
-    if (w.moderation_status === "pending") {
-      addModerationButton("approveBtn", "approved", "approve");
-      addModerationButton("rejectBtn", "rejected", "moderate-reject", "confirmRejectWork");
-    } else if (w.moderation_status === "approved") {
-      addModerationButton("returnPendingBtn", "pending", "");
-      addModerationButton("rejectBtn", "rejected", "moderate-reject", "confirmRejectWork");
-    } else {
-      addModerationButton("approveBtn", "approved", "approve");
-      addModerationButton("returnPendingBtn", "pending", "");
-    }
-
-    card.appendChild(moderationRow);
-  }
 
   const comBox = document.createElement("div");
   comBox.className = "comments-panel";
@@ -1638,7 +1669,7 @@ async function loadBoard() {
     reactionsList = !reactRes.error && Array.isArray(reactRes.data) ? reactRes.data : [];
     commentsList = !commRes.error && Array.isArray(commRes.data) ? commRes.data : [];
 
-    renderBoard();
+    renderBoard();if(isAdmin)renderWorksCms();
   } catch (err) {
     console.error("Works unexpected error:", err);
     works = [];
@@ -1749,11 +1780,9 @@ function applySharedAuthState(st) {
   currentProfile = st?.profile || null;
   isAdmin = Boolean(st?.isAdmin);
   isFriend = Boolean(st?.isFriend);
-  if (currentProfile && currentUser) {
-    profilesMap.set(currentUser.id, currentProfile);
-  }
-  updateHeaderAccountUi();
-  renderBoard();
+  if (currentProfile && currentUser) profilesMap.set(currentUser.id, currentProfile);
+  worksCmsTab.hidden=!isAdmin;worksCmsUser.textContent=currentUser?.email||currentProfile?.nickname||"";
+  updateHeaderAccountUi();renderBoard();if(isAdmin)renderWorksCms();else closeWorksCms();
 }
 
 document.getElementById("footerCornerBtn").onclick = () => {
@@ -1766,12 +1795,11 @@ openAuthBtn.onclick = () => {
   if (window.RetoyesAuth) window.RetoyesAuth.openAuth("login");
 };
 
+openNewWorkBtn.onclick=()=>openWorkModal(null,openNewWorkBtn);
 workModal.addEventListener("click", e => { if (e.target === workModal) closeWorkModal(); });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && !workModal.hidden) {
-    e.preventDefault();
-    closeWorkModal();
-  }
+  if (e.key === "Escape" && !workModal.hidden) { e.preventDefault(); closeWorkModal(); }
+  else if(e.key==="Escape"&&!worksCmsDrawer.hidden)closeWorksCms();
 });
 function applyTranslations() {
   document.documentElement.lang = lang;
