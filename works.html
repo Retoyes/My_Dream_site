@@ -507,6 +507,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   white-space:nowrap;
 }
 .comment-submit:hover{border-color:var(--rose)}
+.comment-feedback{padding:8px 10px;border:1px solid #8b496b88;background:linear-gradient(135deg,#321827aa,#111827cc);color:var(--rose);font-size:11px;line-height:1.5;letter-spacing:.02em;box-shadow:inset 0 0 14px #8b496b12;}
 
 .empty-state{
   padding:32px 22px;
@@ -838,6 +839,7 @@ const I18N = {
     commentNamePh: "Твоё имя",
     commentBodyPh: "Написать комментарий...",
     commentSend: "Отправить",
+    commentPending: "Комментарий отправлен на модерацию.",
     commentDelete: "×",
     editBtn: "Править",
     deleteBtn: "Убрать",
@@ -922,6 +924,7 @@ const I18N = {
     commentNamePh: "Твоє ім'я",
     commentBodyPh: "Написати коментар...",
     commentSend: "Надіслати",
+    commentPending: "Коментар надіслано на модерацію.",
     commentDelete: "×",
     editBtn: "Змінити",
     deleteBtn: "Прибрати",
@@ -1006,6 +1009,7 @@ const I18N = {
     commentNamePh: "Your name",
     commentBodyPh: "Write a comment...",
     commentSend: "Post",
+    commentPending: "Your comment has been sent for moderation.",
     commentDelete: "×",
     editBtn: "Edit",
     deleteBtn: "Remove",
@@ -1097,6 +1101,7 @@ let profilesMap = new Map();
 let reactionsList = [];
 let commentsList = [];
 let openCommentsSet = new Set();
+let commentFeedbackByWork = new Map();
 
 let currentUser = null;
 let currentProfile = null;
@@ -1263,7 +1268,7 @@ async function submitComment(workId, nameInput, bodyInput, submitBtn) {
       return;
     }
 
-    if (!currentUser) alert("Комментарий отправлен на модерацию.");
+    if (!currentUser) commentFeedbackByWork.set(workId, t("commentPending"));
     openCommentsSet.add(workId);
     await loadBoard();
   } finally {
@@ -1569,6 +1574,15 @@ function buildWorkCard(w, idx) {
     item.append(head, body);
     comBox.appendChild(item);
   });
+
+  const pendingFeedback = commentFeedbackByWork.get(w.id);
+  if (pendingFeedback) {
+    const feedback = document.createElement("div");
+    feedback.className = "comment-feedback";
+    feedback.setAttribute("role", "status");
+    feedback.textContent = pendingFeedback;
+    comBox.appendChild(feedback);
+  }
 
   const cForm = document.createElement("form");
   cForm.className = "comment-form";
