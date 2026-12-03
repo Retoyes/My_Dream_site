@@ -113,8 +113,15 @@ footer a:hover{color:var(--rose)}
 </main>
 <footer><a href="https://retoyes.github.io/Special/" data-t="floor"></a></footer>
 <script>
-window.RETOYES_SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
-window.RETOYES_SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+window.RETOYES_SUPABASE_URL = window.RETOYES_SUPABASE_URL || "https://xzqgikrzxvlmgqaiziag.supabase.co";
+window.RETOYES_SUPABASE_ANON_KEY = window.RETOYES_SUPABASE_ANON_KEY || "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+if (window.supabase && !window.retoyesSupabase) {
+  window.retoyesSupabase = window.supabase.createClient(
+    window.RETOYES_SUPABASE_URL,
+    window.RETOYES_SUPABASE_ANON_KEY
+  );
+  window.supabaseClient = window.retoyesSupabase;
+}
 
 const T={
 ru:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Музыка →",guestbook:"Гостевая →",memories:"Воспоминания →",friends:"Друзья →",works:"Работы →",lead:"Тихий уголок, где остаётся то, что хочется помнить.",now:"Сейчас",doing:"Занимаюсь",dream:"сайтом мечты",listen:"Слушаю",play:"Играю",games:"прохожу Cyberpunk, играю в Dota",also:"А ещё",burn:"пытаюсь не выгореть",discord:"Дверь приоткрыта.",soon:"Приглашение скоро появится.",traces:"Последние следы",u1:"Появился первый макет новой главной.",u2:"Выбраны цвета ночи.",u3:"Старый сайт решено сохранить.",floor:"2-й этаж закрыт"},
