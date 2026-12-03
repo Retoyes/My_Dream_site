@@ -1,0 +1,96 @@
+(() => {
+  "use strict";
+
+  if (window.RetoyesAdmin) return;
+
+  const state = { isAdmin: false, user: null, profile: null, editors: new Map(), activeEditor: null };
+  let tab, backdrop, drawer, title, userLabel, content;
+
+  function buildShell() {
+    if (document.getElementById("retoyesAdminTab")) return;
+    tab = document.createElement("button");
+    tab.type = "button";
+    tab.id = "retoyesAdminTab";
+    tab.className = "ra-tab";
+    tab.textContent = "CMS // ADMIN";
+    tab.hidden = true;
+    tab.setAttribute("aria-expanded", "false");
+    tab.setAttribute("aria-controls", "retoyesAdminDrawer");
+
+    backdrop = document.createElement("div");
+    backdrop.id = "retoyesAdminBackdrop";
+    backdrop.className = "ra-backdrop";
+    backdrop.hidden = true;
+
+    drawer = document.createElement("aside");
+    drawer.id = "retoyesAdminDrawer";
+    drawer.className = "ra-drawer";
+    drawer.hidden = true;
+    drawer.setAttribute("aria-label", "RETOYES Admin");
+    drawer.innerHTML = `
+      <div class="ra-head">
+        <div><h2 id="retoyesAdminTitle">RETOYES // CMS</h2><span id="retoyesAdminUser" class="ra-user"></span></div>
+        <div class="ra-head-actions"><button type="button" id="retoyesAdminLogout">Выйти</button><button type="button" id="retoyesAdminClose" aria-label="Закрыть">✕</button></div>
+      </div>
+      <div id="retoyesAdminContent"></div>`;
+
+    document.body.append(tab, backdrop, drawer);
+    title = drawer.querySelector("#retoyesAdminTitle");
+    userLabel = drawer.querySelector("#retoyesAdminUser");
+    content = drawer.querySelector("#retoyesAdminContent");
+
+    tab.addEventListener("click", open);
+    backdrop.addEventListener("click", close);
+    drawer.querySelector("#retoyesAdminClose").addEventListener("click", close);
+    drawer.querySelector("#retoyesAdminLogout").addEventListener("click", () => window.RetoyesAuth?.signOut());
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && !drawer.hidden) close(); });
+  }
+
+  function open() {
+    if (!state.isAdmin || !drawer) return;
+    drawer.hidden = false;
+    backdrop.hidden = false;
+    tab.setAttribute("aria-expanded", "true");
+  }
+
+  function close() {
+    if (!drawer) return;
+    drawer.hidden = true;
+    backdrop.hidden = true;
+    tab.setAttribute("aria-expanded", "false");
+  }
+
+  function setAuth(next) {
+    state.isAdmin = Boolean(next?.isAdmin);
+    state.user = next?.user || null;
+    state.profile = next?.profile || null;
+    if (tab) tab.hidden = !state.isAdmin;
+    if (userLabel) userLabel.textContent = state.profile?.nickname || state.profile?.username || state.user?.email || "";
+    if (!state.isAdmin) close();
+  }
+
+  function registerEditor(editor) {
+    if (!editor || !editor.id || typeof editor.mount !== "function") return;
+    state.editors.set(editor.id, editor);
+    if (content && !state.activeEditor) activate(editor.id);
+  }
+
+  function activate(id) {
+    const editor = state.editors.get(id);
+    if (!editor || !content) return;
+    if (state.activeEditor?.unmount) state.activeEditor.unmount();
+    state.activeEditor = editor;
+    title.textContent = editor.title || "RETOYES // CMS";
+    content.replaceChildren();
+    editor.mount(content, {
+      getState: () => ({ ...state }),
+      open,
+      close
+    });
+  }
+
+  buildShell();
+  window.RetoyesAdmin = { registerEditor, activate, open, close, setAuth, getState: () => ({ ...state }) };
+  if (window.RetoyesAuth?.onChange) window.RetoyesAuth.onChange(setAuth);
+  else window.addEventListener("retoyes:auth-changed", event => setAuth(event.detail));
+})();
