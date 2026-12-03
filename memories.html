@@ -45,6 +45,13 @@ main{padding-top:46px}
 .filter-btn:hover{color:var(--text);border-color:var(--wine)}
 .filter-btn[aria-pressed="true"]{color:var(--text);background:var(--panel);border-color:var(--rose)}
 .archive-count{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
+.memory-pagination{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin:28px auto 36px}
+.memory-pagination[hidden]{display:none!important}
+.memory-pagination .page-btn{min-width:38px;padding:8px 11px;border:1px solid #501c3266;background:#101b38;color:var(--dim);font:12px ui-monospace,Consolas,monospace;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.memory-pagination .page-btn:hover:not(:disabled){color:var(--text);border-color:var(--rose)}
+.memory-pagination .page-btn[aria-current="page"]{color:var(--text);background:#501c32;border-color:var(--rose)}
+.memory-pagination .page-btn:disabled{opacity:.38;cursor:not-allowed}
+.memory-submit-cta{margin:42px 0 12px;padding:24px 22px;border-top:1px solid #c9718f66;border-bottom:1px solid #c9718f44;background:linear-gradient(110deg,#101b38bb,#0b1020aa);box-shadow:0 12px 32px #0003}
 
 .album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .memory-card{background:var(--paper);color:var(--ink);padding:12px 12px 16px;border:1px solid #501c3240;box-shadow:0 12px 28px #0000007a;transition:transform .25s ease,box-shadow .25s ease}
@@ -216,13 +223,7 @@ main{padding-top:46px}
     <h1 data-t="title"></h1>
     <p class="lead" data-t="lead"></p>
   </section>
-  <section class="memory-submit-cta">
-    <div class="memory-submit-copy">
-      <span class="memory-submit-kicker">SHARED ARCHIVE // CONTRIBUTION</span>
-      <p data-t="submitHint"></p>
-    </div>
-    <button type="button" id="suggestMemoryBtn" data-t="submitMemoryBtn"></button>
-  </section>
+
 
   <div class="archive-bar">
     <div id="categoryFilters" class="filter-group" aria-label="Categories"></div>
@@ -231,6 +232,15 @@ main{padding-top:46px}
 
   <div id="status" class="status-box" hidden></div>
   <div id="archiveGrid" class="album-grid" tabindex="-1"></div>
+  <nav id="memoryPagination" class="memory-pagination" aria-label="Memory pages" hidden></nav>
+
+  <section class="memory-submit-cta">
+    <div class="memory-submit-copy">
+      <span class="memory-submit-kicker">SHARED ARCHIVE // CONTRIBUTION</span>
+      <p data-t="submitHint"></p>
+    </div>
+    <button type="button" id="suggestMemoryBtn" data-t="submitMemoryBtn"></button>
+  </section>
 
   <aside id="cmsPanel" class="cms-panel memories-cms-drawer" hidden aria-label="Memories CMS">
     <div class="cms-head">
@@ -384,6 +394,7 @@ const I18N = {
     cornerOpenGuestbook: "Guestbook",
     title: "Memories",
     lead: "Некоторые моменты не хочется оставлять только в прошлом.",
+    prevPage: "Назад", nextPage: "Вперёд",
     submitHint: "Есть смешная история, цитата или момент, который стоит сохранить? Поделись им с друзьями.",
     submitMemoryBtn: "＋ Поделиться воспоминанием",
     newMemoryTitle: "Новое воспоминание",
@@ -473,6 +484,7 @@ const I18N = {
     cornerOpenGuestbook: "Guestbook",
     title: "Memories",
     lead: "Деякі моменти не хочеться залишати лише в минулому.",
+    prevPage: "Назад", nextPage: "Далі",
     submitHint: "Є кумедна історія, цитата або момент, який варто зберегти? Поділися ним із друзями.",
     submitMemoryBtn: "＋ Поділитися спогадом",
     newMemoryTitle: "Новий спогад",
@@ -562,6 +574,7 @@ const I18N = {
     cornerOpenGuestbook: "Guestbook",
     title: "Memories",
     lead: "Some moments are not meant to stay only in the past.",
+    prevPage: "Previous", nextPage: "Next",
     submitHint: "Have a funny story, quote, or moment worth keeping? Share it with your friends.",
     submitMemoryBtn: "＋ Share a memory",
     newMemoryTitle: "New memory",
@@ -757,6 +770,9 @@ let lang = "ru";
 let activeCategory = "all";
 let allMemories = FALLBACK_MEMORIES.map(mapRowToMemory);
 let visibleMemories = [];
+const MEMORY_PAGE_SIZE = 10;
+let currentMemoryPage = 1;
+const memoryPagination = document.getElementById("memoryPagination");
 let currentUser = null;
 let currentProfile = null;
 let isAdmin = false;
@@ -977,6 +993,7 @@ function renderCategoryFilters() {
     button.setAttribute("aria-pressed", String(activeCategory === category));
     button.onclick = () => {
       activeCategory = category;
+      currentMemoryPage = 1;
       renderCategoryFilters();
       renderArchive();
     };
@@ -1009,6 +1026,34 @@ async function handleDeleteMemory(mem) {
   await loadMemories();
 }
 
+function renderMemoryPagination(totalPages) {
+  memoryPagination.innerHTML = "";
+  if (totalPages <= 1) {
+    memoryPagination.hidden = true;
+    return;
+  }
+  memoryPagination.hidden = false;
+  const makeButton = (label, page, disabled = false, current = false) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "page-btn";
+    btn.textContent = label;
+    btn.disabled = disabled;
+    if (current) btn.setAttribute("aria-current", "page");
+    btn.onclick = () => {
+      currentMemoryPage = page;
+      renderArchive();
+      archiveGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    memoryPagination.appendChild(btn);
+  };
+  makeButton(t("prevPage"), Math.max(1, currentMemoryPage - 1), currentMemoryPage <= 1);
+  for (let page = 1; page <= totalPages; page += 1) {
+    makeButton(String(page), page, false, page === currentMemoryPage);
+  }
+  makeButton(t("nextPage"), Math.min(totalPages, currentMemoryPage + 1), currentMemoryPage >= totalPages);
+}
+
 function renderArchive() {
   const source = allMemories.filter(m => m.is_published && m.moderation_status === "approved");
   visibleMemories = activeCategory === "all"
@@ -1016,9 +1061,13 @@ function renderArchive() {
     : source.filter(m => m.category === activeCategory);
 
   archiveCount.textContent = `${visibleMemories.length} ${t("countOne")}`;
+  const totalPages = Math.max(1, Math.ceil(visibleMemories.length / MEMORY_PAGE_SIZE));
+  if (currentMemoryPage > totalPages) currentMemoryPage = totalPages;
+  if (currentMemoryPage < 1) currentMemoryPage = 1;
   archiveGrid.innerHTML = "";
 
   if (!visibleMemories.length) {
+    memoryPagination.hidden = true;
     const empty = document.createElement("div");
     empty.className = "empty-box";
     empty.style.gridColumn = "1 / -1";
@@ -1027,10 +1076,12 @@ function renderArchive() {
     return;
   }
 
+  const pageStart = (currentMemoryPage - 1) * MEMORY_PAGE_SIZE;
+  const pageMemories = visibleMemories.slice(pageStart, pageStart + MEMORY_PAGE_SIZE);
   const ratios = ["ratio-std", "ratio-tall", "ratio-wide", "ratio-std", "ratio-tall"];
   const tilts = ["tilt-a", "", "tilt-b", "", "tilt-a"];
 
-  visibleMemories.forEach((mem, idx) => {
+  pageMemories.forEach((mem, idx) => {
     const article = document.createElement("article");
     article.className = "memory-card";
     if (idx === 0 && visibleMemories.length >= 3) {
@@ -1131,6 +1182,7 @@ function renderArchive() {
 
     archiveGrid.appendChild(article);
   });
+  renderMemoryPagination(totalPages);
 }
 
 function bindArchiveKeyboard() {
