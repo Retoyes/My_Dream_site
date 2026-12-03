@@ -220,7 +220,7 @@
     try {
       const { data } = await sb
         .from("friend_requests")
-        .select("id, status, message, created_at")
+        .select("id, status, message, why_join, created_at")
         .eq("user_id", currentUser.id)
         .order("created_at", { ascending: false })
         .limit(1)
@@ -277,6 +277,9 @@
       cMod.hidden = true;
       cMod.setAttribute("role", "dialog");
       cMod.setAttribute("aria-modal", "true");
+      cMod.addEventListener("click", (e) => {
+        if (e.target === cMod) cMod.hidden = true;
+      });
       cMod.innerHTML = `
         <div class="r-modal-card">
           <h3 id="rCornerTitle">${t("cornerHeading")}</h3>
@@ -423,7 +426,28 @@
         }
       });
 
+      aMod.addEventListener("click", (e) => {
+        if (e.target === aMod) aMod.hidden = true;
+      });
       document.body.appendChild(aMod);
+    }
+
+    if (!window.__retoyesSharedEscapeBound) {
+      window.__retoyesSharedEscapeBound = true;
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        const cornerEl = document.getElementById("rSharedCornerModal");
+        if (cornerEl && !cornerEl.hidden) {
+          e.preventDefault();
+          cornerEl.hidden = true;
+          return;
+        }
+        const authEl = document.getElementById("rSharedAuthModal");
+        if (authEl && !authEl.hidden) {
+          e.preventDefault();
+          authEl.hidden = true;
+        }
+      });
     }
   }
 
@@ -509,8 +533,12 @@
             const sb = getSupabase();
             const { data, error } = await sb
               .from("friend_requests")
-              .insert({ user_id: currentUser.id, message: cleanText(ta.value).slice(0, 300) })
-              .select("id, status, message, created_at")
+              .insert({
+                user_id: currentUser.id,
+                message: cleanText(ta.value).slice(0, 300),
+                why_join: cleanText(ta.value).slice(0, 300)
+              })
+              .select("id, status, message, why_join, created_at")
               .single();
             if (error) {
               errEl.textContent = `${t("reqError")}: ${error.message}`;
@@ -613,15 +641,19 @@
       ]);
 
       if (!adminRes.error && adminRes.data) isAdmin = true;
-     if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
-  currentProfile = profRes.data;
-  if (profRes.data.role === "owner") isAdmin = true;
-  isFriend = isAdmin || profRes.data.role === "friend" || Boolean(profRes.data.is_friend) === true;
-}
+      if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
+        currentProfile = profRes.data;
+        if (profRes.data.role === "owner") isAdmin = true;
+        isFriend = isAdmin || profRes.data.role === "friend" || Boolean(profRes.data.is_friend) === true;
+      } else if (opts && cleanText(opts.nickname)) {
+        currentProfile = { id: currentUser.id, nickname: cleanText(opts.nickname).slice(0, 30), is_active: true };
+      }
       await loadMyFriendRequest();
     } catch (e) {}
 
     renderSlots();
+    const cMod = document.getElementById("rSharedCornerModal");
+    if (cMod && !cMod.hidden) renderCornerBody();
     return true;
   }
 
