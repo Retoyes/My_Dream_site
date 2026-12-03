@@ -2,9 +2,18 @@
   const SUPABASE_URL = window.RETOYES_SUPABASE_URL || "https://xzqgikrzxvlmgqaiziag.supabase.co";
   const SUPABASE_ANON_KEY = window.RETOYES_SUPABASE_ANON_KEY || "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
 
+  const AVATAR_PRESETS = [
+    { id: "preset:rose", label: "♫", bg: "#501c32", fg: "#ffd4e3" },
+    { id: "preset:night", label: "☾", bg: "#172754", fg: "#c7dbff" },
+    { id: "preset:tape", label: "▶", bg: "#2b1d3d", fg: "#f3c5d6" },
+    { id: "preset:wave", label: "∿", bg: "#143042", fg: "#bde8ff" },
+    { id: "preset:star", label: "✦", bg: "#381c36", fg: "#ffe2bc" }
+  ];
+
   const I18N = {
     ru: {
       signInShort: "Войти",
+      signOutShort: "exit",
       cornerHeading: "Личный уголок",
       cornerRoleOwner: "OWNER / ADMIN",
       cornerRoleFriend: "FRIEND",
@@ -17,6 +26,16 @@
       cornerOpenWorks: "Our Works",
       cornerOpenMemories: "Memories",
       cornerOpenGuestbook: "Guestbook",
+      cornerEditBtn: "Профиль и аватарка",
+      profModalTitle: "Профиль и аватарка",
+      profNickLabel: "Никнейм",
+      profPresetsLabel: "Готовая аватарка-марка",
+      profFileLabel: "Или загрузить картинку (PNG/JPG/WEBP)",
+      profSaveBtn: "Сохранить профиль",
+      profSaving: "Сохраняю...",
+      profSaved: "Профиль обновлён.",
+      profUploadErr: "Не удалось загрузить файл",
+      profSaveErr: "Ошибка сохранения профиля",
       reqTitle: "Заявка на роль друга",
       reqPlaceholder: "Коротко напиши, кто ты (необязательно)...",
       reqSend: "Отправить просьбу",
@@ -44,6 +63,7 @@
     },
     uk: {
       signInShort: "Увійти",
+      signOutShort: "exit",
       cornerHeading: "Особистий куточок",
       cornerRoleOwner: "OWNER / ADMIN",
       cornerRoleFriend: "FRIEND",
@@ -56,6 +76,16 @@
       cornerOpenWorks: "Our Works",
       cornerOpenMemories: "Memories",
       cornerOpenGuestbook: "Guestbook",
+      cornerEditBtn: "Профіль і аватарка",
+      profModalTitle: "Профіль і аватарка",
+      profNickLabel: "Нікнейм",
+      profPresetsLabel: "Готова аватарка-марка",
+      profFileLabel: "Або завантажити картинку (PNG/JPG/WEBP)",
+      profSaveBtn: "Зберегти профіль",
+      profSaving: "Зберігаю...",
+      profSaved: "Профіль оновлено.",
+      profUploadErr: "Не вдалося завантажити файл",
+      profSaveErr: "Помилка збереження профілю",
       reqTitle: "Запит на роль друга",
       reqPlaceholder: "Коротко напиши, хто ти (необов'язково)...",
       reqSend: "Надіслати запит",
@@ -83,6 +113,7 @@
     },
     en: {
       signInShort: "Sign in",
+      signOutShort: "exit",
       cornerHeading: "Personal corner",
       cornerRoleOwner: "OWNER / ADMIN",
       cornerRoleFriend: "FRIEND",
@@ -95,6 +126,16 @@
       cornerOpenWorks: "Our Works",
       cornerOpenMemories: "Memories",
       cornerOpenGuestbook: "Guestbook",
+      cornerEditBtn: "Profile & avatar",
+      profModalTitle: "Profile & avatar",
+      profNickLabel: "Nickname",
+      profPresetsLabel: "Preset stamp avatar",
+      profFileLabel: "Or upload an image (PNG/JPG/WEBP)",
+      profSaveBtn: "Save profile",
+      profSaving: "Saving...",
+      profSaved: "Profile updated.",
+      profUploadErr: "Failed to upload file",
+      profSaveErr: "Failed to save profile",
       reqTitle: "Friend role request",
       reqPlaceholder: "Short note about yourself (optional)...",
       reqSend: "Request friend role",
@@ -145,14 +186,86 @@
   }
 
   function getSupabase() {
-    if (window.supabaseClient) return window.supabaseClient;
+    if (window.retoyesSupabase) return window.retoyesSupabase;
+    if (window.supabaseClient) {
+      window.retoyesSupabase = window.supabaseClient;
+      return window.supabaseClient;
+    }
     if (window.supabase && typeof window.supabase.createClient === "function") {
       if (/^https?:\/\//i.test(SUPABASE_URL) && SUPABASE_ANON_KEY) {
-        window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        return window.supabaseClient;
+        const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        window.retoyesSupabase = client;
+        window.supabaseClient = client;
+        return client;
       }
     }
     return null;
+  }
+
+  function normalizeProfile(row, user) {
+    const raw = row && typeof row === "object" ? row : {};
+    const fallbackNick =
+      cleanText(raw.nickname) ||
+      cleanText(raw.username) ||
+      cleanText(user?.user_metadata?.nickname) ||
+      cleanText(user?.user_metadata?.username) ||
+      cleanText(user?.email?.split("@")[0]) ||
+      "User";
+
+    const roleRaw = cleanText(raw.role).toLowerCase();
+    const games = cleanText(raw.favorite_games || raw.games);
+    const music = cleanText(raw.favorite_music || raw.music);
+    const interests = cleanText(raw.interests);
+    const into = cleanText(raw.currently_into);
+
+    return {
+      ...raw,
+      id: raw.id || user?.id || null,
+      nickname: fallbackNick.slice(0, 30),
+      username: fallbackNick.slice(0, 30),
+      avatar_url: cleanText(raw.avatar_url) || AVATAR_PRESETS[0].id,
+      favorite_games: games,
+      games,
+      favorite_music: music,
+      music,
+      interests,
+      currently_into: into,
+      role: roleRaw,
+      is_friend: Boolean(raw.is_friend) || roleRaw === "friend",
+      is_active: raw.is_active !== false
+    };
+  }
+
+  function renderAvatarNode(avatarVal, nameVal, sizePx = 22) {
+    const span = document.createElement("span");
+    span.className = "r-mini-ava";
+    span.style.width = sizePx + "px";
+    span.style.height = sizePx + "px";
+    if (sizePx >= 48) span.style.fontSize = Math.round(sizePx * 0.36) + "px";
+
+    const val = cleanText(avatarVal);
+    if (isSafeHttpUrl(val)) {
+      const img = document.createElement("img");
+      img.src = val;
+      img.alt = cleanText(nameVal) || "avatar";
+      img.onerror = () => {
+        img.remove();
+        span.textContent = (cleanText(nameVal).charAt(0) || "?").toUpperCase();
+      };
+      span.appendChild(img);
+      return span;
+    }
+
+    const preset = AVATAR_PRESETS.find((p) => p.id === val);
+    if (preset) {
+      span.style.background = preset.bg;
+      span.style.color = preset.fg;
+      span.textContent = preset.label;
+      return span;
+    }
+
+    span.textContent = (cleanText(nameVal).charAt(0) || "?").toUpperCase();
+    return span;
   }
 
   function injectStyles() {
@@ -160,41 +273,46 @@
     const style = document.createElement("style");
     style.id = "retoyes-corner-auth-styles";
     style.textContent = `
-      .r-corner-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #501c3275;background:#101b3899;color:var(--text,#E8E1E6);padding:5px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12px;cursor:pointer}
-      .r-corner-btn:hover{border-color:var(--rose,#C9718F)}
-      .r-corner-btn.signed-in{border-color:var(--rose,#C9718F);background:var(--panel,#101B38)}
-      .r-corner-avatar{width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid var(--rose,#C9718F);display:none}
-      .r-corner-btn.signed-in .r-corner-avatar.has-img{display:inline-block}
-      .r-modal-backdrop{position:fixed;inset:0;background:#050811d9;display:flex;align-items:center;justify-content:center;padding:18px;z-index:60;overflow-y:auto}
+      .r-account-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 6px 3px 5px;background:rgba(16,27,56,.92);border:1px solid rgba(201,113,143,.45);border-radius:999px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--text,#E8E1E6)}
+      .r-corner-btn{display:inline-flex;align-items:center;gap:7px;padding:2px 7px 2px 2px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--text,#E8E1E6);font-family:ui-monospace,Consolas,monospace;font-size:12px;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+      .r-corner-btn:hover{border-color:rgba(201,113,143,.45);background:rgba(80,28,50,.28)}
+      .r-guest-btn{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(201,113,143,.4);background:rgba(16,27,56,.88);color:var(--text,#E8E1E6);font-family:ui-monospace,Consolas,monospace;font-size:12px;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+      .r-guest-btn:hover{border-color:var(--rose,#C9718F);background:rgba(80,28,50,.35)}
+      .r-exit-btn{padding:2px 7px!important;font-family:ui-monospace,Consolas,monospace!important;font-size:11px!important;border-radius:999px!important;border:1px solid rgba(154,151,173,.3)!important;background:transparent!important;color:var(--dim,#9A97AD)!important;cursor:pointer}
+      .r-exit-btn:hover{color:var(--text,#E8E1E6)!important;border-color:var(--rose,#C9718F)!important}
+      .r-mini-ava{width:22px;height:22px;border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;background:#1a2952;color:var(--rose,#C9718F);border:1px solid rgba(201,113,143,.55);font-size:11px;font-weight:700;flex-shrink:0;overflow:hidden}
+      .r-mini-ava img{width:100%;height:100%;object-fit:cover;display:block}
+      .r-modal-backdrop{position:fixed;inset:0;background:#050811d9;display:flex;align-items:center;justify-content:center;padding:18px;z-index:80;overflow-y:auto}
       .r-modal-backdrop[hidden]{display:none}
-      .r-modal-card{width:100%;max-width:420px;background:var(--panel,#101B38);color:var(--text,#E8E1E6);border:1px solid var(--wine,#501C32);padding:22px;box-shadow:0 18px 50px #000000b8;max-height:92vh;overflow-y:auto}
+      .r-modal-card{width:100%;max-width:430px;background:var(--panel,#101B38);color:var(--text,#E8E1E6);border:1px solid var(--wine,#501C32);border-radius:10px;padding:22px;box-shadow:0 18px 50px #000000b8;max-height:92vh;overflow-y:auto}
       .r-modal-card h3{font:400 22px Georgia,serif;margin:0 0 12px}
       .r-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
-      .r-auth-tab{padding:6px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#090D19;color:var(--dim,#9A97AD);border:1px solid #501c3275;cursor:pointer}
-      .r-auth-tab.is-active{color:var(--text,#E8E1E6);border-color:var(--rose,#C9718F);background:#16244a}
+      .r-auth-tab{padding:6px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#090D19;color:var(--dim,#9A97AD);border:1px solid #501c3275;border-radius:4px;cursor:pointer}
+      .r-auth-tab.is-active{color:var(--text,#E8E1E6);border-color:var(--rose,#C9718F);background:#501c3266}
       .r-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
       .r-field[hidden]{display:none}
       .r-field label{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim,#9A97AD)}
-      .r-field input,.r-field textarea{width:100%;padding:9px 11px;background:#090D19;color:var(--text,#E8E1E6);border:1px solid #501c3275;font:14px/1.5 system-ui,-apple-system,sans-serif}
-      .r-req-box{padding:12px;background:#090D19;border:1px solid #501c3266;margin-bottom:12px;display:grid;gap:8px}
+      .r-field input,.r-field textarea{width:100%;padding:9px 11px;background:#090D19;color:var(--text,#E8E1E6);border:1px solid #501c3275;border-radius:4px;font:14px/1.5 system-ui,-apple-system,sans-serif}
+      .r-ava-presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+      .r-ava-preset-btn{width:34px;height:34px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,border-color .15s ease}
+      .r-ava-preset-btn.is-selected{border-color:var(--rose,#C9718F);transform:scale(1.07)}
+      .r-req-box{padding:12px;background:#090D19;border:1px solid #501c3266;border-radius:4px;margin-bottom:12px;display:grid;gap:8px}
       .r-req-title{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose,#C9718F);text-transform:uppercase}
       .r-req-status{font-size:13px;color:var(--dim,#9A97AD)}
-      .r-req-btn{align-self:flex-start;font-size:12px;background:#101B38;color:var(--text,#E8E1E6);border:1px solid var(--wine,#501C32);padding:5px 10px;cursor:pointer}
+      .r-req-btn{align-self:flex-start;font-size:12px;background:#101B38;color:var(--text,#E8E1E6);border:1px solid var(--wine,#501C32);border-radius:4px;padding:5px 10px;cursor:pointer}
       .r-req-btn:hover{border-color:var(--rose,#C9718F)}
-      .r-modal-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-      .r-modal-actions button{font:inherit;font-size:13px;background:#090D19;color:var(--text,#E8E1E6);border:1px solid var(--wine,#501C32);padding:6px 12px;cursor:pointer}
+      .r-modal-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+      .r-modal-actions button{font:inherit;font-size:13px;background:#090D19;color:var(--text,#E8E1E6);border:1px solid var(--wine,#501C32);border-radius:4px;padding:6px 12px;cursor:pointer}
       .r-modal-actions button:hover{border-color:var(--rose,#C9718F)}
       .r-modal-msg{margin-top:10px;font-size:13px;color:var(--rose,#C9718F);min-height:18px;overflow-wrap:anywhere}
       .r-corner-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-      .r-corner-big-av{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--rose,#C9718F);background:#090D19;flex-shrink:0}
-      .r-corner-ph{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#090D19;border:2px solid var(--rose,#C9718F);font-family:ui-monospace,Consolas,monospace;font-size:18px;color:var(--rose,#C9718F);flex-shrink:0}
-      .r-corner-nick{font:400 19px Georgia,serif;color:var(--text,#E8E1E6)}
-      .r-corner-role{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose,#C9718F);text-transform:uppercase;letter-spacing:.06em}
+      .r-corner-nick{font:400 20px/1.25 Georgia,serif;color:var(--text,#E8E1E6)}
+      .r-corner-role{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose,#C9718F);text-transform:uppercase;letter-spacing:.07em}
       .r-corner-into{font-size:13px;color:var(--dim,#9A97AD);margin-top:3px}
-      .r-corner-lines{display:grid;gap:6px;padding:12px;background:#090D19;border:1px solid #501c3255;font-size:13px;color:var(--dim,#9A97AD);margin-bottom:12px}
+      .r-corner-lines{display:grid;gap:5px;padding:12px;background:#090D19;border:1px solid #501c3255;border-radius:4px;font-size:13px;color:var(--dim,#9A97AD);margin-bottom:12px}
       .r-corner-lines strong{color:var(--text,#E8E1E6);font-weight:500}
       .r-corner-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-      .r-corner-links a{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 9px;border:1px solid #501c3275;background:#090D19;color:var(--rose,#C9718F);text-decoration:none}
+      .r-corner-links a{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 9px;border:1px solid #501c3275;border-radius:4px;background:#090D19;color:var(--rose,#C9718F);text-decoration:none}
       .r-corner-links a:hover{border-color:var(--rose,#C9718F)}
     `;
     document.head.appendChild(style);
@@ -206,6 +324,34 @@
   let isFriend = false;
   let myFriendRequest = null;
   let authMode = "login";
+  let resolveGen = 0;
+  const listeners = new Set();
+
+  function getRoleKey() {
+    if (!currentUser) return "guest";
+    if (isAdmin) return "owner";
+    if (isFriend) return "friend";
+    return "user";
+  }
+
+  function getState() {
+    return {
+      user: currentUser,
+      profile: currentProfile,
+      role: getRoleKey(),
+      isAdmin,
+      isFriend,
+      isGuest: !currentUser
+    };
+  }
+
+  function emitAuthChange() {
+    const state = getState();
+    listeners.forEach((fn) => {
+      try { fn(state); } catch (e) {}
+    });
+    window.dispatchEvent(new CustomEvent("retoyes:auth-changed", { detail: state }));
+  }
 
   function getRoleLabel() {
     if (isAdmin) return t("cornerRoleOwner");
@@ -229,44 +375,134 @@
     } catch (e) {}
   }
 
+  async function ensureProfileRow(user, preferredNick) {
+    const sb = getSupabase();
+    if (!sb || !user) return null;
+    const { data } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+    if (data) return normalizeProfile(data, user);
+
+    const fallbackNick = (
+      cleanText(preferredNick) ||
+      cleanText(user.user_metadata?.nickname) ||
+      cleanText(user.user_metadata?.username) ||
+      cleanText(user.email?.split("@")[0]) ||
+      "User"
+    ).slice(0, 30);
+
+    try {
+      let { data: created, error } = await sb
+        .from("profiles")
+        .insert({ id: user.id, nickname: fallbackNick, avatar_url: AVATAR_PRESETS[0].id })
+        .select("*")
+        .single();
+      if (error && /column/i.test(error.message || "")) {
+        const retry = await sb
+          .from("profiles")
+          .insert({ id: user.id, username: fallbackNick, avatar_url: AVATAR_PRESETS[0].id })
+          .select("*")
+          .single();
+        created = retry.data;
+      }
+      if (created) return normalizeProfile(created, user);
+    } catch (e) {}
+
+    return normalizeProfile({ id: user.id, nickname: fallbackNick }, user);
+  }
+
+  async function signOut() {
+    resolveGen++;
+    const sb = getSupabase();
+    if (sb) {
+      try { await sb.auth.signOut(); } catch (e) {}
+    }
+    currentUser = null;
+    currentProfile = null;
+    isAdmin = false;
+    isFriend = false;
+    myFriendRequest = null;
+    const cMod = document.getElementById("rSharedCornerModal");
+    const pMod = document.getElementById("rSharedProfileModal");
+    if (cMod) cMod.hidden = true;
+    if (pMod) pMod.hidden = true;
+    renderSlots();
+    emitAuthChange();
+  }
+
   function syncAuthModeUI(aMod) {
     const isSignup = authMode === "signup";
-    const titleEl = aMod.querySelector("#rAuthTitle");
+    aMod.querySelector("#rAuthTitle").textContent = isSignup ? t("regTitle") : t("authTitle");
     const tabLogin = aMod.querySelector("#rTabLogin");
     const tabSignup = aMod.querySelector("#rTabSignup");
-    const nickField = aMod.querySelector("#rAuthNickField");
-    const nickLbl = aMod.querySelector("#rAuthNickLbl");
-    const nickInput = aMod.querySelector("#rAuthNick");
-    const passInput = aMod.querySelector("#rAuthPass");
-    const passLbl = aMod.querySelector("#rAuthPassLbl");
-    const confirmField = aMod.querySelector("#rAuthPassConfirmField");
-    const confirmLbl = aMod.querySelector("#rAuthPassConfirmLbl");
-    const confirmInput = aMod.querySelector("#rAuthPassConfirm");
-    const submitBtn = aMod.querySelector("#rAuthSubmit");
-    const closeBtn = aMod.querySelector("#rAuthClose");
+    tabLogin.textContent = t("tabLogin");
+    tabLogin.classList.toggle("is-active", !isSignup);
+    tabSignup.textContent = t("tabSignup");
+    tabSignup.classList.toggle("is-active", isSignup);
 
-    if (titleEl) titleEl.textContent = isSignup ? t("regTitle") : t("authTitle");
-    if (tabLogin) {
-      tabLogin.textContent = t("tabLogin");
-      tabLogin.classList.toggle("is-active", !isSignup);
+    aMod.querySelector("#rAuthNickField").hidden = !isSignup;
+    aMod.querySelector("#rAuthNickLbl").textContent = t("authNickLabel");
+    aMod.querySelector("#rAuthNick").placeholder = t("authNickPlaceholder");
+    aMod.querySelector("#rAuthPassLbl").textContent = t("authPassLabel");
+    aMod.querySelector("#rAuthPass").autocomplete = isSignup ? "new-password" : "current-password";
+    aMod.querySelector("#rAuthPassConfirmField").hidden = !isSignup;
+    aMod.querySelector("#rAuthPassConfirmLbl").textContent = t("authPassConfirmLabel");
+    aMod.querySelector("#rAuthPassConfirm").required = isSignup;
+    aMod.querySelector("#rAuthSubmit").textContent = isSignup ? t("regSubmit") : t("authSubmit");
+    aMod.querySelector("#rAuthClose").textContent = t("close");
+  }
+
+  let selectedPresetId = AVATAR_PRESETS[0].id;
+  let keepExistingAvatarUrl = false;
+
+  function renderPresetButtons(pMod) {
+    const wrap = pMod.querySelector("#rAvaPresets");
+    wrap.innerHTML = "";
+    AVATAR_PRESETS.forEach((p) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const active = !keepExistingAvatarUrl && selectedPresetId === p.id;
+      b.className = "r-ava-preset-btn" + (active ? " is-selected" : "");
+      b.style.background = p.bg;
+      b.style.color = p.fg;
+      b.textContent = p.label;
+      b.addEventListener("click", () => {
+        keepExistingAvatarUrl = false;
+        selectedPresetId = p.id;
+        pMod.querySelector("#rProfAvatarFile").value = "";
+        renderPresetButtons(pMod);
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function openProfileModal() {
+    if (!currentUser) return;
+    ensureModals();
+    const pMod = document.getElementById("rSharedProfileModal");
+    pMod.querySelector("#rProfTitle").textContent = t("profModalTitle");
+    pMod.querySelector("#rProfNickLbl").textContent = t("profNickLabel");
+    pMod.querySelector("#rProfPresetsLbl").textContent = t("profPresetsLabel");
+    pMod.querySelector("#rProfFileLbl").textContent = t("profFileLabel");
+    pMod.querySelector("#rProfSaveBtn").textContent = t("profSaveBtn");
+    pMod.querySelector("#rProfCloseBtn").textContent = t("close");
+    pMod.querySelector("#rProfMsg").textContent = "";
+
+    pMod.querySelector("#rProfNick").value = cleanText(currentProfile?.nickname);
+    pMod.querySelector("#rProfAvatarFile").value = "";
+
+    const curAv = cleanText(currentProfile?.avatar_url);
+    if (AVATAR_PRESETS.some((p) => p.id === curAv)) {
+      selectedPresetId = curAv;
+      keepExistingAvatarUrl = false;
+    } else if (isSafeHttpUrl(curAv)) {
+      selectedPresetId = AVATAR_PRESETS[0].id;
+      keepExistingAvatarUrl = true;
+    } else {
+      selectedPresetId = AVATAR_PRESETS[0].id;
+      keepExistingAvatarUrl = false;
     }
-    if (tabSignup) {
-      tabSignup.textContent = t("tabSignup");
-      tabSignup.classList.toggle("is-active", isSignup);
-    }
-    if (nickField) nickField.hidden = !isSignup;
-    if (nickLbl) nickLbl.textContent = t("authNickLabel");
-    if (nickInput) nickInput.placeholder = t("authNickPlaceholder");
-    if (passLbl) passLbl.textContent = t("authPassLabel");
-    if (passInput) passInput.autocomplete = isSignup ? "new-password" : "current-password";
-    if (confirmField) confirmField.hidden = !isSignup;
-    if (confirmLbl) confirmLbl.textContent = t("authPassConfirmLabel");
-    if (confirmInput) {
-      confirmInput.required = isSignup;
-      confirmInput.autocomplete = "new-password";
-    }
-    if (submitBtn) submitBtn.textContent = isSignup ? t("regSubmit") : t("authSubmit");
-    if (closeBtn) closeBtn.textContent = t("close");
+    renderPresetButtons(pMod);
+    pMod.hidden = false;
+    pMod.querySelector("#rProfNick").focus();
   }
 
   function ensureModals() {
@@ -277,14 +513,12 @@
       cMod.hidden = true;
       cMod.setAttribute("role", "dialog");
       cMod.setAttribute("aria-modal", "true");
-      cMod.addEventListener("click", (e) => {
-        if (e.target === cMod) cMod.hidden = true;
-      });
       cMod.innerHTML = `
         <div class="r-modal-card">
           <h3 id="rCornerTitle">${t("cornerHeading")}</h3>
           <div id="rCornerBody"></div>
           <div class="r-modal-actions">
+            <button type="button" id="rCornerEditProfile">${t("cornerEditBtn")}</button>
             <button type="button" id="rCornerSignOut">${t("modLogout")}</button>
             <button type="button" id="rCornerClose">${t("close")}</button>
           </div>
@@ -293,18 +527,101 @@
       cMod.addEventListener("click", (e) => {
         if (e.target === cMod || e.target.id === "rCornerClose") cMod.hidden = true;
       });
-      cMod.querySelector("#rCornerSignOut").addEventListener("click", async () => {
-        const sb = getSupabase();
-        if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
-        currentUser = null;
-        currentProfile = null;
-        isAdmin = false;
-        isFriend = false;
-        myFriendRequest = null;
+      cMod.querySelector("#rCornerEditProfile").addEventListener("click", () => {
         cMod.hidden = true;
-        renderSlots();
+        openProfileModal();
       });
+      cMod.querySelector("#rCornerSignOut").addEventListener("click", signOut);
       document.body.appendChild(cMod);
+    }
+
+    if (!document.getElementById("rSharedProfileModal")) {
+      const pMod = document.createElement("div");
+      pMod.id = "rSharedProfileModal";
+      pMod.className = "r-modal-backdrop";
+      pMod.hidden = true;
+      pMod.setAttribute("role", "dialog");
+      pMod.setAttribute("aria-modal", "true");
+      pMod.innerHTML = `
+        <div class="r-modal-card">
+          <h3 id="rProfTitle">${t("profModalTitle")}</h3>
+          <form id="rProfForm">
+            <div class="r-field">
+              <label id="rProfNickLbl" for="rProfNick">${t("profNickLabel")}</label>
+              <input id="rProfNick" type="text" maxlength="30" required>
+            </div>
+            <div class="r-field">
+              <label id="rProfPresetsLbl">${t("profPresetsLabel")}</label>
+              <div id="rAvaPresets" class="r-ava-presets"></div>
+            </div>
+            <div class="r-field">
+              <label id="rProfFileLbl" for="rProfAvatarFile">${t("profFileLabel")}</label>
+              <input id="rProfAvatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            </div>
+            <div class="r-modal-actions">
+              <button type="submit" id="rProfSaveBtn">${t("profSaveBtn")}</button>
+              <button type="button" id="rProfCloseBtn">${t("close")}</button>
+            </div>
+            <div id="rProfMsg" class="r-modal-msg" role="alert"></div>
+          </form>
+        </div>
+      `;
+      pMod.addEventListener("click", (e) => {
+        if (e.target === pMod || e.target.id === "rProfCloseBtn") pMod.hidden = true;
+      });
+      pMod.querySelector("#rProfForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const sb = getSupabase();
+        if (!sb || !currentUser) return;
+        const msgEl = pMod.querySelector("#rProfMsg");
+        msgEl.textContent = t("profSaving");
+
+        const nextName = cleanText(pMod.querySelector("#rProfNick").value).slice(0, 30) || "User";
+        let nextAvatar = keepExistingAvatarUrl && currentProfile?.avatar_url
+          ? currentProfile.avatar_url
+          : selectedPresetId;
+
+        const file = pMod.querySelector("#rProfAvatarFile").files?.[0];
+        if (file) {
+          const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+          const path = `${currentUser.id}/avatar.${ext}`;
+          const { error: upErr } = await sb.storage.from("avatars").upload(path, file, { upsert: true });
+          if (upErr) {
+            msgEl.textContent = `${t("profUploadErr")}: ${upErr.message}`;
+            return;
+          }
+          const { data: pub } = sb.storage.from("avatars").getPublicUrl(path);
+          if (pub?.publicUrl) nextAvatar = `${pub.publicUrl}?t=${Date.now()}`;
+        }
+
+        let { data: updated, error } = await sb
+          .from("profiles")
+          .upsert({ id: currentUser.id, nickname: nextName, avatar_url: nextAvatar, updated_at: new Date().toISOString() })
+          .select("*")
+          .single();
+
+        if (error && /column/i.test(error.message || "")) {
+          const retry = await sb
+            .from("profiles")
+            .upsert({ id: currentUser.id, username: nextName, avatar_url: nextAvatar })
+            .select("*")
+            .single();
+          updated = retry.data;
+          error = retry.error;
+        }
+
+        if (error) {
+          msgEl.textContent = `${t("profSaveErr")}: ${error.message}`;
+          return;
+        }
+
+        currentProfile = normalizeProfile({ ...(currentProfile || {}), ...(updated || {}), nickname: nextName, avatar_url: nextAvatar }, currentUser);
+        renderSlots();
+        emitAuthChange();
+        msgEl.textContent = t("profSaved");
+        setTimeout(() => { pMod.hidden = true; }, 350);
+      });
+      document.body.appendChild(pMod);
     }
 
     if (!document.getElementById("rSharedAuthModal")) {
@@ -328,7 +645,7 @@
             </div>
             <div class="r-field" id="rAuthNickField" hidden>
               <label id="rAuthNickLbl" for="rAuthNick">${t("authNickLabel")}</label>
-              <input id="rAuthNick" type="text" maxlength="40" autocomplete="nickname">
+              <input id="rAuthNick" type="text" maxlength="30" autocomplete="nickname">
             </div>
             <div class="r-field">
               <label id="rAuthPassLbl" for="rAuthPass">${t("authPassLabel")}</label>
@@ -352,13 +669,11 @@
         aMod.querySelector("#rAuthMsg").textContent = "";
         syncAuthModeUI(aMod);
       });
-
       aMod.querySelector("#rTabSignup").addEventListener("click", () => {
         authMode = "signup";
         aMod.querySelector("#rAuthMsg").textContent = "";
         syncAuthModeUI(aMod);
       });
-
       aMod.addEventListener("click", (e) => {
         if (e.target === aMod || e.target.id === "rAuthClose") aMod.hidden = true;
       });
@@ -368,10 +683,7 @@
         const msgEl = aMod.querySelector("#rAuthMsg");
         msgEl.textContent = "";
         const sb = getSupabase();
-        if (!sb) {
-          msgEl.textContent = t("needConfig");
-          return;
-        }
+        if (!sb) { msgEl.textContent = t("needConfig"); return; }
 
         const email = aMod.querySelector("#rAuthEmail").value.trim();
         const password = aMod.querySelector("#rAuthPass").value;
@@ -379,30 +691,17 @@
         const confirmPass = aMod.querySelector("#rAuthPassConfirm").value;
 
         if (authMode === "signup") {
-          if (password.length < 6) {
-            msgEl.textContent = t("passTooShort");
-            return;
-          }
-          if (password !== confirmPass) {
-            msgEl.textContent = t("passMismatch");
-            return;
-          }
-
+          if (password.length < 6) { msgEl.textContent = t("passTooShort"); return; }
+          if (password !== confirmPass) { msgEl.textContent = t("passMismatch"); return; }
           try {
             const fallbackNick = nickname || email.split("@")[0] || "User";
             const { data, error } = await sb.auth.signUp({
               email,
               password,
-              options: { data: { nickname: fallbackNick } }
+              options: { data: { nickname: fallbackNick, username: fallbackNick } }
             });
-            if (error) {
-              msgEl.textContent = `${t("regErrorPrefix")}: ${error.message}`;
-              return;
-            }
-            if (!data?.session) {
-              msgEl.textContent = t("signupConfirmEmail");
-              return;
-            }
+            if (error) { msgEl.textContent = `${t("regErrorPrefix")}: ${error.message}`; return; }
+            if (!data?.session) { msgEl.textContent = t("signupConfirmEmail"); return; }
             await resolveMember(data.user, { nickname: fallbackNick });
             aMod.hidden = true;
             e.target.reset();
@@ -414,10 +713,7 @@
 
         try {
           const { data, error } = await sb.auth.signInWithPassword({ email, password });
-          if (error) {
-            msgEl.textContent = `${t("authErrorPrefix")}: ${error.message}`;
-            return;
-          }
+          if (error) { msgEl.textContent = `${t("authErrorPrefix")}: ${error.message}`; return; }
           await resolveMember(data.user);
           aMod.hidden = true;
           e.target.reset();
@@ -426,9 +722,6 @@
         }
       });
 
-      aMod.addEventListener("click", (e) => {
-        if (e.target === aMod) aMod.hidden = true;
-      });
       document.body.appendChild(aMod);
     }
 
@@ -436,16 +729,13 @@
       window.__retoyesSharedEscapeBound = true;
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
-        const cornerEl = document.getElementById("rSharedCornerModal");
-        if (cornerEl && !cornerEl.hidden) {
-          e.preventDefault();
-          cornerEl.hidden = true;
-          return;
-        }
-        const authEl = document.getElementById("rSharedAuthModal");
-        if (authEl && !authEl.hidden) {
-          e.preventDefault();
-          authEl.hidden = true;
+        for (const id of ["rSharedProfileModal", "rSharedCornerModal", "rSharedAuthModal"]) {
+          const el = document.getElementById(id);
+          if (el && !el.hidden) {
+            e.preventDefault();
+            el.hidden = true;
+            return;
+          }
         }
       });
     }
@@ -453,39 +743,24 @@
 
   function renderCornerBody() {
     const body = document.getElementById("rCornerBody");
-    const title = document.getElementById("rCornerTitle");
-    const outBtn = document.getElementById("rCornerSignOut");
-    const clsBtn = document.getElementById("rCornerClose");
     if (!body) return;
-    if (title) title.textContent = t("cornerHeading");
-    if (outBtn) outBtn.textContent = t("modLogout");
-    if (clsBtn) clsBtn.textContent = t("close");
+    document.getElementById("rCornerTitle").textContent = t("cornerHeading");
+    document.getElementById("rCornerEditProfile").textContent = t("cornerEditBtn");
+    document.getElementById("rCornerSignOut").textContent = t("modLogout");
+    document.getElementById("rCornerClose").textContent = t("close");
     body.innerHTML = "";
 
     const nick = cleanText(currentProfile?.nickname) || currentUser?.email || "User";
-    const roleText = getRoleLabel();
-    const avUrl = cleanText(currentProfile?.avatar_url);
-
     const top = document.createElement("div");
     top.className = "r-corner-top";
-    if (avUrl && isSafeHttpUrl(avUrl)) {
-      const img = document.createElement("img");
-      img.className = "r-corner-big-av";
-      img.src = avUrl;
-      img.alt = nick;
-      img.onerror = () => { img.style.display = "none"; };
-      top.appendChild(img);
-    } else {
-      const ph = document.createElement("div");
-      ph.className = "r-corner-ph";
-      ph.textContent = cleanText(currentProfile?.accent_symbol) || nick.slice(0, 1).toUpperCase();
-      top.appendChild(ph);
-    }
+    const bigAva = renderAvatarNode(currentProfile?.avatar_url, nick, 58);
+    bigAva.style.borderWidth = "2px";
+    bigAva.style.borderColor = "var(--rose, #C9718F)";
 
     const info = document.createElement("div");
     const roleEl = document.createElement("div");
     roleEl.className = "r-corner-role";
-    roleEl.textContent = roleText;
+    roleEl.textContent = getRoleLabel();
     const nickEl = document.createElement("div");
     nickEl.className = "r-corner-nick";
     nickEl.textContent = nick;
@@ -494,8 +769,25 @@
     const intoVal = cleanText(currentProfile?.currently_into);
     intoEl.textContent = intoVal ? `${t("cornerCurrentlyInto")}: ${intoVal}` : (currentUser?.email || "");
     info.append(roleEl, nickEl, intoEl);
-    top.appendChild(info);
+    top.append(bigAva, info);
     body.appendChild(top);
+
+    const detailRows = [];
+    if (cleanText(currentProfile?.favorite_games)) detailRows.push([t("cornerGames"), currentProfile.favorite_games]);
+    if (cleanText(currentProfile?.favorite_music)) detailRows.push([t("cornerMusic"), currentProfile.favorite_music]);
+    if (cleanText(currentProfile?.interests)) detailRows.push([t("cornerInterests"), currentProfile.interests]);
+    if (detailRows.length) {
+      const lines = document.createElement("div");
+      lines.className = "r-corner-lines";
+      detailRows.forEach(([lbl, val]) => {
+        const line = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = `${lbl}: `;
+        line.append(strong, document.createTextNode(val));
+        lines.appendChild(line);
+      });
+      body.appendChild(lines);
+    }
 
     if (!isAdmin && !isFriend && currentUser) {
       const box = document.createElement("div");
@@ -531,13 +823,10 @@
           btn.disabled = true;
           try {
             const sb = getSupabase();
+            const msg = cleanText(ta.value).slice(0, 300);
             const { data, error } = await sb
               .from("friend_requests")
-              .insert({
-                user_id: currentUser.id,
-                message: cleanText(ta.value).slice(0, 300),
-                why_join: cleanText(ta.value).slice(0, 300)
-              })
+              .insert({ user_id: currentUser.id, message: msg, why_join: msg })
               .select("id, status, message, why_join, created_at")
               .single();
             if (error) {
@@ -574,18 +863,20 @@
   }
 
   async function openCorner() {
+    if (!currentUser) {
+      openAuth("login");
+      return;
+    }
     ensureModals();
     await loadMyFriendRequest();
     renderCornerBody();
-    const cMod = document.getElementById("rSharedCornerModal");
-    if (cMod) cMod.hidden = false;
+    document.getElementById("rSharedCornerModal").hidden = false;
   }
 
   function openAuth(initialMode = "login") {
     authMode = initialMode === "signup" ? "signup" : "login";
     ensureModals();
     const aMod = document.getElementById("rSharedAuthModal");
-    if (!aMod) return;
     syncAuthModeUI(aMod);
     aMod.querySelector("#rAuthMsg").textContent = "";
     aMod.hidden = false;
@@ -595,33 +886,50 @@
   function renderSlots() {
     const logged = Boolean(currentUser);
     const nick = cleanText(currentProfile?.nickname) || currentUser?.email?.split("@")[0] || "User";
-    const avUrl = cleanText(currentProfile?.avatar_url);
 
     document.querySelectorAll("[data-auth-slot]").forEach((slot) => {
       slot.innerHTML = "";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "r-corner-btn" + (logged ? " signed-in" : "");
+      if (!logged) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "r-guest-btn";
+        const icon = document.createElement("span");
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = "👤";
+        const label = document.createElement("span");
+        label.textContent = t("signInShort");
+        btn.append(icon, label);
+        btn.addEventListener("click", () => openAuth("login"));
+        slot.appendChild(btn);
+        return;
+      }
 
-      const img = document.createElement("img");
-      img.className = "r-corner-avatar" + (logged && avUrl && isSafeHttpUrl(avUrl) ? " has-img" : "");
-      img.alt = "";
-      if (logged && avUrl && isSafeHttpUrl(avUrl)) img.src = avUrl;
+      const chip = document.createElement("span");
+      chip.className = "r-account-chip";
 
-      const icon = document.createElement("span");
-      icon.setAttribute("aria-hidden", "true");
-      icon.textContent = "👤";
-
+      const profBtn = document.createElement("button");
+      profBtn.type = "button";
+      profBtn.className = "r-corner-btn";
+      profBtn.title = t("cornerHeading");
+      const ava = renderAvatarNode(currentProfile?.avatar_url, nick, 22);
       const label = document.createElement("span");
-      label.textContent = logged ? nick : t("signInShort");
+      label.textContent = nick;
+      profBtn.append(ava, label);
+      profBtn.addEventListener("click", openCorner);
 
-      btn.append(img, icon, label);
-      btn.addEventListener("click", () => (logged ? openCorner() : openAuth("login")));
-      slot.appendChild(btn);
+      const exitBtn = document.createElement("button");
+      exitBtn.type = "button";
+      exitBtn.className = "r-exit-btn";
+      exitBtn.textContent = t("signOutShort");
+      exitBtn.addEventListener("click", signOut);
+
+      chip.append(profBtn, exitBtn);
+      slot.appendChild(chip);
     });
   }
 
   async function resolveMember(user, opts = {}) {
+    const gen = ++resolveGen;
     currentUser = user || null;
     currentProfile = null;
     isAdmin = false;
@@ -631,29 +939,31 @@
 
     if (!sb || !currentUser) {
       renderSlots();
+      emitAuthChange();
       return false;
     }
 
     try {
-      const [adminRes, profRes] = await Promise.all([
+      const [adminRes, prof] = await Promise.all([
         sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle(),
-        sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle()
+        ensureProfileRow(currentUser, opts.nickname)
       ]);
+      if (gen !== resolveGen) return false;
 
       if (!adminRes.error && adminRes.data) isAdmin = true;
-      if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
-        currentProfile = profRes.data;
-        if (profRes.data.role === "owner") isAdmin = true;
-        isFriend = isAdmin || profRes.data.role === "friend" || Boolean(profRes.data.is_friend) === true;
-      } else if (opts && cleanText(opts.nickname)) {
-        currentProfile = { id: currentUser.id, nickname: cleanText(opts.nickname).slice(0, 30), is_active: true };
+      if (prof && prof.is_active !== false) {
+        currentProfile = prof;
+        if (prof.role === "owner") isAdmin = true;
+        isFriend = isAdmin || prof.role === "friend" || Boolean(prof.is_friend);
       }
       await loadMyFriendRequest();
     } catch (e) {}
 
+    if (gen !== resolveGen) return false;
     renderSlots();
     const cMod = document.getElementById("rSharedCornerModal");
     if (cMod && !cMod.hidden) renderCornerBody();
+    emitAuthChange();
     return true;
   }
 
@@ -673,16 +983,38 @@
           isFriend = false;
           myFriendRequest = null;
           renderSlots();
-        } else if (session?.user) {
+          emitAuthChange();
+        } else if (session?.user && (!currentUser || currentUser.id !== session.user.id || event === "SIGNED_IN" || event === "USER_UPDATED")) {
           await resolveMember(session.user);
         }
       });
     } catch (e) {}
   }
 
-  window.RetoyesAuth = { openAuth, openCorner, refresh: renderSlots };
-  window.addEventListener("languagechange", renderSlots);
-  window.addEventListener("storage", (e) => { if (e.key === "lang") renderSlots(); });
+  window.RetoyesAuth = {
+    openAuth,
+    openCorner,
+    openProfile: openProfileModal,
+    signOut,
+    refresh: renderSlots,
+    getState,
+    renderAvatar: renderAvatarNode,
+    onChange(fn) {
+      if (typeof fn !== "function") return () => {};
+      listeners.add(fn);
+      fn(getState());
+      return () => listeners.delete(fn);
+    }
+  };
+
+  window.addEventListener("languagechange", () => {
+    renderSlots();
+    const cMod = document.getElementById("rSharedCornerModal");
+    if (cMod && !cMod.hidden) renderCornerBody();
+  });
+  window.addEventListener("storage", (e) => {
+    if (e.key === "lang") renderSlots();
+  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
