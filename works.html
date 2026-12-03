@@ -1494,7 +1494,7 @@ async function loadBoard() {
   try {
     const [worksRes, profRes, reactRes, commRes] = await Promise.all([
       sb.from("works").select("*").order("is_pinned", { ascending: false }).order("created_at", { ascending: false }),
-      sb.from("profiles").select("id, nickname, avatar_url, accent_color, accent_symbol, role, is_active"),
+      sb.from("public_profiles").select("id, nickname, avatar_url, accent_color, accent_symbol, role, is_active"),
       sb.from("work_reactions").select("*"),
       sb.from("work_comments").select("*").order("created_at", { ascending: true })
     ]);
