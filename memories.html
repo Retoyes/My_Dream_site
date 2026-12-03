@@ -189,6 +189,7 @@ main{padding-top:46px}
 .memory-comment-empty{font-size:13px;color:#705e65;padding:8px 0}
 .memory-comment-form{display:grid;gap:8px;margin-top:14px}
 .memory-comment-form input,.memory-comment-form textarea{width:100%;padding:9px 11px;background:#f4ece4;color:#241c24;border:1px solid #8e6c78;font:14px/1.5 system-ui,sans-serif}
+.memory-comment-form input[readonly]{background:#e8ddd3;border-style:dashed;color:#6b4d5a;cursor:default}
 .memory-comment-form textarea{min-height:76px;resize:vertical}
 .memory-comment-form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .memory-comment-form-foot span{font-size:12px;color:#6b4d5a}
@@ -443,11 +444,11 @@ const I18N = {
     newMemoryTitle: "Новое воспоминание",
     editMemoryTitle: "Редактирование воспоминания",
     catAll: "Все",
-    catFriends: "Friends — друзья",
-    catGames: "Games — игры",
-    catMoments: "Moments — повседневные моменты",
-    catEvents: "Events — события",
-    catOther: "Other — другое",
+    catFriends: "Друзья",
+    catGames: "Игры",
+    catMoments: "Повседневные моменты",
+    catEvents: "События",
+    catOther: "Другое",
     countOne: "записей в архиве",
     empty: "В выбранной категории пока пусто.",
     noImage: "Без фото",
@@ -534,11 +535,11 @@ const I18N = {
     newMemoryTitle: "Новий спогад",
     editMemoryTitle: "Редагування спогаду",
     catAll: "Усі",
-    catFriends: "Friends — друзі",
-    catGames: "Games — ігри",
-    catMoments: "Moments — повсякденні моменти",
-    catEvents: "Events — події",
-    catOther: "Other — інше",
+    catFriends: "Друзі",
+    catGames: "Ігри",
+    catMoments: "Повсякденні моменти",
+    catEvents: "Події",
+    catOther: "Інше",
     countOne: "записів в архіві",
     empty: "У вибраній категорії поки порожньо.",
     noImage: "Без фото",
@@ -853,7 +854,8 @@ function canEditOrDeleteMemory(mem) {
 }
 
 function normalizeCategory(val) {
-  const v = String(val || "other").trim().toLowerCase();
+  const raw = String(val || "other").trim().toLowerCase();
+  const v = raw.split(/\\s+[—–-]\\s+/)[0].trim();
   return ["friends", "games", "moments", "events", "other"].includes(v) ? v : "other";
 }
 
@@ -1010,6 +1012,17 @@ function attachImageWithFallback(container, mem, isViewer = false) {
   container.replaceChildren(img);
 }
 
+function syncMemoryCommentIdentity() {
+  const isMember = Boolean(currentUser);
+  const profileName = cleanText(currentProfile?.nickname);
+  const emailName = cleanText(currentUser?.email).split("@")[0];
+  memoryCommentName.hidden = false;
+  memoryCommentName.readOnly = isMember;
+  memoryCommentName.required = !isMember;
+  memoryCommentName.value = isMember ? (profileName || emailName || t("commentGuest")) : "";
+  memoryCommentName.classList.toggle("is-member-name", isMember);
+}
+
 function openMemoryViewer(mem, trigger) {
   if (!mem) return;
   activeMemory=mem;
@@ -1036,9 +1049,7 @@ function openMemoryViewer(mem, trigger) {
 
   attachImageWithFallback(viewerMedia, mem, true);
   memoryViewer.hidden = false;
-  memoryCommentName.hidden=Boolean(currentUser);
-  memoryCommentName.required=!currentUser;
-  memoryCommentName.value="";
+  syncMemoryCommentIdentity();
   memoryCommentBody.value="";
   memoryCommentFeedback.textContent="";
   memoryCommentFeedback.className="";
@@ -1421,24 +1432,26 @@ function renderMemoryComments(memoryId) {
 }
 async function submitMemoryComment(e) {
   e.preventDefault();
-  if(!sb||!activeMemory||String(activeMemory.id).startsWith("demo-"))return;
+  if(!sb||!activeMemory||String(activeMemory.id).startsWith("demo-")||memoryCommentSend.disabled)return;
   const body=cleanText(memoryCommentBody.value);
   const name=cleanText(memoryCommentName.value);
   if(!body||body.length>600||(!currentUser&&(!name||name.length>40)))return;
+  const memoryId=activeMemory.id;
   memoryCommentSend.disabled=true;
   memoryCommentFeedback.textContent="";
-  const {error}=await sb.from("memory_comments").insert({memory_id:activeMemory.id,author_name:currentUser?"":name,body});
-  memoryCommentSend.disabled=false;
-  if(error){memoryCommentFeedback.textContent=error.message;return;}
-  memoryCommentBody.value="";
-  if(currentUser){
-    memoryCommentFeedback.textContent=t("commentPublished");
-    await loadMemoryComments(activeMemory.id);
-  }else{
-    memoryCommentName.value="";
-    memoryCommentFeedback.textContent=t("commentPending");
+  try {
+    const {error}=await sb.from("memory_comments").insert({memory_id:memoryId,author_name:currentUser?"":name,body});
+    if(error)throw error;
+    memoryCommentBody.value="";
+    memoryCommentFeedback.textContent=t(currentUser?"commentPublished":"commentPending");
+    if(currentUser)await loadMemoryComments(memoryId);
+    if(isAdmin)renderCmsList();
+  } catch(error) {
+    console.error("Memory comment submit error:",error);
+    memoryCommentFeedback.textContent=error?.message||t("commentLoadError");
+  } finally {
+    memoryCommentSend.disabled=false;
   }
-  if(isAdmin)renderCmsList();
 }
 async function deleteMemoryComment(commentId) {
   if(!sb||!currentUser)return;
