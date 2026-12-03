@@ -1249,25 +1249,22 @@ async function submitComment(workId, nameInput, bodyInput, submitBtn) {
 
   submitBtn.disabled = true;
   try {
-    const { data, error } = await sb
+    const { error } = await sb
       .from("work_comments")
       .insert({
         work_id: workId,
         author_name: authorName,
         body: text
-      })
-      .select()
-      .single();
+      });
 
     if (error) {
       alert(`${t("workSaveError")}: ${error.message}`);
       return;
     }
 
-    if (data && data.status === "approved") commentsList.push(data);
-    if (data && data.status === "pending") alert("Комментарий отправлен на модерацию.");
+    if (!currentUser) alert("Комментарий отправлен на модерацию.");
     openCommentsSet.add(workId);
-    renderBoard();
+    await loadBoard();
   } finally {
     submitBtn.disabled = false;
   }
