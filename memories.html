@@ -855,7 +855,7 @@ function canEditOrDeleteMemory(mem) {
 
 function normalizeCategory(val) {
   const raw = String(val || "other").trim().toLowerCase();
-  const v = raw.split(/\\s+[—–-]\\s+/)[0].trim();
+  const v = raw.split(/\s+[—–-]\s+/)[0].trim();
   return ["friends", "games", "moments", "events", "other"].includes(v) ? v : "other";
 }
 
@@ -1530,7 +1530,7 @@ function renderCmsList() {
     meta.className = "cms-row-meta";
     const dateStr = formatDateStamp(mem.memory_date);
     const parts = [
-      mem.category,
+      categoryLabel(normalizeCategory(mem.category)),
       statusLabel(mem.moderation_status),
       `${t("orderShort")}:${mem.sort_order}`,
       mem.is_published ? t("pubState") : t("hiddenState")
