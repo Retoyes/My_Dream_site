@@ -52,35 +52,9 @@ footer a:hover{color:var(--rose)}
 .go--ghost:hover{border-color:var(--rose);background:#16254d}
 .ico{opacity:.9}
 
-/* Latest traces CMS */
-.traces-admin-tab{position:fixed;right:0;top:42%;z-index:60;writing-mode:vertical-rl;transform:rotate(180deg);border:1px solid var(--rose);border-right:0;border-radius:8px 0 0 8px;background:var(--panel);color:var(--text);padding:12px 8px;font:11px ui-monospace,Consolas,monospace;letter-spacing:.08em}
-.traces-backdrop{position:fixed;inset:0;background:#050811cc;z-index:70}
-.traces-backdrop[hidden],.traces-drawer[hidden],.traces-admin-tab[hidden]{display:none}
-.traces-drawer{position:fixed;z-index:71;right:0;top:0;height:100dvh;width:min(560px,100vw);overflow-y:auto;padding:22px;background:var(--panel);border-left:1px solid var(--wine);box-shadow:-18px 0 55px #0009}
-.traces-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #c9718f38}
-.traces-head h2{font:400 21px Georgia,serif;margin:0}
-.traces-head-actions,.traces-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.traces-drawer button{border:1px solid var(--wine);border-radius:4px;color:var(--text);padding:6px 10px;font-size:12px}
-.traces-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.traces-field{display:flex;flex-direction:column;gap:5px;min-width:0}
-.traces-field.full{grid-column:1/-1}
-.traces-field label{font:11px ui-monospace,Consolas,monospace;color:var(--dim)}
-.traces-field input,.traces-field textarea{width:100%;padding:8px 10px;background:#090D19;color:var(--text);border:1px solid var(--wine);border-radius:4px;font:13px/1.45 system-ui,sans-serif}
-.traces-field textarea{min-height:76px;resize:vertical}
-.traces-check{display:flex;align-items:center;gap:8px;font-size:13px}
-.traces-check input{width:auto}
-.traces-actions{margin-top:13px}
-.traces-message{min-height:20px;margin-top:9px;color:var(--rose);font-size:12px}
-.traces-list{display:grid;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid #9a97ad35}
-.traces-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#090D19;border:1px solid #501c3255;border-radius:4px;font-size:13px}
-.traces-row-meta{color:var(--dim);font:11px ui-monospace,Consolas,monospace}
-.traces-row-actions{display:flex;gap:5px;flex-shrink:0}
-.traces-row-actions button{padding:4px 7px}
-.traces-empty,.traces-error{color:var(--dim);font-size:13px}
-@media(max-width:560px){.traces-drawer{padding:16px}.traces-grid{grid-template-columns:1fr}.traces-field.full{grid-column:auto}.traces-row{align-items:flex-start;flex-direction:column}}
-
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="admin/admin-panel.css">
 </head>
 <body>
 <header>
@@ -139,40 +113,6 @@ footer a:hover{color:var(--rose)}
 </section>
 </main>
 
-<button type="button" id="tracesAdminTab" class="traces-admin-tab" aria-expanded="false" aria-controls="tracesDrawer" hidden>CMS // TRACES</button>
-<div id="tracesBackdrop" class="traces-backdrop" hidden></div>
-<aside id="tracesDrawer" class="traces-drawer" aria-label="CMS — Последние следы" hidden>
-  <div class="traces-head">
-    <h2>CMS — Последние следы</h2>
-    <div class="traces-head-actions">
-      <span id="tracesAdminUser" class="traces-row-meta"></span>
-      <button type="button" id="tracesNewBtn">+ Новая запись</button>
-      <button type="button" id="tracesCloseBtn">✕</button>
-      <button type="button" id="tracesLogoutBtn">Выйти</button>
-    </div>
-  </div>
-  <form id="tracesForm">
-    <input type="hidden" id="tracesId">
-    <div class="traces-grid">
-      <div class="traces-field"><label for="tracesDate">Дата события</label><input id="tracesDate" type="date" required></div>
-      <div class="traces-field"><label for="tracesOrder">Порядок (меньше — выше)</label><input id="tracesOrder" type="number" value="100" required></div>
-      <div class="traces-field full"><label class="traces-check"><input id="tracesPublished" type="checkbox" checked> Опубликовано</label></div>
-      <div class="traces-field full"><label for="tracesTitleRu">Заголовок RU</label><input id="tracesTitleRu" maxlength="120" required></div>
-      <div class="traces-field full"><label for="tracesBodyRu">Текст RU</label><textarea id="tracesBodyRu" maxlength="1200" required></textarea></div>
-      <div class="traces-field full"><label for="tracesTitleUk">Заголовок UA</label><input id="tracesTitleUk" maxlength="120"></div>
-      <div class="traces-field full"><label for="tracesBodyUk">Текст UA</label><textarea id="tracesBodyUk" maxlength="1200"></textarea></div>
-      <div class="traces-field full"><label for="tracesTitleEn">Заголовок EN</label><input id="tracesTitleEn" maxlength="120"></div>
-      <div class="traces-field full"><label for="tracesBodyEn">Текст EN</label><textarea id="tracesBodyEn" maxlength="1200"></textarea></div>
-    </div>
-    <div class="traces-actions">
-      <button type="submit" id="tracesSaveBtn">Сохранить в Supabase</button>
-      <button type="button" id="tracesResetBtn">Очистить форму</button>
-    </div>
-    <p id="tracesCmsMessage" class="traces-message" role="status"></p>
-  </form>
-  <div id="tracesCmsList" class="traces-list"></div>
-</aside>
-
 <footer><a href="https://retoyes.github.io/Special/" data-t="floor"></a></footer>
 <script>
 window.RETOYES_SUPABASE_URL = window.RETOYES_SUPABASE_URL || "https://xzqgikrzxvlmgqaiziag.supabase.co";
@@ -200,181 +140,9 @@ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset
 let saved;try{saved=localStorage.getItem("lang")}catch(e){}
 setLang(T[saved]?saved:"ru");
 
-/* Latest traces: public feed + owner-only CMS */
-const traceSupabase = window.retoyesSupabase || window.supabaseClient || null;
-const traceList = document.getElementById("recentTracesList");
-const traceMessage = document.getElementById("recentTracesMessage");
-const traceTab = document.getElementById("tracesAdminTab");
-const traceDrawer = document.getElementById("tracesDrawer");
-const traceBackdrop = document.getElementById("tracesBackdrop");
-const traceForm = document.getElementById("tracesForm");
-const traceCmsMessage = document.getElementById("tracesCmsMessage");
-const traceCmsList = document.getElementById("tracesCmsList");
-let traceRows = [];
-let traceIsAdmin = false;
-let traceCurrentUser = null;
-let traceCurrentProfile = null;
-
-const TRACE_TEXT = {
-  ru: { empty:"Пока здесь тихо.", loadError:"Не удалось загрузить последние следы из Supabase.", saved:"Запись сохранена.", deleted:"Запись удалена.", deleteAsk:"Удалить эту запись?", saveError:"Ошибка сохранения: ", deleteError:"Ошибка удаления: ", edit:"Изм.", remove:"Уд.", hidden:"скрыто", published:"опубликовано", date:"Дата" },
-  uk: { empty:"Поки тут тихо.", loadError:"Не вдалося завантажити останні сліди із Supabase.", saved:"Запис збережено.", deleted:"Запис видалено.", deleteAsk:"Видалити цей запис?", saveError:"Помилка збереження: ", deleteError:"Помилка видалення: ", edit:"Зм.", remove:"Вид.", hidden:"приховано", published:"опубліковано", date:"Дата" },
-  en: { empty:"Nothing here yet.", loadError:"Could not load latest traces from Supabase.", saved:"Entry saved.", deleted:"Entry deleted.", deleteAsk:"Delete this entry?", saveError:"Save error: ", deleteError:"Delete error: ", edit:"Edit", remove:"Del.", hidden:"hidden", published:"published", date:"Date" }
-};
-function traceLang(){ return TRACE_TEXT[document.documentElement.lang] ? document.documentElement.lang : "ru"; }
-function traceText(row, field){
-  const l=traceLang();
-  return String(row[field+"_"+l] || row[field+"_ru"] || row[field+"_en"] || "");
-}
-function traceDate(value){
-  const parts=String(value || "").slice(0,10).split("-");
-  return parts.length===3 ? parts[2]+"."+parts[1]+"."+parts[0] : "";
-}
-function renderRecentTraces(){
-  if(!traceList) return;
-  traceList.replaceChildren();
-  const visible=traceRows.filter(row=>row.is_published || traceIsAdmin);
-  visible.forEach(row=>{
-    const li=document.createElement("li");
-    const time=document.createElement("time");
-    time.dateTime=String(row.event_date || "").slice(0,10);
-    time.textContent=traceDate(row.event_date);
-    const title=document.createElement("strong");
-    title.textContent=traceText(row,"title");
-    const body=document.createElement("span");
-    body.textContent=traceText(row,"body");
-    li.append(time,title,document.createTextNode(" — "),body);
-    traceList.appendChild(li);
-  });
-  traceMessage.hidden=visible.length>0;
-  traceMessage.textContent=visible.length ? "" : TRACE_TEXT[traceLang()].empty;
-}
-function traceOpenDrawer(){
-  if(!traceIsAdmin) return;
-  traceDrawer.hidden=false; traceBackdrop.hidden=false;
-  traceTab.setAttribute("aria-expanded","true");
-}
-function traceCloseDrawer(){
-  traceDrawer.hidden=true; traceBackdrop.hidden=true;
-  traceTab.setAttribute("aria-expanded","false");
-}
-function traceResetForm(){
-  traceForm.reset();
-  document.getElementById("tracesId").value="";
-  document.getElementById("tracesDate").value=new Date().toISOString().slice(0,10);
-  document.getElementById("tracesOrder").value=String((traceRows.length+1)*10);
-  document.getElementById("tracesPublished").checked=true;
-  traceCmsMessage.textContent="";
-}
-function traceFillForm(row){
-  traceOpenDrawer();
-  document.getElementById("tracesId").value=row.id;
-  document.getElementById("tracesDate").value=String(row.event_date || "").slice(0,10);
-  document.getElementById("tracesOrder").value=String(row.sort_order ?? 100);
-  document.getElementById("tracesPublished").checked=Boolean(row.is_published);
-  ["ru","uk","en"].forEach(l=>{
-    document.getElementById("tracesTitle"+l[0].toUpperCase()+l.slice(1)).value=row["title_"+l] || "";
-    document.getElementById("tracesBody"+l[0].toUpperCase()+l.slice(1)).value=row["body_"+l] || "";
-  });
-  traceCmsMessage.textContent="Редактируется: "+(row.title_ru || "");
-  traceDrawer.scrollTo({top:0,behavior:"smooth"});
-}
-function renderTraceCmsList(){
-  if(!traceCmsList) return;
-  traceCmsList.replaceChildren();
-  traceRows.forEach(row=>{
-    const item=document.createElement("div"); item.className="traces-row";
-    const info=document.createElement("div");
-    const title=document.createElement("strong"); title.textContent=row.title_ru || "(без заголовка)";
-    const meta=document.createElement("div"); meta.className="traces-row-meta";
-    meta.textContent=traceDate(row.event_date)+" • порядок: "+row.sort_order+" • "+(row.is_published?TRACE_TEXT[traceLang()].published:TRACE_TEXT[traceLang()].hidden);
-    info.append(title,meta);
-    const actions=document.createElement("div"); actions.className="traces-row-actions";
-    const edit=document.createElement("button"); edit.type="button"; edit.textContent=TRACE_TEXT[traceLang()].edit; edit.onclick=()=>traceFillForm(row);
-    const del=document.createElement("button"); del.type="button"; del.textContent=TRACE_TEXT[traceLang()].remove;
-    del.onclick=async()=>{
-      if(!traceIsAdmin || !traceSupabase || !confirm(TRACE_TEXT[traceLang()].deleteAsk)) return;
-      del.disabled=true;
-      const {error}=await traceSupabase.from("recent_traces").delete().eq("id",row.id);
-      del.disabled=false;
-      if(error){traceCmsMessage.textContent=TRACE_TEXT[traceLang()].deleteError+error.message;return;}
-      traceCmsMessage.textContent=TRACE_TEXT[traceLang()].deleted;
-      await loadRecentTraces();
-    };
-    actions.append(edit,del); item.append(info,actions); traceCmsList.appendChild(item);
-  });
-}
-async function loadRecentTraces(){
-  if(!traceSupabase){
-    traceMessage.hidden=false;
-    traceMessage.textContent=TRACE_TEXT[traceLang()].loadError;
-    return;
-  }
-  const {data,error}=await traceSupabase.from("recent_traces").select("*").order("sort_order",{ascending:true}).order("event_date",{ascending:false});
-  if(error){
-    traceMessage.hidden=false;
-    traceMessage.textContent=TRACE_TEXT[traceLang()].loadError+" "+error.message;
-    return;
-  }
-  traceRows=data || [];
-  renderRecentTraces();
-  if(traceIsAdmin) renderTraceCmsList();
-}
-traceTab.onclick=traceOpenDrawer;
-traceBackdrop.onclick=traceCloseDrawer;
-document.getElementById("tracesCloseBtn").onclick=traceCloseDrawer;
-document.getElementById("tracesNewBtn").onclick=()=>{traceResetForm();traceOpenDrawer();};
-document.getElementById("tracesResetBtn").onclick=traceResetForm;
-document.getElementById("tracesLogoutBtn").onclick=()=>window.RetoyesAuth?.signOut();
-traceForm.onsubmit=async(event)=>{
-  event.preventDefault();
-  if(!traceIsAdmin || !traceSupabase){traceCmsMessage.textContent="Нужен вход администратора.";return;}
-  const id=document.getElementById("tracesId").value.trim();
-  const payload={
-    title_ru:document.getElementById("tracesTitleRu").value.trim(),
-    body_ru:document.getElementById("tracesBodyRu").value.trim(),
-    title_uk:document.getElementById("tracesTitleUk").value.trim(),
-    body_uk:document.getElementById("tracesBodyUk").value.trim(),
-    title_en:document.getElementById("tracesTitleEn").value.trim(),
-    body_en:document.getElementById("tracesBodyEn").value.trim(),
-    event_date:document.getElementById("tracesDate").value,
-    sort_order:Number(document.getElementById("tracesOrder").value),
-    is_published:document.getElementById("tracesPublished").checked
-  };
-  if(!payload.title_ru || !payload.body_ru || !payload.event_date){traceCmsMessage.textContent="Заполни заголовок, текст RU и дату.";return;}
-  const saveButton=document.getElementById("tracesSaveBtn");
-  saveButton.disabled=true; traceCmsMessage.textContent="Сохраняю...";
-  try{
-    const query=id ? traceSupabase.from("recent_traces").update(payload).eq("id",id) : traceSupabase.from("recent_traces").insert(payload);
-    const {error}=await query;
-    if(error) throw error;
-    traceCmsMessage.textContent=TRACE_TEXT[traceLang()].saved;
-    await loadRecentTraces();
-    traceResetForm();
-  }catch(error){traceCmsMessage.textContent=TRACE_TEXT[traceLang()].saveError+(error?.message || error);}
-  finally{saveButton.disabled=false;}
-};
-function applyTraceAuthState(state){
-  const wasAdmin=traceIsAdmin;
-  traceIsAdmin=Boolean(state?.isAdmin);
-  traceCurrentUser=state?.user || null;
-  traceCurrentProfile=state?.profile || null;
-  traceTab.hidden=!traceIsAdmin;
-  if(traceIsAdmin){
-    const name=traceCurrentProfile?.nickname || traceCurrentProfile?.username || traceCurrentUser?.email || "";
-    document.getElementById("tracesAdminUser").textContent=name;
-    if(!wasAdmin) loadRecentTraces();
-    renderTraceCmsList();
-  }else{
-    traceCloseDrawer();
-    if(wasAdmin) loadRecentTraces();
-  }
-}
-window.addEventListener("retoyes:auth-changed",event=>applyTraceAuthState(event.detail));
-window.addEventListener("languagechange",()=>{renderRecentTraces();if(traceIsAdmin)renderTraceCmsList();});
-traceResetForm();
-loadRecentTraces();
-
 </script>
+<script src="admin/admin-panel.js"></script>
+<script src="admin/editors/home-editor.js"></script>
 <script src="navigation.js"></script>
 <script src="auth-ui.js"></script>
 </body>
