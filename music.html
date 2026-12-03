@@ -1,45 +1,12 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RETOYES — Our Works</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RETOYES — Music</title>
 <style>
-:root{
-  --bg:#090D19;
-  --panel:#101B38;
-  --wine:#501C32;
-  --rose:#C9718F;
-  --text:#E8E1E6;
-  --dim:#9A97AD;
-  --note:#0d162e;
-  --note-alt:#131f3f;
-}
+:root{--bg:#090D19;--panel:#101B38;--wine:#501C32;--rose:#C9718F;--text:#E8E1E6;--dim:#9A97AD;--cassette:#121d3d;--cassette-dark:#0b1227;--label:#1a2952;--note-paper:#dfd5c9;--note-fold:#c8b9a6;--branch-paper:#e9e0d4;--branch-fold:#d1c3b0;--cabinet:#0d162f;--cabinet-deep:#080e1f;--shelf-wood:#2a1829}
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;
-  overflow-x:hidden;
-}
-body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.06;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-main,header,footer{max-width:960px;margin:auto;padding:0 22px}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding-top:22px;
-  gap:12px;
-  font-family:ui-monospace,Consolas,monospace;
-  flex-wrap:wrap;
-}
+body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;padding-bottom:110px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{max-width:940px;margin:auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace;flex-wrap:wrap}
 .brand-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand-link{color:var(--text);text-decoration:none;letter-spacing:.04em}
 .brand-link:hover{color:var(--rose)}
@@ -49,1634 +16,1243 @@ header{
 .nav-links a{font-size:13px;text-decoration:none;color:var(--dim)}
 .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text)}
 .nav-links a[aria-current="page"]{border-bottom:1px solid var(--rose)}
-button{
-  font:inherit;
-  font-size:13px;
-  background:none;
-  color:var(--dim);
-  border:1px solid transparent;
-  padding:5px 9px;
-  cursor:pointer;
-}
+.account-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 6px 3px 5px;background:rgba(16,27,56,.92);border:1px solid rgba(201,113,143,.45);border-radius:999px;font-size:12px;color:var(--text)}
+.auth-user-btn{display:inline-flex;align-items:center;gap:7px;padding:2px 6px 2px 2px;border-radius:999px;border:1px solid transparent;color:var(--text);font-size:12px}
+.auth-user-btn:hover{border-color:rgba(201,113,143,.45);background:rgba(80,28,50,.28)}
+.auth-guest-btn{padding:3px 9px;border-radius:999px;border:1px solid rgba(201,113,143,.35);color:var(--text);font-size:12px}
+.auth-guest-btn:hover{border-color:var(--rose);background:rgba(80,28,50,.35)}
+.mini-ava{width:22px;height:22px;border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;background:#1a2952;color:var(--rose);border:1px solid rgba(201,113,143,.5);font-size:11px;font-weight:700;flex-shrink:0;overflow:hidden}
+.auth-exit-btn{padding:2px 7px!important;font-size:11px!important;border-radius:999px!important;border:1px solid rgba(154,151,173,.3)!important;color:var(--dim)!important}
+.auth-exit-btn:hover{color:var(--text)!important;border-color:var(--rose)!important}
+button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer}
 button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
-.user-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #501c3275;background:#101b3899;color:var(--text);padding:5px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
-.user-btn:hover{border-color:var(--rose)}
-.user-btn.signed-in{border-color:var(--rose);background:var(--panel)}
-.user-avatar-dot{width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid var(--rose);display:none}
-.user-btn.signed-in .user-avatar-dot.has-img{display:inline-block}
 a{color:var(--rose);text-underline-offset:4px}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:2px solid var(--rose);
-  outline-offset:3px;
-}
-main{padding-top:46px}
-.top-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.hero-head{padding:34px 0 24px}
-h1{font:400 clamp(42px,8.2vw,78px)/1.08 Georgia,serif;letter-spacing:.04em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em}
 h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
-.lead{color:var(--dim);font:italic 19px/1.6 Georgia,serif;margin-top:16px;max-width:50ch}
-
-.primary-action-btn{
-  border:1px solid var(--rose);
-  background:linear-gradient(180deg,#501c32aa,#101B38);
-  color:var(--text);
-  padding:8px 14px;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:13px;
-  letter-spacing:.03em;
-}
-.primary-action-btn:hover{background:#501c32;box-shadow:0 0 18px #c9718f33}
-
-/* Corkboard / Pinboard wrapper */
-.board-wrap{
-  position:relative;
-  padding:24px 20px 28px;
-  background:
-    radial-gradient(#9a97ad17 1px,transparent 1px),
-    linear-gradient(180deg,#0b1122,#080c17);
-  background-size:20px 20px,100% 100%;
-  border:1px solid #501c3275;
-  box-shadow:inset 0 0 60px #00000088,0 16px 40px #00000066;
-}
-.board-wrap::before{
-  content:"PINBOARD // ARCHIVE & CHAOS";
-  position:absolute;
-  top:-10px;
-  left:18px;
-  padding:1px 8px;
-  background:var(--bg);
-  border:1px solid #501c3275;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:10px;
-  letter-spacing:.12em;
-  color:var(--dim);
-}
-
-.toolbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:22px;
-  padding:12px 14px;
-  background:#090D19cc;
-  border:1px solid #501c3259;
-}
-.filter-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.filter-label{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--dim);margin-right:4px}
-.filter-chip{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  padding:4px 9px;
-  color:var(--dim);
-  background:#090D19;
-  border:1px solid #501c3255;
-}
-.filter-chip:hover{color:var(--text);border-color:var(--wine)}
-.filter-chip[aria-pressed="true"]{color:var(--text);background:var(--panel);border-color:var(--rose)}
-.search-input{
-  min-width:200px;
-  padding:6px 10px;
-  background:#090D19;
-  color:var(--text);
-  border:1px solid #501c3275;
-  font-size:13px;
-}
-
-.status-banner{
-  margin:14px 0 18px;
-  padding:13px 16px;
-  background:var(--panel);
-  border:1px solid #501c32;
-  color:var(--dim);
-  font-size:14px;
-}
-.status-banner.err{border-color:var(--rose);color:var(--text)}
-.status-banner button{margin-top:10px;border-color:var(--wine);color:var(--text)}
-
-/* Masonry-like chaotic pinboard grid */
-.works-board{
-  columns:2 340px;
-  column-gap:22px;
-}
-@keyframes pinDrop{
-  from{opacity:0;transform:translateY(10px) scale(.985)}
-  to{opacity:1;transform:translateY(0) rotate(var(--tilt,0deg))}
-}
-.work-card{
-  break-inside:avoid;
-  margin-bottom:24px;
-  position:relative;
-  padding:22px 20px 18px;
-  background:linear-gradient(180deg,rgba(16,27,56,.97),rgba(10,16,34,.98));
-  border:1px solid #501c327a;
-  border-top:3px solid var(--card-accent,var(--rose));
-  box-shadow:0 12px 28px #00000077;
-  transform:rotate(var(--tilt,0deg));
-  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
-  animation:pinDrop .35s ease both;
-}
-.work-card:hover{
-  transform:rotate(0deg) translateY(-3px);
-  border-color:var(--rose);
-  box-shadow:0 16px 36px #00000099;
-  z-index:2;
-}
-
-/* Decorative fasteners (like guestbook styles) */
-/* 1. Red Pushpin */
-.work-card.style-pin::before{
-  content:"";
-  position:absolute;
-  top:-8px;
-  left:50%;
-  transform:translateX(-50%);
-  width:15px;
-  height:15px;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#ff9eb9,var(--card-accent,var(--rose)) 55%,#3a0d1f);
-  box-shadow:0 3px 6px #000000aa;
-}
-/* 2. Washi Tape */
-.work-card.style-tape::before{
-  content:"";
-  position:absolute;
-  top:-10px;
-  left:50%;
-  transform:translateX(-50%) rotate(-2deg);
-  width:78px;
-  height:18px;
-  background:rgba(201,113,143,.28);
-  border-left:1px dashed rgba(232,225,230,.3);
-  border-right:1px dashed rgba(232,225,230,.3);
-  backdrop-filter:blur(2px);
-}
-/* 3. Corner Magnets */
-.work-card.style-magnet::before,
-.work-card.style-magnet::after{
-  content:"";
-  position:absolute;
-  top:9px;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:radial-gradient(circle at 30% 30%,#cfd6ea,#434b63);
-  box-shadow:0 1px 3px #000;
-}
-.work-card.style-magnet::before{left:10px}
-.work-card.style-magnet::after{right:10px}
-/* 4. Sticker note */
-.work-card.style-sticker{
-  background:linear-gradient(165deg,#172347,#0d152d 70%,#2a1426);
-  border-style:dashed;
-}
-.work-card.style-sticker::before{
-  content:"✦";
-  position:absolute;
-  top:-11px;
-  right:14px;
-  font-size:16px;
-  color:var(--card-accent,var(--rose));
-  background:var(--bg);
-  padding:0 5px;
-}
-/* 5. Terminal window */
-.work-card.style-terminal{
-  background:#080d1a;
-  border:1px solid #4668b588;
-  border-top:20px solid #162344;
-}
-.work-card.style-terminal::before{
-  content:"● ● ●  ~/works";
-  position:absolute;
-  top:-18px;
-  left:10px;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:10px;
-  color:var(--dim);
-  letter-spacing:.05em;
-}
-
-.work-top-meta{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:10px;
-}
-.work-author{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  text-decoration:none;
-  color:var(--text);
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-}
-.work-author:hover{color:var(--rose)}
-.work-author-av{
-  width:24px;
-  height:24px;
-  border-radius:50%;
-  object-fit:cover;
-  border:1px solid var(--card-accent,var(--rose));
-  background:#090D19;
-}
-.work-author-ph{
-  width:24px;
-  height:24px;
-  border-radius:50%;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid var(--card-accent,var(--rose));
-  background:#090D19;
-  font-size:11px;
-  color:var(--card-accent,var(--rose));
-}
-.work-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.cat-badge{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:.06em;
-  padding:2px 7px;
-  background:#090D19;
-  border:1px solid #501c3288;
-  color:var(--card-accent,var(--rose));
-}
-.pin-badge{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:10px;
-  padding:2px 6px;
-  background:#501c3266;
-  border:1px solid var(--rose);
-  color:var(--text);
-}
-
-.work-title{
-  font:400 21px/1.25 Georgia,serif;
-  color:var(--text);
-  margin-bottom:8px;
-  overflow-wrap:anywhere;
-}
-.work-img-wrap{
-  margin:10px 0;
-  border:1px solid #501c3266;
-  background:#070a14;
-  overflow:hidden;
-}
-.work-img{
-  display:block;
-  width:100%;
-  max-height:320px;
-  object-fit:cover;
-}
-.work-body{
-  font-size:15px;
-  line-height:1.6;
-  color:var(--text);
-  white-space:pre-line;
-  overflow-wrap:anywhere;
-  margin-bottom:10px;
-}
-.work-code{
-  margin:10px 0;
-  padding:10px 12px;
-  background:#060912;
-  border:1px solid #4668b555;
-  border-left:3px solid var(--card-accent,var(--rose));
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  line-height:1.5;
-  color:#d6def5;
-  overflow-x:auto;
-  white-space:pre;
-  max-height:210px;
-}
-.work-link-row{
-  margin:8px 0 12px;
-}
-.work-ext-link{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:5px 10px;
-  background:#090D19;
-  border:1px solid #501c3288;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  text-decoration:none;
-}
-.work-ext-link:hover{border-color:var(--rose)}
-
-/* Reactions bar */
-.reactions-bar{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  flex-wrap:wrap;
-  padding-top:10px;
-  border-top:1px solid #9a97ad1f;
-}
-.react-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  padding:3px 8px;
-  border-radius:999px;
-  background:#090D19;
-  border:1px solid #501c3266;
-  color:var(--dim);
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-}
-.react-btn:hover{border-color:var(--rose);color:var(--text)}
-.react-btn.active{
-  background:#501c3277;
-  border-color:var(--rose);
-  color:var(--text);
-}
-.work-actions-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-top:10px;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  color:var(--dim);
-}
-.work-admin-btns{display:flex;gap:6px}
-.mini-btn{
-  font-size:11px;
-  padding:3px 7px;
-  border:1px solid #501c3277;
-  background:#090D19;
-  color:var(--dim);
-}
-.mini-btn:hover{border-color:var(--rose);color:var(--text)}
-.mini-btn.danger:hover{border-color:#ff6b8b;color:#ff9eb5}
-
-/* Comments section inside card */
-.comments-box{
-  margin-top:10px;
-  padding-top:10px;
-  border-top:1px dashed #501c3266;
-}
-.comments-toggle{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  color:var(--dim);
-  padding:2px 0;
-}
-.comments-toggle:hover{color:var(--rose)}
-.comments-panel{margin-top:10px;display:grid;gap:8px}
-.comments-panel[hidden]{display:none}
-.comment-item{
-  padding:8px 10px;
-  background:#090D19cc;
-  border:1px solid #501c3245;
-  font-size:13px;
-}
-.comment-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  color:var(--rose);
-  margin-bottom:3px;
-}
-.comment-date{color:var(--dim);font-size:10px}
-.comment-body{color:var(--text);white-space:pre-line;overflow-wrap:anywhere}
-.comment-form{
-  display:grid;
-  gap:6px;
-  margin-top:4px;
-}
-.comment-form-row{display:flex;gap:6px}
-.comment-input{
-  width:100%;
-  padding:6px 9px;
-  background:#090D19;
-  color:var(--text);
-  border:1px solid #501c3275;
-  font-size:12px;
-}
-.comment-submit{
-  border:1px solid var(--wine);
-  background:var(--panel);
-  color:var(--text);
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  padding:6px 10px;
-  white-space:nowrap;
-}
-.comment-submit:hover{border-color:var(--rose)}
-
-.empty-state{
-  padding:32px 22px;
-  background:var(--panel);
-  border:1px dashed #501c3288;
-  color:var(--dim);
-  text-align:center;
-  font-size:15px;
-}
-
-footer{
-  padding-top:56px;
-  padding-bottom:40px;
-  font-size:14px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:16px;
-  flex-wrap:wrap;
-}
+section{padding:44px 0 18px}
+footer{padding-top:50px;padding-bottom:40px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer a{color:var(--dim)}
 footer a:hover{color:var(--rose)}
 
-/* Modals */
-.modal-backdrop{
-  position:fixed;
-  inset:0;
-  background:#050811d9;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  z-index:50;
-  overflow-y:auto;
+@keyframes reelSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes paperUnfold{
+  0%{opacity:0;transform:translateY(-14px) rotate(-1.6deg) scaleX(.92) scaleY(.55)}
+  65%{opacity:1;transform:translateY(2px) rotate(.35deg) scaleX(1.01) scaleY(1.02)}
+  100%{opacity:1;transform:translateY(0) rotate(0deg) scaleX(1) scaleY(1)}
 }
-.modal-backdrop[hidden]{display:none}
-.modal-card{
-  width:100%;
-  max-width:500px;
-  background:var(--panel);
-  border:1px solid var(--wine);
-  padding:22px;
-  box-shadow:0 18px 50px #000000b8;
-  max-height:92vh;
-  overflow-y:auto;
-}
-.modal-card h3{font:400 22px Georgia,serif;margin-bottom:14px}
-.form-grid{display:grid;gap:12px}
-.form-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field{display:flex;flex-direction:column;gap:5px}
-.field label{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
-.field input,.field textarea,.field select{
-  width:100%;
-  padding:9px 11px;
-  background:#090D19;
-  color:var(--text);
-  border:1px solid #501c3275;
-  font:14px/1.5 system-ui,-apple-system,sans-serif;
-}
-.field textarea{min-height:80px;resize:vertical}
-.field textarea.code-area{font-family:ui-monospace,Consolas,monospace;font-size:12px;min-height:90px}
-.check-row{display:flex;align-items:center;gap:8px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--text)}
-.modal-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.modal-actions button{border:1px solid var(--wine);color:var(--text)}
-.modal-msg{margin-top:10px;font-size:13px;color:var(--rose);min-height:18px;overflow-wrap:anywhere}
-.modal-msg.ok{color:#e7b8c9}
-
-.corner-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.corner-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--rose);background:#090D19;flex-shrink:0}
-.corner-avatar-ph{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#090D19;border:2px solid var(--rose);font-family:ui-monospace,Consolas,monospace;font-size:20px;color:var(--rose);flex-shrink:0}
-.corner-nick{font:400 20px Georgia,serif;color:var(--text);overflow-wrap:anywhere}
-.corner-role{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose);text-transform:uppercase;letter-spacing:.06em}
-.corner-into{font-size:13px;color:var(--dim);margin-top:4px;overflow-wrap:anywhere}
-.corner-lines{display:grid;gap:6px;padding:12px;background:#090D19;border:1px solid #501c3255;font-size:13px;color:var(--dim);margin-bottom:14px}
-.corner-lines strong{color:var(--text);font-weight:500}
-.corner-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.corner-links a{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 9px;border:1px solid #501c3275;background:#090D19;text-decoration:none}
-.corner-links a:hover{border-color:var(--rose)}
-
-@media(max-width:740px){
-  .works-board{columns:1}
-  .form-two{grid-template-columns:1fr}
+@keyframes branchUnfold{
+  0%{opacity:0;transform:translateY(-10px) rotate(1.4deg) scaleY(.88)}
+  70%{opacity:1;transform:translateY(2px) rotate(.25deg) scaleY(1.01)}
+  100%{opacity:1;transform:translateY(0) rotate(.4deg) scaleY(1)}
 }
 @media(prefers-reduced-motion:reduce){
-  h1:hover,.work-card,.work-card:hover{animation:none;transition:none;transform:none}
+  h1:hover{text-shadow:none}
+  .spine,.face,.folded-note,.paper,.branch-sheet,.cms-drawer,.cms-tab{transition:none!important;animation:none!important}
+  .open .reel,.deck-playing .reel,.mini-deck.is-playing .deck-reel{animation:none!important}
 }
+
+main{padding-top:50px}
+.intro{color:var(--dim);margin:0 0 22px}
+
+.cabinet-section{margin-bottom:44px}
+.cabinet{position:relative;background:linear-gradient(180deg,var(--cabinet),var(--cabinet-deep));border:1px solid #6a284499;border-radius:14px 14px 10px 10px;padding:28px 20px 22px;box-shadow:0 18px 44px #000a, inset 0 1px 0 #ffffff12, inset 0 0 36px #040711aa}
+.cabinet::before,.cabinet::after{content:"";position:absolute;top:10px;width:7px;height:7px;border-radius:50%;background:#090d19;border:1px solid #c9718f66}
+.cabinet::before{left:12px}
+.cabinet::after{right:12px}
+
+.cabinet-header{position:relative;margin:-42px auto 22px;padding:8px 18px;max-width:fit-content;background:linear-gradient(90deg,#16244b,#241535 50%,#16244b);border:1px solid var(--rose);border-radius:7px;box-shadow:0 8px 20px #0009, 0 0 16px #501c3266;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;justify-content:center}
+.cabinet-header h2{font:400 clamp(20px,3vw,26px)/1.25 Georgia,serif;color:var(--text);margin:0}
+.cabinet-count{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose);letter-spacing:.06em;padding:2px 7px;border:1px solid #c9718f55;border-radius:999px;background:#090d19bb}
+
+.cabinet-shelves{display:flex;flex-direction:column;gap:24px}
+.cabinet-shelf{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;padding:6px 10px 18px;align-items:start}
+.cabinet-shelf::after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:10px;background:linear-gradient(180deg,#3d2038,#1c1124);border:1px solid #8f476588;border-radius:3px;box-shadow:0 7px 14px #000b, inset 0 1px 0 #ffffff1c}
+.shelf-slot-empty{min-height:1px}
+
+.tape{width:100%;margin:0;position:relative}
+.spine{display:block;position:relative;width:100%;padding:0;border:0;text-align:left;color:var(--text);font-size:15px;z-index:2}
+.face{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px 14px 16px;background:linear-gradient(180deg,var(--cassette),var(--cassette-dark));border:1px solid #6a2844;border-radius:10px 10px 6px 6px;box-shadow:0 8px 20px #0008, inset 0 1px 0 #ffffff14;transition:border-color .25s ease,box-shadow .3s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+.face::before,.face::after{content:"";position:absolute;top:7px;width:6px;height:6px;border-radius:50%;background:#090d19;border:1px solid #9a97ad55;box-shadow:inset 0 0 2px #000}
+.face::before{left:8px}
+.face::after{right:8px}
+.spine:hover .face,.open .face,.deck-loaded .face{border-color:var(--rose);transform:translateY(-2px);box-shadow:0 12px 28px #000b, 0 0 22px #501c3266}
+.deck-loaded .cassette-side{color:var(--text);border-color:var(--rose);background:#501c32aa}
+
+.folded-note{margin:2px 0 -4px auto;width:min(200px,84%);padding:6px 10px 7px;background:linear-gradient(155deg,var(--note-paper),var(--note-fold));color:#241c24;border:1px solid #8f7e6c;border-top:2px solid var(--rose);border-radius:2px 2px 8px 2px;box-shadow:0 6px 14px #0009;transform:translateX(8px) rotate(-2.2deg);transform-origin:top right;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease,box-shadow .35s ease;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.folded-crease{height:1px;width:100%;background:repeating-linear-gradient(90deg,#241c2444 0 4px,transparent 4px 8px)}
+.folded-lines{display:grid;gap:3px}
+.folded-lines span{display:block;height:2px;border-radius:2px;background:#241c2438}
+.folded-lines span:nth-child(1){width:88%}
+.folded-lines span:nth-child(2){width:64%}
+.folded-caption{font:italic 11px/1.2 Georgia,serif;color:#43323a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spine:hover .folded-note{transform:translateX(11px) translateY(2px) rotate(-1.1deg);box-shadow:0 9px 18px #000b}
+.open .folded-note{opacity:0;transform:translateY(8px) scale(1.06) rotate(0deg);height:0;padding-top:0;padding-bottom:0;margin:0;border:0;overflow:hidden}
+
+.cassette-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:6px 10px;background:linear-gradient(90deg,var(--label),#231636 75%,var(--label));border:1px solid #c9718f44;border-left:4px solid var(--rose);border-radius:4px}
+.cassette-title{font-weight:500;font-size:14px;line-height:1.35;color:var(--text);overflow-wrap:anywhere}
+.cassette-side{flex-shrink:0;font-family:ui-monospace,Consolas,monospace;font-size:10px;color:var(--rose);letter-spacing:.05em;padding:2px 6px;border:1px solid #501c32;background:#090d19aa;border-radius:3px}
+
+.cassette-window{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;margin:0 8px;background:#070b15;border:1px solid #9a97ad38;border-radius:6px;box-shadow:inset 0 2px 8px #000c}
+.tape-ribbon{flex:1;height:5px;background:linear-gradient(90deg,#c9718f88 0%,#3a2238 22%,#1a233d 50%,#3a2238 78%,#c9718f88 100%);border-radius:999px}
+.reel{width:24px;height:24px;flex-shrink:0;color:var(--dim);transition:color .25s ease}
+.spine:hover .reel,.open .reel,.deck-loaded .reel{color:var(--rose)}
+.open .reel{animation:reelSpin 4.5s linear infinite}
+.deck-playing .reel{animation:reelSpin 1.6s linear infinite}
+
+.cassette-skirt{align-self:center;width:min(165px,62%);height:7px;margin-top:-6px;background:#090d19;border:1px solid #501c3288;border-bottom:0;border-radius:6px 6px 0 0}
+
+.paper{display:none;position:relative;z-index:12;margin:8px -6px 0;padding:20px 22px 58px;background:linear-gradient(180deg,transparent 0 48%, #241c2414 49%, transparent 51%),linear-gradient(180deg,#e7dfd4,var(--note-paper) 20%,var(--note-fold));color:#241c24;font:16px/1.68 Georgia,serif;box-shadow:0 16px 36px #000c;border:1px solid #8f7e6c;border-top:3px solid var(--rose);border-radius:3px 3px 10px 10px;transform-origin:top center}
+.paper::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:70px;height:12px;background:#c9718fcc;border:1px solid #501c3288;border-radius:2px;box-shadow:0 2px 5px #0005}
+.open .paper{display:block;animation:paperUnfold .46s cubic-bezier(.22,1,.36,1) both}
+.paper p+p{margin-top:11px}
+.paper-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.paper a{color:#501C32;font:13px system-ui,sans-serif;display:inline-block}
+.deck-trigger,.branch-toggle-btn{color:#241c24!important;border:1px solid #501c3299!important;background:#e8dfd4!important;border-radius:4px;padding:4px 10px!important;font-size:12px!important}
+.deck-trigger:hover,.branch-toggle-btn:hover,.branch-toggle-btn[aria-expanded="true"]{background:#501c32!important;color:var(--text)!important}
+.tape-meta{margin-top:14px;padding-top:10px;border-top:1px solid #241c242e;color:#4a3b42;font:13px/1.55 system-ui,-apple-system,sans-serif}
+.tape-meta-line+.tape-meta-line{margin-top:2px}
+.tape-meta-val{overflow-wrap:anywhere}
+.fold{position:absolute;right:0;bottom:0;color:#241c24;font:13px system-ui,sans-serif;padding:20px 14px 8px 38px;background:linear-gradient(135deg,transparent 28%,#b8a998 29%);border:0}
+.fold:hover{padding-top:26px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-right:50px}
+.acts button{color:#241c24;border:1px solid #501c3280;font:13px system-ui,sans-serif}
+.fold[hidden],.acts button[hidden]{display:none}
+
+.branch-wrap{margin-top:14px}
+.branch-sheet{position:relative;margin-top:10px;margin-left:8px;padding:14px 16px 16px;background:linear-gradient(162deg,#f1e9de,var(--branch-paper) 58%,var(--branch-fold));color:#241c24;border:1px solid #8c7a67;border-left:3px solid var(--rose);border-radius:2px 8px 10px 4px;box-shadow:0 12px 24px #0008;transform:rotate(.4deg);transform-origin:top left;animation:branchUnfold .36s cubic-bezier(.22,1,.36,1) both}
+.branch-sheet[hidden]{display:none}
+.branch-sheet::before{content:"";position:absolute;top:-6px;left:26px;width:46px;height:10px;background:#c9718fb8;border:1px solid #501c3277;border-radius:2px;transform:rotate(-2deg)}
+.branch-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12px/1.3 ui-monospace,Consolas,monospace;color:#501C32;margin-bottom:10px;padding-bottom:6px;border-bottom:1px dashed #241c2433}
+.branch-collapse{color:#501C32!important;border:1px solid #501c3255!important;padding:1px 7px!important;font-size:11px!important;border-radius:3px}
+.branch-list{display:grid;gap:8px;margin-bottom:12px}
+.branch-empty{font:italic 13px/1.4 Georgia,serif;color:#524249}
+.branch-item{padding:8px 10px;background:#fffaf3a6;border:1px solid #241c2424;border-radius:4px;font:13px/1.48 system-ui,-apple-system,sans-serif}
+.branch-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;font-size:11px;color:#501C32;font-family:ui-monospace,Consolas,monospace}
+.branch-author{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.branch-item-body{color:#241c24;white-space:pre-line;overflow-wrap:anywhere}
+.branch-del{color:#501C32!important;border:1px solid #501c3255!important;padding:1px 6px!important;font-size:11px!important;border-radius:3px}
+.branch-form{display:grid;gap:8px}
+.branch-form input,.branch-form textarea{width:100%;padding:7px 9px;background:#fcf8f2;color:#241c24;border:1px solid #501c3275;border-radius:4px;font:13px/1.45 system-ui,-apple-system,sans-serif}
+.branch-form textarea{min-height:60px;resize:vertical}
+.branch-submit-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.branch-submit-row button{color:#fff!important;background:#501c32!important;border:1px solid #501c32!important;border-radius:4px;padding:5px 12px!important;font-size:12px!important}
+.branch-submit-row button:hover{background:#6b2543!important}
+.branch-status{font-size:12px;color:#501C32}
+
+.cms-tab{position:fixed;right:0;top:34%;transform:translateY(-50%);z-index:45;writing-mode:vertical-rl;text-orientation:mixed;padding:14px 9px;background:linear-gradient(180deg,#182752,#29142c);color:var(--text);border:1px solid var(--rose);border-right:0;border-radius:10px 0 0 10px;box-shadow:-6px 8px 24px #000a, 0 0 18px #501c3266;font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.12em}
+.cms-tab[hidden]{display:none}
+.cms-tab:hover{background:linear-gradient(180deg,#233873,#3f1b3f);padding-right:13px}
+.cms-backdrop{position:fixed;inset:0;background:#05081199;z-index:55}
+.cms-backdrop[hidden]{display:none}
+.cms-drawer{position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);background:linear-gradient(180deg,#101c3b,#0a1124);border-left:1px solid var(--rose);box-shadow:-18px 0 48px #000d;z-index:60;padding:20px;overflow-y:auto}
+.cms-drawer[hidden]{display:none}
+
+.mini-deck{position:fixed;right:18px;bottom:18px;width:min(376px,calc(100vw - 28px));background:linear-gradient(180deg,#121f42,#0a1124);border:1px solid var(--rose);box-shadow:0 14px 36px #000c, 0 0 24px #501c3266;border-radius:10px;padding:10px 12px;z-index:40}
+.mini-deck[hidden]{display:none}
+.deck-bar{display:flex;flex-direction:column;gap:8px}
+.deck-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.deck-info{min-width:0;flex:1}
+.deck-reels{display:flex;align-items:center;gap:6px;padding:4px 7px;background:#070b15;border:1px solid #9a97ad38;border-radius:6px;flex-shrink:0}
+.deck-reel{width:26px;height:26px;color:var(--dim);transition:color .25s ease}
+.deck-reel svg{width:100%;height:100%;display:block}
+.mini-deck.has-track .deck-reel{color:var(--rose)}
+.mini-deck.is-playing .deck-reel{animation:reelSpin 2.2s linear infinite}
+.deck-tag{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose);letter-spacing:.05em}
+.deck-track{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+
+.analog-keys{display:inline-flex;align-items:center;gap:5px;padding:2px;background:#060912;border:1px solid #9a97ad33;border-radius:6px}
+.analog-key{position:relative;font-family:ui-monospace,Consolas,monospace!important;font-size:11px!important;font-weight:700;letter-spacing:.06em;padding:4px 9px!important;color:var(--dim)!important;background:linear-gradient(180deg,#1a2649,#0d152b)!important;border:1px solid #435585!important;border-bottom-width:3px!important;border-radius:4px!important;box-shadow:0 2px 4px #000a, inset 0 1px 0 #ffffff18;transition:transform .08s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease}
+.analog-key:hover{color:var(--text)!important;border-color:var(--rose)!important}
+.analog-key[aria-pressed="true"]{color:#fff!important;background:linear-gradient(180deg,#682341,#431429)!important;border-color:var(--rose)!important;border-bottom-width:1px!important;transform:translateY(2px);box-shadow:inset 0 2px 6px #000b, 0 0 10px #c9718f55}
+
+.deck-controls{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.deck-controls button:not(.analog-key){color:var(--text);border:1px solid #501c32;background:#090d19aa;border-radius:4px;padding:4px 8px;font-size:12px}
+.deck-controls button:not(.analog-key):hover{border-color:var(--rose);color:var(--rose)}
+.deck-frame-wrap{margin-top:10px;border-top:1px solid #9a97ad26;padding-top:10px}
+.deck-frame-wrap[hidden]{display:none}
+.deck-embed{position:relative;width:100%;background:#060912;border:1px solid #501c32;border-radius:6px;overflow:hidden}
+.deck-embed.is-yt{aspect-ratio:16 / 9}
+.deck-embed.is-sp{min-height:152px}
+.deck-embed iframe{width:100%;height:100%;border:0;display:block}
+.deck-embed.is-sp iframe{height:152px}
+.deck-fallback{padding:12px;font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:8px}
+
+@media(max-width:720px){
+  .cabinet{padding:26px 14px 18px}
+  .cabinet-shelf{grid-template-columns:1fr;gap:16px}
+  .cms-tab{top:auto;bottom:84px;transform:none;writing-mode:horizontal-tb;border-radius:10px 0 0 10px;padding:8px 12px}
+}
+@media(max-width:600px){
+  .paper{margin:8px -2px 0;padding:18px 16px 56px}
+  .mini-deck{right:14px;bottom:14px;width:calc(100vw - 28px)}
+}
+
+.status-box{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px solid #501c32;color:var(--dim);font-size:14px;border-radius:8px}
+.status-box.err{border-color:var(--rose);color:var(--text)}
+.status-box button{margin-top:10px;border-color:var(--wine);color:var(--text)}
+.cms-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #c9718f38}
+.cms-head h2{margin:0;font:400 20px Georgia,serif}
+.cms-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cms-field{display:flex;flex-direction:column;gap:6px}
+.cms-field.full{grid-column:1 / -1}
+.cms-field label{font:11px ui-monospace,Consolas,monospace;color:var(--dim)}
+.cms-field input,.cms-field select,.cms-field textarea{width:100%;padding:8px 10px;background:#090D19;color:var(--text);border:1px solid #501c32;border-radius:4px;font:13px/1.45 system-ui,-apple-system,sans-serif}
+.cms-field textarea{min-height:76px;resize:vertical}
+.tr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:#090D19;border:1px solid #501c3270;border-radius:4px}
+.tr-bar select{width:auto;padding:4px 7px}
+.tr-bar button{border-color:var(--wine);color:var(--text)}
+.cms-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cms-actions button{border-color:var(--wine);color:var(--text);border-radius:4px}
+.cms-msg{margin-top:10px;font-size:12px;color:var(--rose);min-height:16px}
+.cms-list{margin-top:18px;border-top:1px solid #9a97ad26;padding-top:12px;display:grid;gap:8px}
+.cms-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;background:#090D19;border:1px solid #501c3255;border-radius:4px;font-size:13px}
+.cms-row-meta{color:var(--dim);font-size:11px;font-family:ui-monospace,Consolas,monospace}
+.cms-row-btns{display:flex;gap:5px;flex-shrink:0}
+.cms-row-btns button{border-color:#501c3280;color:var(--text);padding:3px 7px;font-size:11px;border-radius:3px}
+
+.modal-backdrop{position:fixed;inset:0;background:#050811cc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:70}
+.modal-backdrop[hidden]{display:none}
+.modal-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--wine);border-radius:10px;padding:22px;box-shadow:0 18px 50px #000a}
+.modal-card h3{font:400 22px Georgia,serif;margin-bottom:12px}
+.auth-tabs{display:flex;gap:6px;margin-bottom:14px}
+.auth-tabs button{border:1px solid #501c3288;border-radius:4px;color:var(--dim)}
+.auth-tabs button[aria-selected="true"]{color:var(--text);background:#501c3266;border-color:var(--rose)}
+.ava-presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.ava-preset-btn{width:34px;height:34px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;border:2px solid transparent}
+.ava-preset-btn.is-selected{border-color:var(--rose);transform:scale(1.06)}
+@media(max-width:620px){.cms-grid{grid-template-columns:1fr}.cms-row{flex-direction:column;align-items:flex-start}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
-<body>
+</head><body>
 <header>
   <div class="brand-group">
     <a class="brand-link" href="index.html">RETOYES</a>
-    <span class="route-tag">retoyes://ourworks</span>
+    <span class="route-tag">retoyes://music</span>
   </div>
   <div class="header-right">
     <nav class="nav-links" aria-label="Sections">
-      <a href="memories.html" data-t="navMemories"></a>
-      <a href="guestbook.html" data-t="navGuestbook"></a>
-      <a href="friends.html" data-t="navFriends"></a>
-      <a href="works.html" aria-current="page" data-t="navWorks"></a>
+      <a href="memories.html">Memories</a>
+      <a href="guestbook.html">Guestbook</a>
+      <a href="friends.html">Friends</a>
+      <a href="works.html">Our Works</a>
     </nav>
     <span data-auth-slot></span>
-    <nav aria-label="Language">
-      <button type="button" data-l="ru">RU</button>
-      <button type="button" data-l="uk">UA</button>
-      <button type="button" data-l="en">EN</button>
-    </nav>
+    <nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav>
   </div>
 </header>
 
 <main>
-  <div class="top-nav">
-    <a href="index.html" data-t="home"></a>
-    <button type="button" id="openNewWorkBtn" class="primary-action-btn" hidden data-t="pinWorkBtn"></button>
-  </div>
+<a href="index.html" data-t="home"></a>
+<section><h1 data-t="h"></h1><p class="intro" data-t="i"></p></section>
 
-  <section class="hero-head">
-    <h1 data-t="title"></h1>
-    <p class="lead" data-t="lead"></p>
-  </section>
-
-  <section class="board-wrap" aria-label="Our Works Pinboard">
-    <div class="toolbar">
-      <div class="filter-group" role="group" aria-label="Filter by category">
-        <span class="filter-label" data-t="filterTag"></span>
-        <button type="button" class="filter-chip" data-cat-filter="all" aria-pressed="true" data-t="catAll"></button>
-        <button type="button" class="filter-chip" data-cat-filter="programs" aria-pressed="false" data-t="catCode"></button>
-        <button type="button" class="filter-chip" data-cat-filter="art" aria-pressed="false" data-t="catArt"></button>
-        <button type="button" class="filter-chip" data-cat-filter="memes" aria-pressed="false" data-t="catMeme"></button>
-        <button type="button" class="filter-chip" data-cat-filter="ideas" aria-pressed="false" data-t="catIdea"></button>
-        <button type="button" class="filter-chip" data-cat-filter="music" aria-pressed="false" data-t="catMusic"></button>
-        <button type="button" class="filter-chip" data-cat-filter="other" aria-pressed="false" data-t="catOther"></button>
-      </div>
-      <div class="filter-group">
-        <span id="worksCount" class="filter-label"></span>
-        <input id="workSearch" class="search-input" type="search" autocomplete="off">
-      </div>
+<div class="cabinet-section">
+  <div class="cabinet" aria-labelledby="ch1Title">
+    <div class="cabinet-header">
+      <h2 id="ch1Title" data-t="c"></h2>
+      <span id="ch1Count" class="cabinet-count"></span>
     </div>
-
-    <div id="worksStatus" class="status-banner" hidden></div>
-    <div id="worksBoard" class="works-board"></div>
-  </section>
-</main>
-
-<footer>
-  <span>retoyes</span>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-    <button type="button" id="footerCornerBtn" data-t="cornerBtn"></button>
-    <button type="button" id="openAuthBtn">key</button>
-  </div>
-</footer>
-
-<!-- Create / Edit Work Modal -->
-<div id="workModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="workModalHeading">
-  <div class="modal-card">
-    <h3 id="workModalHeading" data-t="newWorkTitle"></h3>
-    <form id="workForm">
-      <div class="form-grid">
-        <div class="field">
-          <label for="workTitleInput" data-t="lblWorkTitle"></label>
-          <input id="workTitleInput" type="text" maxlength="90" required>
-        </div>
-        <div class="form-two">
-          <div class="field">
-            <label for="workCategorySelect" data-t="lblWorkCategory"></label>
-            <select id="workCategorySelect">
-              <option value="programs" data-t="catCode"></option>
-              <option value="art" data-t="catArt"></option>
-              <option value="memes" data-t="catMeme"></option>
-              <option value="ideas" data-t="catIdea"></option>
-              <option value="music" data-t="catMusic"></option>
-              <option value="other" data-t="catOther"></option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="workStyleSelect" data-t="lblWorkStyle"></label>
-            <select id="workStyleSelect">
-              <option value="pin" data-t="stylePin"></option>
-              <option value="tape" data-t="styleTape"></option>
-              <option value="magnet" data-t="styleMagnet"></option>
-              <option value="sticker" data-t="styleSticker"></option>
-              <option value="terminal" data-t="styleTerminal"></option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="workBodyInput" data-t="lblWorkBody"></label>
-          <textarea id="workBodyInput" maxlength="1000"></textarea>
-        </div>
-        <div class="field">
-          <label for="workImageInput" data-t="lblWorkImage"></label>
-          <input id="workImageInput" type="url" placeholder="https://...">
-        </div>
-        <div class="form-two">
-          <div class="field">
-            <label for="workLinkInput" data-t="lblWorkLink"></label>
-            <input id="workLinkInput" type="url" placeholder="https://...">
-          </div>
-          <div class="field">
-            <label for="workLinkLabelInput" data-t="lblWorkLinkLabel"></label>
-            <input id="workLinkLabelInput" type="text" maxlength="40" placeholder="GitHub / Demo / File">
-          </div>
-        </div>
-        <div class="field">
-          <label for="workCodeInput" data-t="lblWorkCode"></label>
-          <textarea id="workCodeInput" class="code-area" maxlength="1800"></textarea>
-        </div>
-        <label class="check-row" id="pinCheckRow" hidden>
-          <input id="workPinnedInput" type="checkbox">
-          <span data-t="lblWorkPinned"></span>
-        </label>
-      </div>
-      <div class="modal-actions">
-        <button type="submit" id="saveWorkBtn" data-t="publishBtn"></button>
-        <button type="button" id="closeWorkModalBtn" data-t="close"></button>
-      </div>
-      <div id="workModalMsg" class="modal-msg" role="status" aria-live="polite"></div>
-    </form>
+    <div id="shelf" class="cabinet-shelves"></div>
   </div>
 </div>
 
-<!-- Corner Modal -->
+<div class="cabinet-section">
+  <div class="cabinet" aria-labelledby="ch2Title">
+    <div class="cabinet-header">
+      <h2 id="ch2Title" data-t="c2"></h2>
+      <span id="ch2Count" class="cabinet-count"></span>
+    </div>
+    <div id="shelf2" class="cabinet-shelves"></div>
+  </div>
+</div>
+
+<div id="status" class="status-box" hidden></div>
+</main>
+
+<button type="button" id="cmsDrawerTab" class="cms-tab" aria-expanded="false" aria-controls="cmsDrawer" hidden>CMS // TAPES</button>
+<div id="cmsBackdrop" class="cms-backdrop" hidden></div>
+<aside id="cmsDrawer" class="cms-drawer" aria-label="CMS Кассеты" hidden>
+  <div class="cms-head">
+    <h2>CMS — Кассеты</h2>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span id="cmsUser" class="cms-row-meta"></span>
+      <button type="button" id="cmsNewBtn">+ Новая кассета</button>
+      <button type="button" id="cmsDrawerCloseBtn">✕</button>
+      <button type="button" id="cmsLogoutBtn">Выйти</button>
+    </div>
+  </div>
+  <form id="cmsForm">
+    <input type="hidden" id="cmsId">
+    <div class="cms-grid">
+      <div class="cms-field full">
+        <label for="cmsTitle">Название трека / клипа</label>
+        <input id="cmsTitle" required placeholder="Например: [MV] ABM - '好きな隙間'...">
+      </div>
+      <div class="cms-field">
+        <label for="cmsUrl">Ссылка на YouTube (или поиск)</label>
+        <input id="cmsUrl" required placeholder="https://youtu.be/...">
+      </div>
+      <div class="cms-field">
+        <label for="cmsSpotifyUrl">Ссылка на Spotify (опционально)</label>
+        <input id="cmsSpotifyUrl" placeholder="https://open.spotify.com/track/...">
+      </div>
+      <div class="cms-field">
+        <label for="cmsChapter">Глава</label>
+        <select id="cmsChapter">
+          <option value="1">Глава 1 — Недавние открытия</option>
+          <option value="2">Глава 2 — Проверенное временем искусство</option>
+        </select>
+      </div>
+      <div class="cms-field">
+        <label for="cmsRecommendedBy">Кто порекомендовал?</label>
+        <input id="cmsRecommendedBy" list="cmsRecommenderOptions" placeholder="Retoyes, Semen или другое имя">
+        <datalist id="cmsRecommenderOptions">
+          <option value="Retoyes"></option>
+          <option value="Semen"></option>
+        </datalist>
+      </div>
+      <div class="cms-field">
+        <label for="cmsSort">Порядок (меньше — выше)</label>
+        <input id="cmsSort" type="number" value="100">
+      </div>
+      <div class="cms-field full" style="justify-content:flex-end">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text)">
+          <input id="cmsPub" type="checkbox" checked style="width:auto"> Опубликовано
+        </label>
+      </div>
+      <div class="cms-field full">
+        <div class="tr-bar">
+          <span class="cms-row-meta">Исходный язык:</span>
+          <select id="trSourceLang">
+            <option value="ru">RU</option>
+            <option value="uk">UA</option>
+            <option value="en">EN</option>
+          </select>
+          <button type="button" id="trRunBtn">Автоперевод остальных</button>
+          <span id="trStatus" class="cms-row-meta"></span>
+        </div>
+      </div>
+      <div class="cms-field full">
+        <label for="cmsRu">Абзацы RU (каждый абзац с новой строки)</label>
+        <textarea id="cmsRu"></textarea>
+      </div>
+      <div class="cms-field full">
+        <label for="cmsUk">Абзацы UA (каждый абзац с новой строки)</label>
+        <textarea id="cmsUk"></textarea>
+      </div>
+      <div class="cms-field full">
+        <label for="cmsEn">Абзацы EN (каждый абзац с новой строки)</label>
+        <textarea id="cmsEn"></textarea>
+      </div>
+    </div>
+    <div class="cms-actions">
+      <button type="submit" id="cmsSaveBtn">Сохранить в Supabase</button>
+      <button type="button" id="cmsResetBtn">Очистить форму</button>
+    </div>
+    <div id="cmsMsg" class="cms-msg"></div>
+  </form>
+  <div id="cmsList" class="cms-list"></div>
+</aside>
+
+<aside id="miniDeck" class="mini-deck" aria-label="Mini cassette deck" hidden>
+  <div class="deck-bar">
+    <div class="deck-top">
+      <div class="deck-info">
+        <div id="deckTag" class="deck-tag">DECK // READY</div>
+        <div id="deckTrack" class="deck-track">—</div>
+      </div>
+      <div class="deck-reels" aria-hidden="true">
+        <span class="deck-reel" id="deckReelL"></span>
+        <span class="deck-reel" id="deckReelR"></span>
+      </div>
+    </div>
+    <div class="deck-row">
+      <div class="analog-keys" role="group" aria-label="Source">
+        <button type="button" class="analog-key" id="keyYt" aria-pressed="true">YT</button>
+        <button type="button" class="analog-key" id="keySp" aria-pressed="false">SP</button>
+      </div>
+      <div class="deck-controls">
+        <button type="button" id="deckPrevBtn" title="Previous">◀</button>
+        <button type="button" id="deckTogglePlayBtn">▶ / ❚❚</button>
+        <button type="button" id="deckNextBtn" title="Next">▶▶</button>
+        <button type="button" id="deckViewBtn">экран</button>
+        <button type="button" id="deckCloseBtn" title="Close">×</button>
+      </div>
+    </div>
+  </div>
+  <div id="deckFrameWrap" class="deck-frame-wrap" hidden>
+    <div id="deckStage" class="deck-embed is-yt"></div>
+  </div>
+</aside>
+
+<footer>
+  <span>retoyes</span>
+  <button type="button" id="openAuthBtn">key</button>
+</footer>
+
+<!-- Модалка: Личный уголок -->
 
 
-<!-- Auth Modal -->
+<!-- Модалка входа / регистрации -->
+
+
+<!-- Модалка профиля и аватарки -->
 
 
 <script>
-const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+window.RETOYES_SUPABASE_URL = window.RETOYES_SUPABASE_URL || "https://xzqgikrzxvlmgqaiziag.supabase.co";
+window.RETOYES_SUPABASE_ANON_KEY = window.RETOYES_SUPABASE_ANON_KEY || "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+const SUPABASE_URL = window.RETOYES_SUPABASE_URL;
+const SUPABASE_ANON_KEY = window.RETOYES_SUPABASE_ANON_KEY;
+const TRANSLATE_FUNCTION_NAME = "translate-track";
 
-const REACTION_EMOJIS = ["🔥", "❤️", "💀", "✨", "👀"];
+const AVATAR_PRESETS = [
+  { id: "preset:rose", label: "♫", bg: "#501c32", fg: "#ffd4e3" },
+  { id: "preset:night", label: "☾", bg: "#172754", fg: "#c7dbff" },
+  { id: "preset:tape", label: "▶", bg: "#2b1d3d", fg: "#f3c5d6" },
+  { id: "preset:wave", label: "∿", bg: "#143042", fg: "#bde8ff" },
+  { id: "preset:star", label: "✦", bg: "#381c36", fg: "#ffe2bc" }
+];
 
-const ALLOWED_DB_CATEGORIES = new Set([
-  "games", "mods", "websites", "art", "3d_models", "music", "programs", "experiments", "memes", "ideas", "other"
-]);
+const FALLBACK_D = [
+  {"id": "fb-1", "t": "[MV] ABM - '好きな隙間' (My Lovely Nook) feat. 音街ウナ", "ru": ["Приятно удивил клип, который просто божественно играет с субтитрами YouTube.", "Музыка отлично описывает картинку и настроение.", "Приятно послушать в любом настроении: даже в подавленном состоянии она радовала."], "uk": ["Приємно здивував кліп, який просто божественно грає із субтитрами YouTube.", "Музика чудово передає картинку й настрій.", "Приємно послухати в будь-якому настрої: навіть у пригніченому стані вона тішила."], "en": ["A lovely surprise: the video plays with YouTube subtitles in a simply divine way.", "The music captures the picture and the mood perfectly.", "It is nice to hear in any mood: even when I felt low, it made me glad."], "u": "https://youtu.be/OlprURqnZw8", "sp": "", "ch": 1, "sort_order": 1, "is_published": true, "recommended_by": null, "created_at": null},
+  {"id": "fb-2", "t": "【ゼンゼロ】モエチャッカファイア / エレン・ジョー（CV：若山詩音）cover", "ru": ["Именно этот кавер запал в душу: клип идентичен оригиналу, но голос подходит под персонажа.", "Анимация в клипе невероятная, звучание песни на высоте.", "Нравятся маленькие хореографические движения из клипа.", "Нарисовано на высоте, и чувствуется и трепет, и величие песни."], "uk": ["Саме цей кавер запав у душу: кліп ідентичний оригіналу, але голос пасує персонажу.", "Анімація в кліпі неймовірна, звучання пісні на висоті.", "Подобаються маленькі хореографічні рухи з кліпу.", "Намальовано на висоті, і відчуваються і трепет, і велич пісні."], "en": ["This is the cover that stayed with me: the video is identical to the original, but the voice suits the character.", "The animation is incredible and the song sounds superb.", "I like the little choreographic moves in the video.", "The art is superb, and you can feel both the thrill and the grandeur of the song."], "u": "https://youtu.be/rTqYRWcA-Yw", "sp": "", "ch": 1, "sort_order": 2, "is_published": true, "recommended_by": null, "created_at": null},
+  {"id": "fb-3", "t": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]", "ru": ["Песня удивила тем, что по факту является вторым трейлером игры.", "Музыка подходит для более приподнятого состояния, чувствуется, что в песню вложили старания.", "Клип даёт дополнительный вайб «демонической» игры: есть разного рода искажения, рекурсии и помехи.", "Очень классно работает милая рисовка с тем «ужасом», который происходит в клипе."], "uk": ["Пісня здивувала тим, що фактично є другим трейлером гри.", "Музика пасує до піднесенішого настрою, відчувається, що в пісню вклали старання.", "Кліп додає вайбу «демонічної» гри: є різні спотворення, рекурсії та завади.", "Дуже класно працює мила малювка разом із тим «жахом», що відбувається в кліпі."], "en": ["The surprise is that the song is effectively the game's second trailer.", "The music suits a more upbeat mood, and you can feel the effort put into it.", "The video adds to the vibe of a “demonic” game with all kinds of distortion, recursion and glitches.", "The cute art style works really well against the “horror” happening in the video."], "u": "https://youtu.be/OWDcn7hl16A", "sp": "", "ch": 1, "sort_order": 3, "is_published": true, "recommended_by": null, "created_at": null},
+  {"id": "fb-4", "t": "東京真中 - ドゥーマー feat. 重音テト", "ru": ["Музыкальная составляющая на высоте.", "Ощущается некий ретро-стиль как в рисовке, так и в качестве песни, что является огромным плюсом.", "Но сама тема песни пугающая: там куча аллегорий на запретное."], "uk": ["Музична складова на висоті.", "Відчувається певний ретростиль і в малюванні, і в якості пісні, що є величезним плюсом.", "Але сама тема пісні лячна: там купа алегорій на заборонене."], "en": ["Musically it is superb.", "There is a retro feel in both the art and the sound of the song, which is a huge plus.", "But the theme itself is frightening: it is full of allegories about forbidden things."], "u": "https://youtu.be/YcO-MxPf_Vg", "sp": "", "ch": 1, "sort_order": 4, "is_published": true, "recommended_by": null, "created_at": null},
+  {"id": "fb-5", "t": "ヨルシカ - あぶく", "ru": ["Каждая нота подходит под видеоряд: приглушения, активность игры, лирика.", "Чувствуется одновременно и воодушевление, и страх перед неизбежным.", "Набор инструментов подобран на высшем уровне.", "Тяжело передать восхищение в полном спектре."], "uk": ["Кожна нота пасує до відеоряду: приглушення, активність гри, лірика.", "Водночас відчуваються і натхнення, і страх перед неминучим.", "Набір інструментів дібрано на найвищому рівні.", "Важко передати захоплення в повному спектрі."], "en": ["Every note fits the visuals: the muted moments, the energy of the playing, the lyrics.", "You feel both elation and fear of the inevitable at once.", "The choice of instruments is of the highest level.", "It is hard to convey the full range of my admiration."], "u": "https://youtu.be/OHAjc-ayhus", "sp": "", "ch": 1, "sort_order": 5, "is_published": true, "recommended_by": null, "created_at": null},
+  {"id": "fb-6", "t": "Tokyo Manaka - Brain Rot feat. Kasane Teto", "ru": ["Та самая dreamcore-песня, которая не пытается разным визуальным и музыкальным шумом доказать тебе, что она такая загадочная.", "Эта песня отлично смотрится, даже если не думать о том, что в каком-то плане она берёт начало из этой стилистики.", "Она спокойная и драйвовая, с ней не заскучать.", "Выбор для клипа, можно сказать, специфичный, но лучше будто и не придумаешь: песня отлично на этом играет."], "uk": ["Та сама dreamcore-пісня, яка не намагається різним візуальним і музичним шумом довести тобі, що вона така загадочна.", "Ця пісня чудово сприймається, навіть якщо не думати про те, що в певному сенсі вона бере початок із цієї стилістики.", "Вона спокійна й драйвова, з нею не занудьгуєш.", "Вибір для кліпу, можно сказать, специфічний, але кращого наче й не придумаєш: пісня чудово на цьому грає."], "en": ["This is that dreamcore song that doesn't try to prove how mysterious it is with all sorts of visual and musical noise.", "It works wonderfully even if you don't think about the fact that, in a way, it grew out of that style.", "It is calm yet driving, and you won't get bored with it.", "The choice for the video is, you could say, peculiar, but it's hard to imagine a better one: the song plays off it brilliantly."], "u": "https://www.youtube.com/results?search_query=Tokyo+Manaka+Brain+Rot+feat.+Kasane+Teto", "sp": "", "ch": 2, "sort_order": 6, "is_published": true, "recommended_by": null, "created_at": null}
+];
 
-function normalizeDbCategory(val) {
-  const v = String(val || "").trim().toLowerCase();
-  if (ALLOWED_DB_CATEGORIES.has(v)) return v;
-  if (v === "code") return "programs";
-  if (v === "meme") return "memes";
-  if (v === "idea") return "ideas";
-  return "other";
-}
-
-function uiCategoryKey(dbCat) {
-  const v = String(dbCat || "").trim().toLowerCase();
-  if (v === "programs" || v === "code") return "programs";
-  if (v === "art") return "art";
-  if (v === "memes" || v === "meme") return "memes";
-  if (v === "ideas" || v === "idea") return "ideas";
-  if (v === "music") return "music";
-  return "other";
-}
-const I18N = {
-  ru: {
-    home: "← на главную",
-    navMemories: "Memories",
-    navGuestbook: "Guestbook",
-    navFriends: "Friends",
-    navWorks: "Our Works",
-    signInShort: "Войти",
-    signOut: "Выйти",
-    cornerBtn: "Личный уголок",
-    cornerHeading: "Личный уголок",
-    cornerRoleOwner: "OWNER / ADMIN",
-    cornerRoleFriend: "FRIEND",
-    cornerCurrentlyInto: "Сейчас увлекаюсь",
-    cornerGames: "Игры",
-    cornerMusic: "Музыка",
-    cornerInterests: "Интересы",
-    cornerOpenFriends: "Профиль в Friends",
-    cornerOpenWorks: "Our Works",
-    cornerOpenMemories: "Memories",
-    cornerOpenGuestbook: "Guestbook",
-    title: "Наши штуки.",
-    lead: "Программы, рисунки, мемы, наброски и всякий хаос, приколотый на общую доску.",
-    pinWorkBtn: "+ Прикрепить на доску",
-    filterTag: "Тег:",
-    catAll: "Всё",
-    catCode: "Программа",
-    catArt: "Творчество",
-    catMeme: "Мемы",
-    catIdea: "Идеи",
-    catMusic: "Музыка",
-    catOther: "Разное",
-    stylePin: "Красная кнопка",
-    styleTape: "Скотч",
-    styleMagnet: "Магниты",
-    styleSticker: "Стикер",
-    styleTerminal: "Терминал",
-    searchPlaceholder: "Поиск по названию, автору, коду...",
-    loading: "Собираем доску...",
-    empty: "На доске по этому фильтру пока пусто.",
-    dbUnavailable: "Supabase сейчас недоступен.",
-    loadError: "Не удалось загрузить публикации",
-    retry: "Повторить",
-    pinnedLabel: "ЗАКРЕПЛЕНО",
-    openLinkDefault: "Открыть ссылку ↗",
-    commentsBtn: "Комментарии",
-    commentNamePh: "Твоё имя",
-    commentBodyPh: "Написать комментарий...",
-    commentSend: "Отправить",
-    commentDelete: "×",
-    editBtn: "Править",
-    deleteBtn: "Убрать",
-    confirmDeleteWork: "Убрать эту карточку с доски?",
-    newWorkTitle: "Прикрепить на доску",
-    editWorkTitle: "Редактировать карточку",
-    lblWorkTitle: "Заголовок *",
-    lblWorkCategory: "Категория / тег",
-    lblWorkStyle: "Декор карточки",
-    lblWorkBody: "Описание / заметка",
-    lblWorkImage: "Картинка / скриншот (URL)",
-    lblWorkLink: "Ссылка на проект / файл (URL)",
-    lblWorkLinkLabel: "Подпись кнопки ссылки",
-    lblWorkCode: "Фрагмент кода / текста (опционально)",
-    lblWorkPinned: "Закрепить сверху доски",
-    publishBtn: "Прикрепить",
-    savingBtn: "Сохраняем...",
-    workSaved: "Готово!",
-    workSaveError: "Не удалось сохранить",
-    close: "Закрыть",
-    needConfig: "Не заданы параметры Supabase.",
-    authTitle: "Вход в аккаунт",
-    authPassLabel: "Пароль",
-    authSubmit: "Войти",
-    authErrorPrefix: "Ошибка входа",
-    noMemberAccess: "Аккаунт не найден в admin_users и не имеет активного профиля друга."
+const U = {
+  "ru": {
+    "z": "закрыть кассету", "h": "Музыка", "c": "Глава 1. Недавние открытия",
+    "i": "Кассеты расставлены по полкам шкафчиков — нажми на любую, чтобы развернуть заметку и листочек-ветку.",
+    "c2": "Глава 2. Проверенное временем искусство", "tapesUnit": "кассет",
+    "w": "смотреть на YouTube ↗", "m": "ещё", "x": "свернуть", "b": "читать историю",
+    "y": "найти на YouTube ↗", "home": "← на главную", "recBy": "Рекомендовал",
+    "addedAt": "Добавлено", "inDeck": "в деку", "deckScreen": "экран",
+    "deckNoEmbed": "Для этой ссылки нет прямого видео — можно открыть поиск YouTube.",
+    "spNoLink": "Прямая ссылка на Spotify для трека не задана — можно найти в Spotify.",
+    "spSearch": "искать в Spotify ↗", "branchBtn": "листочек-ветка",
+    "branchTitle": "ЛИСТОЧЕК-ВЕТКА", "branchCollapse": "свернуть лист",
+    "branchEmpty": "Пока тут тихо — добавь первую реплику на этот листочек.",
+    "branchNamePh": "Имя (если не вошёл — будет гость)", "branchTextPh": "Написать реплику в ветку...",
+    "branchSend": "прикрепить реплику", "branchNeedText": "Напиши текст реплики.",
+    "branchSaved": "Реплика добавлена.", "guest": "гость",
+    "loginBtn": "войти / рег"
   },
-  uk: {
-    home: "← на головну",
-    navMemories: "Memories",
-    navGuestbook: "Guestbook",
-    navFriends: "Friends",
-    navWorks: "Our Works",
-    signInShort: "Увійти",
-    signOut: "Вийти",
-    cornerBtn: "Особистий куточок",
-    cornerHeading: "Особистий куточок",
-    cornerRoleOwner: "OWNER / ADMIN",
-    cornerRoleFriend: "FRIEND",
-    cornerCurrentlyInto: "Зараз захоплююсь",
-    cornerGames: "Ігри",
-    cornerMusic: "Музика",
-    cornerInterests: "Інтереси",
-    cornerOpenFriends: "Профіль у Friends",
-    cornerOpenWorks: "Our Works",
-    cornerOpenMemories: "Memories",
-    cornerOpenGuestbook: "Guestbook",
-    title: "Наші штуки.",
-    lead: "Програми, малюнки, меми, начерки та всякий хаос, приколотий на спільну дошку.",
-    pinWorkBtn: "+ Прикріпити на дошку",
-    filterTag: "Тег:",
-    catAll: "Усе",
-    catCode: "Програма",
-    catArt: "Творчість",
-    catMeme: "Меми",
-    catIdea: "Ідеї",
-    catMusic: "Музика",
-    catOther: "Різне",
-    stylePin: "Червона кнопка",
-    styleTape: "Скотч",
-    styleMagnet: "Магніти",
-    styleSticker: "Стікер",
-    styleTerminal: "Термінал",
-    searchPlaceholder: "Пошук за назвою, автором, кодом...",
-    loading: "Збираємо дошку...",
-    empty: "На дошці за цим фільтром поки порожньо.",
-    dbUnavailable: "Supabase зараз недоступний.",
-    loadError: "Не вдалося завантажити публікації",
-    retry: "Повторити",
-    pinnedLabel: "ЗАКРІПЛЕНО",
-    openLinkDefault: "Відкрити посилання ↗",
-    commentsBtn: "Коментарі",
-    commentNamePh: "Твоє ім'я",
-    commentBodyPh: "Написати коментар...",
-    commentSend: "Надіслати",
-    commentDelete: "×",
-    editBtn: "Змінити",
-    deleteBtn: "Прибрати",
-    confirmDeleteWork: "Прибрати цю картку з дошки?",
-    newWorkTitle: "Прикріпити на дошку",
-    editWorkTitle: "Редагувати картку",
-    lblWorkTitle: "Заголовок *",
-    lblWorkCategory: "Категорія / тег",
-    lblWorkStyle: "Декор картки",
-    lblWorkBody: "Опис / нотатка",
-    lblWorkImage: "Картинка / скріншот (URL)",
-    lblWorkLink: "Посилання на проєкт / файл (URL)",
-    lblWorkLinkLabel: "Підпис кнопки посилання",
-    lblWorkCode: "Фрагмент коду / тексту (опційно)",
-    lblWorkPinned: "Закріпити зверху дошки",
-    publishBtn: "Прикріпити",
-    savingBtn: "Зберігаємо...",
-    workSaved: "Готово!",
-    workSaveError: "Не вдалося зберегти",
-    close: "Закрити",
-    needConfig: "Не вказано параметри Supabase.",
-    authTitle: "Вхід в акаунт",
-    authPassLabel: "Пароль",
-    authSubmit: "Увійти",
-    authErrorPrefix: "Помилка входу",
-    noMemberAccess: "Акаунт не знайдено в admin_users та не має активного профілю друга."
+  "uk": {
+    "z": "закрити касету", "h": "Музика", "c": "Розділ 1. Нещодавні відкриття",
+    "i": "Касети розставлені на полицях шафок — натисни на будь-яку, щоб розгорнути нотатку й аркуш-гілку.",
+    "c2": "Розділ 2. Перевірене часом мистецтво", "tapesUnit": "касет",
+    "w": "дивитися на YouTube ↗", "m": "ще", "x": "згорнути", "b": "читати історію",
+    "y": "знайти на YouTube ↗", "home": "← на головну", "recBy": "Рекомендував",
+    "addedAt": "Додано", "inDeck": "у деку", "deckScreen": "екран",
+    "deckNoEmbed": "Для цього посилання немає прямого відео — можна відкрити пошук YouTube.",
+    "spNoLink": "Прямого посилання на Spotify для треку немає — можна знайти у Spotify.",
+    "spSearch": "шукати у Spotify ↗", "branchBtn": "аркуш-гілка",
+    "branchTitle": "АРКУШ-ГІЛКА", "branchCollapse": "згорнути аркуш",
+    "branchEmpty": "Поки тут тихо — додай першу репліку на цей аркуш.",
+    "branchNamePh": "Ім'я (якщо не увійшов — буде гість)", "branchTextPh": "Написати репліку в гілку...",
+    "branchSend": "прикріпити репліку", "branchNeedText": "Напиши текст репліки.",
+    "branchSaved": "Репліку додано.", "guest": "гість",
+    "loginBtn": "увійти / реєстр"
   },
-  en: {
-    home: "← home",
-    navMemories: "Memories",
-    navGuestbook: "Guestbook",
-    navFriends: "Friends",
-    navWorks: "Our Works",
-    signInShort: "Sign in",
-    signOut: "Sign out",
-    cornerBtn: "Personal corner",
-    cornerHeading: "Personal corner",
-    cornerRoleOwner: "OWNER / ADMIN",
-    cornerRoleFriend: "FRIEND",
-    cornerCurrentlyInto: "Currently into",
-    cornerGames: "Games",
-    cornerMusic: "Music",
-    cornerInterests: "Interests",
-    cornerOpenFriends: "Profile in Friends",
-    cornerOpenWorks: "Our Works",
-    cornerOpenMemories: "Memories",
-    cornerOpenGuestbook: "Guestbook",
-    title: "Our works.",
-    lead: "Code, drawings, memes, drafts, and controlled chaos pinned onto one shared board.",
-    pinWorkBtn: "+ Pin to board",
-    filterTag: "Tag:",
-    catAll: "All",
-    catCode: "Code",
-    catArt: "Creative",
-    catMeme: "Memes",
-    catIdea: "Ideas",
-    catMusic: "Music",
-    catOther: "Other",
-    stylePin: "Red Pushpin",
-    styleTape: "Washi Tape",
-    styleMagnet: "Magnets",
-    styleSticker: "Sticker",
-    styleTerminal: "Terminal",
-    searchPlaceholder: "Search title, author, code...",
-    loading: "Loading board...",
-    empty: "Nothing pinned under this filter yet.",
-    dbUnavailable: "Supabase is currently unreachable.",
-    loadError: "Failed to load board items",
-    retry: "Retry",
-    pinnedLabel: "PINNED",
-    openLinkDefault: "Open link ↗",
-    commentsBtn: "Comments",
-    commentNamePh: "Your name",
-    commentBodyPh: "Write a comment...",
-    commentSend: "Post",
-    commentDelete: "×",
-    editBtn: "Edit",
-    deleteBtn: "Remove",
-    confirmDeleteWork: "Remove this card from the board?",
-    newWorkTitle: "Pin to board",
-    editWorkTitle: "Edit card",
-    lblWorkTitle: "Title *",
-    lblWorkCategory: "Category / tag",
-    lblWorkStyle: "Card decoration",
-    lblWorkBody: "Description / note",
-    lblWorkImage: "Image / screenshot (URL)",
-    lblWorkLink: "Project / file link (URL)",
-    lblWorkLinkLabel: "Link button label",
-    lblWorkCode: "Code / text snippet (optional)",
-    lblWorkPinned: "Pin to top of board",
-    publishBtn: "Pin it",
-    savingBtn: "Saving...",
-    workSaved: "Done!",
-    workSaveError: "Could not save",
-    close: "Close",
-    needConfig: "Supabase configuration is missing.",
-    authTitle: "Account Sign In",
-    authPassLabel: "Password",
-    authSubmit: "Sign in",
-    authErrorPrefix: "Sign-in error",
-    noMemberAccess: "Account is not in admin_users and has no active friend profile."
+  "en": {
+    "z": "close tape", "h": "Music", "c": "Chapter 1. Recent discoveries",
+    "i": "Tapes sit on cabinet shelves — click any cassette to unfold its note and branch sheet.",
+    "c2": "Chapter 2. Art that stood the test of time", "tapesUnit": "tapes",
+    "w": "watch on YouTube ↗", "m": "more", "x": "fold back", "b": "read the story",
+    "y": "find on YouTube ↗", "home": "← home", "recBy": "Recommended by",
+    "addedAt": "Added", "inDeck": "to deck", "deckScreen": "screen",
+    "deckNoEmbed": "No direct video ID in this link — open YouTube search instead.",
+    "spNoLink": "No direct Spotify link set for this track — search Spotify instead.",
+    "spSearch": "search on Spotify ↗", "branchBtn": "branch sheet",
+    "branchTitle": "BRANCH SHEET", "branchCollapse": "fold sheet",
+    "branchEmpty": "Quiet so far — pin the first reply onto this sheet.",
+    "branchNamePh": "Name (or guest if signed out)", "branchTextPh": "Write a reply in this branch...",
+    "branchSend": "pin reply", "branchNeedText": "Write a reply first.",
+    "branchSaved": "Reply pinned.", "guest": "guest",
+    "loginBtn": "sign in / reg"
   }
 };
 
+const REEL_SVG = '<svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="12.5" stroke-dasharray="5 3"/><circle cx="16" cy="16" r="6.5"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/></svg>';
+const DECK_BOBBIN_SVG = '<svg viewBox="0 0 40 40" width="26" height="26" fill="none"><circle cx="20" cy="20" r="18.2" fill="#090d19" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="20" r="14.5" stroke="currentColor" stroke-width="4.2" opacity=".42"/><path d="M20 3.2 A16.8 16.8 0 0 1 34.5 11.6 L24.6 17.3 A5.3 5.3 0 0 0 20 14.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/><path d="M34.5 28.4 A16.8 16.8 0 0 1 20 36.8 L20 25.3 A5.3 5.3 0 0 0 24.6 22.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 28.4 A16.8 16.8 0 0 1 5.5 11.6 L15.4 17.3 A5.3 5.3 0 0 0 15.4 22.7 Z" fill="#090d19" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="6.4" fill="#121d3d" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/></svg>';
+
 const cleanUrl = String(SUPABASE_URL || "").trim();
 const cleanKey = String(SUPABASE_ANON_KEY || "").trim();
-const hasSupabaseConfig =
-  Boolean(window.supabase) &&
-  /^https?:\/\//i.test(cleanUrl) &&
-  !cleanUrl.includes("YOUR_SUPABASE_URL") &&
-  cleanKey.length > 0 &&
-  !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
-const sb = hasSupabaseConfig ? window.supabase.createClient(cleanUrl, cleanKey) : null;
 
-function getVisitorKey() {
-  try {
-    let k = localStorage.getItem("retoyes_visitor_key");
-    if (!k || k.length < 12) {
-      k = "vk_" + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now());
-      localStorage.setItem("retoyes_visitor_key", k);
-    }
-    return k;
-  } catch (e) {
-    return "vk_session_" + Math.random().toString(36).slice(2);
-  }
+const shelf = document.getElementById("shelf");
+const shelf2 = document.getElementById("shelf2");
+const ch1Count = document.getElementById("ch1Count");
+const ch2Count = document.getElementById("ch2Count");
+const statusEl = document.getElementById("status");
+
+const hasSupabaseConfig = Boolean(window.supabase) && /^https?:\/\//i.test(cleanUrl) && !cleanUrl.includes("YOUR_SUPABASE_URL") && cleanKey.length > 0 && !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
+const sb = window.retoyesSupabase || window.supabaseClient || (
+  hasSupabaseConfig
+    ? (window.retoyesSupabase = window.supabaseClient = window.supabase.createClient(cleanUrl, cleanKey))
+    : null
+);
+
+function normalizeProfileRow(row) {
+  if (!row || typeof row !== "object") return null;
+  const displayName = String(row.username ?? row.nickname ?? "").trim();
+  const favGames = String(row.games ?? row.favorite_games ?? "").trim();
+  const favMusic = String(row.music ?? row.favorite_music ?? "").trim();
+  const interestsVal = String(row.interests ?? "").trim();
+  const intoVal = String(row.currently_into ?? "").trim();
+  const roleVal = String(row.role || "").trim().toLowerCase();
+  const friendFlag = Boolean(row.is_friend) || roleVal === "friend";
+  return {
+    ...row,
+    username: displayName,
+    nickname: displayName,
+    games: favGames,
+    favorite_games: favGames,
+    music: favMusic,
+    favorite_music: favMusic,
+    interests: interestsVal,
+    currently_into: intoVal,
+    role: roleVal,
+    is_friend: friendFlag
+  };
 }
-const VISITOR_KEY = getVisitorKey();
 
-const worksBoard = document.getElementById("worksBoard");
-const worksStatus = document.getElementById("worksStatus");
-const worksCount = document.getElementById("worksCount");
-const workSearch = document.getElementById("workSearch");
-const openNewWorkBtn = document.getElementById("openNewWorkBtn");
-
-const openAuthBtn = document.getElementById("openAuthBtn");
-
-const workModal = document.getElementById("workModal");
-const workModalHeading = document.getElementById("workModalHeading");
-const workForm = document.getElementById("workForm");
-const workModalMsg = document.getElementById("workModalMsg");
-const saveWorkBtn = document.getElementById("saveWorkBtn");
-const closeWorkModalBtn = document.getElementById("closeWorkModalBtn");
-const pinCheckRow = document.getElementById("pinCheckRow");
-
-
-const closeAuthBtn = document.getElementById("closeAuthBtn");
-
+let D = [...FALLBACK_D];
+let allTracks = [...FALLBACK_D];
+let tapes = [];
 let lang = "ru";
-let catFilter = "all";
-let searchQuery = "";
-let works = [];
-let profilesMap = new Map();
-let reactionsList = [];
-let commentsList = [];
-let openCommentsSet = new Set();
-
 let currentUser = null;
 let currentProfile = null;
 let isAdmin = false;
-let isFriend = false;
-let editingWorkId = null;
-let lastFocusedBeforeModal = null;
+let hasTrackRepliesTable = true;
+let authSyncGeneration = 0;
+const profilesMap = new Map();
+const repliesByTrack = new Map();
+const localRepliesStore = new Map();
 
-function t(key) {
-  const dict = I18N[lang] || I18N.ru;
-  return dict[key] !== undefined ? dict[key] : (I18N.ru[key] || key);
+const miniDeck = document.getElementById("miniDeck");
+const deckTag = document.getElementById("deckTag");
+const deckTrack = document.getElementById("deckTrack");
+const deckFrameWrap = document.getElementById("deckFrameWrap");
+const deckStage = document.getElementById("deckStage");
+const deckTogglePlayBtn = document.getElementById("deckTogglePlayBtn");
+const deckViewBtn = document.getElementById("deckViewBtn");
+const keyYt = document.getElementById("keyYt");
+const keySp = document.getElementById("keySp");
+document.getElementById("deckReelL").innerHTML = DECK_BOBBIN_SVG;
+document.getElementById("deckReelR").innerHTML = DECK_BOBBIN_SVG;
+
+let deckIndex = -1;
+let deckSource = "yt";
+let deckPlaying = false;
+let deckScreenOpen = false;
+
+function renderAvatarNode(avatarVal, nameVal, sizePx = 22) {
+  const span = document.createElement("span");
+  span.className = "mini-ava";
+  span.style.width = sizePx + "px";
+  span.style.height = sizePx + "px";
+
+  const val = String(avatarVal || "").trim();
+  if (val.startsWith("http://") || val.startsWith("https://")) {
+    const img = document.createElement("img");
+    img.src = val;
+    img.alt = nameVal || "avatar";
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.objectFit = "cover";
+    span.appendChild(img);
+    return span;
+  }
+
+  const preset = AVATAR_PRESETS.find(p => p.id === val);
+  if (preset) {
+    span.style.background = preset.bg;
+    span.style.color = preset.fg;
+    span.textContent = preset.label;
+    return span;
+  }
+
+  const letter = (String(nameVal || "?").trim().charAt(0) || "?").toUpperCase();
+  span.textContent = letter;
+  return span;
 }
 
-function cleanText(v) {
-  return String(v ?? "").trim();
+function extractYouTubeId(url) {
+  const s = String(url || "").trim();
+  if (!s) return null;
+  const m1 = s.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+  if (m1) return m1[1];
+  const m2 = s.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+  if (m2) return m2[1];
+  const m3 = s.match(/youtube\.com\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{6,})/);
+  if (m3) return m3[1];
+  return null;
 }
 
-function isSafeHttpUrl(url) {
-  return /^https?:\/\//i.test(cleanText(url));
+function extractSpotifyEmbedPath(url) {
+  const s = String(url || "").trim();
+  if (!s) return null;
+  const m = s.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]+)/i);
+  if (!m) return null;
+  return `${m[1].toLowerCase()}/${m[2]}`;
 }
 
-function isSafeCssColor(color) {
-  const c = cleanText(color);
-  return /^#[0-9a-fA-F]{3,8}$/.test(c) || /^[a-zA-Z]{3,20}$/.test(c);
+function syncSourceKeys() {
+  keyYt.setAttribute("aria-pressed", String(deckSource === "yt"));
+  keySp.setAttribute("aria-pressed", String(deckSource === "sp"));
+  deckStage.classList.toggle("is-yt", deckSource === "yt");
+  deckStage.classList.toggle("is-sp", deckSource === "sp");
 }
 
-function formatShortDate(iso) {
-  if (!iso) return "";
-  try {
-    const d = new Date(iso);
-    return d.toLocaleDateString(lang === "uk" ? "uk-UA" : (lang === "en" ? "en-US" : "ru-RU"), {
-      day: "2-digit",
-      month: "short"
-    });
-  } catch (e) {
-    return "";
+function renderDeckStage(item, autoPlay) {
+  syncSourceKeys();
+  deckStage.innerHTML = "";
+  const dict = U[lang] || U.ru;
+  if (deckSource === "yt") {
+    const vid = extractYouTubeId(item.u);
+    if (vid) {
+      deckPlaying = Boolean(autoPlay);
+      const iframe = document.createElement("iframe");
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?enablejsapi=1&autoplay=${autoPlay ? 1 : 0}&rel=0`;
+      deckStage.appendChild(iframe);
+    } else {
+      deckPlaying = false;
+      const box = document.createElement("div");
+      box.className = "deck-fallback";
+      const msg = document.createElement("span");
+      msg.textContent = dict.deckNoEmbed;
+      const link = document.createElement("a");
+      link.href = item.u || "#";
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = dict.y;
+      box.append(msg, link);
+      deckStage.appendChild(box);
+    }
+    return;
+  }
+  const spPath = extractSpotifyEmbedPath(item.sp);
+  if (spPath) {
+    deckPlaying = true;
+    const iframe = document.createElement("iframe");
+    iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    iframe.loading = "lazy";
+    iframe.src = `https://open.spotify.com/embed/${spPath}?utm_source=generator&theme=0`;
+    deckStage.appendChild(iframe);
+  } else {
+    deckPlaying = false;
+    const box = document.createElement("div");
+    box.className = "deck-fallback";
+    const msg = document.createElement("span");
+    msg.textContent = dict.spNoLink;
+    const link = document.createElement("a");
+    link.href = item.sp || `https://open.spotify.com/search/${encodeURIComponent(item.t || "")}`;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = dict.spSearch;
+    box.append(msg, link);
+    deckStage.appendChild(box);
   }
 }
 
-function categoryLabel(cat) {
-  const key = uiCategoryKey(cat);
-  const map = {
-    programs: t("catCode"),
-    art: t("catArt"),
-    memes: t("catMeme"),
-    ideas: t("catIdea"),
-    music: t("catMusic"),
-    other: t("catOther")
-  };
-  return map[key] || t("catOther");
+function sendYtCommand(func) {
+  const iframe = deckStage.querySelector("iframe");
+  if (!iframe || !iframe.contentWindow) return;
+  iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
 }
 
-function showStatus(msg, isErr = false, withRetry = false) {
-  worksStatus.hidden = false;
-  worksStatus.className = "status-banner" + (isErr ? " err" : "");
-  worksStatus.innerHTML = "";
-  const d = document.createElement("div");
-  d.textContent = msg;
-  worksStatus.appendChild(d);
-  if (withRetry) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = t("retry");
-    btn.onclick = () => loadBoard();
-    worksStatus.appendChild(btn);
-  }
-}
-
-function hideStatus() {
-  worksStatus.hidden = true;
-  worksStatus.textContent = "";
-}
-
-function updateHeaderAccountUi() {
-  const canPost = Boolean(currentUser && currentProfile && (isAdmin || isFriend));
-  openNewWorkBtn.hidden = !canPost;
-  pinCheckRow.hidden = !isAdmin;
-}
-
-function getFilteredWorks() {
-  const q = searchQuery.trim().toLowerCase();
-  return works.filter(w => {
-    if (catFilter !== "all" && uiCategoryKey(w.category) !== uiCategoryKey(catFilter)) return false;
-    if (!q) return true;
-    const author = profilesMap.get(w.author_id);
-    const hay = [
-      w.title,
-      w.body,
-      w.code_snippet,
-      w.link_label,
-      author?.nickname
-    ].filter(Boolean).join(" ").toLowerCase();
-    return hay.includes(q);
+function syncDeckCassetteState() {
+  miniDeck.classList.toggle("has-track", deckIndex >= 0);
+  miniDeck.classList.toggle("is-playing", deckIndex >= 0 && deckPlaying);
+  tapes.forEach((o, idx) => {
+    const isLoaded = idx === deckIndex;
+    o.el.classList.toggle("deck-loaded", isLoaded);
+    o.el.classList.toggle("deck-playing", isLoaded && deckPlaying);
   });
 }
 
-async function toggleReaction(workId, emoji) {
-  if (!sb) return;
-  const existing = reactionsList.find(
-    r => r.work_id === workId && r.emoji === emoji && r.visitor_key === VISITOR_KEY
-  );
-
-  if (existing) {
-    reactionsList = reactionsList.filter(r => r.id !== existing.id);
-    renderBoard();
-    const { error } = await sb.from("work_reactions").delete().eq("id", existing.id);
-    if (error) {
-      console.error("Reaction delete error:", error);
-      await loadBoard();
-    }
-  } else {
-    const tempId = "temp_" + Date.now() + "_" + Math.random();
-    const optimistic = {
-      id: tempId,
-      work_id: workId,
-      emoji,
-      visitor_key: VISITOR_KEY,
-      user_id: currentUser?.id || null
-    };
-    reactionsList.push(optimistic);
-    renderBoard();
-
-    const { data, error } = await sb
-      .from("work_reactions")
-      .insert({
-        work_id: workId,
-        emoji,
-        visitor_key: VISITOR_KEY,
-        user_id: currentUser?.id || null
-      })
-      .select()
-      .single();
-
-    if (error) {
-      console.error("Reaction insert error:", error);
-      reactionsList = reactionsList.filter(r => r.id !== tempId);
-      renderBoard();
-    } else if (data) {
-      reactionsList = reactionsList.map(r => (r.id === tempId ? data : r));
-      renderBoard();
-    }
-  }
+function loadIntoDeck(idx, autoPlay = true) {
+  if (!D.length) return;
+  const safeIdx = ((idx % D.length) + D.length) % D.length;
+  deckIndex = safeIdx;
+  const item = D[safeIdx];
+  miniDeck.hidden = false;
+  deckTag.textContent = `DECK [${deckSource.toUpperCase()}] // SIDE ${item.ch === 2 ? "B" : "A"} · #${String(safeIdx + 1).padStart(2, "0")}`;
+  deckTrack.textContent = item.t;
+  syncSourceKeys();
+  deckFrameWrap.hidden = !deckScreenOpen;
+  if (deckScreenOpen || autoPlay) renderDeckStage(item, autoPlay);
+  else { deckStage.innerHTML = ""; deckPlaying = false; }
+  syncDeckCassetteState();
 }
 
-async function submitComment(workId, nameInput, bodyInput, submitBtn) {
-  if (!sb) return;
-  const defaultMemberName = cleanText(currentProfile?.nickname);
-  const authorName = cleanText(nameInput?.value || defaultMemberName).slice(0, 40);
-  const text = cleanText(bodyInput.value).slice(0, 600);
-  if (!authorName || !text) return;
+keyYt.onclick = () => { deckSource = "yt"; syncSourceKeys(); if (deckIndex >= 0) { deckScreenOpen = true; deckFrameWrap.hidden = false; renderDeckStage(D[deckIndex], true); syncDeckCassetteState(); } };
+keySp.onclick = () => { deckSource = "sp"; syncSourceKeys(); if (deckIndex >= 0) { deckScreenOpen = true; deckFrameWrap.hidden = false; renderDeckStage(D[deckIndex], true); syncDeckCassetteState(); } };
 
-  submitBtn.disabled = true;
-  try {
-    const { data, error } = await sb
-      .from("work_comments")
-      .insert({
-        work_id: workId,
-        user_id: currentUser?.id || null,
-        author_name: authorName,
-        body: text
-      })
-      .select()
-      .single();
-
-    if (error) {
-      alert(`${t("workSaveError")}: ${error.message}`);
-      return;
-    }
-
-    if (data) {
-      commentsList.push(data);
-    }
-    openCommentsSet.add(workId);
-    renderBoard();
-  } finally {
-    submitBtn.disabled = false;
+deckTogglePlayBtn.onclick = () => {
+  if (deckIndex < 0) return;
+  const item = D[deckIndex];
+  if (deckSource === "sp" || !extractYouTubeId(item?.u) || !deckStage.querySelector("iframe")) {
+    deckScreenOpen = true; deckFrameWrap.hidden = false; renderDeckStage(item, true); syncDeckCassetteState(); return;
   }
+  if (deckPlaying) { sendYtCommand("pauseVideo"); deckPlaying = false; }
+  else { sendYtCommand("playVideo"); deckPlaying = true; }
+  syncDeckCassetteState();
+};
+
+document.getElementById("deckPrevBtn").onclick = () => { if (D.length) loadIntoDeck(deckIndex - 1, deckScreenOpen || deckPlaying); };
+document.getElementById("deckNextBtn").onclick = () => { if (D.length) loadIntoDeck(deckIndex + 1, deckScreenOpen || deckPlaying); };
+deckViewBtn.onclick = () => {
+  deckScreenOpen = !deckScreenOpen;
+  deckFrameWrap.hidden = !deckScreenOpen;
+  if (deckScreenOpen && deckIndex >= 0 && !deckStage.querySelector("iframe")) renderDeckStage(D[deckIndex], false);
+};
+document.getElementById("deckCloseBtn").onclick = () => { deckIndex = -1; deckPlaying = false; deckStage.innerHTML = ""; miniDeck.hidden = true; syncDeckCassetteState(); };
+
+function normalizeLines(val) {
+  if (Array.isArray(val)) return val.map(s => String(s).trim()).filter(Boolean);
+  return String(val || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+}
+function normalizeRecommender(val) { const s = String(val ?? "").trim(); return s ? s : null; }
+function formatCreatedAtDDMMYYYY(val) {
+  if (!val) return null;
+  const raw = String(val).trim();
+  const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) return `${iso[3]}.${iso[2]}.${iso[1]}`;
+  const dmy = raw.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  if (dmy) return raw;
+  const p = new Date(raw);
+  if (Number.isNaN(p.getTime())) return null;
+  return `${String(p.getUTCDate()).padStart(2,"0")}.${String(p.getUTCMonth()+1).padStart(2,"0")}.${p.getUTCFullYear()}`;
 }
 
-async function deleteComment(commentId) {
-  if (!sb || !currentUser) return;
-  const { error } = await sb.from("work_comments").delete().eq("id", commentId);
-  if (error) {
-    alert(error.message);
-    return;
-  }
-  commentsList = commentsList.filter(c => c.id !== commentId);
-  renderBoard();
-}
-
-async function deleteWork(workId) {
-  if (!sb || !currentUser) return;
-  if (!window.confirm(t("confirmDeleteWork"))) return;
-  const { error } = await sb.from("works").delete().eq("id", workId);
-  if (error) {
-    alert(error.message);
-    return;
-  }
-  works = works.filter(w => w.id !== workId);
-  renderBoard();
-}
-
-function buildWorkCard(w, idx) {
-  const card = document.createElement("article");
-  const validStyles = ["pin", "tape", "magnet", "sticker", "terminal"];
-  const styleName = validStyles.includes(w.card_style) ? w.card_style : "pin";
-  card.className = `work-card style-${styleName}`;
-  card.id = `work-${w.id}`;
-
-  const tilt = Number.isFinite(Number(w.tilt_deg)) ? Number(w.tilt_deg) : 0;
-  card.style.setProperty("--tilt", `${tilt}deg`);
-  card.style.animationDelay = `${Math.min(idx, 8) * 40}ms`;
-
-  const author = profilesMap.get(w.author_id);
-  const accent = author && isSafeCssColor(author.accent_color) ? cleanText(author.accent_color) : "#C9718F";
-  card.style.setProperty("--card-accent", accent);
-
-  const topMeta = document.createElement("div");
-  topMeta.className = "work-top-meta";
-
-  const authorLink = document.createElement("a");
-  authorLink.className = "work-author";
-  authorLink.href = author ? `friends.html#friend-${author.id}` : "friends.html";
-
-  const nick = cleanText(author?.nickname) || "Member";
-  const avUrl = cleanText(author?.avatar_url);
-  if (avUrl && isSafeHttpUrl(avUrl)) {
-    const img = document.createElement("img");
-    img.className = "work-author-av";
-    img.referrerPolicy = "no-referrer";
-    img.src = avUrl;
-    img.alt = nick;
-    img.onerror = () => { img.style.display = "none"; };
-    authorLink.appendChild(img);
-  } else {
-    const ph = document.createElement("span");
-    ph.className = "work-author-ph";
-    ph.textContent = cleanText(author?.accent_symbol) || nick.slice(0, 1).toUpperCase();
-    authorLink.appendChild(ph);
-  }
-
-  const nickSpan = document.createElement("span");
-  nickSpan.textContent = `${nick} · ${formatShortDate(w.created_at)}`;
-  authorLink.appendChild(nickSpan);
-  topMeta.appendChild(authorLink);
-
-  const badges = document.createElement("div");
-  badges.className = "work-badges";
-  if (w.is_pinned) {
-    const pinB = document.createElement("span");
-    pinB.className = "pin-badge";
-    pinB.textContent = t("pinnedLabel");
-    badges.appendChild(pinB);
-  }
-  const catB = document.createElement("span");
-  catB.className = "cat-badge";
-  catB.textContent = categoryLabel(w.category);
-  badges.appendChild(catB);
-  topMeta.appendChild(badges);
-
-  card.appendChild(topMeta);
-
-  const titleEl = document.createElement("h2");
-  titleEl.className = "work-title";
-  titleEl.textContent = cleanText(w.title);
-  card.appendChild(titleEl);
-
-  if (cleanText(w.image_url) && isSafeHttpUrl(w.image_url)) {
-    const imgWrap = document.createElement("div");
-    imgWrap.className = "work-img-wrap";
-    const img = document.createElement("img");
-    img.className = "work-img";
-    img.referrerPolicy = "no-referrer";
-    img.loading = "lazy";
-    img.src = cleanText(w.image_url);
-    img.alt = cleanText(w.title);
-    img.onerror = () => { imgWrap.style.display = "none"; };
-    imgWrap.appendChild(img);
-    card.appendChild(imgWrap);
-  }
-
-  if (cleanText(w.body)) {
-    const bodyEl = document.createElement("p");
-    bodyEl.className = "work-body";
-    bodyEl.textContent = cleanText(w.body);
-    card.appendChild(bodyEl);
-  }
-
-  if (cleanText(w.code_snippet)) {
-    const pre = document.createElement("pre");
-    pre.className = "work-code";
-    pre.textContent = w.code_snippet;
-    card.appendChild(pre);
-  }
-
-  if (cleanText(w.link_url) && isSafeHttpUrl(w.link_url)) {
-    const lRow = document.createElement("div");
-    lRow.className = "work-link-row";
-    const a = document.createElement("a");
-    a.className = "work-ext-link";
-    a.href = cleanText(w.link_url);
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.textContent = cleanText(w.link_label) || t("openLinkDefault");
-    lRow.appendChild(a);
-    card.appendChild(lRow);
-  }
-
-  const reactBar = document.createElement("div");
-  reactBar.className = "reactions-bar";
-  const workReacts = reactionsList.filter(r => r.work_id === w.id);
-
-  REACTION_EMOJIS.forEach(emoji => {
-    const count = workReacts.filter(r => r.emoji === emoji).length;
-    const isMine = workReacts.some(r => r.emoji === emoji && r.visitor_key === VISITOR_KEY);
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "react-btn" + (isMine ? " active" : "");
-    btn.textContent = count > 0 ? `${emoji} ${count}` : emoji;
-    btn.onclick = () => toggleReaction(w.id, emoji);
-    reactBar.appendChild(btn);
-  });
-  card.appendChild(reactBar);
-
-  const workComments = commentsList.filter(c => c.work_id === w.id);
-  const actionsRow = document.createElement("div");
-  actionsRow.className = "work-actions-row";
-
-  const comToggle = document.createElement("button");
-  comToggle.type = "button";
-  comToggle.className = "comments-toggle";
-  const isOpen = openCommentsSet.has(w.id);
-  comToggle.textContent = `${isOpen ? "▾" : "▸"} ${t("commentsBtn")} (${workComments.length})`;
-  comToggle.onclick = () => {
-    if (openCommentsSet.has(w.id)) openCommentsSet.delete(w.id);
-    else openCommentsSet.add(w.id);
-    renderBoard();
+function mapRowToTrack(row) {
+  return {
+    id: row.id, t: row.title || "", u: row.youtube_url || "", sp: String(row.spotify_url || "").trim(),
+    ch: Number(row.chapter) === 2 ? 2 : 1, sort_order: Number(row.sort_order ?? 100),
+    is_published: Boolean(row.is_published ?? true), recommended_by: normalizeRecommender(row.recommended_by),
+    created_at: row.created_at || null, ru: normalizeLines(row.description_ru),
+    uk: normalizeLines(row.description_uk), en: normalizeLines(row.description_en)
   };
-  actionsRow.appendChild(comToggle);
+}
 
-  if (currentUser && (currentUser.id === w.author_id || isAdmin)) {
-    const adminBtns = document.createElement("div");
-    adminBtns.className = "work-admin-btns";
+function getTrackReplies(trackId) {
+  const k = String(trackId);
+  return repliesByTrack.has(k) ? repliesByTrack.get(k) : (localRepliesStore.get(k) || []);
+}
+function setTrackReplies(trackId, list) {
+  const k = String(trackId);
+  repliesByTrack.set(k, list);
+  localRepliesStore.set(k, list);
+}
 
-    const editB = document.createElement("button");
-    editB.type = "button";
-    editB.className = "mini-btn";
-    editB.textContent = t("editBtn");
-    editB.onclick = () => openWorkModal(w, editB);
+function pickProfileName(p) {
+  return String(p?.username || p?.nickname || "").trim();
+}
 
-    const delB = document.createElement("button");
-    delB.type = "button";
-    delB.className = "mini-btn danger";
-    delB.textContent = t("deleteBtn");
-    delB.onclick = () => deleteWork(w.id);
+async function hydrateProfilesForReplies(items) {
+  if (!sb || !Array.isArray(items) || !items.length) return;
+  const ids = [...new Set(items.map(r => r.user_id).filter(Boolean).filter(id => !profilesMap.has(id)))];
+  if (!ids.length) return;
+  const { data } = await sb.from("profiles").select("*").in("id", ids);
+  (data || []).forEach(p => {
+    const norm = normalizeProfileRow(p);
+    if (norm) profilesMap.set(p.id, norm);
+  });
+}
 
-    adminBtns.append(editB, delB);
-    actionsRow.appendChild(adminBtns);
+async function loadTrackReplies(trackId) {
+  const k = String(trackId);
+  if (!sb || !hasTrackRepliesTable || k.startsWith("fb-")) return;
+  const { data, error } = await sb.from("track_replies").select("*").eq("track_id", k).order("created_at", { ascending: true });
+  if (error) {
+    if (error.code === "42P01" || String(error.message || "").includes("does not exist")) hasTrackRepliesTable = false;
+    return;
   }
-  card.appendChild(actionsRow);
+  const rows = data || [];
+  await hydrateProfilesForReplies(rows);
+  setTrackReplies(k, rows);
+}
 
-  const comBox = document.createElement("div");
-  comBox.className = "comments-panel";
-  comBox.hidden = !isOpen;
+function renderBranchSheet(el, track) {
+  const dict = U[lang] || U.ru;
+  const titleEl = el.querySelector(".branch-title");
+  const collapseBtn = el.querySelector(".branch-collapse");
+  const listEl = el.querySelector(".branch-list");
+  const nameInput = el.querySelector(".branch-name");
+  const textInput = el.querySelector(".branch-text");
+  const sendBtn = el.querySelector(".branch-send");
+  const toggleBtn = el.querySelector(".branch-toggle-btn");
 
-  workComments.forEach(c => {
-    const item = document.createElement("div");
-    item.className = "comment-item";
+  const items = getTrackReplies(track.id);
+  toggleBtn.textContent = `${dict.branchBtn} (${items.length})`;
+  titleEl.textContent = `${dict.branchTitle} · ${items.length}`;
+  collapseBtn.textContent = dict.branchCollapse;
+  if (currentUser && pickProfileName(currentProfile)) {
+    nameInput.value = pickProfileName(currentProfile);
+    nameInput.readOnly = true;
+  } else {
+    nameInput.readOnly = false;
+    nameInput.placeholder = dict.branchNamePh;
+  }
+  textInput.placeholder = dict.branchTextPh;
+  sendBtn.textContent = dict.branchSend;
 
-    const head = document.createElement("div");
-    head.className = "comment-head";
+  listEl.innerHTML = "";
+  if (!items.length) {
+    const empty = document.createElement("div");
+    empty.className = "branch-empty";
+    empty.textContent = dict.branchEmpty;
+    listEl.appendChild(empty);
+    return;
+  }
 
-    const left = document.createElement("span");
-    left.textContent = cleanText(c.author_name) || "Guest";
+  items.forEach(item => {
+    const prof = item.user_id ? profilesMap.get(item.user_id) : null;
+    const displayAuthor = pickProfileName(prof) || item.author_name || dict.guest;
+    const avatarVal = prof?.avatar_url || (item.user_id === currentUser?.id ? currentProfile?.avatar_url : null);
+
+    const row = document.createElement("div");
+    row.className = "branch-item";
+
+    const top = document.createElement("div");
+    top.className = "branch-item-top";
+
+    const who = document.createElement("span");
+    who.className = "branch-author";
+    who.append(renderAvatarNode(avatarVal, displayAuthor, 18), document.createTextNode(displayAuthor));
 
     const right = document.createElement("span");
     right.style.display = "inline-flex";
     right.style.alignItems = "center";
     right.style.gap = "6px";
 
-    const dt = document.createElement("span");
-    dt.className = "comment-date";
-    dt.textContent = formatShortDate(c.created_at);
-    right.appendChild(dt);
-
-    if (currentUser && (isAdmin || c.user_id === currentUser.id)) {
-      const delC = document.createElement("button");
-      delC.type = "button";
-      delC.className = "mini-btn danger";
-      delC.style.padding = "0 5px";
-      delC.textContent = t("commentDelete");
-      delC.onclick = () => deleteComment(c.id);
-      right.appendChild(delC);
+    const dateText = formatCreatedAtDDMMYYYY(item.created_at);
+    if (dateText) {
+      const dt = document.createElement("span");
+      dt.textContent = dateText;
+      right.appendChild(dt);
     }
 
-    head.append(left, right);
-
-    const body = document.createElement("div");
-    body.className = "comment-body";
-    body.textContent = cleanText(c.body);
-
-    item.append(head, body);
-    comBox.appendChild(item);
-  });
-
-  const cForm = document.createElement("form");
-  cForm.className = "comment-form";
-
-  let nameInput = null;
-  if (!currentProfile) {
-    nameInput = document.createElement("input");
-    nameInput.className = "comment-input";
-    nameInput.type = "text";
-    nameInput.maxLength = 40;
-    nameInput.required = true;
-    nameInput.placeholder = t("commentNamePh");
-    cForm.appendChild(nameInput);
-  }
-
-  const row = document.createElement("div");
-  row.className = "comment-form-row";
-
-  const bodyInput = document.createElement("input");
-  bodyInput.className = "comment-input";
-  bodyInput.type = "text";
-  bodyInput.maxLength = 600;
-  bodyInput.required = true;
-  bodyInput.placeholder = currentProfile
-    ? `${cleanText(currentProfile.nickname)}: ${t("commentBodyPh")}`
-    : t("commentBodyPh");
-
-  const subBtn = document.createElement("button");
-  subBtn.type = "submit";
-  subBtn.className = "comment-submit";
-  subBtn.textContent = t("commentSend");
-
-  row.append(bodyInput, subBtn);
-  cForm.appendChild(row);
-
-  cForm.onsubmit = e => {
-    e.preventDefault();
-    submitComment(w.id, nameInput, bodyInput, subBtn);
-  };
-
-  comBox.appendChild(cForm);
-  card.appendChild(comBox);
-
-  return card;
-}
-
-function renderBoard() {
-  worksBoard.innerHTML = "";
-  const list = getFilteredWorks();
-  worksCount.textContent = `${list.length} / ${works.length}`;
-
-  if (!list.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty-state";
-    empty.textContent = t("empty");
-    worksBoard.appendChild(empty);
-    return;
-  }
-
-  list.forEach((w, idx) => {
-    worksBoard.appendChild(buildWorkCard(w, idx));
-  });
-}
-
-async function loadBoard() {
-  if (!sb) {
-    works = [];
-    renderBoard();
-    showStatus(t("dbUnavailable"), true, false);
-    return;
-  }
-
-  hideStatus();
-  worksCount.textContent = t("loading");
-
-  try {
-    const [worksRes, profRes, reactRes, commRes] = await Promise.all([
-      sb.from("works").select("*").order("is_pinned", { ascending: false }).order("created_at", { ascending: false }),
-      sb.from("profiles").select("id, nickname, avatar_url, accent_color, accent_symbol, role, is_active"),
-      sb.from("work_reactions").select("*"),
-      sb.from("work_comments").select("*").order("created_at", { ascending: true })
-    ]);
-
-    if (worksRes.error) {
-      console.error("Works load error:", worksRes.error);
-      works = [];
-      renderBoard();
-      showStatus(`${t("loadError")} (${worksRes.error.message}).`, true, true);
-      return;
-    }
-
-    works = Array.isArray(worksRes.data) ? worksRes.data : [];
-    profilesMap = new Map();
-    if (!profRes.error && Array.isArray(profRes.data)) {
-      profRes.data.forEach(p => profilesMap.set(p.id, p));
-    }
-    reactionsList = !reactRes.error && Array.isArray(reactRes.data) ? reactRes.data : [];
-    commentsList = !commRes.error && Array.isArray(commRes.data) ? commRes.data : [];
-
-    renderBoard();
-  } catch (err) {
-    console.error("Works unexpected error:", err);
-    works = [];
-    renderBoard();
-    showStatus(`${t("loadError")} (${err?.message || err}).`, true, true);
-  }
-}
-
-function randomBoardTilt() {
-  const angles = [-1.4, -0.9, -0.4, 0.5, 1.1, 1.5];
-  return angles[Math.floor(Math.random() * angles.length)];
-}
-
-function openWorkModal(workObj = null, triggerEl = null) {
-  if (!currentUser || !currentProfile) return;
-  editingWorkId = workObj ? workObj.id : null;
-  lastFocusedBeforeModal = triggerEl || document.activeElement;
-  workModalMsg.textContent = "";
-  workModalMsg.className = "modal-msg";
-  workModalHeading.textContent = workObj ? t("editWorkTitle") : t("newWorkTitle");
-
-  document.getElementById("workTitleInput").value = workObj?.title || "";
-  document.getElementById("workCategorySelect").value = workObj ? uiCategoryKey(workObj.category) : "programs";
-  document.getElementById("workStyleSelect").value = workObj?.card_style || "pin";
-  document.getElementById("workBodyInput").value = workObj?.body || "";
-  document.getElementById("workImageInput").value = workObj?.image_url || "";
-  document.getElementById("workLinkInput").value = workObj?.link_url || "";
-  document.getElementById("workLinkLabelInput").value = workObj?.link_label || "";
-  document.getElementById("workCodeInput").value = workObj?.code_snippet || "";
-  document.getElementById("workPinnedInput").checked = Boolean(workObj?.is_pinned);
-
-  workModal.hidden = false;
-  document.getElementById("workTitleInput").focus();
-}
-
-function closeWorkModal() {
-  if (workModal.hidden) return;
-  workModal.hidden = true;
-  editingWorkId = null;
-  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
-    lastFocusedBeforeModal.focus({ preventScroll: true });
-    lastFocusedBeforeModal = null;
-  }
-}
-
-workForm.onsubmit = async e => {
-  e.preventDefault();
-  if (!sb || !currentUser || !currentProfile) return;
-
-  const title = cleanText(document.getElementById("workTitleInput").value).slice(0, 90);
-  if (!title) return;
-
-  saveWorkBtn.disabled = true;
-  saveWorkBtn.textContent = t("savingBtn");
-  workModalMsg.textContent = "";
-  workModalMsg.className = "modal-msg";
-
-  const imgVal = cleanText(document.getElementById("workImageInput").value);
-  const linkVal = cleanText(document.getElementById("workLinkInput").value);
-
-  const payload = {
-    title,
-    category: normalizeDbCategory(document.getElementById("workCategorySelect").value),
-    card_style: document.getElementById("workStyleSelect").value || "pin",
-    body: cleanText(document.getElementById("workBodyInput").value),
-    image_url: imgVal || null,
-    link_url: linkVal || null,
-    link_label: cleanText(document.getElementById("workLinkLabelInput").value),
-    code_snippet: document.getElementById("workCodeInput").value || "",
-    is_pinned: isAdmin ? document.getElementById("workPinnedInput").checked : false
-  };
-
-  try {
-    let err = null;
-    if (editingWorkId) {
-      const res = await sb.from("works").update(payload).eq("id", editingWorkId);
-      err = res.error;
-    } else {
-      const insertPayload = {
-        ...payload,
-        author_id: currentProfile.id,
-        tilt_deg: randomBoardTilt()
+    const canDelete = Boolean(currentUser && (isAdmin || (item.user_id && item.user_id === currentUser.id)));
+    if (canDelete && sb && hasTrackRepliesTable && !String(item.id || "").startsWith("loc-")) {
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "branch-del";
+      del.textContent = "×";
+      del.onclick = async () => {
+        const { error } = await sb.from("track_replies").delete().eq("id", item.id);
+        if (!error) {
+          setTrackReplies(track.id, getTrackReplies(track.id).filter(r => r.id !== item.id));
+          renderBranchSheet(el, track);
+        }
       };
-      const res = await sb.from("works").insert(insertPayload);
-      err = res.error;
+      right.appendChild(del);
     }
 
-    if (err) {
-      workModalMsg.textContent = `${t("workSaveError")}: ${err.message}${err.code ? ` [${err.code}]` : ""}`;
-      return;
-    }
+    top.append(who, right);
+    const body = document.createElement("div");
+    body.className = "branch-item-body";
+    body.textContent = item.message;
 
-    await loadBoard();
-    workModalMsg.textContent = t("workSaved");
-    workModalMsg.className = "modal-msg ok";
-    setTimeout(() => closeWorkModal(), 400);
-  } catch (ex) {
-    workModalMsg.textContent = `${t("workSaveError")}: ${ex?.message || ex}`;
-  } finally {
-    saveWorkBtn.disabled = false;
-    saveWorkBtn.textContent = t("publishBtn");
+    row.append(top, body);
+    listEl.appendChild(row);
+  });
+}
+
+function showStatus(msg, isErr = false, withRetry = false) {
+  statusEl.hidden = false;
+  statusEl.className = "status-box" + (isErr ? " err" : "");
+  statusEl.innerHTML = "";
+  const p = document.createElement("div");
+  p.textContent = msg;
+  statusEl.appendChild(p);
+  if (withRetry) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Повторить загрузку";
+    btn.onclick = () => loadTracks();
+    statusEl.appendChild(btn);
   }
+}
+function hideStatus() { statusEl.hidden = true; statusEl.textContent = ""; }
+
+function renderTapeMeta(o, d) {
+  const metaEl = o.el.querySelector(".tape-meta");
+  if (!metaEl) return;
+  metaEl.innerHTML = "";
+  const rec = normalizeRecommender(d.recommended_by);
+  const dateStr = formatCreatedAtDDMMYYYY(d.created_at);
+  if (!rec && !dateStr) { metaEl.hidden = true; return; }
+  metaEl.hidden = false;
+  const dict = U[lang] || U.ru;
+  if (rec) {
+    const line = document.createElement("div");
+    line.className = "tape-meta-line";
+    line.append(document.createTextNode(dict.recBy + ": "));
+    const s = document.createElement("span"); s.className = "tape-meta-val"; s.textContent = rec;
+    line.appendChild(s); metaEl.appendChild(line);
+  }
+  if (dateStr) {
+    const line = document.createElement("div");
+    line.className = "tape-meta-line";
+    line.append(document.createTextNode(dict.addedAt + ": "));
+    const s = document.createElement("span"); s.className = "tape-meta-val"; s.textContent = dateStr;
+    line.appendChild(s); metaEl.appendChild(line);
+  }
+}
+
+function buildTapeElement(d, i) {
+  const el = document.createElement("article");
+  el.className = "tape";
+  const sideLabel = `SIDE ${d.ch === 2 ? "B" : "A"} · #${String(i + 1).padStart(2, "0")}`;
+  el.innerHTML =
+    '<button type="button" class="spine" aria-expanded="false" aria-controls="p' + i + '">' +
+      '<span class="face">' +
+        '<span class="cassette-top"><span class="cassette-title"></span><span class="cassette-side">' + sideLabel + '</span></span>' +
+        '<span class="cassette-window" aria-hidden="true"><span class="reel">' + REEL_SVG + '</span><span class="tape-ribbon"></span><span class="reel">' + REEL_SVG + '</span></span>' +
+        '<span class="cassette-skirt" aria-hidden="true"></span>' +
+        '<span class="folded-note" aria-hidden="true"><span class="folded-crease"></span><span class="folded-lines"><span></span><span></span></span><span class="folded-caption"></span></span>' +
+      '</span>' +
+    '</button>' +
+    '<div class="paper" id="p' + i + '">' +
+      '<div class="body-wrap"></div>' +
+      '<div class="tape-meta" hidden></div>' +
+      '<div class="paper-links"><a target="_blank" rel="noopener"></a><button type="button" class="deck-trigger"></button><button type="button" class="branch-toggle-btn" aria-expanded="false"></button></div>' +
+      '<div class="branch-wrap"><div class="branch-sheet" hidden><div class="branch-head"><span class="branch-title"></span><button type="button" class="branch-collapse"></button></div><div class="branch-list"></div><form class="branch-form"><input type="text" class="branch-name" maxlength="24"><textarea class="branch-text" maxlength="400"></textarea><div class="branch-submit-row"><button type="submit" class="branch-send"></button><span class="branch-status"></span></div></form></div></div>' +
+      '<div class="acts"><button type="button" class="less"></button><button type="button" class="shut"></button></div>' +
+      '<button type="button" class="fold"></button>' +
+    '</div>';
+
+  const o = { el, n: 1 };
+  const s = el.querySelector(".spine");
+  el.querySelector(".cassette-title").textContent = d.t;
+  el.querySelector("a").href = d.u;
+  el.querySelector(".deck-trigger").onclick = (ev) => { ev.stopPropagation(); loadIntoDeck(i, deckScreenOpen); };
+
+  const branchBtn = el.querySelector(".branch-toggle-btn");
+  const branchSheet = el.querySelector(".branch-sheet");
+  const branchCollapse = el.querySelector(".branch-collapse");
+  const branchForm = el.querySelector(".branch-form");
+  const branchStatus = el.querySelector(".branch-status");
+
+  async function toggleBranchSheet(forceOpen) {
+    const nextOpen = typeof forceOpen === "boolean" ? forceOpen : branchSheet.hidden;
+    branchSheet.hidden = !nextOpen;
+    branchBtn.setAttribute("aria-expanded", String(nextOpen));
+    if (nextOpen) {
+      await loadTrackReplies(d.id);
+      renderBranchSheet(el, d);
+    }
+  }
+
+  branchBtn.onclick = async (ev) => { ev.stopPropagation(); await toggleBranchSheet(); };
+  branchCollapse.onclick = (ev) => { ev.stopPropagation(); toggleBranchSheet(false); branchBtn.focus({ preventScroll: true }); };
+
+  branchForm.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const dict = U[lang] || U.ru;
+    const nameInput = el.querySelector(".branch-name");
+    const textInput = el.querySelector(".branch-text");
+    const profileName = pickProfileName(currentProfile);
+    const authorName = (currentUser && profileName) ? profileName : (nameInput.value.trim() || dict.guest);
+    const msg = textInput.value.trim();
+    if (!msg) { branchStatus.textContent = dict.branchNeedText; return; }
+    branchStatus.textContent = "...";
+
+    if (sb && hasTrackRepliesTable && !String(d.id).startsWith("fb-")) {
+      const insertPayload = {
+        track_id: String(d.id),
+        author_name: authorName,
+        message: msg,
+        user_id: currentUser ? currentUser.id : null
+      };
+      const { data, error } = await sb.from("track_replies").insert(insertPayload).select("*").single();
+      if (!error && data) {
+        if (currentUser && currentProfile) profilesMap.set(currentUser.id, currentProfile);
+        setTrackReplies(d.id, [...getTrackReplies(d.id), data]);
+        textInput.value = "";
+        renderBranchSheet(el, d);
+        branchStatus.textContent = dict.branchSaved;
+        return;
+      }
+      if (error && (error.code === "42P01" || String(error.message || "").includes("does not exist"))) hasTrackRepliesTable = false;
+    }
+
+    const localItem = {
+      id: "loc-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      track_id: String(d.id),
+      author_name: authorName,
+      user_id: currentUser ? currentUser.id : null,
+      message: msg,
+      created_at: new Date().toISOString()
+    };
+    setTrackReplies(d.id, [...getTrackReplies(d.id), localItem]);
+    textInput.value = "";
+    renderBranchSheet(el, d);
+    branchStatus.textContent = dict.branchSaved;
+  };
+
+  o.set = v => { el.classList.toggle("open", v); s.setAttribute("aria-expanded", String(v)); };
+  s.onclick = () => { const v = !el.classList.contains("open"); if (!v) { o.n = 1; draw(o, d); } o.set(v); };
+  el.querySelector(".less").onclick = () => { o.n = 1; draw(o, d); };
+  el.querySelector(".shut").onclick = () => { o.n = 1; draw(o, d); o.set(false); s.focus({ preventScroll: true }); };
+  el.querySelector(".fold").onclick = () => { o.n++; draw(o, d); };
+  return { el, o };
+}
+
+function renderChapterShelves(container, itemsWithIdx) {
+  container.innerHTML = "";
+  for (let start = 0; start < itemsWithIdx.length; start += 2) {
+    const shelfRow = document.createElement("div");
+    shelfRow.className = "cabinet-shelf";
+    const pair = itemsWithIdx.slice(start, start + 2);
+    pair.forEach(({ d, i }) => { const { el, o } = buildTapeElement(d, i); shelfRow.appendChild(el); tapes.push({ el, o, i }); });
+    if (pair.length === 1) {
+      const spacer = document.createElement("div");
+      spacer.className = "shelf-slot-empty";
+      spacer.setAttribute("aria-hidden", "true");
+      shelfRow.appendChild(spacer);
+    }
+    container.appendChild(shelfRow);
+  }
+}
+
+function renderTapes() {
+  shelf.innerHTML = ""; shelf2.innerHTML = ""; tapes = [];
+  const ch1Items = [], ch2Items = [];
+  D.forEach((d, i) => (d.ch === 2 ? ch2Items : ch1Items).push({ d, i }));
+  renderChapterShelves(shelf, ch1Items);
+  renderChapterShelves(shelf2, ch2Items);
+  setLang(lang);
+  syncDeckCassetteState();
+}
+
+function bindTapeKeyboard() {
+  const spines = () => Array.from(document.querySelectorAll("#shelf .spine, #shelf2 .spine"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!cmsDrawer.hidden) { closeCmsDrawer(); return; }
+      if (cornerModal && !cornerModal.hidden) { cornerModal.hidden = true; return; }
+      if (!authModal.hidden) { authModal.hidden = true; return; }
+      if (!profileModal.hidden) { profileModal.hidden = true; return; }
+    }
+    const active = document.activeElement;
+    if (!active || !active.classList.contains("spine") || active.closest("#cmsDrawer") || active.closest("#authModal")) return;
+    const list = spines();
+    const idx = list.indexOf(active);
+    if (idx === -1) return;
+    let nextIdx = null;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") nextIdx = (idx + 1) % list.length;
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") nextIdx = (idx - 1 + list.length) % list.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = list.length - 1;
+    if (nextIdx !== null) { e.preventDefault(); list[nextIdx].focus({ preventScroll: false }); }
+  });
+}
+bindTapeKeyboard();
+
+function draw(o, d) {
+  const q = c => o.el.querySelector(c);
+  const lines = Array.isArray(d[lang]) && d[lang].length ? d[lang] : (d.ru || d.uk || d.en || []);
+  const rest = o.n < lines.length;
+  const wrap = q(".body-wrap"); wrap.innerHTML = "";
+  const shown = lines.slice(0, o.n);
+  shown.forEach((line, idx) => { const p = document.createElement("p"); p.textContent = line + (rest && idx === shown.length - 1 ? " …" : ""); wrap.appendChild(p); });
+  renderTapeMeta(o, d);
+  q(".fold").textContent = U[lang].m; q(".fold").hidden = !rest;
+  q(".less").textContent = U[lang].x; q(".less").hidden = o.n < 2;
+  q(".shut").textContent = U[lang].z;
+}
+
+function setLang(l) {
+  lang = U[l] ? l : "ru";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(e => { if (U[lang][e.dataset.t] !== undefined) e.textContent = U[lang][e.dataset.t]; });
+  ch1Count.textContent = `${D.filter(d => d.ch !== 2).length} ${U[lang].tapesUnit}`;
+  ch2Count.textContent = `${D.filter(d => d.ch === 2).length} ${U[lang].tapesUnit}`;
+  deckViewBtn.textContent = U[lang].deckScreen;
+  renderAuthSlots();
+  tapes.forEach(({ el, o, i }) => {
+    const item = D[i]; if (!item) return;
+    const cap = el.querySelector(".folded-caption"); if (cap) cap.textContent = U[lang].b;
+    const trig = el.querySelector(".deck-trigger"); if (trig) trig.textContent = U[lang].inDeck;
+    el.querySelector("a").textContent = U[lang][(item.u || "").includes("results?") ? "y" : "w"];
+    draw(o, item);
+    renderBranchSheet(el, item);
+  });
+  document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+
+async function loadTracks() {
+  if (!sb) { D = [...FALLBACK_D]; renderTapes(); showStatus("Ключи Supabase ещё не прописаны — показан локальный список кассет.", false, false); return; }
+  hideStatus();
+  const { data, error } = await sb.from("tracks").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: true });
+  if (error) { D = [...FALLBACK_D]; renderTapes(); showStatus("Не удалось загрузить кассеты из Supabase (" + error.message + "). Показан резервный список.", true, true); return; }
+  allTracks = (data || []).map(mapRowToTrack);
+  D = allTracks.filter(t => t.is_published);
+  if (!D.length && !isAdmin) { D = [...FALLBACK_D]; renderTapes(); showStatus("В таблице tracks пока нет опубликованных записей — показан резервный список.", false, true); return; }
+  renderTapes();
+  if (isAdmin) renderCmsList();
+}
+
+const cmsDrawerTab = document.getElementById("cmsDrawerTab");
+const cmsDrawer = document.getElementById("cmsDrawer");
+const cmsBackdrop = document.getElementById("cmsBackdrop");
+const cmsUser = document.getElementById("cmsUser");
+const cmsForm = document.getElementById("cmsForm");
+const cmsMsg = document.getElementById("cmsMsg");
+const cmsList = document.getElementById("cmsList");
+const authModal = document.getElementById("authModal");
+const authForm = document.getElementById("authForm");
+const authMsg = document.getElementById("authMsg");
+const trSourceLang = document.getElementById("trSourceLang");
+const trRunBtn = document.getElementById("trRunBtn");
+const trStatus = document.getElementById("trStatus");
+
+function openCmsDrawer() { if (!isAdmin) return; cmsDrawer.hidden = false; cmsBackdrop.hidden = false; cmsDrawerTab.setAttribute("aria-expanded", "true"); }
+function closeCmsDrawer() { cmsDrawer.hidden = true; cmsBackdrop.hidden = true; cmsDrawerTab.setAttribute("aria-expanded", "false"); }
+cmsDrawerTab.onclick = openCmsDrawer; cmsBackdrop.onclick = closeCmsDrawer; document.getElementById("cmsDrawerCloseBtn").onclick = closeCmsDrawer;
+
+function resetCmsForm() {
+  document.getElementById("cmsId").value = ""; document.getElementById("cmsTitle").value = ""; document.getElementById("cmsUrl").value = "";
+  document.getElementById("cmsSpotifyUrl").value = ""; document.getElementById("cmsChapter").value = "1"; document.getElementById("cmsRecommendedBy").value = "";
+  document.getElementById("cmsSort").value = String(allTracks.length + 1); document.getElementById("cmsPub").checked = true;
+  document.getElementById("cmsRu").value = ""; document.getElementById("cmsUk").value = ""; document.getElementById("cmsEn").value = "";
+  trStatus.textContent = ""; cmsMsg.textContent = "";
+}
+
+function fillCmsForm(track) {
+  openCmsDrawer();
+  document.getElementById("cmsId").value = track.id || ""; document.getElementById("cmsTitle").value = track.t || ""; document.getElementById("cmsUrl").value = track.u || "";
+  document.getElementById("cmsSpotifyUrl").value = track.sp || ""; document.getElementById("cmsChapter").value = String(track.ch || 1);
+  document.getElementById("cmsRecommendedBy").value = normalizeRecommender(track.recommended_by) || ""; document.getElementById("cmsSort").value = String(track.sort_order ?? 100);
+  document.getElementById("cmsPub").checked = Boolean(track.is_published); document.getElementById("cmsRu").value = (track.ru || []).join("\n");
+  document.getElementById("cmsUk").value = (track.uk || []).join("\n"); document.getElementById("cmsEn").value = (track.en || []).join("\n");
+  trStatus.textContent = ""; cmsMsg.textContent = "Редактируется: " + (track.t || ""); cmsDrawer.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+trRunBtn.onclick = async () => {
+  if (!sb || !isAdmin) { trStatus.textContent = "Нужен вход в CMS."; return; }
+  const src = trSourceLang.value;
+  const fieldMap = { ru: "cmsRu", uk: "cmsUk", en: "cmsEn" };
+  const sourceLines = normalizeLines(document.getElementById(fieldMap[src]).value);
+  if (!sourceLines.length) { trStatus.textContent = "Сначала напиши текст на выбранном языке."; return; }
+  const targetLangs = ["ru", "uk", "en"].filter(l => l !== src);
+  trRunBtn.disabled = true; trStatus.textContent = "Перевожу...";
+  try {
+    const { data, error } = await sb.functions.invoke(TRANSLATE_FUNCTION_NAME, { body: { sourceLang: src, targetLangs, paragraphs: sourceLines } });
+    if (error || !data?.translations) throw new Error(error?.message || "Функция перевода не ответила");
+    targetLangs.forEach(code => { if (Array.isArray(data.translations[code]) && data.translations[code].length) document.getElementById(fieldMap[code]).value = data.translations[code].join("\n"); });
+    trStatus.textContent = "Готово — проверь абзацы и жми сохранить.";
+  } catch (err) { trStatus.textContent = "Ошибка автоперевода: " + (err?.message || err); }
+  finally { trRunBtn.disabled = false; }
 };
 
+function renderCmsList() {
+  cmsList.innerHTML = "";
+  allTracks.forEach(track => {
+    const row = document.createElement("div"); row.className = "cms-row";
+    const info = document.createElement("div");
+    const title = document.createElement("div"); title.textContent = track.t;
+    const meta = document.createElement("div"); meta.className = "cms-row-meta";
+    const recPart = track.recommended_by ? ` • rec:${track.recommended_by}` : "";
+    const datePart = formatCreatedAtDDMMYYYY(track.created_at);
+    const createdPart = datePart ? ` • ${datePart}` : "";
+    const spPart = track.sp ? " • SP" : "";
+    meta.textContent = `гл.${track.ch} • порядок:${track.sort_order} • ${track.is_published ? "опубл." : "скрыто"}${spPart}${recPart}${createdPart}`;
+    info.append(title, meta);
+
+    const btns = document.createElement("div"); btns.className = "cms-row-btns";
+    const editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.textContent = "Изм."; editBtn.onclick = () => fillCmsForm(track);
+    const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.textContent = "Уд.";
+    delBtn.onclick = async () => {
+      if (!sb || !isAdmin || !track.id || String(track.id).startsWith("fb-")) return;
+      if (!confirm("Удалить кассету «" + track.t + "»?")) return;
+      const { error } = await sb.from("tracks").delete().eq("id", track.id);
+      if (error) { cmsMsg.textContent = "Ошибка удаления: " + error.message; return; }
+      cmsMsg.textContent = "Кассета удалена."; await loadTracks();
+    };
+    btns.append(editBtn, delBtn); row.append(info, btns); cmsList.appendChild(row);
+  });
+}
+
+cmsForm.onsubmit = async (e) => {
+  e.preventDefault();
+  if (!sb || !isAdmin) return;
+  cmsMsg.textContent = "";
+  const idVal = document.getElementById("cmsId").value.trim();
+  const payload = {
+    title: document.getElementById("cmsTitle").value.trim(), youtube_url: document.getElementById("cmsUrl").value.trim(),
+    spotify_url: document.getElementById("cmsSpotifyUrl").value.trim() || null, chapter: Number(document.getElementById("cmsChapter").value) === 2 ? 2 : 1,
+    recommended_by: normalizeRecommender(document.getElementById("cmsRecommendedBy").value), sort_order: Number(document.getElementById("cmsSort").value) || 100,
+    is_published: document.getElementById("cmsPub").checked, description_ru: normalizeLines(document.getElementById("cmsRu").value),
+    description_uk: normalizeLines(document.getElementById("cmsUk").value), description_en: normalizeLines(document.getElementById("cmsEn").value)
+  };
+  const query = idVal && !idVal.startsWith("fb-") ? sb.from("tracks").update(payload).eq("id", idVal) : sb.from("tracks").insert(payload);
+  const { error } = await query;
+  if (error) { cmsMsg.textContent = "Ошибка сохранения: " + error.message; return; }
+  cmsMsg.textContent = "Сохранено в Supabase."; resetCmsForm(); await loadTracks();
+};
+
+document.getElementById("cmsNewBtn").onclick = resetCmsForm;
+document.getElementById("cmsResetBtn").onclick = resetCmsForm;
+
 function applySharedAuthState(st) {
+  const prevAdmin = isAdmin;
   currentUser = st?.user || null;
   currentProfile = st?.profile || null;
   isAdmin = Boolean(st?.isAdmin);
-  isFriend = Boolean(st?.isFriend);
+
   if (currentProfile && currentUser) {
     profilesMap.set(currentUser.id, currentProfile);
   }
-  updateHeaderAccountUi();
-  renderBoard();
+
+  if (isAdmin) {
+    cmsDrawerTab.hidden = false;
+    cmsUser.textContent = pickProfileName(currentProfile) || currentUser?.email || currentUser?.id || "";
+    renderCmsList();
+    if (!prevAdmin && sb) loadTracks();
+  } else {
+    cmsDrawerTab.hidden = true;
+    closeCmsDrawer();
+    if (prevAdmin && sb) loadTracks();
+  }
+
+  tapes.forEach(({ el, i }) => { if (D[i]) renderBranchSheet(el, D[i]); });
 }
 
-document.getElementById("footerCornerBtn").onclick = () => {
-  if (!window.RetoyesAuth) return;
-  const st = window.RetoyesAuth.getState();
-  if (st.user) window.RetoyesAuth.openCorner();
-  else window.RetoyesAuth.openAuth("login");
-};
-openAuthBtn.onclick = () => {
+document.getElementById("openAuthBtn").onclick = () => {
   if (window.RetoyesAuth) window.RetoyesAuth.openAuth("login");
 };
 
-workModal.addEventListener("click", e => { if (e.target === workModal) closeWorkModal(); });
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && !workModal.hidden) {
-    e.preventDefault();
-    closeWorkModal();
-  }
-});
+document.getElementById("cmsLogoutBtn").onclick = () => {
+  if (window.RetoyesAuth) window.RetoyesAuth.signOut();
+};
 
-function setLang(l) {
-  lang = I18N[l] ? l : "ru";
-  try { localStorage.setItem("lang", lang); } catch (e) {}
-  applyTranslations();
-  window.dispatchEvent(new Event("languagechange"));
-}
-
-document.querySelectorAll("[data-l]").forEach(btn => {
-  btn.onclick = () => setLang(btn.dataset.l);
-});
+document.querySelectorAll("[data-l]").forEach(btn => { btn.onclick = () => setLang(btn.dataset.l); });
 
 let savedLang = null;
 try { savedLang = localStorage.getItem("lang"); } catch (e) {}
-lang = savedLang && I18N[savedLang] ? savedLang : "ru";
-applyTranslations();
+lang = savedLang && U[savedLang] ? savedLang : "ru";
+setLang(lang);
 
-async function initWorks() {
-  await loadBoard();
+(async () => {
+  await loadTracks();
   if (window.RetoyesAuth) {
     window.RetoyesAuth.onChange(applySharedAuthState);
   } else {
     window.addEventListener("retoyes:auth-changed", (e) => applySharedAuthState(e.detail));
   }
-}
-
-initWorks();
+})();
 </script>
 <script src="auth-ui.js"></script>
-</body>
-</html>
+</body></html>
