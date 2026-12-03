@@ -1279,6 +1279,7 @@ async function deleteComment(commentId) {
   }
   commentsList = commentsList.filter(c => c.id !== commentId);
   renderBoard();
+  if (isAdmin) renderWorksCms();
 }
 
 async function moderateWork(workId, nextStatus, confirmKey = null) {
