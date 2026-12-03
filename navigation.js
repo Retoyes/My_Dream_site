@@ -22,12 +22,15 @@
       headerRight.insertBefore(nav, authSlot || headerRight.firstChild);
     }
 
-    const lang = document.documentElement.lang || localStorage.getItem("lang") || "ru";
+    let storedLang = "ru";
+    try { storedLang = localStorage.getItem("lang") || "ru"; } catch (error) {}
+    const lang = document.documentElement.lang || storedLang;
     const language = ["ru", "uk", "en"].includes(lang) ? lang : "ru";
-    const currentPage = location.pathname.split("/").pop().toLowerCase() || "index.html";
+    const currentPage = window.location.pathname.split("/").pop().toLowerCase() || "index.html";
     const isHomeStyle = nav.classList.contains("top-links");
 
     nav.replaceChildren();
+    nav.classList.add("nav-links");
     for (const page of pages) {
       const link = document.createElement("a");
       link.href = page.href;
@@ -50,6 +53,8 @@
 
   function init() {
     renderNavigation();
+    window.setTimeout(renderNavigation, 0);
+    window.setTimeout(renderNavigation, 250);
     const observer = new MutationObserver(renderNavigation);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     window.addEventListener("languagechange", renderNavigation);
