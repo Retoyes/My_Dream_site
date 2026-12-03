@@ -2155,11 +2155,6 @@ let profilesById = new Map();
 let repliesByEntryId = new Map();
 let openThreadIds = new Set();
 
-let currentUser = null;
-let currentProfile = null;
-let isAdmin = false;
-let isFriend = false;
-
 const REACTIONS = [
   { id: "heart", glyph: "♡", labelKey: "reactionHeart" },
   { id: "star", glyph: "✦", labelKey: "reactionStar" },
@@ -2173,12 +2168,20 @@ let filterMood = "";
 let filterStyle = "all";
 let filterAuthor = "all";
 let sortOrder = "newest";
+let currentUser = null;
+let currentProfile = null;
+let isAdmin = false;
+let isFriend = false;
 let reactionsState = loadReactionsState();
 let reactionSyncInFlight = new Set();
 
 let activeModTab = "pending";
 let modEntries = [];
 let lastFocusedBeforeModal = null;
+
+function getReactionOwnerScope() {
+  return currentUser && currentUser.id ? `user:${currentUser.id}` : "guest";
+}
 
 function t(key) {
   const dict = I18N[lang] || I18N.ru;
@@ -2300,20 +2303,38 @@ bookletNextBtn.onclick = () => {
 function loadReactionsState() {
   try {
     const raw = localStorage.getItem(REACTIONS_PICKED_STORAGE_KEY);
-    if (!raw) return { counts: {}, picked: {} };
+    if (!raw) return { counts: {}, pickedByScope: {} };
     const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.pickedByScope === "object" && parsed.pickedByScope) {
+      return { counts: {}, pickedByScope: parsed.pickedByScope };
+    }
+    const legacyPicked = parsed && typeof parsed.picked === "object" && parsed.picked ? parsed.picked : {};
     return {
       counts: {},
-      picked: parsed && typeof parsed.picked === "object" && parsed.picked ? parsed.picked : {}
+      pickedByScope: Object.keys(legacyPicked).length ? { guest: legacyPicked } : {}
     };
   } catch (e) {
-    return { counts: {}, picked: {} };
+    return { counts: {}, pickedByScope: {} };
   }
+}
+
+function getScopedPickedMap() {
+  const scope = getReactionOwnerScope();
+  if (!reactionsState.pickedByScope || typeof reactionsState.pickedByScope !== "object") {
+    reactionsState.pickedByScope = {};
+  }
+  if (!reactionsState.pickedByScope[scope] || typeof reactionsState.pickedByScope[scope] !== "object") {
+    reactionsState.pickedByScope[scope] = {};
+  }
+  return reactionsState.pickedByScope[scope];
 }
 
 function savePickedReactions() {
   try {
-    localStorage.setItem(REACTIONS_PICKED_STORAGE_KEY, JSON.stringify({ picked: reactionsState.picked || {} }));
+    localStorage.setItem(
+      REACTIONS_PICKED_STORAGE_KEY,
+      JSON.stringify({ pickedByScope: reactionsState.pickedByScope || {} })
+    );
   } catch (e) {}
 }
 
@@ -2324,7 +2345,8 @@ function getEntryReactionCount(entryKey, reactionId) {
 }
 
 function hasUserPickedReaction(entryKey, reactionId) {
-  const list = reactionsState.picked?.[String(entryKey)];
+  const pickedMap = getScopedPickedMap();
+  const list = pickedMap[String(entryKey)];
   return Array.isArray(list) && list.includes(reactionId);
 }
 
@@ -2406,19 +2428,20 @@ async function toggleReaction(entryKey, reactionId, btnEl, countEl) {
   const inflightKey = `${key}:${reactionId}`;
   if (reactionSyncInFlight.has(inflightKey)) return;
 
+  const pickedMap = getScopedPickedMap();
   if (!reactionsState.counts[key]) reactionsState.counts[key] = {};
-  if (!Array.isArray(reactionsState.picked[key])) reactionsState.picked[key] = [];
+  if (!Array.isArray(pickedMap[key])) pickedMap[key] = [];
 
-  const pickedList = reactionsState.picked[key];
+  const pickedList = pickedMap[key];
   const already = pickedList.includes(reactionId);
   const delta = already ? -1 : 1;
   const prevCount = getEntryReactionCount(key, reactionId);
   const optimisticCount = Math.max(0, prevCount + delta);
 
   if (already) {
-    reactionsState.picked[key] = pickedList.filter(x => x !== reactionId);
+    pickedMap[key] = pickedList.filter(x => x !== reactionId);
   } else {
-    reactionsState.picked[key] = [...pickedList, reactionId];
+    pickedMap[key] = [...pickedList, reactionId];
   }
   reactionsState.counts[key][reactionId] = optimisticCount;
   savePickedReactions();
@@ -2486,9 +2509,15 @@ function syncAuthorModeUi() {
   updateCounter(gbName, nameCounter, 30);
 }
 
+gbName.addEventListener("input", () => {
+  if (authorMode === "guest" && !gbName.readOnly) {
+    savedGuestName = gbName.value;
+  }
+});
+
 modeGuestBtn.onclick = () => {
-  if (authorMode === "member") savedGuestName = gbName.value;
   authorMode = "guest";
+  gbName.readOnly = false;
   gbName.value = savedGuestName || "";
   setFeedback(gbFeedback, "");
   syncAuthorModeUi();
@@ -2496,16 +2525,18 @@ modeGuestBtn.onclick = () => {
 
 modeMemberBtn.onclick = () => {
   if (!canUseMemberMode()) return;
-  savedGuestName = gbName.value;
+  if (authorMode === "guest") {
+    savedGuestName = gbName.value;
+  }
   authorMode = "member";
   setFeedback(gbFeedback, "");
   syncAuthorModeUi();
 };
 
 function updateHeaderAccountUi() {
-  if (currentUser && (isAdmin || isFriend)) {
+  if (currentUser) {
     userCornerBtn.classList.add("signed-in");
-    const nick = cleanText(currentProfile?.nickname) || (isAdmin ? "OWNER" : "FRIEND");
+    const nick = cleanText(currentProfile?.nickname) || currentUser.email?.split("@")[0] || (isAdmin ? "OWNER" : "USER");
     userCornerLabel.textContent = nick;
     const av = cleanText(currentProfile?.avatar_url);
     if (av && isSafeHttpUrl(av)) {
@@ -2702,6 +2733,64 @@ function renderDecoRow() {
   });
 }
 
+function renderThreadRepliesList(listEl, key) {
+  listEl.innerHTML = "";
+  const replies = repliesByEntryId.get(key) || [];
+  if (!replies.length) {
+    const empty = document.createElement("div");
+    empty.className = "thread-empty";
+    empty.textContent = t("threadEmpty");
+    listEl.appendChild(empty);
+    return;
+  }
+  replies.forEach(rep => {
+    const item = document.createElement("div");
+    item.className = "thread-reply-item";
+
+    const top = document.createElement("div");
+    top.className = "thread-reply-top";
+
+    const author = document.createElement("span");
+    author.className = "thread-reply-author";
+    author.textContent = cleanText(rep.author_name) || t("previewPlaceholderName");
+
+    const dt = document.createElement("time");
+    dt.className = "thread-reply-date";
+    dt.textContent = formatEntryDate(rep.created_at);
+
+    top.append(author, dt);
+
+    const textEl = document.createElement("div");
+    textEl.className = "thread-reply-text";
+    textEl.textContent = rep.message;
+
+    item.append(top, textEl);
+    listEl.appendChild(item);
+  });
+}
+
+function refreshThreadDom(entryKey) {
+  const key = String(entryKey);
+  const card = document.querySelector(`[data-entry-id="${CSS.escape(key)}"]`);
+  if (!card) {
+    renderApprovedStream();
+    return;
+  }
+  const replies = repliesByEntryId.get(key) || [];
+  const isOpen = openThreadIds.has(key);
+  const toggleBtn = card.querySelector(".thread-toggle-btn");
+  if (toggleBtn) {
+    toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    toggleBtn.textContent = `💬 ${t("threadBtn").replace("{n}", String(replies.length))}`;
+  }
+  const box = card.querySelector(".thread-box");
+  if (box) {
+    box.hidden = !isOpen;
+    const listEl = box.querySelector(".thread-list");
+    if (listEl) renderThreadRepliesList(listEl, key);
+  }
+}
+
 function buildThreadBox(entryId) {
   const key = String(entryId);
   const replies = repliesByEntryId.get(key) || [];
@@ -2713,38 +2802,7 @@ function buildThreadBox(entryId) {
 
   const list = document.createElement("div");
   list.className = "thread-list";
-
-  if (!replies.length) {
-    const empty = document.createElement("div");
-    empty.className = "thread-empty";
-    empty.textContent = t("threadEmpty");
-    list.appendChild(empty);
-  } else {
-    replies.forEach(rep => {
-      const item = document.createElement("div");
-      item.className = "thread-reply-item";
-
-      const top = document.createElement("div");
-      top.className = "thread-reply-top";
-
-      const author = document.createElement("span");
-      author.className = "thread-reply-author";
-      author.textContent = cleanText(rep.author_name) || t("previewPlaceholderName");
-
-      const dt = document.createElement("time");
-      dt.className = "thread-reply-date";
-      dt.textContent = formatEntryDate(rep.created_at);
-
-      top.append(author, dt);
-
-      const textEl = document.createElement("div");
-      textEl.className = "thread-reply-text";
-      textEl.textContent = rep.message;
-
-      item.append(top, textEl);
-      list.appendChild(item);
-    });
-  }
+  renderThreadRepliesList(list, key);
 
   box.appendChild(list);
 
@@ -2828,7 +2886,8 @@ function buildThreadBox(entryId) {
       if (!repliesByEntryId.has(key)) repliesByEntryId.set(key, []);
       repliesByEntryId.get(key).push(data);
       msgInp.value = "";
-      renderApprovedStream();
+      sendBtn.disabled = false;
+      refreshThreadDom(key);
     } catch (err) {
       setFeedback(fb, `${t("threadErrSend")}: ${err?.message || err}`, "err");
       sendBtn.disabled = false;
@@ -2849,6 +2908,9 @@ function buildNoteCardElement(entry, idx = 0, options = {}) {
 
   const article = document.createElement("article");
   article.className = `note-card style-${styleId}` + (isPinned ? " is-pinned" : "");
+  if (!isPreview && entry && entry.id !== undefined && entry.id !== null) {
+    article.dataset.entryId = String(entry.id);
+  }
   if (!isPreview && styleId === "classic" && !isPinned) {
     if (idx % 2 === 1) article.classList.add("tone-alt");
     if (idx % 4 === 1) article.classList.add("inset-left");
@@ -3013,7 +3075,7 @@ function buildNoteCardElement(entry, idx = 0, options = {}) {
     threadBtn.onclick = () => {
       if (openThreadIds.has(entryKey)) openThreadIds.delete(entryKey);
       else openThreadIds.add(entryKey);
-      renderApprovedStream();
+      refreshThreadDom(entryKey);
     };
 
     actionsBar.append(reactBar, threadBtn);
@@ -3836,6 +3898,8 @@ async function resolveMemberState(user) {
   if (!sb || !currentUser) {
     updateHeaderAccountUi();
     syncAuthorModeUi();
+    renderLivePreview();
+    renderApprovedStream();
     return false;
   }
 
@@ -3849,19 +3913,11 @@ async function resolveMemberState(user) {
     if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
       currentProfile = profRes.data;
       profilesById.set(profRes.data.id, profRes.data);
-      if (profRes.data.role === "friend" || !isAdmin) isFriend = true;
+      if (profRes.data.role === "owner") isAdmin = true;
+      isFriend = isAdmin || profRes.data.role === "friend" || Boolean(profRes.data.is_friend) === true;
     }
   } catch (err) {
     console.warn("Guestbook member lookup error:", err);
-  }
-
-  if (!isAdmin && !isFriend) {
-    currentUser = null;
-    currentProfile = null;
-    try { await sb.auth.signOut(); } catch (e) {}
-    updateHeaderAccountUi();
-    syncAuthorModeUi();
-    return false;
   }
 
   if (isAdmin) {
@@ -3875,15 +3931,19 @@ async function resolveMemberState(user) {
       savedGuestName = gbName.value;
       authorMode = "member";
     }
-  } else if (!isAdmin) {
-    setFeedback(gbFeedback, t("memberNoProfileNotice"), "");
+  } else {
+    if (authorMode === "member") {
+      authorMode = "guest";
+      gbName.readOnly = false;
+      gbName.value = savedGuestName || "";
+    }
   }
 
   updateHeaderAccountUi();
   syncAuthorModeUi();
   renderLivePreview();
   renderApprovedStream();
-  return true;
+  return Boolean(isAdmin || isFriend);
 }
 
 function openAuthModal(triggerEl) {
@@ -3908,12 +3968,12 @@ function closeAuthModal() {
 }
 
 userCornerBtn.onclick = () => {
-  if (currentUser && (isAdmin || isFriend)) openCornerModal(userCornerBtn);
+  if (currentUser) openCornerModal(userCornerBtn);
   else openAuthModal(userCornerBtn);
 };
 
 document.getElementById("footerCornerBtn").onclick = () => {
-  if (currentUser && (isAdmin || isFriend)) openCornerModal(document.getElementById("footerCornerBtn"));
+  if (currentUser) openCornerModal(document.getElementById("footerCornerBtn"));
   else openAuthModal(document.getElementById("footerCornerBtn"));
 };
 
@@ -3936,6 +3996,13 @@ authModal.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     e.preventDefault();
     closeAuthModal();
+  }
+});
+
+cornerModal.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeCornerModal();
   }
 });
 
@@ -4059,7 +4126,7 @@ async function initGuestbook() {
         renderLivePreview();
         renderApprovedStream();
       } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") {
-        if (session?.user && session.user.id !== currentUser?.id) {
+        if (session?.user) {
           await resolveMemberState(session.user);
         }
       }
