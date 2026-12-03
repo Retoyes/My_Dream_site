@@ -339,8 +339,10 @@ main{padding-top:46px}
 </div>
 
 <script>
-const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+window.RETOYES_SUPABASE_URL = window.RETOYES_SUPABASE_URL || "https://xzqgikrzxvlmgqaiziag.supabase.co";
+window.RETOYES_SUPABASE_ANON_KEY = window.RETOYES_SUPABASE_ANON_KEY || "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+const SUPABASE_URL = window.RETOYES_SUPABASE_URL;
+const SUPABASE_ANON_KEY = window.RETOYES_SUPABASE_ANON_KEY;
 
 const CATEGORIES = ["all", "friends", "games", "moments", "events", "other"];
 
@@ -665,7 +667,37 @@ const hasSupabaseConfig =
   cleanKey.length > 0 &&
   !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
 
-const sb = hasSupabaseConfig ? window.supabase.createClient(cleanUrl, cleanKey) : null;
+const sb = window.retoyesSupabase || window.supabaseClient || (
+  hasSupabaseConfig
+    ? (window.retoyesSupabase = window.supabaseClient = window.supabase.createClient(cleanUrl, cleanKey))
+    : null
+);
+
+function normalizeProfileRow(row) {
+  if (!row || typeof row !== "object") return null;
+  const displayNick = String(row.nickname ?? row.username ?? "").trim();
+  const favGames = String(row.favorite_games ?? row.games ?? "").trim();
+  const favMusic = String(row.favorite_music ?? row.music ?? "").trim();
+  const interestsVal = String(row.interests ?? "").trim();
+  const intoVal = String(row.currently_into ?? "").trim();
+  const roleVal = String(row.role || "").trim().toLowerCase();
+  const activeVal = row.is_active === undefined ? true : Boolean(row.is_active);
+  const friendFlag = roleVal === "friend" || Boolean(row.is_friend);
+  return {
+    ...row,
+    nickname: displayNick,
+    username: displayNick,
+    favorite_games: favGames,
+    games: favGames,
+    favorite_music: favMusic,
+    music: favMusic,
+    interests: interestsVal,
+    currently_into: intoVal,
+    role: roleVal,
+    is_friend: friendFlag,
+    is_active: activeVal
+  };
+}
 
 const archiveGrid = document.getElementById("archiveGrid");
 const categoryFilters = document.getElementById("categoryFilters");
@@ -704,6 +736,7 @@ let currentProfile = null;
 let isAdmin = false;
 let isFriend = false;
 let lastFocusedBeforeModal = null;
+let authGeneration = 0;
 
 function t(key) {
   const dict = I18N[lang] || I18N.ru;
@@ -1444,7 +1477,9 @@ function renderCmsList() {
   });
 }
 
-async function resolveMemberState(user) {
+async function resolveMemberState(user, options = {}) {
+  const gen = ++authGeneration;
+  const shouldResetForm = options.resetForm !== false;
   currentUser = user || null;
   currentProfile = null;
   isAdmin = false;
@@ -1453,6 +1488,7 @@ async function resolveMemberState(user) {
   if (!sb || !currentUser) {
     updateHeaderAccountUi();
     syncCmsRoleUi();
+    renderArchive();
     return false;
   }
 
@@ -1462,31 +1498,38 @@ async function resolveMemberState(user) {
       sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle()
     ]);
 
+    if (gen !== authGeneration) return false;
+
     if (!adminRes.error && adminRes.data) {
       isAdmin = true;
     }
-    if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
-      currentProfile = profRes.data;
-      if (profRes.data.role === "friend" || !isAdmin) {
-        isFriend = true;
+    if (!profRes.error && profRes.data) {
+      const norm = normalizeProfileRow(profRes.data);
+      if (norm && norm.is_active) {
+        currentProfile = norm;
+        if (norm.is_friend || !isAdmin) {
+          isFriend = true;
+        }
       }
     }
   } catch (err) {
     console.warn("Member role lookup warning:", err);
   }
 
+  if (gen !== authGeneration) return false;
+
   if (!isAdmin && !isFriend) {
     currentUser = null;
     currentProfile = null;
-    try { await sb.auth.signOut(); } catch (e) {}
     updateHeaderAccountUi();
     syncCmsRoleUi();
+    renderArchive();
     return false;
   }
 
   updateHeaderAccountUi();
   syncCmsRoleUi();
-  resetCmsForm();
+  if (shouldResetForm) resetCmsForm();
   await loadMemories();
   return true;
 }
@@ -1562,8 +1605,9 @@ authForm.onsubmit = async e => {
     authMsg.textContent = `${t("authErrorPrefix")}: ${error.message}`;
     return;
   }
-  const ok = await resolveMemberState(data.user);
+  const ok = await resolveMemberState(data.user, { resetForm: true });
   if (!ok) {
+    try { await sb.auth.signOut(); } catch (e) {}
     authMsg.textContent = t("noMemberAccess");
     return;
   }
@@ -1572,7 +1616,8 @@ authForm.onsubmit = async e => {
 };
 
 async function handleSignOut() {
-  if (sb) await sb.auth.signOut();
+  authGeneration++;
+  if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
   isAdmin = false;
   isFriend = false;
   currentUser = null;
@@ -1714,10 +1759,30 @@ async function initPage() {
     await loadMemories();
     return;
   }
+
+  sb.auth.onAuthStateChange(async (event, session) => {
+    if (event === "SIGNED_OUT") {
+      authGeneration++;
+      isAdmin = false;
+      isFriend = false;
+      currentUser = null;
+      currentProfile = null;
+      cornerModal.hidden = true;
+      updateHeaderAccountUi();
+      syncCmsRoleUi();
+      await loadMemories();
+      return;
+    }
+    if (session?.user && (!currentUser || currentUser.id !== session.user.id || event === "SIGNED_IN")) {
+      const ok = await resolveMemberState(session.user, { resetForm: false });
+      if (!ok) await loadMemories();
+    }
+  });
+
   try {
     const { data } = await sb.auth.getSession();
     if (data?.session?.user) {
-      const ok = await resolveMemberState(data.session.user);
+      const ok = await resolveMemberState(data.session.user, { resetForm: true });
       if (!ok) {
         await loadMemories();
       }
