@@ -132,3 +132,7 @@ select
 where not exists (
   select 1 from public.recent_traces where title_ru = 'Старый сайт решено сохранить'
 );
+
+-- Table privileges are separate from RLS policies.
+grant select on table public.recent_traces to anon, authenticated;
+grant insert, update, delete on table public.recent_traces to authenticated;
