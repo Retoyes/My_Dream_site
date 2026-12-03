@@ -112,6 +112,14 @@ main{padding-top:46px}
 .cms-row-btns{display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0}
 
 .cms-row-btns button{border-color:#501c3280;color:var(--text);padding:4px 8px;font-size:12px}
+.memory-submit-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:22px 0 26px;padding:18px 20px;border:1px solid #c9718f55;background:linear-gradient(110deg,#101b38dd,#0b1020dd);box-shadow:0 12px 32px #0004}
+.memory-submit-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.memory-submit-kicker{font:10px ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--rose)}
+.memory-submit-copy p{margin:0;color:var(--dim);font-size:13px;line-height:1.5}
+#suggestMemoryBtn{flex:0 0 auto;border:1px solid var(--rose);background:#501c32;color:var(--text);padding:11px 16px;font:12px ui-monospace,Consolas,monospace;letter-spacing:.04em}
+#suggestMemoryBtn:hover{background:#682641;box-shadow:0 0 22px #c9718f22}
+#suggestMemoryBtn[hidden]{display:none!important}
+@media(max-width:620px){.memory-submit-cta{align-items:stretch;flex-direction:column}.memory-submit-cta button{width:100%}}
 .memories-cms-tab{position:fixed;right:0;top:42%;z-index:61;writing-mode:vertical-rl;transform:rotate(180deg);border:1px solid var(--rose);border-left:0;background:linear-gradient(180deg,#101b38,#090d19);color:var(--text);padding:14px 9px;letter-spacing:.12em;font:11px ui-monospace,Consolas,monospace;box-shadow:0 8px 30px #0009}
 .memories-cms-tab[hidden],.memories-cms-backdrop[hidden],.memory-editor-backdrop[hidden],.memory-editor-drawer[hidden],.memories-cms-drawer[hidden]{display:none!important}
 .memories-cms-backdrop,.memory-editor-backdrop{position:fixed;inset:0;background:#050811b8;z-index:55;backdrop-filter:blur(3px)}
@@ -208,6 +216,13 @@ main{padding-top:46px}
     <h1 data-t="title"></h1>
     <p class="lead" data-t="lead"></p>
   </section>
+  <section class="memory-submit-cta">
+    <div class="memory-submit-copy">
+      <span class="memory-submit-kicker">SHARED ARCHIVE // CONTRIBUTION</span>
+      <p data-t="submitHint"></p>
+    </div>
+    <button type="button" id="suggestMemoryBtn" data-t="submitMemoryBtn"></button>
+  </section>
 
   <div class="archive-bar">
     <div id="categoryFilters" class="filter-group" aria-label="Categories"></div>
@@ -290,7 +305,7 @@ main{padding-top:46px}
           </select>
         </div>
 
-        <div class="cms-field">
+        <div class="cms-field" id="cmsSortWrap">
           <label for="cmsSortOrder" data-t="lblSortOrder"></label>
           <input id="cmsSortOrder" type="number" value="100">
         </div>
@@ -369,6 +384,10 @@ const I18N = {
     cornerOpenGuestbook: "Guestbook",
     title: "Memories",
     lead: "Некоторые моменты не хочется оставлять только в прошлом.",
+    submitHint: "Есть смешная история, цитата или момент, который стоит сохранить? Поделись им с друзьями.",
+    submitMemoryBtn: "＋ Поделиться воспоминанием",
+    newMemoryTitle: "Новое воспоминание",
+    editMemoryTitle: "Редактирование воспоминания",
     catAll: "Все",
     catFriends: "Friends — друзья",
     catGames: "Games — игры",
@@ -454,6 +473,10 @@ const I18N = {
     cornerOpenGuestbook: "Guestbook",
     title: "Memories",
     lead: "Деякі моменти не хочеться залишати лише в минулому.",
+    submitHint: "Є кумедна історія, цитата або момент, який варто зберегти? Поділися ним із друзями.",
+    submitMemoryBtn: "＋ Поділитися спогадом",
+    newMemoryTitle: "Новий спогад",
+    editMemoryTitle: "Редагування спогаду",
     catAll: "Усі",
     catFriends: "Friends — друзі",
     catGames: "Games — ігри",
@@ -539,6 +562,10 @@ const I18N = {
     cornerOpenGuestbook: "Guestbook",
     title: "Memories",
     lead: "Some moments are not meant to stay only in the past.",
+    submitHint: "Have a funny story, quote, or moment worth keeping? Share it with your friends.",
+    submitMemoryBtn: "＋ Share a memory",
+    newMemoryTitle: "New memory",
+    editMemoryTitle: "Edit memory",
     catAll: "All",
     catFriends: "Friends",
     catGames: "Games",
@@ -705,6 +732,9 @@ const categoryFilters = document.getElementById("categoryFilters");
 const archiveCount = document.getElementById("archiveCount");
 const statusEl = document.getElementById("status");
 const cmsPanel = document.getElementById("cmsPanel");
+const suggestMemoryBtn=document.getElementById("suggestMemoryBtn");
+const memoryEditorTitle=document.getElementById("memoryEditorTitle");
+const cmsSortWrap=document.getElementById("cmsSortWrap");
 const memoriesCmsTab=document.getElementById("memoriesCmsTab"),memoriesCmsBackdrop=document.getElementById("memoriesCmsBackdrop");
 const memoryEditorDrawer=document.getElementById("memoryEditorDrawer"),memoryEditorBackdrop=document.getElementById("memoryEditorBackdrop");
 let cmsMemoryStatus="pending";
@@ -1183,18 +1213,21 @@ async function loadMemories() {
 
 function openMemoriesCms(){if(!canManageMemories())return;cmsPanel.hidden=false;memoriesCmsBackdrop.hidden=false;memoriesCmsTab.setAttribute("aria-expanded","true");renderCmsList();}
 function closeMemoriesCms(){cmsPanel.hidden=true;memoriesCmsBackdrop.hidden=true;memoriesCmsTab.setAttribute("aria-expanded","false");closeMemoryEditor();}
-function openMemoryEditor(){if(!canManageMemories())return;memoryEditorDrawer.hidden=false;memoryEditorBackdrop.hidden=false;document.getElementById("cmsTitle").focus();}
+function openMemoryEditor(){if(!canManageMemories())return;memoryEditorDrawer.hidden=false;memoryEditorBackdrop.hidden=false;memoryEditorTitle.textContent=document.getElementById("cmsId").value?t("editMemoryTitle"):t("newMemoryTitle");document.getElementById("cmsTitle").focus();}
 function closeMemoryEditor(){memoryEditorDrawer.hidden=true;memoryEditorBackdrop.hidden=true;}
 function syncCmsRoleUi() {
   if (!canManageMemories()) {
     memoriesCmsTab.hidden = true;
+    suggestMemoryBtn.hidden = true;
     closeMemoriesCms();
     return;
   }
   memoriesCmsTab.hidden = false;
+  suggestMemoryBtn.hidden = false;
   cmsHeadingTitle.textContent = isAdmin ? t("cmsHeading") : t("cmsFriendHeading");
   cmsRoleNote.textContent = isAdmin ? t("adminNote") : t("friendNote");
   cmsPublishWrap.hidden = !isAdmin;
+  cmsSortWrap.hidden = !isAdmin;
   cmsSaveBtn.textContent = isAdmin ? t("cmsSave") : t("cmsSubmitFriend");
 
   const nick = cleanText(currentProfile?.nickname);
@@ -1398,6 +1431,7 @@ document.getElementById("cmsCloseBtn").onclick=closeMemoriesCms;
 document.getElementById("cmsRefreshBtn").onclick=()=>loadMemories();
 document.querySelectorAll("[data-memory-status]").forEach(b=>b.onclick=()=>{cmsMemoryStatus=b.dataset.memoryStatus;renderCmsList();});
 document.getElementById("cmsNewBtn").onclick=()=>{resetCmsForm();openMemoryEditor();};
+suggestMemoryBtn.onclick=()=>{if(!currentUser){window.RetoyesAuth?.openAuth("login");return;}if(!canManageMemories()){showStatus(t("noMemberAccess"),true,false);return;}resetCmsForm();openMemoryEditor();};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!memoryEditorDrawer.hidden)closeMemoryEditor();else if(e.key==="Escape"&&!cmsPanel.hidden)closeMemoriesCms();});
 
 memoryViewer.addEventListener("click", e => {
