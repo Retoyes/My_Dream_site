@@ -3203,7 +3203,7 @@ async function hydrateProfilesForEntries(rows) {
 
   try {
     const { data, error } = await sb
-      .from("profiles")
+      .from("public_profiles")
       .select("id, nickname, avatar_url, accent_color, accent_symbol, role, is_active")
       .in("id", ids)
       .eq("is_active", true);
