@@ -579,11 +579,7 @@ footer a:hover{color:var(--rose)}
       <a href="friends.html" data-t="navFriends"></a>
       <a href="works.html" aria-current="page" data-t="navWorks"></a>
     </nav>
-    <button type="button" id="userCornerBtn" class="user-btn" aria-label="Account / Corner">
-      <img id="headerAvatarImg" class="user-avatar-dot" alt="">
-      <span aria-hidden="true">👤</span>
-      <span id="userCornerLabel" data-t="signInShort"></span>
-    </button>
+    <span data-auth-slot></span>
     <nav aria-label="Language">
       <button type="button" data-l="ru">RU</button>
       <button type="button" data-l="uk">UA</button>
@@ -704,40 +700,10 @@ footer a:hover{color:var(--rose)}
 </div>
 
 <!-- Corner Modal -->
-<div id="cornerModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cornerHeading">
-  <div class="modal-card">
-    <h3 id="cornerHeading" data-t="cornerHeading"></h3>
-    <div id="cornerBody"></div>
-    <div class="modal-actions">
-      <button type="button" id="cornerSignOutBtn" data-t="signOut"></button>
-      <button type="button" id="closeCornerBtn" data-t="close"></button>
-    </div>
-  </div>
-</div>
+
 
 <!-- Auth Modal -->
-<div id="authModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="authHeading">
-  <div class="modal-card">
-    <h3 id="authHeading" data-t="authTitle"></h3>
-    <form id="authForm">
-      <div class="form-grid">
-        <div class="field">
-          <label for="authEmail">Email</label>
-          <input id="authEmail" type="email" required autocomplete="username">
-        </div>
-        <div class="field">
-          <label for="authPass" data-t="authPassLabel"></label>
-          <input id="authPass" type="password" required autocomplete="current-password">
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="submit" data-t="authSubmit"></button>
-        <button type="button" id="closeAuthBtn" data-t="close"></button>
-      </div>
-      <div id="authMsg" class="modal-msg" role="alert"></div>
-    </form>
-  </div>
-</div>
+
 
 <script>
 const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
@@ -1025,9 +991,6 @@ const worksCount = document.getElementById("worksCount");
 const workSearch = document.getElementById("workSearch");
 const openNewWorkBtn = document.getElementById("openNewWorkBtn");
 
-const userCornerBtn = document.getElementById("userCornerBtn");
-const userCornerLabel = document.getElementById("userCornerLabel");
-const headerAvatarImg = document.getElementById("headerAvatarImg");
 const openAuthBtn = document.getElementById("openAuthBtn");
 
 const workModal = document.getElementById("workModal");
@@ -1038,17 +1001,8 @@ const saveWorkBtn = document.getElementById("saveWorkBtn");
 const closeWorkModalBtn = document.getElementById("closeWorkModalBtn");
 const pinCheckRow = document.getElementById("pinCheckRow");
 
-const cornerModal = document.getElementById("cornerModal");
-const cornerBody = document.getElementById("cornerBody");
-const cornerSignOutBtn = document.getElementById("cornerSignOutBtn");
-const closeCornerBtn = document.getElementById("closeCornerBtn");
 
-const authModal = document.getElementById("authModal");
-const authForm = document.getElementById("authForm");
-const authEmailInput = document.getElementById("authEmail");
-const authPassInput = document.getElementById("authPass");
 const closeAuthBtn = document.getElementById("closeAuthBtn");
-const authMsg = document.getElementById("authMsg");
 
 let lang = "ru";
 let catFilter = "all";
@@ -1135,27 +1089,6 @@ function updateHeaderAccountUi() {
   const canPost = Boolean(currentUser && currentProfile && (isAdmin || isFriend));
   openNewWorkBtn.hidden = !canPost;
   pinCheckRow.hidden = !isAdmin;
-
-  if (currentUser && (isAdmin || isFriend)) {
-    userCornerBtn.classList.add("signed-in");
-    const nick = cleanText(currentProfile?.nickname) || (isAdmin ? "OWNER" : "FRIEND");
-    userCornerLabel.textContent = nick;
-    const av = cleanText(currentProfile?.avatar_url);
-    if (av && isSafeHttpUrl(av)) {
-      headerAvatarImg.src = av;
-      headerAvatarImg.alt = nick;
-      headerAvatarImg.referrerPolicy = "no-referrer";
-      headerAvatarImg.classList.add("has-img");
-    } else {
-      headerAvatarImg.removeAttribute("src");
-      headerAvatarImg.classList.remove("has-img");
-    }
-  } else {
-    userCornerBtn.classList.remove("signed-in");
-    userCornerLabel.textContent = t("signInShort");
-    headerAvatarImg.removeAttribute("src");
-    headerAvatarImg.classList.remove("has-img");
-  }
 }
 
 function getFilteredWorks() {
@@ -1687,222 +1620,41 @@ workForm.onsubmit = async e => {
   }
 };
 
-function renderCornerModal() {
-  cornerBody.innerHTML = "";
-  const nick = cleanText(currentProfile?.nickname) || currentUser?.email || "Member";
-  const roleText = isAdmin ? t("cornerRoleOwner") : t("cornerRoleFriend");
-  const avUrl = cleanText(currentProfile?.avatar_url);
-
-  const top = document.createElement("div");
-  top.className = "corner-top";
-  if (avUrl && isSafeHttpUrl(avUrl)) {
-    const img = document.createElement("img");
-    img.className = "corner-avatar";
-    img.referrerPolicy = "no-referrer";
-    img.src = avUrl;
-    img.alt = nick;
-    img.onerror = () => { img.style.display = "none"; };
-    top.appendChild(img);
-  } else {
-    const ph = document.createElement("div");
-    ph.className = "corner-avatar-ph";
-    ph.textContent = cleanText(currentProfile?.accent_symbol) || nick.slice(0, 1).toUpperCase();
-    top.appendChild(ph);
+function applySharedAuthState(st) {
+  currentUser = st?.user || null;
+  currentProfile = st?.profile || null;
+  isAdmin = Boolean(st?.isAdmin);
+  isFriend = Boolean(st?.isFriend);
+  if (currentProfile && currentUser) {
+    profilesMap.set(currentUser.id, currentProfile);
   }
-
-  const info = document.createElement("div");
-  const roleEl = document.createElement("div");
-  roleEl.className = "corner-role";
-  roleEl.textContent = roleText;
-  const nickEl = document.createElement("div");
-  nickEl.className = "corner-nick";
-  nickEl.textContent = nick;
-  const intoEl = document.createElement("div");
-  intoEl.className = "corner-into";
-  const intoVal = cleanText(currentProfile?.currently_into);
-  intoEl.textContent = intoVal ? `${t("cornerCurrentlyInto")}: ${intoVal}` : (currentUser?.email || "");
-  info.append(roleEl, nickEl, intoEl);
-  top.appendChild(info);
-  cornerBody.appendChild(top);
-
-  const links = document.createElement("div");
-  links.className = "corner-links";
-  [
-    ["friends.html", t("cornerOpenFriends")],
-    ["works.html", t("cornerOpenWorks")],
-    ["memories.html", t("cornerOpenMemories")],
-    ["guestbook.html", t("cornerOpenGuestbook")]
-  ].forEach(([href, label]) => {
-    const a = document.createElement("a");
-    a.href = href;
-    a.textContent = label;
-    links.appendChild(a);
-  });
-  cornerBody.appendChild(links);
-}
-
-function openCornerModal(triggerEl) {
-  lastFocusedBeforeModal = triggerEl || document.activeElement;
-  renderCornerModal();
-  cornerModal.hidden = false;
-  closeCornerBtn.focus();
-}
-
-function closeCornerModal() {
-  if (cornerModal.hidden) return;
-  cornerModal.hidden = true;
-  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
-    lastFocusedBeforeModal.focus({ preventScroll: true });
-    lastFocusedBeforeModal = null;
-  }
-}
-
-function openAuthModal(triggerEl) {
-  lastFocusedBeforeModal = triggerEl || document.activeElement;
-  authMsg.textContent = "";
-  authModal.hidden = false;
-  if (!sb) {
-    authMsg.textContent = t("needConfig");
-    closeAuthBtn.focus();
-    return;
-  }
-  authEmailInput.focus();
-}
-
-function closeAuthModal() {
-  if (authModal.hidden) return;
-  authModal.hidden = true;
-  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
-    lastFocusedBeforeModal.focus({ preventScroll: true });
-    lastFocusedBeforeModal = null;
-  }
-}
-
-async function resolveMemberState(user) {
-  currentUser = user || null;
-  currentProfile = null;
-  isAdmin = false;
-  isFriend = false;
-
-  if (!sb || !currentUser) {
-    updateHeaderAccountUi();
-    renderBoard();
-    return false;
-  }
-
-  try {
-    const [adminRes, profRes] = await Promise.all([
-      sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle(),
-      sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle()
-    ]);
-
-    if (!adminRes.error && adminRes.data) isAdmin = true;
-    if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
-      currentProfile = profRes.data;
-      if (profRes.data.role === "owner") isAdmin = true;
-      if (profRes.data.role === "friend" || Boolean(profRes.data.is_friend) === true) {
-        isFriend = true;
-      }
-    }
-  } catch (err) {
-    console.warn("Works member lookup error:", err);
-  }
-
   updateHeaderAccountUi();
   renderBoard();
-  return true;
 }
 
-openNewWorkBtn.onclick = () => openWorkModal(null, openNewWorkBtn);
-closeWorkModalBtn.onclick = closeWorkModal;
-
-userCornerBtn.onclick = () => {
-  if (currentUser && (isAdmin || isFriend)) openCornerModal(userCornerBtn);
-  else openAuthModal(userCornerBtn);
-};
 document.getElementById("footerCornerBtn").onclick = () => {
-  if (currentUser && (isAdmin || isFriend)) openCornerModal(document.getElementById("footerCornerBtn"));
-  else openAuthModal(document.getElementById("footerCornerBtn"));
+  if (!window.RetoyesAuth) return;
+  const st = window.RetoyesAuth.getState();
+  if (st.user) window.RetoyesAuth.openCorner();
+  else window.RetoyesAuth.openAuth("login");
 };
-openAuthBtn.onclick = () => openAuthModal(openAuthBtn);
-closeCornerBtn.onclick = closeCornerModal;
-closeAuthBtn.onclick = closeAuthModal;
+openAuthBtn.onclick = () => {
+  if (window.RetoyesAuth) window.RetoyesAuth.openAuth("login");
+};
 
 workModal.addEventListener("click", e => { if (e.target === workModal) closeWorkModal(); });
-cornerModal.addEventListener("click", e => { if (e.target === cornerModal) closeCornerModal(); });
-authModal.addEventListener("click", e => { if (e.target === authModal) closeAuthModal(); });
-
-authForm.onsubmit = async e => {
-  e.preventDefault();
-  authMsg.textContent = "";
-  if (!sb) return;
-  try {
-    const { data, error } = await sb.auth.signInWithPassword({
-      email: authEmailInput.value.trim(),
-      password: authPassInput.value
-    });
-    if (error) {
-      authMsg.textContent = `${t("authErrorPrefix")}: ${error.message}`;
-      return;
-    }
-    const allowed = await resolveMemberState(data.user);
-    if (!allowed) {
-      authMsg.textContent = t("noMemberAccess");
-      return;
-    }
-    authModal.hidden = true;
-    authForm.reset();
-  } catch (err) {
-    authMsg.textContent = `${t("authErrorPrefix")}: ${err?.message || err}`;
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !workModal.hidden) {
+    e.preventDefault();
+    closeWorkModal();
   }
-};
-
-cornerSignOutBtn.onclick = async () => {
-  if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
-  currentUser = null;
-  currentProfile = null;
-  isAdmin = false;
-  isFriend = false;
-  cornerModal.hidden = true;
-  workModal.hidden = true;
-  updateHeaderAccountUi();
-  renderBoard();
-};
-
-document.querySelectorAll("[data-cat-filter]").forEach(btn => {
-  btn.onclick = () => {
-    catFilter = btn.dataset.catFilter;
-    document.querySelectorAll("[data-cat-filter]").forEach(b => {
-      b.setAttribute("aria-pressed", String(b.dataset.catFilter === catFilter));
-    });
-    renderBoard();
-  };
 });
-
-workSearch.addEventListener("input", () => {
-  searchQuery = workSearch.value || "";
-  renderBoard();
-});
-
-function applyTranslations() {
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-t]").forEach(el => {
-    const key = el.dataset.t;
-    if (key) el.textContent = t(key);
-  });
-  workSearch.placeholder = t("searchPlaceholder");
-  document.querySelectorAll("[data-l]").forEach(btn => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
-  });
-  updateHeaderAccountUi();
-  renderBoard();
-  if (!cornerModal.hidden) renderCornerModal();
-}
 
 function setLang(l) {
   lang = I18N[l] ? l : "ru";
   try { localStorage.setItem("lang", lang); } catch (e) {}
   applyTranslations();
+  window.dispatchEvent(new Event("languagechange"));
 }
 
 document.querySelectorAll("[data-l]").forEach(btn => {
@@ -1916,30 +1668,15 @@ applyTranslations();
 
 async function initWorks() {
   await loadBoard();
-  if (!sb) return;
-  try {
-    const { data } = await sb.auth.getSession();
-    if (data?.session?.user) {
-      await resolveMemberState(data.session.user);
-    }
-    sb.auth.onAuthStateChange(async (event, session) => {
-      if (event === "SIGNED_OUT") {
-        currentUser = null;
-        currentProfile = null;
-        isAdmin = false;
-        isFriend = false;
-        updateHeaderAccountUi();
-        renderBoard();
-      } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
-        if (session?.user) await resolveMemberState(session.user);
-      }
-    });
-  } catch (err) {
-    console.warn("Works session check skipped:", err);
+  if (window.RetoyesAuth) {
+    window.RetoyesAuth.onChange(applySharedAuthState);
+  } else {
+    window.addEventListener("retoyes:auth-changed", (e) => applySharedAuthState(e.detail));
   }
 }
 
 initWorks();
 </script>
+<script src="auth-ui.js"></script>
 </body>
 </html>
