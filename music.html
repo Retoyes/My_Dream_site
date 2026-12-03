@@ -238,9 +238,7 @@ main{padding-top:50px}
       <a href="friends.html">Friends</a>
       <a href="works.html">Our Works</a>
     </nav>
-    <div id="accountChip" class="account-chip" aria-live="polite">
-      <span data-auth-slot></span>
-    </div>
+    <span data-auth-slot></span>
     <nav aria-label="Language"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></nav>
   </div>
 </header>
@@ -394,88 +392,13 @@ main{padding-top:50px}
 </footer>
 
 <!-- Модалка: Личный уголок -->
-<div id="cornerModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cornerHeading">
-  <div class="modal-card" style="max-width:440px">
-    <h3 id="cornerHeading" style="font:400 26px Georgia,serif;margin-bottom:14px">Личный уголок</h3>
-    <div id="cornerTop" style="display:flex;align-items:center;gap:14px;margin-bottom:14px"></div>
-    <div id="cornerBox" style="background:#090D19;border:1px solid #501c3275;border-radius:4px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.65;color:var(--dim)"></div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
-      <a href="friends.html" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:6px 10px;background:#090D19;border:1px solid #501c3288;border-radius:4px;text-decoration:none">Профиль в Friends</a>
-      <a href="works.html" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:6px 10px;background:#090D19;border:1px solid #501c3288;border-radius:4px;text-decoration:none">Our Works</a>
-      <a href="memories.html" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:6px 10px;background:#090D19;border:1px solid #501c3288;border-radius:4px;text-decoration:none">Memories</a>
-      <a href="guestbook.html" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:6px 10px;background:#090D19;border:1px solid #501c3288;border-radius:4px;text-decoration:none">Guestbook</a>
-    </div>
-    <div class="cms-actions" style="margin-top:6px">
-      <button type="button" id="openProfileFromCornerBtn" style="background:#090D19;padding:6px 12px">Профиль и аватарка</button>
-      <button type="button" id="cornerLogoutBtn" style="background:#090D19;padding:6px 12px">Выйти</button>
-      <button type="button" id="cornerCloseBtn" style="background:#090D19;padding:6px 12px">Закрыть</button>
-    </div>
-  </div>
-</div>
+
 
 <!-- Модалка входа / регистрации -->
-<div id="authModal" class="modal-backdrop" hidden>
-  <div class="modal-card">
-    <h3 id="authTitle">Вход / Регистрация</h3>
-    <div class="auth-tabs" role="tablist">
-      <button type="button" id="tabLogin" role="tab" aria-selected="true">Вход</button>
-      <button type="button" id="tabSignup" role="tab" aria-selected="false">Регистрация</button>
-    </div>
-    <form id="authForm">
-      <div class="cms-grid" style="grid-template-columns:1fr">
-        <div class="cms-field" id="signupNickField" hidden>
-          <label for="authUsername">Никнейм</label>
-          <input id="authUsername" type="text" maxlength="24" placeholder="Например: larp322">
-        </div>
-        <div class="cms-field">
-          <label for="authEmail">Email</label>
-          <input id="authEmail" type="email" required autocomplete="username">
-        </div>
-        <div class="cms-field">
-          <label for="authPass">Пароль</label>
-          <input id="authPass" type="password" required autocomplete="current-password">
-        </div>
-        <div class="cms-field" id="signupConfirmField" hidden>
-          <label for="authPassConfirm">Повторите пароль</label>
-          <input id="authPassConfirm" type="password" autocomplete="new-password">
-        </div>
-      </div>
-      <div class="cms-actions">
-        <button type="submit" id="authSubmitBtn">Войти</button>
-        <button type="button" id="closeAuthBtn">Закрыть</button>
-      </div>
-      <div id="authMsg" class="cms-msg"></div>
-    </form>
-  </div>
-</div>
+
 
 <!-- Модалка профиля и аватарки -->
-<div id="profileModal" class="modal-backdrop" hidden>
-  <div class="modal-card">
-    <h3>Профиль и аватарка</h3>
-    <form id="profileForm">
-      <div class="cms-grid" style="grid-template-columns:1fr">
-        <div class="cms-field">
-          <label for="profUsername">Никнейм</label>
-          <input id="profUsername" type="text" maxlength="24" required>
-        </div>
-        <div class="cms-field">
-          <label>Готовая аватарка-марка</label>
-          <div id="avaPresets" class="ava-presets"></div>
-        </div>
-        <div class="cms-field">
-          <label for="profAvatarFile">Или загрузить свою картинку (PNG/JPG/WEBP)</label>
-          <input id="profAvatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
-        </div>
-      </div>
-      <div class="cms-actions">
-        <button type="submit">Сохранить профиль</button>
-        <button type="button" id="closeProfileBtn">Закрыть</button>
-      </div>
-      <div id="profileMsg" class="cms-msg"></div>
-    </form>
-  </div>
-</div>
+
 
 <script>
 window.RETOYES_SUPABASE_URL = window.RETOYES_SUPABASE_URL || "https://xzqgikrzxvlmgqaiziag.supabase.co";
@@ -1283,372 +1206,37 @@ cmsForm.onsubmit = async (e) => {
 document.getElementById("cmsNewBtn").onclick = resetCmsForm;
 document.getElementById("cmsResetBtn").onclick = resetCmsForm;
 
-function renderAuthSlots() {
-  const dict = U[lang] || U.ru;
-  const logged = Boolean(currentUser);
-  const nick = pickProfileName(currentProfile) || currentUser?.email?.split("@")[0] || "User";
-  document.querySelectorAll("[data-auth-slot]").forEach(slot => {
-    slot.innerHTML = "";
-    if (!logged) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "auth-guest-btn";
-      btn.textContent = dict.loginBtn;
-      btn.onclick = () => openAuthModal("login");
-      slot.appendChild(btn);
-      return;
-    }
+function applySharedAuthState(st) {
+  const prevAdmin = isAdmin;
+  currentUser = st?.user || null;
+  currentProfile = st?.profile || null;
+  isAdmin = Boolean(st?.isAdmin);
 
-    const wrap = document.createElement("span");
-    wrap.style.display = "inline-flex";
-    wrap.style.alignItems = "center";
-    wrap.style.gap = "6px";
-
-    const profBtn = document.createElement("button");
-    profBtn.type = "button";
-    profBtn.className = "auth-user-btn";
-    profBtn.title = "Личный уголок";
-    profBtn.append(renderAvatarNode(currentProfile?.avatar_url, nick, 22), document.createTextNode(nick));
-    profBtn.onclick = openCornerModal;
-
-    const exitBtn = document.createElement("button");
-    exitBtn.type = "button";
-    exitBtn.className = "auth-exit-btn";
-    exitBtn.textContent = "exit";
-    exitBtn.onclick = logoutUser;
-
-    wrap.append(profBtn, exitBtn);
-    slot.appendChild(wrap);
-  });
-}
-
-async function ensureUserProfile(user, preferredUsername) {
-  if (!sb || !user) return null;
-  const { data } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
-  if (data) {
-    const normExisting = normalizeProfileRow(data);
-    const fallbackName = (preferredUsername || user.user_metadata?.username || user.user_metadata?.nickname || user.email?.split("@")[0] || "user").slice(0, 24);
-    const merged = { ...normExisting, username: pickProfileName(normExisting) || fallbackName, nickname: pickProfileName(normExisting) || fallbackName };
-    currentProfile = merged;
-    profilesMap.set(user.id, merged);
-    return merged;
-  }
-  const fallbackName = (preferredUsername || user.user_metadata?.username || user.user_metadata?.nickname || user.email?.split("@")[0] || "user").slice(0, 24);
-  const { data: created } = await sb.from("profiles").insert({
-    id: user.id,
-    username: fallbackName,
-    avatar_url: AVATAR_PRESETS[0].id
-  }).select("*").single();
-  const normCreated = normalizeProfileRow(created);
-  currentProfile = normCreated ? { ...normCreated, username: pickProfileName(normCreated) || fallbackName, nickname: pickProfileName(normCreated) || fallbackName } : { id: user.id, username: fallbackName, nickname: fallbackName, avatar_url: AVATAR_PRESETS[0].id };
-  profilesMap.set(user.id, currentProfile);
-  return currentProfile;
-}
-
-async function syncUserState(user, preferredUsername) {
-  const gen = ++authSyncGeneration;
-  currentUser = user || null;
-  currentProfile = null;
-  isAdmin = false;
-
-  if (!sb || !currentUser) {
-    cmsDrawerTab.hidden = true;
-    closeCmsDrawer();
-    renderAuthSlots();
-    tapes.forEach(({ el, i }) => { if (D[i]) renderBranchSheet(el, D[i]); });
-    return;
+  if (currentProfile && currentUser) {
+    profilesMap.set(currentUser.id, currentProfile);
   }
 
-  await ensureUserProfile(currentUser, preferredUsername);
-  if (gen !== authSyncGeneration) return;
-  const { data: adminRow } = await sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle();
-  if (gen !== authSyncGeneration) return;
-  if (adminRow) {
-    isAdmin = true;
+  if (isAdmin) {
     cmsDrawerTab.hidden = false;
-    cmsUser.textContent = pickProfileName(currentProfile) || currentUser.email || currentUser.id;
+    cmsUser.textContent = pickProfileName(currentProfile) || currentUser?.email || currentUser?.id || "";
     renderCmsList();
+    if (!prevAdmin && sb) loadTracks();
   } else {
     cmsDrawerTab.hidden = true;
     closeCmsDrawer();
+    if (prevAdmin && sb) loadTracks();
   }
 
-  renderAuthSlots();
   tapes.forEach(({ el, i }) => { if (D[i]) renderBranchSheet(el, D[i]); });
 }
 
-/* Вход / Регистрация */
-let authMode = "login";
-const tabLogin = document.getElementById("tabLogin");
-const tabSignup = document.getElementById("tabSignup");
-const signupNickField = document.getElementById("signupNickField");
-const signupConfirmField = document.getElementById("signupConfirmField");
-const authPassInput = document.getElementById("authPass");
-const authPassConfirmInput = document.getElementById("authPassConfirm");
-const authTitle = document.getElementById("authTitle");
-const authSubmitBtn = document.getElementById("authSubmitBtn");
-
-function switchAuthMode(mode) {
-  authMode = mode === "signup" ? "signup" : "login";
-  const isSignup = authMode === "signup";
-  tabLogin.setAttribute("aria-selected", String(!isSignup));
-  tabSignup.setAttribute("aria-selected", String(isSignup));
-  signupNickField.hidden = !isSignup;
-  signupConfirmField.hidden = !isSignup;
-  authPassInput.autocomplete = isSignup ? "new-password" : "current-password";
-  authPassConfirmInput.required = isSignup;
-  authTitle.textContent = isSignup ? "Регистрация аккаунта" : "Вход в аккаунт";
-  authSubmitBtn.textContent = isSignup ? "Создать аккаунт" : "Войти";
-  authMsg.textContent = "";
-}
-
-tabLogin.onclick = () => switchAuthMode("login");
-tabSignup.onclick = () => switchAuthMode("signup");
-
-function openAuthModal(defaultMode = "login") {
-  switchAuthMode(defaultMode);
-  authModal.hidden = false;
-  document.getElementById("authEmail").focus();
-}
-
-document.getElementById("openAuthBtn").onclick = () => openAuthModal("login");
-document.getElementById("closeAuthBtn").onclick = () => { authModal.hidden = true; };
-
-authForm.onsubmit = async (e) => {
-  e.preventDefault();
-  authMsg.textContent = "";
-  if (!sb) return;
-  const email = document.getElementById("authEmail").value.trim();
-  const password = authPassInput.value;
-  const confirmPass = authPassConfirmInput.value;
-  const nick = document.getElementById("authUsername").value.trim();
-
-  if (authMode === "signup") {
-    if (password.length < 6) { authMsg.textContent = "Пароль должен быть не короче 6 символов."; return; }
-    if (password !== confirmPass) { authMsg.textContent = "Пароли не совпадают."; return; }
-    const { data, error } = await sb.auth.signUp({
-      email,
-      password,
-      options: { data: { username: nick || email.split("@")[0] } }
-    });
-    if (error) { authMsg.textContent = "Ошибка регистрации: " + error.message; return; }
-    if (data?.session?.user) {
-      await syncUserState(data.session.user, nick);
-      authModal.hidden = true;
-      authForm.reset();
-      if (isAdmin) { await loadTracks(); openCmsDrawer(); }
-    } else {
-      authMsg.textContent = "Аккаунт создан — если включено подтверждение почты, проверь входящие и войди.";
-    }
-    return;
-  }
-
-  const { data, error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) { authMsg.textContent = "Ошибка входа: " + error.message; return; }
-  await syncUserState(data.user, nick);
-  authModal.hidden = true;
-  authForm.reset();
-  if (isAdmin) { await loadTracks(); openCmsDrawer(); }
+document.getElementById("openAuthBtn").onclick = () => {
+  if (window.RetoyesAuth) window.RetoyesAuth.openAuth("login");
 };
 
-/* Профиль и выбор/загрузка аватарки */
-const profileModal = document.getElementById("profileModal");
-const profileForm = document.getElementById("profileForm");
-const profileMsg = document.getElementById("profileMsg");
-const profUsername = document.getElementById("profUsername");
-const profAvatarFile = document.getElementById("profAvatarFile");
-const avaPresetsEl = document.getElementById("avaPresets");
-let selectedPresetId = AVATAR_PRESETS[0].id;
-let keepExistingAvatarUrl = false;
-
-function renderPresetButtons() {
-  avaPresetsEl.innerHTML = "";
-  AVATAR_PRESETS.forEach(p => {
-    const b = document.createElement("button");
-    b.type = "button";
-    const active = !keepExistingAvatarUrl && selectedPresetId === p.id;
-    b.className = "ava-preset-btn" + (active ? " is-selected" : "");
-    b.style.background = p.bg;
-    b.style.color = p.fg;
-    b.textContent = p.label;
-    b.onclick = () => {
-      keepExistingAvatarUrl = false;
-      selectedPresetId = p.id;
-      profAvatarFile.value = "";
-      renderPresetButtons();
-    };
-    avaPresetsEl.appendChild(b);
-  });
-}
-
-function openProfileModal() {
-  if (!currentUser) return;
-  profileMsg.textContent = "";
-  profUsername.value = pickProfileName(currentProfile) || "";
-  profAvatarFile.value = "";
-  const curAv = String(currentProfile?.avatar_url || "").trim();
-  if (AVATAR_PRESETS.some(p => p.id === curAv)) {
-    selectedPresetId = curAv;
-    keepExistingAvatarUrl = false;
-  } else if (curAv.startsWith("http://") || curAv.startsWith("https://")) {
-    selectedPresetId = AVATAR_PRESETS[0].id;
-    keepExistingAvatarUrl = true;
-  } else {
-    selectedPresetId = AVATAR_PRESETS[0].id;
-    keepExistingAvatarUrl = false;
-  }
-  renderPresetButtons();
-  profileModal.hidden = false;
-  profUsername.focus();
-}
-
-document.getElementById("openProfileFromCornerBtn").onclick = () => {
-  cornerModal.hidden = true;
-  openProfileModal();
+document.getElementById("cmsLogoutBtn").onclick = () => {
+  if (window.RetoyesAuth) window.RetoyesAuth.signOut();
 };
-
-document.getElementById("closeProfileBtn").onclick = () => { profileModal.hidden = true; };
-
-profileForm.onsubmit = async (e) => {
-  e.preventDefault();
-  if (!sb || !currentUser) return;
-  profileMsg.textContent = "Сохраняю...";
-  const nextName = profUsername.value.trim().slice(0, 24) || "user";
-  let nextAvatar = keepExistingAvatarUrl && currentProfile?.avatar_url
-    ? currentProfile.avatar_url
-    : selectedPresetId;
-
-  const file = profAvatarFile.files && profAvatarFile.files[0];
-  if (file) {
-    const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
-    const path = `${currentUser.id}/avatar.${ext}`;
-    const { error: upErr } = await sb.storage.from("avatars").upload(path, file, { upsert: true });
-    if (upErr) {
-      profileMsg.textContent = "Не удалось загрузить файл: " + upErr.message;
-      return;
-    }
-    const { data: pub } = sb.storage.from("avatars").getPublicUrl(path);
-    if (pub?.publicUrl) nextAvatar = `${pub.publicUrl}?t=${Date.now()}`;
-  }
-
-  const profilePatch = {
-    id: currentUser.id,
-    username: nextName,
-    avatar_url: nextAvatar,
-    updated_at: new Date().toISOString()
-  };
-
-  let { data: updated, error } = await sb.from("profiles").upsert(profilePatch).select("*").single();
-  if (error && /column/i.test(error.message || "")) {
-    const fallbackPatch = {
-      id: currentUser.id,
-      nickname: nextName,
-      avatar_url: nextAvatar
-    };
-    const retryRes = await sb.from("profiles").upsert(fallbackPatch).select("*").single();
-    updated = retryRes.data;
-    error = retryRes.error;
-  }
-
-  if (error) {
-    profileMsg.textContent = "Ошибка сохранения профиля: " + error.message;
-    return;
-  }
-
-  const normUpdated = normalizeProfileRow(updated) || {};
-  currentProfile = { ...(currentProfile || {}), ...normUpdated, username: pickProfileName(normUpdated) || nextName, nickname: pickProfileName(normUpdated) || nextName };
-  profilesMap.set(currentUser.id, currentProfile);
-  renderAuthSlots();
-  tapes.forEach(({ el, i }) => { if (D[i]) renderBranchSheet(el, D[i]); });
-  profileMsg.textContent = "Профиль обновлён.";
-  setTimeout(() => { profileModal.hidden = true; }, 350);
-};
-
-/* Личный уголок */
-const cornerModal = document.getElementById("cornerModal");
-const cornerTop = document.getElementById("cornerTop");
-const cornerBox = document.getElementById("cornerBox");
-
-function renderCornerModal() {
-  if (!cornerTop || !cornerBox) return;
-  const prof = normalizeProfileRow(currentProfile) || {};
-  const nick = pickProfileName(prof) || currentUser?.email?.split("@")[0] || "User";
-  const avVal = prof.avatar_url || AVATAR_PRESETS[0].id;
-  const roleLabel = isAdmin ? "OWNER / ADMIN" : (prof.is_friend ? "FRIEND" : "USER");
-
-  cornerTop.innerHTML = "";
-  const bigAva = renderAvatarNode(avVal, nick, 64);
-  bigAva.style.borderWidth = "2px";
-  bigAva.style.borderColor = "var(--rose)";
-  bigAva.style.fontSize = "22px";
-
-  const meta = document.createElement("div");
-  meta.style.minWidth = "0";
-  meta.style.flex = "1";
-
-  const roleEl = document.createElement("div");
-  roleEl.style.fontFamily = "ui-monospace,Consolas,monospace";
-  roleEl.style.fontSize = "11px";
-  roleEl.style.letterSpacing = ".08em";
-  roleEl.style.color = "var(--rose)";
-  roleEl.textContent = roleLabel;
-
-  const nickEl = document.createElement("div");
-  nickEl.style.font = "400 22px/1.2 Georgia,serif";
-  nickEl.style.color = "var(--text)";
-  nickEl.style.margin = "2px 0";
-  nickEl.textContent = nick;
-
-  const intoEl = document.createElement("div");
-  intoEl.style.fontSize = "13px";
-  intoEl.style.color = "var(--dim)";
-  const intoText = String(prof.currently_into || "").trim() || "Разработка сайта";
-  intoEl.textContent = `Сейчас увлекаюсь: ${intoText}`;
-
-  meta.append(roleEl, nickEl, intoEl);
-  cornerTop.append(bigAva, meta);
-
-  cornerBox.innerHTML = "";
-  const rows = [
-    ["Игры", String(prof.games || prof.favorite_games || "").trim() || "Dota2"],
-    ["Музыка", String(prof.music || prof.favorite_music || "").trim() || "Вокалоиды и японщина"],
-    ["Интересы", String(prof.interests || "").trim() || "Кушать, спать"]
-  ];
-  rows.forEach(([label, val]) => {
-    const line = document.createElement("div");
-    const strong = document.createElement("strong");
-    strong.style.color = "var(--text)";
-    strong.textContent = label + ": ";
-    line.append(strong, document.createTextNode(val));
-    cornerBox.appendChild(line);
-  });
-}
-
-function openCornerModal() {
-  if (!currentUser) {
-    openAuthModal("login");
-    return;
-  }
-  renderCornerModal();
-  cornerModal.hidden = false;
-}
-
-document.getElementById("cornerCloseBtn").onclick = () => { cornerModal.hidden = true; };
-document.getElementById("cornerLogoutBtn").onclick = async () => {
-  cornerModal.hidden = true;
-  await logoutUser();
-};
-cornerModal.addEventListener("click", (e) => {
-  if (e.target === cornerModal) cornerModal.hidden = true;
-});
-
-async function logoutUser() {
-  authSyncGeneration++;
-  if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
-  await syncUserState(null);
-  await loadTracks();
-}
-document.getElementById("cmsLogoutBtn").onclick = logoutUser;
 
 document.querySelectorAll("[data-l]").forEach(btn => { btn.onclick = () => setLang(btn.dataset.l); });
 
@@ -1659,28 +1247,12 @@ setLang(lang);
 
 (async () => {
   await loadTracks();
-  if (!sb) return;
-
-  sb.auth.onAuthStateChange(async (event, session) => {
-    if (event === "SIGNED_OUT") {
-      authSyncGeneration++;
-      await syncUserState(null);
-      await loadTracks();
-      return;
-    }
-    if (session?.user && (!currentUser || currentUser.id !== session.user.id || event === "SIGNED_IN")) {
-      await syncUserState(session.user);
-      if (isAdmin) await loadTracks();
-    }
-  });
-
-  try {
-    const { data } = await sb.auth.getSession();
-    if (data?.session?.user) {
-      await syncUserState(data.session.user);
-      if (isAdmin) await loadTracks();
-    }
-  } catch (e) {}
+  if (window.RetoyesAuth) {
+    window.RetoyesAuth.onChange(applySharedAuthState);
+  } else {
+    window.addEventListener("retoyes:auth-changed", (e) => applySharedAuthState(e.detail));
+  }
 })();
 </script>
+<script src="auth-ui.js"></script>
 </body></html>
