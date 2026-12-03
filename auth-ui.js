@@ -953,7 +953,9 @@
       if (!adminRes.error && adminRes.data) isAdmin = true;
       if (prof && prof.is_active !== false) {
         currentProfile = prof;
-        if (prof.role === "owner") isAdmin = true;
+        if (["admin", "owner"].includes(String(prof.role || "").toLowerCase())) {
+          isAdmin = true;
+        }
         isFriend = isAdmin || prof.role === "friend" || Boolean(prof.is_friend);
       }
       await loadMyFriendRequest();
