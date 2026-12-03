@@ -761,7 +761,7 @@ async function hydrateProfilesForReplies(items) {
   if (!sb || !Array.isArray(items) || !items.length) return;
   const ids = [...new Set(items.map(r => r.user_id).filter(Boolean).filter(id => !profilesMap.has(id)))];
   if (!ids.length) return;
-  const { data } = await sb.from("profiles").select("*").in("id", ids);
+  const { data } = await sb.from("public_profiles").select("*").in("id", ids);
   (data || []).forEach(p => {
     const norm = normalizeProfileRow(p);
     if (norm) profilesMap.set(p.id, norm);
