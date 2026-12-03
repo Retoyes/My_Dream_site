@@ -275,7 +275,6 @@ main{padding-top:46px}
 <div id="memoryEditorBackdrop" class="memory-editor-backdrop" hidden></div>
 <aside id="memoryEditorDrawer" class="memory-editor-drawer" hidden aria-label="Редактор воспоминания">
   <div class="memory-editor-head"><div><span class="memory-editor-kicker">ARCHIVE // ENTRY</span><h2 id="memoryEditorTitle">Новое воспоминание</h2></div><button type="button" id="memoryEditorClose" aria-label="Закрыть">✕</button></div>
-  <div id="cmsRoleNote" class="cms-note"></div>
     <form id="cmsForm">
       <input type="hidden" id="cmsId">
       <div class="cms-grid">
@@ -752,7 +751,6 @@ const memoriesCmsTab=document.getElementById("memoriesCmsTab"),memoriesCmsBackdr
 const memoryEditorDrawer=document.getElementById("memoryEditorDrawer"),memoryEditorBackdrop=document.getElementById("memoryEditorBackdrop");
 let cmsMemoryStatus="pending";
 const cmsHeadingTitle = document.getElementById("cmsHeadingTitle");
-const cmsRoleNote = document.getElementById("cmsRoleNote");
 const cmsUser = document.getElementById("cmsUser");
 const cmsForm = document.getElementById("cmsForm");
 const cmsMsg = document.getElementById("cmsMsg");
@@ -1277,7 +1275,6 @@ function syncCmsRoleUi() {
   memoriesCmsTab.hidden = false;
   suggestMemoryBtn.hidden = false;
   cmsHeadingTitle.textContent = isAdmin ? t("cmsHeading") : t("cmsFriendHeading");
-  cmsRoleNote.textContent = isAdmin ? t("adminNote") : t("friendNote");
   cmsPublishWrap.hidden = !isAdmin;
   cmsSortWrap.hidden = !isAdmin;
   cmsSaveBtn.textContent = isAdmin ? t("cmsSave") : t("cmsSubmitFriend");
