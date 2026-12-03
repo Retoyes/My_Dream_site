@@ -406,6 +406,7 @@ main{padding-top:50px}
       <a href="guestbook.html" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:6px 10px;background:#090D19;border:1px solid #501c3288;border-radius:4px;text-decoration:none">Guestbook</a>
     </div>
     <div class="cms-actions" style="margin-top:6px">
+      <button type="button" id="openProfileFromCornerBtn" style="background:#090D19;padding:6px 12px">Профиль и аватарка</button>
       <button type="button" id="cornerLogoutBtn" style="background:#090D19;padding:6px 12px">Выйти</button>
       <button type="button" id="cornerCloseBtn" style="background:#090D19;padding:6px 12px">Закрыть</button>
     </div>
@@ -477,8 +478,10 @@ main{padding-top:50px}
 </div>
 
 <script>
-const SUPABASE_URL = window.RETOYES_SUPABASE_URL || "https://xzqgikrzxvlmgqaiziag.supabase.co";
-const SUPABASE_ANON_KEY = window.RETOYES_SUPABASE_ANON_KEY || "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+window.RETOYES_SUPABASE_URL = window.RETOYES_SUPABASE_URL || "https://xzqgikrzxvlmgqaiziag.supabase.co";
+window.RETOYES_SUPABASE_ANON_KEY = window.RETOYES_SUPABASE_ANON_KEY || "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+const SUPABASE_URL = window.RETOYES_SUPABASE_URL;
+const SUPABASE_ANON_KEY = window.RETOYES_SUPABASE_ANON_KEY;
 const TRANSLATE_FUNCTION_NAME = "translate-track";
 
 const AVATAR_PRESETS = [
@@ -565,7 +568,35 @@ const ch2Count = document.getElementById("ch2Count");
 const statusEl = document.getElementById("status");
 
 const hasSupabaseConfig = Boolean(window.supabase) && /^https?:\/\//i.test(cleanUrl) && !cleanUrl.includes("YOUR_SUPABASE_URL") && cleanKey.length > 0 && !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
-const sb = window.supabaseClient || (hasSupabaseConfig ? (window.supabaseClient = window.supabase.createClient(cleanUrl, cleanKey)) : null);
+const sb = window.retoyesSupabase || window.supabaseClient || (
+  hasSupabaseConfig
+    ? (window.retoyesSupabase = window.supabaseClient = window.supabase.createClient(cleanUrl, cleanKey))
+    : null
+);
+
+function normalizeProfileRow(row) {
+  if (!row || typeof row !== "object") return null;
+  const displayName = String(row.username ?? row.nickname ?? "").trim();
+  const favGames = String(row.games ?? row.favorite_games ?? "").trim();
+  const favMusic = String(row.music ?? row.favorite_music ?? "").trim();
+  const interestsVal = String(row.interests ?? "").trim();
+  const intoVal = String(row.currently_into ?? "").trim();
+  const roleVal = String(row.role || "").trim().toLowerCase();
+  const friendFlag = Boolean(row.is_friend) || roleVal === "friend";
+  return {
+    ...row,
+    username: displayName,
+    nickname: displayName,
+    games: favGames,
+    favorite_games: favGames,
+    music: favMusic,
+    favorite_music: favMusic,
+    interests: interestsVal,
+    currently_into: intoVal,
+    role: roleVal,
+    is_friend: friendFlag
+  };
+}
 
 let D = [...FALLBACK_D];
 let allTracks = [...FALLBACK_D];
@@ -575,6 +606,7 @@ let currentUser = null;
 let currentProfile = null;
 let isAdmin = false;
 let hasTrackRepliesTable = true;
+let authSyncGeneration = 0;
 const profilesMap = new Map();
 const repliesByTrack = new Map();
 const localRepliesStore = new Map();
@@ -799,7 +831,7 @@ function setTrackReplies(trackId, list) {
 }
 
 function pickProfileName(p) {
-  return p?.username || p?.nickname || "";
+  return String(p?.username || p?.nickname || "").trim();
 }
 
 async function hydrateProfilesForReplies(items) {
@@ -807,7 +839,10 @@ async function hydrateProfilesForReplies(items) {
   const ids = [...new Set(items.map(r => r.user_id).filter(Boolean).filter(id => !profilesMap.has(id)))];
   if (!ids.length) return;
   const { data } = await sb.from("profiles").select("*").in("id", ids);
-  (data || []).forEach(p => profilesMap.set(p.id, { ...p, username: pickProfileName(p) }));
+  (data || []).forEach(p => {
+    const norm = normalizeProfileRow(p);
+    if (norm) profilesMap.set(p.id, norm);
+  });
 }
 
 async function loadTrackReplies(trackId) {
@@ -1291,7 +1326,9 @@ async function ensureUserProfile(user, preferredUsername) {
   if (!sb || !user) return null;
   const { data } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
   if (data) {
-    const merged = { ...data, username: pickProfileName(data) || (preferredUsername || user.email?.split("@")[0] || "user").slice(0, 24) };
+    const normExisting = normalizeProfileRow(data);
+    const fallbackName = (preferredUsername || user.user_metadata?.username || user.user_metadata?.nickname || user.email?.split("@")[0] || "user").slice(0, 24);
+    const merged = { ...normExisting, username: pickProfileName(normExisting) || fallbackName, nickname: pickProfileName(normExisting) || fallbackName };
     currentProfile = merged;
     profilesMap.set(user.id, merged);
     return merged;
@@ -1302,12 +1339,14 @@ async function ensureUserProfile(user, preferredUsername) {
     username: fallbackName,
     avatar_url: AVATAR_PRESETS[0].id
   }).select("*").single();
-  currentProfile = created ? { ...created, username: pickProfileName(created) || fallbackName } : { id: user.id, username: fallbackName, avatar_url: AVATAR_PRESETS[0].id };
+  const normCreated = normalizeProfileRow(created);
+  currentProfile = normCreated ? { ...normCreated, username: pickProfileName(normCreated) || fallbackName, nickname: pickProfileName(normCreated) || fallbackName } : { id: user.id, username: fallbackName, nickname: fallbackName, avatar_url: AVATAR_PRESETS[0].id };
   profilesMap.set(user.id, currentProfile);
   return currentProfile;
 }
 
 async function syncUserState(user, preferredUsername) {
+  const gen = ++authSyncGeneration;
   currentUser = user || null;
   currentProfile = null;
   isAdmin = false;
@@ -1321,7 +1360,9 @@ async function syncUserState(user, preferredUsername) {
   }
 
   await ensureUserProfile(currentUser, preferredUsername);
+  if (gen !== authSyncGeneration) return;
   const { data: adminRow } = await sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle();
+  if (gen !== authSyncGeneration) return;
   if (adminRow) {
     isAdmin = true;
     cmsDrawerTab.hidden = false;
@@ -1461,6 +1502,11 @@ function openProfileModal() {
   profUsername.focus();
 }
 
+document.getElementById("openProfileFromCornerBtn").onclick = () => {
+  cornerModal.hidden = true;
+  openProfileModal();
+};
+
 document.getElementById("closeProfileBtn").onclick = () => { profileModal.hidden = true; };
 
 profileForm.onsubmit = async (e) => {
@@ -1485,19 +1531,32 @@ profileForm.onsubmit = async (e) => {
     if (pub?.publicUrl) nextAvatar = `${pub.publicUrl}?t=${Date.now()}`;
   }
 
-  const { data: updated, error } = await sb.from("profiles").upsert({
+  const profilePatch = {
     id: currentUser.id,
     username: nextName,
     avatar_url: nextAvatar,
     updated_at: new Date().toISOString()
-  }).select("*").single();
+  };
+
+  let { data: updated, error } = await sb.from("profiles").upsert(profilePatch).select("*").single();
+  if (error && /column/i.test(error.message || "")) {
+    const fallbackPatch = {
+      id: currentUser.id,
+      nickname: nextName,
+      avatar_url: nextAvatar
+    };
+    const retryRes = await sb.from("profiles").upsert(fallbackPatch).select("*").single();
+    updated = retryRes.data;
+    error = retryRes.error;
+  }
 
   if (error) {
     profileMsg.textContent = "Ошибка сохранения профиля: " + error.message;
     return;
   }
 
-  currentProfile = { ...(currentProfile || {}), ...updated, username: pickProfileName(updated) || nextName };
+  const normUpdated = normalizeProfileRow(updated) || {};
+  currentProfile = { ...(currentProfile || {}), ...normUpdated, username: pickProfileName(normUpdated) || nextName, nickname: pickProfileName(normUpdated) || nextName };
   profilesMap.set(currentUser.id, currentProfile);
   renderAuthSlots();
   tapes.forEach(({ el, i }) => { if (D[i]) renderBranchSheet(el, D[i]); });
@@ -1512,10 +1571,10 @@ const cornerBox = document.getElementById("cornerBox");
 
 function renderCornerModal() {
   if (!cornerTop || !cornerBox) return;
-  const prof = currentProfile || {};
+  const prof = normalizeProfileRow(currentProfile) || {};
   const nick = pickProfileName(prof) || currentUser?.email?.split("@")[0] || "User";
   const avVal = prof.avatar_url || AVATAR_PRESETS[0].id;
-  const roleLabel = isAdmin ? "OWNER / ADMIN" : (prof.role === "friend" || prof.is_friend ? "FRIEND" : "USER");
+  const roleLabel = isAdmin ? "OWNER / ADMIN" : (prof.is_friend ? "FRIEND" : "USER");
 
   cornerTop.innerHTML = "";
   const bigAva = renderAvatarNode(avVal, nick, 64);
@@ -1551,8 +1610,8 @@ function renderCornerModal() {
 
   cornerBox.innerHTML = "";
   const rows = [
-    ["Игры", String(prof.games || "").trim() || "Dota2"],
-    ["Музыка", String(prof.music || "").trim() || "Вокалоиды и японщина"],
+    ["Игры", String(prof.games || prof.favorite_games || "").trim() || "Dota2"],
+    ["Музыка", String(prof.music || prof.favorite_music || "").trim() || "Вокалоиды и японщина"],
     ["Интересы", String(prof.interests || "").trim() || "Кушать, спать"]
   ];
   rows.forEach(([label, val]) => {
@@ -1584,6 +1643,7 @@ cornerModal.addEventListener("click", (e) => {
 });
 
 async function logoutUser() {
+  authSyncGeneration++;
   if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
   await syncUserState(null);
   await loadTracks();
@@ -1600,6 +1660,20 @@ setLang(lang);
 (async () => {
   await loadTracks();
   if (!sb) return;
+
+  sb.auth.onAuthStateChange(async (event, session) => {
+    if (event === "SIGNED_OUT") {
+      authSyncGeneration++;
+      await syncUserState(null);
+      await loadTracks();
+      return;
+    }
+    if (session?.user && (!currentUser || currentUser.id !== session.user.id || event === "SIGNED_IN")) {
+      await syncUserState(session.user);
+      if (isAdmin) await loadTracks();
+    }
+  });
+
   try {
     const { data } = await sb.auth.getSession();
     if (data?.session?.user) {
