@@ -1354,6 +1354,71 @@ memoryViewer.addEventListener("click", e => {
 document.getElementById("cmsLogoutBtn").onclick = () => {
   if (window.RetoyesAuth) window.RetoyesAuth.signOut();
 };
+cmsForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!sb) {
+    cmsMsg.className = "cms-msg";
+    cmsMsg.textContent = t("needConfig");
+    return;
+  }
+  if (!canManageMemories() || !currentUser) {
+    cmsMsg.className = "cms-msg";
+    cmsMsg.textContent = t("noMemberAccess");
+    return;
+  }
+
+  const memoryId = cleanText(document.getElementById("cmsId").value);
+  const existingMemory = memoryId
+    ? allMemories.find(mem => String(mem.id) === memoryId)
+    : null;
+
+  if (memoryId && (!existingMemory || !canEditOrDeleteMemory(existingMemory))) {
+    cmsMsg.className = "cms-msg";
+    cmsMsg.textContent = t("noMemberAccess");
+    return;
+  }
+
+  const published = isAdmin && document.getElementById("cmsPublished").checked;
+  const payload = {
+    title: cleanText(document.getElementById("cmsTitle").value),
+    image_url: cleanText(document.getElementById("cmsImageUrl").value) || null,
+    memory_date: document.getElementById("cmsMemoryDate").value || null,
+    author: cleanText(document.getElementById("cmsAuthor").value),
+    participants: cleanText(document.getElementById("cmsParticipants").value),
+    category: normalizeCategory(document.getElementById("cmsCategory").value),
+    sort_order: Number(document.getElementById("cmsSortOrder").value) || 100,
+    description: cleanText(document.getElementById("cmsDescription").value),
+    caption: cleanText(document.getElementById("cmsCaption").value),
+    is_published: published,
+    moderation_status: published ? "approved" : "pending",
+    author_id: existingMemory?.author_id || currentUser.id
+  };
+
+  cmsSaveBtn.disabled = true;
+  cmsMsg.className = "cms-msg";
+  cmsMsg.textContent = t("saving");
+
+  try {
+    const result = memoryId
+      ? await sb.from("memories").update(payload).eq("id", memoryId).select("*").single()
+      : await sb.from("memories").insert(payload).select("*").single();
+
+    if (result.error) throw result.error;
+
+    resetCmsForm();
+    cmsMsg.className = "cms-msg ok";
+    cmsMsg.textContent = isAdmin ? t("saved") : t("savedFriendPending");
+    await loadMemories();
+  } catch (error) {
+    console.error("Supabase save memory error:", error);
+    cmsMsg.className = "cms-msg";
+    cmsMsg.textContent = `${t("saveErrorPrefix")}: ${error?.message || String(error)}`;
+  } finally {
+    cmsSaveBtn.disabled = false;
+  }
+});
+
 function applyTranslations() {
   document.documentElement.lang = lang;
 
