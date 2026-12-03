@@ -1,1945 +1,1921 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RETOYES — Our Works</title>
-<style>
-:root{
-  --bg:#090D19;
-  --panel:#101B38;
-  --wine:#501C32;
-  --rose:#C9718F;
-  --text:#E8E1E6;
-  --dim:#9A97AD;
-  --note:#0d162e;
-  --note-alt:#131f3f;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;
-  overflow-x:hidden;
-}
-body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.06;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-main,header,footer{max-width:960px;margin:auto;padding:0 22px}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding-top:22px;
-  gap:12px;
-  font-family:ui-monospace,Consolas,monospace;
-  flex-wrap:wrap;
-}
-.brand-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.brand-link{color:var(--text);text-decoration:none;letter-spacing:.04em}
-.brand-link:hover{color:var(--rose)}
-.route-tag{color:var(--dim);font-size:13px}
-.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.nav-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.nav-links a{font-size:13px;text-decoration:none;color:var(--dim)}
-.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text)}
-.nav-links a[aria-current="page"]{border-bottom:1px solid var(--rose)}
-button{
-  font:inherit;
-  font-size:13px;
-  background:none;
-  color:var(--dim);
-  border:1px solid transparent;
-  padding:5px 9px;
-  cursor:pointer;
-}
-button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
-.user-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #501c3275;background:#101b3899;color:var(--text);padding:5px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
-.user-btn:hover{border-color:var(--rose)}
-.user-btn.signed-in{border-color:var(--rose);background:var(--panel)}
-.user-avatar-dot{width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid var(--rose);display:none}
-.user-btn.signed-in .user-avatar-dot.has-img{display:inline-block}
-a{color:var(--rose);text-underline-offset:4px}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:2px solid var(--rose);
-  outline-offset:3px;
-}
-main{padding-top:46px}
-.top-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.hero-head{padding:34px 0 24px}
-h1{font:400 clamp(42px,8.2vw,78px)/1.08 Georgia,serif;letter-spacing:.04em}
-h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
-.lead{color:var(--dim);font:italic 19px/1.6 Georgia,serif;margin-top:16px;max-width:50ch}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RETOYES — Works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #0e0f13;
+      --surface-2: #14161c;
+      --ink: #f4f4f6;
+      --muted: #989ba5;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --accent: #e5b869;
+      --accent-ink: #12100c;
+      --danger: #e25c5c;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-display: "Instrument Serif", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-.primary-action-btn{
-  border:1px solid var(--rose);
-  background:linear-gradient(180deg,#501c32aa,#101B38);
-  color:var(--text);
-  padding:8px 14px;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:13px;
-  letter-spacing:.03em;
-}
-.primary-action-btn:hover{background:#501c32;box-shadow:0 0 18px #c9718f33}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+    a { color: inherit; text-decoration: none; }
 
-/* Corkboard / Pinboard wrapper */
-.board-wrap{
-  position:relative;
-  padding:24px 20px 28px;
-  background:
-    radial-gradient(#9a97ad17 1px,transparent 1px),
-    linear-gradient(180deg,#0b1122,#080c17);
-  background-size:20px 20px,100% 100%;
-  border:1px solid #501c3275;
-  box-shadow:inset 0 0 60px #00000088,0 16px 40px #00000066;
-}
-.board-wrap::before{
-  content:"PINBOARD // ARCHIVE & CHAOS";
-  position:absolute;
-  top:-10px;
-  left:18px;
-  padding:1px 8px;
-  background:var(--bg);
-  border:1px solid #501c3275;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:10px;
-  letter-spacing:.12em;
-  color:var(--dim);
-}
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 7, 9, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .nav-link:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .nav-link[aria-current="page"] {
+      color: var(--ink);
+      background: rgba(229, 184, 105, 0.12);
+      border-color: rgba(229, 184, 105, 0.36);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-btn {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .account-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .account-chip:hover { border-color: var(--accent); }
+    .chip-badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(229, 184, 105, 0.16);
+      color: var(--accent);
+      font-weight: 600;
+    }
 
-.toolbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:22px;
-  padding:12px 14px;
-  background:#090D19cc;
-  border:1px solid #501c3259;
-}
-.filter-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.filter-label{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--dim);margin-right:4px}
-.filter-chip{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  padding:4px 9px;
-  color:var(--dim);
-  background:#090D19;
-  border:1px solid #501c3255;
-}
-.filter-chip:hover{color:var(--text);border-color:var(--wine)}
-.filter-chip[aria-pressed="true"]{color:var(--text);background:var(--panel);border-color:var(--rose)}
-.search-input{
-  min-width:200px;
-  padding:6px 10px;
-  background:#090D19;
-  color:var(--text);
-  border:1px solid #501c3275;
-  font-size:13px;
-}
+    .page-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px 22px 84px;
+    }
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.05;
+    }
+    .page-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 6px;
+      max-width: 620px;
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: rgba(255, 255, 255, 0.34);
+      background: #1b1e26;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #efc579;
+      border-color: #efc579;
+    }
+    .btn-danger {
+      border-color: rgba(226, 92, 92, 0.45);
+      color: #f39b9b;
+      background: rgba(226, 92, 92, 0.08);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(226, 92, 92, 0.18);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
 
-.status-banner{
-  margin:14px 0 18px;
-  padding:13px 16px;
-  background:var(--panel);
-  border:1px solid #501c32;
-  color:var(--dim);
-  font-size:14px;
-}
-.status-banner.err{border-color:var(--rose);color:var(--text)}
-.status-banner button{margin-top:10px;border-color:var(--wine);color:var(--text)}
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .pill:hover { color: var(--ink); border-color: var(--line-strong); }
+    .pill.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 240px;
+      flex: 0 1 320px;
+    }
+    .input {
+      width: 100%;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+    }
+    .input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    textarea.input {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .count-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
 
-/* Masonry-like chaotic pinboard grid */
-.works-board{
-  columns:2 340px;
-  column-gap:22px;
-}
-@keyframes pinDrop{
-  from{opacity:0;transform:translateY(10px) scale(.985)}
-  to{opacity:1;transform:translateY(0) rotate(var(--tilt,0deg))}
-}
-.work-card{
-  break-inside:avoid;
-  margin-bottom:24px;
-  position:relative;
-  padding:22px 20px 18px;
-  background:linear-gradient(180deg,rgba(16,27,56,.97),rgba(10,16,34,.98));
-  border:1px solid #501c327a;
-  border-top:3px solid var(--card-accent,var(--rose));
-  box-shadow:0 12px 28px #00000077;
-  transform:rotate(var(--tilt,0deg));
-  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
-  animation:pinDrop .35s ease both;
-}
-.work-card:hover{
-  transform:rotate(0deg) translateY(-3px);
-  border-color:var(--rose);
-  box-shadow:0 16px 36px #00000099;
-  z-index:2;
-}
+    .status-banner {
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .status-banner.error {
+      border-color: rgba(226, 92, 92, 0.45);
+      background: rgba(226, 92, 92, 0.08);
+      color: #f6b2b2;
+    }
 
-/* Decorative fasteners (like guestbook styles) */
-/* 1. Red Pushpin */
-.work-card.style-pin::before{
-  content:"";
-  position:absolute;
-  top:-8px;
-  left:50%;
-  transform:translateX(-50%);
-  width:15px;
-  height:15px;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#ff9eb9,var(--card-accent,var(--rose)) 55%,#3a0d1f);
-  box-shadow:0 3px 6px #000000aa;
-}
-/* 2. Washi Tape */
-.work-card.style-tape::before{
-  content:"";
-  position:absolute;
-  top:-10px;
-  left:50%;
-  transform:translateX(-50%) rotate(-2deg);
-  width:78px;
-  height:18px;
-  background:rgba(201,113,143,.28);
-  border-left:1px dashed rgba(232,225,230,.3);
-  border-right:1px dashed rgba(232,225,230,.3);
-  backdrop-filter:blur(2px);
-}
-/* 3. Corner Magnets */
-.work-card.style-magnet::before,
-.work-card.style-magnet::after{
-  content:"";
-  position:absolute;
-  top:9px;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:radial-gradient(circle at 30% 30%,#cfd6ea,#434b63);
-  box-shadow:0 1px 3px #000;
-}
-.work-card.style-magnet::before{left:10px}
-.work-card.style-magnet::after{right:10px}
-/* 4. Sticker note */
-.work-card.style-sticker{
-  background:linear-gradient(165deg,#172347,#0d152d 70%,#2a1426);
-  border-style:dashed;
-}
-.work-card.style-sticker::before{
-  content:"✦";
-  position:absolute;
-  top:-11px;
-  right:14px;
-  font-size:16px;
-  color:var(--card-accent,var(--rose));
-  background:var(--bg);
-  padding:0 5px;
-}
-/* 5. Terminal window */
-.work-card.style-terminal{
-  background:#080d1a;
-  border:1px solid #4668b588;
-  border-top:20px solid #162344;
-}
-.work-card.style-terminal::before{
-  content:"● ● ●  ~/works";
-  position:absolute;
-  top:-18px;
-  left:10px;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:10px;
-  color:var(--dim);
-  letter-spacing:.05em;
-}
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .work-card:hover { border-color: var(--line-strong); }
+    .work-card.pinned { border-color: rgba(229, 184, 105, 0.42); }
+    .work-media {
+      aspect-ratio: 16 / 10;
+      background: var(--surface-2);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .work-media-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 16px;
+      text-align: center;
+    }
+    .work-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .work-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .work-cat {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 0.74rem;
+    }
+    .pin-tag {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.74rem;
+    }
+    .work-title {
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .work-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: pre-line;
+    }
+    .work-author {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .author-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .work-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .reactions-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .reaction-btn {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .reaction-btn.active {
+      border-color: rgba(229, 184, 105, 0.55);
+      background: rgba(229, 184, 105, 0.14);
+      color: var(--accent);
+    }
+    .comments-section {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .comment-item {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+    .comment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .comment-form-row {
+      display: flex;
+      gap: 8px;
+    }
+    .comment-input {
+      width: 100%;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      font-size: 0.84rem;
+    }
 
-.work-top-meta{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:10px;
-}
-.work-author{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  text-decoration:none;
-  color:var(--text);
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-}
-.work-author:hover{color:var(--rose)}
-.work-author-av{
-  width:24px;
-  height:24px;
-  border-radius:50%;
-  object-fit:cover;
-  border:1px solid var(--card-accent,var(--rose));
-  background:#090D19;
-}
-.work-author-ph{
-  width:24px;
-  height:24px;
-  border-radius:50%;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid var(--card-accent,var(--rose));
-  background:#090D19;
-  font-size:11px;
-  color:var(--card-accent,var(--rose));
-}
-.work-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.cat-badge{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:.06em;
-  padding:2px 7px;
-  background:#090D19;
-  border:1px solid #501c3288;
-  color:var(--card-accent,var(--rose));
-}
-.pin-badge{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:10px;
-  padding:2px 6px;
-  background:#501c3266;
-  border:1px solid var(--rose);
-  color:var(--text);
-}
-
-.work-title{
-  font:400 21px/1.25 Georgia,serif;
-  color:var(--text);
-  margin-bottom:8px;
-  overflow-wrap:anywhere;
-}
-.work-img-wrap{
-  margin:10px 0;
-  border:1px solid #501c3266;
-  background:#070a14;
-  overflow:hidden;
-}
-.work-img{
-  display:block;
-  width:100%;
-  max-height:320px;
-  object-fit:cover;
-}
-.work-body{
-  font-size:15px;
-  line-height:1.6;
-  color:var(--text);
-  white-space:pre-line;
-  overflow-wrap:anywhere;
-  margin-bottom:10px;
-}
-.work-code{
-  margin:10px 0;
-  padding:10px 12px;
-  background:#060912;
-  border:1px solid #4668b555;
-  border-left:3px solid var(--card-accent,var(--rose));
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  line-height:1.5;
-  color:#d6def5;
-  overflow-x:auto;
-  white-space:pre;
-  max-height:210px;
-}
-.work-link-row{
-  margin:8px 0 12px;
-}
-.work-ext-link{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:5px 10px;
-  background:#090D19;
-  border:1px solid #501c3288;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  text-decoration:none;
-}
-.work-ext-link:hover{border-color:var(--rose)}
-
-/* Reactions bar */
-.reactions-bar{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  flex-wrap:wrap;
-  padding-top:10px;
-  border-top:1px solid #9a97ad1f;
-}
-.react-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  padding:3px 8px;
-  border-radius:999px;
-  background:#090D19;
-  border:1px solid #501c3266;
-  color:var(--dim);
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-}
-.react-btn:hover{border-color:var(--rose);color:var(--text)}
-.react-btn.active{
-  background:#501c3277;
-  border-color:var(--rose);
-  color:var(--text);
-}
-.work-actions-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-top:10px;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  color:var(--dim);
-}
-.work-admin-btns{display:flex;gap:6px}
-.mini-btn{
-  font-size:11px;
-  padding:3px 7px;
-  border:1px solid #501c3277;
-  background:#090D19;
-  color:var(--dim);
-}
-.mini-btn:hover{border-color:var(--rose);color:var(--text)}
-.mini-btn.danger:hover{border-color:#ff6b8b;color:#ff9eb5}
-
-/* Comments section inside card */
-.comments-box{
-  margin-top:10px;
-  padding-top:10px;
-  border-top:1px dashed #501c3266;
-}
-.comments-toggle{
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:12px;
-  color:var(--dim);
-  padding:2px 0;
-}
-.comments-toggle:hover{color:var(--rose)}
-.comments-panel{margin-top:10px;display:grid;gap:8px}
-.comments-panel[hidden]{display:none}
-.comment-item{
-  padding:8px 10px;
-  background:#090D19cc;
-  border:1px solid #501c3245;
-  font-size:13px;
-}
-.comment-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  color:var(--rose);
-  margin-bottom:3px;
-}
-.comment-date{color:var(--dim);font-size:10px}
-.comment-body{color:var(--text);white-space:pre-line;overflow-wrap:anywhere}
-.comment-form{
-  display:grid;
-  gap:6px;
-  margin-top:4px;
-}
-.comment-form-row{display:flex;gap:6px}
-.comment-input{
-  width:100%;
-  padding:6px 9px;
-  background:#090D19;
-  color:var(--text);
-  border:1px solid #501c3275;
-  font-size:12px;
-}
-.comment-submit{
-  border:1px solid var(--wine);
-  background:var(--panel);
-  color:var(--text);
-  font-family:ui-monospace,Consolas,monospace;
-  font-size:11px;
-  padding:6px 10px;
-  white-space:nowrap;
-}
-.comment-submit:hover{border-color:var(--rose)}
-
-.empty-state{
-  padding:32px 22px;
-  background:var(--panel);
-  border:1px dashed #501c3288;
-  color:var(--dim);
-  text-align:center;
-  font-size:15px;
-}
-
-footer{
-  padding-top:56px;
-  padding-bottom:40px;
-  font-size:14px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:16px;
-  flex-wrap:wrap;
-}
-footer a{color:var(--dim)}
-footer a:hover{color:var(--rose)}
-
-/* Modals */
-.modal-backdrop{
-  position:fixed;
-  inset:0;
-  background:#050811d9;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  z-index:50;
-  overflow-y:auto;
-}
-.modal-backdrop[hidden]{display:none}
-.modal-card{
-  width:100%;
-  max-width:500px;
-  background:var(--panel);
-  border:1px solid var(--wine);
-  padding:22px;
-  box-shadow:0 18px 50px #000000b8;
-  max-height:92vh;
-  overflow-y:auto;
-}
-.modal-card h3{font:400 22px Georgia,serif;margin-bottom:14px}
-.form-grid{display:grid;gap:12px}
-.form-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field{display:flex;flex-direction:column;gap:5px}
-.field label{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
-.field input,.field textarea,.field select{
-  width:100%;
-  padding:9px 11px;
-  background:#090D19;
-  color:var(--text);
-  border:1px solid #501c3275;
-  font:14px/1.5 system-ui,-apple-system,sans-serif;
-}
-.field textarea{min-height:80px;resize:vertical}
-.field textarea.code-area{font-family:ui-monospace,Consolas,monospace;font-size:12px;min-height:90px}
-.check-row{display:flex;align-items:center;gap:8px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--text)}
-.modal-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.modal-actions button{border:1px solid var(--wine);color:var(--text)}
-.modal-msg{margin-top:10px;font-size:13px;color:var(--rose);min-height:18px;overflow-wrap:anywhere}
-.modal-msg.ok{color:#e7b8c9}
-
-.corner-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.corner-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--rose);background:#090D19;flex-shrink:0}
-.corner-avatar-ph{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#090D19;border:2px solid var(--rose);font-family:ui-monospace,Consolas,monospace;font-size:20px;color:var(--rose);flex-shrink:0}
-.corner-nick{font:400 20px Georgia,serif;color:var(--text);overflow-wrap:anywhere}
-.corner-role{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--rose);text-transform:uppercase;letter-spacing:.06em}
-.corner-into{font-size:13px;color:var(--dim);margin-top:4px;overflow-wrap:anywhere}
-.corner-lines{display:grid;gap:6px;padding:12px;background:#090D19;border:1px solid #501c3255;font-size:13px;color:var(--dim);margin-bottom:14px}
-.corner-lines strong{color:var(--text);font-weight:500}
-.corner-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.corner-links a{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 9px;border:1px solid #501c3275;background:#090D19;text-decoration:none}
-.corner-links a:hover{border-color:var(--rose)}
-
-@media(max-width:740px){
-  .works-board{columns:1}
-  .form-two{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){
-  h1:hover,.work-card,.work-card:hover{animation:none;transition:none;transform:none}
-}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-panel {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-title { font-size: 1.25rem; font-weight: 600; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.82rem; color: var(--muted); }
+    .form-msg { font-size: 0.84rem; color: #f39b9b; min-height: 18px; }
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="brand-group">
-    <a class="brand-link" href="index.html">RETOYES</a>
-    <span class="route-tag">retoyes://ourworks</span>
-  </div>
-  <div class="header-right">
-    <nav class="nav-links" aria-label="Sections">
-      <a href="memories.html" data-t="navMemories"></a>
-      <a href="guestbook.html" data-t="navGuestbook"></a>
-      <a href="friends.html" data-t="navFriends"></a>
-      <a href="works.html" aria-current="page" data-t="navWorks"></a>
-    </nav>
-    <button type="button" id="userCornerBtn" class="user-btn" aria-label="Account / Corner">
-      <img id="headerAvatarImg" class="user-avatar-dot" alt="">
-      <span aria-hidden="true">👤</span>
-      <span id="userCornerLabel" data-t="signInShort"></span>
-    </button>
-    <nav aria-label="Language">
-      <button type="button" data-l="ru">RU</button>
-      <button type="button" data-l="uk">UA</button>
-      <button type="button" data-l="en">EN</button>
-    </nav>
-  </div>
-</header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot"></span>
+        <span>RETOYES</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="music.html" data-i18n="navMusic">Music</a>
+        <a class="nav-link" href="memories.html" data-i18n="navMemories">Memories</a>
+        <a class="nav-link" href="guestbook.html" data-i18n="navGuestbook">Guestbook</a>
+        <a class="nav-link" href="friends.html" data-i18n="navFriends">Friends</a>
+        <a class="nav-link" href="works.html" data-i18n="navWorks" aria-current="page">Our Works</a>
+      </nav>
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="uk">UK</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="account-chip" id="accountChipBtn">
+          <span id="accountChipLabel" data-i18n="signIn">Войти</span>
+          <span class="chip-badge" id="accountRoleBadge" hidden></span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<main>
-  <div class="top-nav">
-    <a href="index.html" data-t="home"></a>
-    <button type="button" id="openNewWorkBtn" class="primary-action-btn" hidden data-t="pinWorkBtn"></button>
-  </div>
+  <main class="page-wrap">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title" data-i18n="pageTitle">Наши работы</h1>
+        <p class="page-sub" data-i18n="pageSub">Проекты, сборки, схемы и творческие наработки команды RETOYES.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn btn-primary" id="openNewWorkBtn" hidden data-i18n="newWork">Добавить работу</button>
+      </div>
+    </div>
 
-  <section class="hero-head">
-    <h1 data-t="title"></h1>
-    <p class="lead" data-t="lead"></p>
-  </section>
-
-  <section class="board-wrap" aria-label="Our Works Pinboard">
     <div class="toolbar">
-      <div class="filter-group" role="group" aria-label="Filter by category">
-        <span class="filter-label" data-t="filterTag"></span>
-        <button type="button" class="filter-chip" data-cat-filter="all" aria-pressed="true" data-t="catAll"></button>
-        <button type="button" class="filter-chip" data-cat-filter="programs" aria-pressed="false" data-t="catCode"></button>
-        <button type="button" class="filter-chip" data-cat-filter="art" aria-pressed="false" data-t="catArt"></button>
-        <button type="button" class="filter-chip" data-cat-filter="memes" aria-pressed="false" data-t="catMeme"></button>
-        <button type="button" class="filter-chip" data-cat-filter="ideas" aria-pressed="false" data-t="catIdea"></button>
-        <button type="button" class="filter-chip" data-cat-filter="music" aria-pressed="false" data-t="catMusic"></button>
-        <button type="button" class="filter-chip" data-cat-filter="other" aria-pressed="false" data-t="catOther"></button>
+      <div class="filter-pills" id="categoryPills">
+        <button type="button" class="pill active" data-cat="all" data-i18n="catAll">Все</button>
+        <button type="button" class="pill" data-cat="code" data-i18n="catCode">Код</button>
+        <button type="button" class="pill" data-cat="art" data-i18n="catArt">Арт</button>
+        <button type="button" class="pill" data-cat="music" data-i18n="catMusic">Музыка</button>
+        <button type="button" class="pill" data-cat="other" data-i18n="catOther">Другое</button>
       </div>
-      <div class="filter-group">
-        <span id="worksCount" class="filter-label"></span>
-        <input id="workSearch" class="search-input" type="search" autocomplete="off">
+      <div class="search-box">
+        <input type="search" class="input" id="searchInput" data-i18n-ph="searchPh" placeholder="Поиск по работам..." />
+        <span class="count-label" id="worksCount"></span>
       </div>
     </div>
 
-    <div id="worksStatus" class="status-banner" hidden></div>
-    <div id="worksBoard" class="works-board"></div>
-  </section>
-</main>
+    <div class="status-banner" id="statusBanner" hidden>
+      <span id="statusText"></span>
+      <button type="button" class="btn btn-sm" id="retryBtn" hidden data-i18n="retry">Повторить</button>
+    </div>
 
-<footer>
-  <span>retoyes</span>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-    <button type="button" id="footerCornerBtn" data-t="cornerBtn"></button>
-    <button type="button" id="openAuthBtn">key</button>
-  </div>
-</footer>
+    <div class="works-grid" id="worksBoard"></div>
+    <div class="empty-state" id="emptyState" hidden data-i18n="emptyWorks">Работ пока нет.</div>
+  </main>
 
-<!-- Create / Edit Work Modal -->
-<div id="workModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="workModalHeading">
-  <div class="modal-card">
-    <h3 id="workModalHeading" data-t="newWorkTitle"></h3>
-    <form id="workForm">
-      <div class="form-grid">
-        <div class="field">
-          <label for="workTitleInput" data-t="lblWorkTitle"></label>
-          <input id="workTitleInput" type="text" maxlength="90" required>
-        </div>
-        <div class="form-two">
-          <div class="field">
-            <label for="workCategorySelect" data-t="lblWorkCategory"></label>
-            <select id="workCategorySelect">
-              <option value="programs" data-t="catCode"></option>
-              <option value="art" data-t="catArt"></option>
-              <option value="memes" data-t="catMeme"></option>
-              <option value="ideas" data-t="catIdea"></option>
-              <option value="music" data-t="catMusic"></option>
-              <option value="other" data-t="catOther"></option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="workStyleSelect" data-t="lblWorkStyle"></label>
-            <select id="workStyleSelect">
-              <option value="pin" data-t="stylePin"></option>
-              <option value="tape" data-t="styleTape"></option>
-              <option value="magnet" data-t="styleMagnet"></option>
-              <option value="sticker" data-t="styleSticker"></option>
-              <option value="terminal" data-t="styleTerminal"></option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="workBodyInput" data-t="lblWorkBody"></label>
-          <textarea id="workBodyInput" maxlength="1000"></textarea>
-        </div>
-        <div class="field">
-          <label for="workImageInput" data-t="lblWorkImage"></label>
-          <input id="workImageInput" type="url" placeholder="https://...">
-        </div>
-        <div class="form-two">
-          <div class="field">
-            <label for="workLinkInput" data-t="lblWorkLink"></label>
-            <input id="workLinkInput" type="url" placeholder="https://...">
-          </div>
-          <div class="field">
-            <label for="workLinkLabelInput" data-t="lblWorkLinkLabel"></label>
-            <input id="workLinkLabelInput" type="text" maxlength="40" placeholder="GitHub / Demo / File">
-          </div>
-        </div>
-        <div class="field">
-          <label for="workCodeInput" data-t="lblWorkCode"></label>
-          <textarea id="workCodeInput" class="code-area" maxlength="1800"></textarea>
-        </div>
-        <label class="check-row" id="pinCheckRow" hidden>
-          <input id="workPinnedInput" type="checkbox">
-          <span data-t="lblWorkPinned"></span>
-        </label>
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-head">
+        <h2 class="modal-title" id="authModalTitle" data-i18n="signIn">Войти</h2>
+        <button type="button" class="btn btn-sm" id="closeAuthModalBtn">✕</button>
       </div>
-      <div class="modal-actions">
-        <button type="submit" id="saveWorkBtn" data-t="publishBtn"></button>
-        <button type="button" id="closeWorkModalBtn" data-t="close"></button>
-      </div>
-      <div id="workModalMsg" class="modal-msg" role="status" aria-live="polite"></div>
-    </form>
-  </div>
-</div>
-
-<!-- Corner Modal -->
-<div id="cornerModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cornerHeading">
-  <div class="modal-card">
-    <h3 id="cornerHeading" data-t="cornerHeading"></h3>
-    <div id="cornerBody"></div>
-    <div class="modal-actions">
-      <button type="button" id="cornerSignOutBtn" data-t="signOut"></button>
-      <button type="button" id="closeCornerBtn" data-t="close"></button>
+      <form id="authForm">
+        <div class="field">
+          <label for="authEmailInput" data-i18n="emailLabel">Email</label>
+          <input type="email" class="input" id="authEmailInput" required autocomplete="email" />
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label for="authPassInput" data-i18n="passwordLabel">Пароль</label>
+          <input type="password" class="input" id="authPassInput" required autocomplete="current-password" />
+        </div>
+        <div class="form-msg" id="authMsg"></div>
+        <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn" id="cancelAuthBtn" data-i18n="cancel">Отмена</button>
+          <button type="submit" class="btn btn-primary" data-i18n="signInSubmit">Войти</button>
+        </div>
+      </form>
     </div>
   </div>
-</div>
 
-<!-- Auth Modal -->
-<div id="authModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="authHeading">
-  <div class="modal-card">
-    <h3 id="authHeading" data-t="authTitle"></h3>
-    <form id="authForm">
-      <div class="form-grid">
-        <div class="field">
-          <label for="authEmail">Email</label>
-          <input id="authEmail" type="email" required autocomplete="username">
-        </div>
-        <div class="field">
-          <label for="authPass" data-t="authPassLabel"></label>
-          <input id="authPass" type="password" required autocomplete="current-password">
-        </div>
+  <div class="modal-backdrop" id="cornerModal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 class="modal-title" id="cornerTitle"></h2>
+        <button type="button" class="btn btn-sm" id="closeCornerModalBtn">✕</button>
       </div>
-      <div class="modal-actions">
-        <button type="submit" data-t="authSubmit"></button>
-        <button type="button" id="closeAuthBtn" data-t="close"></button>
+      <p id="cornerDesc" style="color:var(--muted); font-size:0.9rem;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+        <button type="button" class="btn" id="closeCornerBtn2" data-i18n="close">Закрыть</button>
+        <button type="button" class="btn btn-danger" id="cornerSignOutBtn" data-i18n="signOut">Выйти</button>
       </div>
-      <div id="authMsg" class="modal-msg" role="alert"></div>
-    </form>
+    </div>
   </div>
-</div>
 
-<script>
-const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
+  <div class="modal-backdrop" id="workModal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="workModalTitle">
+      <div class="modal-head">
+        <h2 class="modal-title" id="workModalTitle" data-i18n="newWork">Добавить работу</h2>
+        <button type="button" class="btn btn-sm" id="closeWorkModalBtn">✕</button>
+      </div>
+      <form id="workForm">
+        <div class="field">
+          <label for="workTitleInput" data-i18n="workTitleLabel">Название</label>
+          <input type="text" class="input" id="workTitleInput" maxlength="140" required />
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label for="workCatSelect" data-i18n="workCatLabel">Категория</label>
+          <select class="input" id="workCatSelect">
+            <option value="code" data-i18n="catCode">Код</option>
+            <option value="art" data-i18n="catArt">Арт</option>
+            <option value="music" data-i18n="catMusic">Музыка</option>
+            <option value="other" data-i18n="catOther">Другое</option>
+          </select>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label for="workImageInput" data-i18n="workImageLabel">Ссылка на изображение</label>
+          <input type="url" class="input" id="workImageInput" placeholder="https://..." />
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label for="workDescInput" data-i18n="workDescLabel">Описание</label>
+          <textarea class="input" id="workDescInput" maxlength="2000"></textarea>
+        </div>
+        <div class="form-msg" id="workFormMsg"></div>
+        <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn" id="cancelWorkBtn" data-i18n="cancel">Отмена</button>
+          <button type="submit" class="btn btn-primary" id="saveWorkBtn" data-i18n="save">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-const REACTION_EMOJIS = ["🔥", "❤️", "💀", "✨", "👀"];
+  <script>
+    const SUPABASE_URL = "https://oyqnhqxjgkxblqvyvblg.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im95cW5ocXhqZ2t4Ymxxdnl2YmxnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI2NTI0MjYsImV4cCI6MjA4ODIyODQyNn0.uD7hE8S-k6lE8A3iL4z5zF2fV7n8v4C9x2B1m0K6w8Y";
+    const VISITOR_STORAGE_KEY = "retoyes_visitor_key_v1";
 
-const ALLOWED_DB_CATEGORIES = new Set([
-  "games", "mods", "websites", "art", "3d_models", "music", "programs", "experiments", "memes", "ideas", "other"
-]);
-
-function normalizeDbCategory(val) {
-  const v = String(val || "").trim().toLowerCase();
-  if (ALLOWED_DB_CATEGORIES.has(v)) return v;
-  if (v === "code") return "programs";
-  if (v === "meme") return "memes";
-  if (v === "idea") return "ideas";
-  return "other";
-}
-
-function uiCategoryKey(dbCat) {
-  const v = String(dbCat || "").trim().toLowerCase();
-  if (v === "programs" || v === "code") return "programs";
-  if (v === "art") return "art";
-  if (v === "memes" || v === "meme") return "memes";
-  if (v === "ideas" || v === "idea") return "ideas";
-  if (v === "music") return "music";
-  return "other";
-}
-const I18N = {
-  ru: {
-    home: "← на главную",
-    navMemories: "Memories",
-    navGuestbook: "Guestbook",
-    navFriends: "Friends",
-    navWorks: "Our Works",
-    signInShort: "Войти",
-    signOut: "Выйти",
-    cornerBtn: "Личный уголок",
-    cornerHeading: "Личный уголок",
-    cornerRoleOwner: "OWNER / ADMIN",
-    cornerRoleFriend: "FRIEND",
-    cornerCurrentlyInto: "Сейчас увлекаюсь",
-    cornerGames: "Игры",
-    cornerMusic: "Музыка",
-    cornerInterests: "Интересы",
-    cornerOpenFriends: "Профиль в Friends",
-    cornerOpenWorks: "Our Works",
-    cornerOpenMemories: "Memories",
-    cornerOpenGuestbook: "Guestbook",
-    title: "Наши штуки.",
-    lead: "Программы, рисунки, мемы, наброски и всякий хаос, приколотый на общую доску.",
-    pinWorkBtn: "+ Прикрепить на доску",
-    filterTag: "Тег:",
-    catAll: "Всё",
-    catCode: "Программа",
-    catArt: "Творчество",
-    catMeme: "Мемы",
-    catIdea: "Идеи",
-    catMusic: "Музыка",
-    catOther: "Разное",
-    stylePin: "Красная кнопка",
-    styleTape: "Скотч",
-    styleMagnet: "Магниты",
-    styleSticker: "Стикер",
-    styleTerminal: "Терминал",
-    searchPlaceholder: "Поиск по названию, автору, коду...",
-    loading: "Собираем доску...",
-    empty: "На доске по этому фильтру пока пусто.",
-    dbUnavailable: "Supabase сейчас недоступен.",
-    loadError: "Не удалось загрузить публикации",
-    retry: "Повторить",
-    pinnedLabel: "ЗАКРЕПЛЕНО",
-    openLinkDefault: "Открыть ссылку ↗",
-    commentsBtn: "Комментарии",
-    commentNamePh: "Твоё имя",
-    commentBodyPh: "Написать комментарий...",
-    commentSend: "Отправить",
-    commentDelete: "×",
-    editBtn: "Править",
-    deleteBtn: "Убрать",
-    confirmDeleteWork: "Убрать эту карточку с доски?",
-    newWorkTitle: "Прикрепить на доску",
-    editWorkTitle: "Редактировать карточку",
-    lblWorkTitle: "Заголовок *",
-    lblWorkCategory: "Категория / тег",
-    lblWorkStyle: "Декор карточки",
-    lblWorkBody: "Описание / заметка",
-    lblWorkImage: "Картинка / скриншот (URL)",
-    lblWorkLink: "Ссылка на проект / файл (URL)",
-    lblWorkLinkLabel: "Подпись кнопки ссылки",
-    lblWorkCode: "Фрагмент кода / текста (опционально)",
-    lblWorkPinned: "Закрепить сверху доски",
-    publishBtn: "Прикрепить",
-    savingBtn: "Сохраняем...",
-    workSaved: "Готово!",
-    workSaveError: "Не удалось сохранить",
-    close: "Закрыть",
-    needConfig: "Не заданы параметры Supabase.",
-    authTitle: "Вход в аккаунт",
-    authPassLabel: "Пароль",
-    authSubmit: "Войти",
-    authErrorPrefix: "Ошибка входа",
-    noMemberAccess: "Аккаунт не найден в admin_users и не имеет активного профиля друга."
-  },
-  uk: {
-    home: "← на головну",
-    navMemories: "Memories",
-    navGuestbook: "Guestbook",
-    navFriends: "Friends",
-    navWorks: "Our Works",
-    signInShort: "Увійти",
-    signOut: "Вийти",
-    cornerBtn: "Особистий куточок",
-    cornerHeading: "Особистий куточок",
-    cornerRoleOwner: "OWNER / ADMIN",
-    cornerRoleFriend: "FRIEND",
-    cornerCurrentlyInto: "Зараз захоплююсь",
-    cornerGames: "Ігри",
-    cornerMusic: "Музика",
-    cornerInterests: "Інтереси",
-    cornerOpenFriends: "Профіль у Friends",
-    cornerOpenWorks: "Our Works",
-    cornerOpenMemories: "Memories",
-    cornerOpenGuestbook: "Guestbook",
-    title: "Наші штуки.",
-    lead: "Програми, малюнки, меми, начерки та всякий хаос, приколотий на спільну дошку.",
-    pinWorkBtn: "+ Прикріпити на дошку",
-    filterTag: "Тег:",
-    catAll: "Усе",
-    catCode: "Програма",
-    catArt: "Творчість",
-    catMeme: "Меми",
-    catIdea: "Ідеї",
-    catMusic: "Музика",
-    catOther: "Різне",
-    stylePin: "Червона кнопка",
-    styleTape: "Скотч",
-    styleMagnet: "Магніти",
-    styleSticker: "Стікер",
-    styleTerminal: "Термінал",
-    searchPlaceholder: "Пошук за назвою, автором, кодом...",
-    loading: "Збираємо дошку...",
-    empty: "На дошці за цим фільтром поки порожньо.",
-    dbUnavailable: "Supabase зараз недоступний.",
-    loadError: "Не вдалося завантажити публікації",
-    retry: "Повторити",
-    pinnedLabel: "ЗАКРІПЛЕНО",
-    openLinkDefault: "Відкрити посилання ↗",
-    commentsBtn: "Коментарі",
-    commentNamePh: "Твоє ім'я",
-    commentBodyPh: "Написати коментар...",
-    commentSend: "Надіслати",
-    commentDelete: "×",
-    editBtn: "Змінити",
-    deleteBtn: "Прибрати",
-    confirmDeleteWork: "Прибрати цю картку з дошки?",
-    newWorkTitle: "Прикріпити на дошку",
-    editWorkTitle: "Редагувати картку",
-    lblWorkTitle: "Заголовок *",
-    lblWorkCategory: "Категорія / тег",
-    lblWorkStyle: "Декор картки",
-    lblWorkBody: "Опис / нотатка",
-    lblWorkImage: "Картинка / скріншот (URL)",
-    lblWorkLink: "Посилання на проєкт / файл (URL)",
-    lblWorkLinkLabel: "Підпис кнопки посилання",
-    lblWorkCode: "Фрагмент коду / тексту (опційно)",
-    lblWorkPinned: "Закріпити зверху дошки",
-    publishBtn: "Прикріпити",
-    savingBtn: "Зберігаємо...",
-    workSaved: "Готово!",
-    workSaveError: "Не вдалося зберегти",
-    close: "Закрити",
-    needConfig: "Не вказано параметри Supabase.",
-    authTitle: "Вхід в акаунт",
-    authPassLabel: "Пароль",
-    authSubmit: "Увійти",
-    authErrorPrefix: "Помилка входу",
-    noMemberAccess: "Акаунт не знайдено в admin_users та не має активного профілю друга."
-  },
-  en: {
-    home: "← home",
-    navMemories: "Memories",
-    navGuestbook: "Guestbook",
-    navFriends: "Friends",
-    navWorks: "Our Works",
-    signInShort: "Sign in",
-    signOut: "Sign out",
-    cornerBtn: "Personal corner",
-    cornerHeading: "Personal corner",
-    cornerRoleOwner: "OWNER / ADMIN",
-    cornerRoleFriend: "FRIEND",
-    cornerCurrentlyInto: "Currently into",
-    cornerGames: "Games",
-    cornerMusic: "Music",
-    cornerInterests: "Interests",
-    cornerOpenFriends: "Profile in Friends",
-    cornerOpenWorks: "Our Works",
-    cornerOpenMemories: "Memories",
-    cornerOpenGuestbook: "Guestbook",
-    title: "Our works.",
-    lead: "Code, drawings, memes, drafts, and controlled chaos pinned onto one shared board.",
-    pinWorkBtn: "+ Pin to board",
-    filterTag: "Tag:",
-    catAll: "All",
-    catCode: "Code",
-    catArt: "Creative",
-    catMeme: "Memes",
-    catIdea: "Ideas",
-    catMusic: "Music",
-    catOther: "Other",
-    stylePin: "Red Pushpin",
-    styleTape: "Washi Tape",
-    styleMagnet: "Magnets",
-    styleSticker: "Sticker",
-    styleTerminal: "Terminal",
-    searchPlaceholder: "Search title, author, code...",
-    loading: "Loading board...",
-    empty: "Nothing pinned under this filter yet.",
-    dbUnavailable: "Supabase is currently unreachable.",
-    loadError: "Failed to load board items",
-    retry: "Retry",
-    pinnedLabel: "PINNED",
-    openLinkDefault: "Open link ↗",
-    commentsBtn: "Comments",
-    commentNamePh: "Your name",
-    commentBodyPh: "Write a comment...",
-    commentSend: "Post",
-    commentDelete: "×",
-    editBtn: "Edit",
-    deleteBtn: "Remove",
-    confirmDeleteWork: "Remove this card from the board?",
-    newWorkTitle: "Pin to board",
-    editWorkTitle: "Edit card",
-    lblWorkTitle: "Title *",
-    lblWorkCategory: "Category / tag",
-    lblWorkStyle: "Card decoration",
-    lblWorkBody: "Description / note",
-    lblWorkImage: "Image / screenshot (URL)",
-    lblWorkLink: "Project / file link (URL)",
-    lblWorkLinkLabel: "Link button label",
-    lblWorkCode: "Code / text snippet (optional)",
-    lblWorkPinned: "Pin to top of board",
-    publishBtn: "Pin it",
-    savingBtn: "Saving...",
-    workSaved: "Done!",
-    workSaveError: "Could not save",
-    close: "Close",
-    needConfig: "Supabase configuration is missing.",
-    authTitle: "Account Sign In",
-    authPassLabel: "Password",
-    authSubmit: "Sign in",
-    authErrorPrefix: "Sign-in error",
-    noMemberAccess: "Account is not in admin_users and has no active friend profile."
-  }
-};
-
-const cleanUrl = String(SUPABASE_URL || "").trim();
-const cleanKey = String(SUPABASE_ANON_KEY || "").trim();
-const hasSupabaseConfig =
-  Boolean(window.supabase) &&
-  /^https?:\/\//i.test(cleanUrl) &&
-  !cleanUrl.includes("YOUR_SUPABASE_URL") &&
-  cleanKey.length > 0 &&
-  !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
-const sb = hasSupabaseConfig ? window.supabase.createClient(cleanUrl, cleanKey) : null;
-
-function getVisitorKey() {
-  try {
-    let k = localStorage.getItem("retoyes_visitor_key");
-    if (!k || k.length < 12) {
-      k = "vk_" + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now());
-      localStorage.setItem("retoyes_visitor_key", k);
-    }
-    return k;
-  } catch (e) {
-    return "vk_session_" + Math.random().toString(36).slice(2);
-  }
-}
-const VISITOR_KEY = getVisitorKey();
-
-const worksBoard = document.getElementById("worksBoard");
-const worksStatus = document.getElementById("worksStatus");
-const worksCount = document.getElementById("worksCount");
-const workSearch = document.getElementById("workSearch");
-const openNewWorkBtn = document.getElementById("openNewWorkBtn");
-
-const userCornerBtn = document.getElementById("userCornerBtn");
-const userCornerLabel = document.getElementById("userCornerLabel");
-const headerAvatarImg = document.getElementById("headerAvatarImg");
-const openAuthBtn = document.getElementById("openAuthBtn");
-
-const workModal = document.getElementById("workModal");
-const workModalHeading = document.getElementById("workModalHeading");
-const workForm = document.getElementById("workForm");
-const workModalMsg = document.getElementById("workModalMsg");
-const saveWorkBtn = document.getElementById("saveWorkBtn");
-const closeWorkModalBtn = document.getElementById("closeWorkModalBtn");
-const pinCheckRow = document.getElementById("pinCheckRow");
-
-const cornerModal = document.getElementById("cornerModal");
-const cornerBody = document.getElementById("cornerBody");
-const cornerSignOutBtn = document.getElementById("cornerSignOutBtn");
-const closeCornerBtn = document.getElementById("closeCornerBtn");
-
-const authModal = document.getElementById("authModal");
-const authForm = document.getElementById("authForm");
-const authEmailInput = document.getElementById("authEmail");
-const authPassInput = document.getElementById("authPass");
-const closeAuthBtn = document.getElementById("closeAuthBtn");
-const authMsg = document.getElementById("authMsg");
-
-let lang = "ru";
-let catFilter = "all";
-let searchQuery = "";
-let works = [];
-let profilesMap = new Map();
-let reactionsList = [];
-let commentsList = [];
-let openCommentsSet = new Set();
-
-let currentUser = null;
-let currentProfile = null;
-let isAdmin = false;
-let isFriend = false;
-let editingWorkId = null;
-let lastFocusedBeforeModal = null;
-
-function t(key) {
-  const dict = I18N[lang] || I18N.ru;
-  return dict[key] !== undefined ? dict[key] : (I18N.ru[key] || key);
-}
-
-function cleanText(v) {
-  return String(v ?? "").trim();
-}
-
-function isSafeHttpUrl(url) {
-  return /^https?:\/\//i.test(cleanText(url));
-}
-
-function isSafeCssColor(color) {
-  const c = cleanText(color);
-  return /^#[0-9a-fA-F]{3,8}$/.test(c) || /^[a-zA-Z]{3,20}$/.test(c);
-}
-
-function formatShortDate(iso) {
-  if (!iso) return "";
-  try {
-    const d = new Date(iso);
-    return d.toLocaleDateString(lang === "uk" ? "uk-UA" : (lang === "en" ? "en-US" : "ru-RU"), {
-      day: "2-digit",
-      month: "short"
-    });
-  } catch (e) {
-    return "";
-  }
-}
-
-function categoryLabel(cat) {
-  const key = uiCategoryKey(cat);
-  const map = {
-    programs: t("catCode"),
-    art: t("catArt"),
-    memes: t("catMeme"),
-    ideas: t("catIdea"),
-    music: t("catMusic"),
-    other: t("catOther")
-  };
-  return map[key] || t("catOther");
-}
-
-function showStatus(msg, isErr = false, withRetry = false) {
-  worksStatus.hidden = false;
-  worksStatus.className = "status-banner" + (isErr ? " err" : "");
-  worksStatus.innerHTML = "";
-  const d = document.createElement("div");
-  d.textContent = msg;
-  worksStatus.appendChild(d);
-  if (withRetry) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = t("retry");
-    btn.onclick = () => loadBoard();
-    worksStatus.appendChild(btn);
-  }
-}
-
-function hideStatus() {
-  worksStatus.hidden = true;
-  worksStatus.textContent = "";
-}
-
-function updateHeaderAccountUi() {
-  const canPost = Boolean(currentUser && currentProfile && (isAdmin || isFriend));
-  openNewWorkBtn.hidden = !canPost;
-  pinCheckRow.hidden = !isAdmin;
-
-  if (currentUser && (isAdmin || isFriend)) {
-    userCornerBtn.classList.add("signed-in");
-    const nick = cleanText(currentProfile?.nickname) || (isAdmin ? "OWNER" : "FRIEND");
-    userCornerLabel.textContent = nick;
-    const av = cleanText(currentProfile?.avatar_url);
-    if (av && isSafeHttpUrl(av)) {
-      headerAvatarImg.src = av;
-      headerAvatarImg.alt = nick;
-      headerAvatarImg.referrerPolicy = "no-referrer";
-      headerAvatarImg.classList.add("has-img");
-    } else {
-      headerAvatarImg.removeAttribute("src");
-      headerAvatarImg.classList.remove("has-img");
-    }
-  } else {
-    userCornerBtn.classList.remove("signed-in");
-    userCornerLabel.textContent = t("signInShort");
-    headerAvatarImg.removeAttribute("src");
-    headerAvatarImg.classList.remove("has-img");
-  }
-}
-
-function getFilteredWorks() {
-  const q = searchQuery.trim().toLowerCase();
-  return works.filter(w => {
-    if (catFilter !== "all" && uiCategoryKey(w.category) !== uiCategoryKey(catFilter)) return false;
-    if (!q) return true;
-    const author = profilesMap.get(w.author_id);
-    const hay = [
-      w.title,
-      w.body,
-      w.code_snippet,
-      w.link_label,
-      author?.nickname
-    ].filter(Boolean).join(" ").toLowerCase();
-    return hay.includes(q);
-  });
-}
-
-async function toggleReaction(workId, emoji) {
-  if (!sb) return;
-  const existing = reactionsList.find(
-    r => r.work_id === workId && r.emoji === emoji && r.visitor_key === VISITOR_KEY
-  );
-
-  if (existing) {
-    reactionsList = reactionsList.filter(r => r.id !== existing.id);
-    renderBoard();
-    const { error } = await sb.from("work_reactions").delete().eq("id", existing.id);
-    if (error) {
-      console.error("Reaction delete error:", error);
-      await loadBoard();
-    }
-  } else {
-    const tempId = "temp_" + Date.now() + "_" + Math.random();
-    const optimistic = {
-      id: tempId,
-      work_id: workId,
-      emoji,
-      visitor_key: VISITOR_KEY,
-      user_id: currentUser?.id || null
+    const I18N = {
+      ru: {
+        navMusic: "Музыка",
+        navMemories: "Воспоминания",
+        navGuestbook: "Гостевая",
+        navFriends: "Друзья",
+        navWorks: "Наши работы",
+        pageTitle: "Наши работы",
+        pageSub: "Проекты, сборки, схемы и творческие наработки команды RETOYES.",
+        newWork: "Добавить работу",
+        editWork: "Редактировать работу",
+        catAll: "Все",
+        catCode: "Код",
+        catArt: "Арт",
+        catMusic: "Музыка",
+        catOther: "Другое",
+        searchPh: "Поиск по работам...",
+        loading: "Загрузка...",
+        emptyWorks: "Работ пока нет.",
+        dbUnavailable: "Сервис базы данных недоступен.",
+        loadError: "Не удалось загрузить работы",
+        retry: "Повторить",
+        signIn: "Войти",
+        signInSubmit: "Войти",
+        signOut: "Выйти",
+        cancel: "Отмена",
+        close: "Закрыть",
+        save: "Сохранить",
+        emailLabel: "Email",
+        passwordLabel: "Пароль",
+        authErrorPrefix: "Ошибка входа",
+        noMemberAccess: "Нет прав участника команды для этого аккаунта.",
+        workTitleLabel: "Название",
+        workCatLabel: "Категория",
+        workImageLabel: "Ссылка на изображение",
+        workDescLabel: "Описание",
+        workSaveError: "Ошибка сохранения",
+        pinned: "Закреплено",
+        pin: "Закрепить",
+        unpin: "Открепить",
+        edit: "Изменить",
+        del: "Удалить",
+        confirmDeleteWork: "Удалить эту работу?",
+        confirmDeleteComment: "Удалить комментарий?",
+        commentsToggle: "Комментарии",
+        commentNamePh: "Ваше имя",
+        commentBodyPh: "Написать комментарий...",
+        commentSend: "Отправить",
+        roleOwner: "Owner",
+        roleFriend: "Friend",
+        roleUser: "User",
+        countFmt: n => `Работ: ${n}`
+      },
+      uk: {
+        navMusic: "Музика",
+        navMemories: "Спогади",
+        navGuestbook: "Гостьова",
+        navFriends: "Друзі",
+        navWorks: "Наші роботи",
+        pageTitle: "Наші роботи",
+        pageSub: "Проєкти, збірки, схеми та творчі напрацювання команди RETOYES.",
+        newWork: "Додати роботу",
+        editWork: "Редагувати роботу",
+        catAll: "Усі",
+        catCode: "Код",
+        catArt: "Арт",
+        catMusic: "Музика",
+        catOther: "Інше",
+        searchPh: "Пошук серед робіт...",
+        loading: "Завантаження...",
+        emptyWorks: "Робіт поки немає.",
+        dbUnavailable: "Сервіс бази даних недоступний.",
+        loadError: "Не вдалося завантажити роботи",
+        retry: "Повторити",
+        signIn: "Увійти",
+        signInSubmit: "Увійти",
+        signOut: "Вийти",
+        cancel: "Скасувати",
+        close: "Закрити",
+        save: "Зберегти",
+        emailLabel: "Email",
+        passwordLabel: "Пароль",
+        authErrorPrefix: "Помилка входу",
+        noMemberAccess: "Немає прав учасника команди для цього акаунту.",
+        workTitleLabel: "Назва",
+        workCatLabel: "Категорія",
+        workImageLabel: "Посилання на зображення",
+        workDescLabel: "Опис",
+        workSaveError: "Помилка збереження",
+        pinned: "Закріплено",
+        pin: "Закріпити",
+        unpin: "Відкріпити",
+        edit: "Змінити",
+        del: "Видалити",
+        confirmDeleteWork: "Видалити цю роботу?",
+        confirmDeleteComment: "Видалити коментар?",
+        commentsToggle: "Коментарі",
+        commentNamePh: "Ваше ім'я",
+        commentBodyPh: "Написати коментар...",
+        commentSend: "Надіслати",
+        roleOwner: "Owner",
+        roleFriend: "Friend",
+        roleUser: "User",
+        countFmt: n => `Робіт: ${n}`
+      },
+      en: {
+        navMusic: "Music",
+        navMemories: "Memories",
+        navGuestbook: "Guestbook",
+        navFriends: "Friends",
+        navWorks: "Our Works",
+        pageTitle: "Our Works",
+        pageSub: "Projects, builds, schematics, and creative works by RETOYES.",
+        newWork: "Add Work",
+        editWork: "Edit Work",
+        catAll: "All",
+        catCode: "Code",
+        catArt: "Art",
+        catMusic: "Music",
+        catOther: "Other",
+        searchPh: "Search works...",
+        loading: "Loading...",
+        emptyWorks: "No works yet.",
+        dbUnavailable: "Database service is unavailable.",
+        loadError: "Failed to load works",
+        retry: "Retry",
+        signIn: "Sign in",
+        signInSubmit: "Sign in",
+        signOut: "Sign out",
+        cancel: "Cancel",
+        close: "Close",
+        save: "Save",
+        emailLabel: "Email",
+        passwordLabel: "Password",
+        authErrorPrefix: "Sign-in error",
+        noMemberAccess: "This account does not have team member access.",
+        workTitleLabel: "Title",
+        workCatLabel: "Category",
+        workImageLabel: "Image URL",
+        workDescLabel: "Description",
+        workSaveError: "Save error",
+        pinned: "Pinned",
+        pin: "Pin",
+        unpin: "Unpin",
+        edit: "Edit",
+        del: "Delete",
+        confirmDeleteWork: "Delete this work?",
+        confirmDeleteComment: "Delete comment?",
+        commentsToggle: "Comments",
+        commentNamePh: "Your name",
+        commentBodyPh: "Write a comment...",
+        commentSend: "Send",
+        roleOwner: "Owner",
+        roleFriend: "Friend",
+        roleUser: "User",
+        countFmt: n => `Works: ${n}`
+      }
     };
-    reactionsList.push(optimistic);
-    renderBoard();
 
-    const { data, error } = await sb
-      .from("work_reactions")
-      .insert({
-        work_id: workId,
-        emoji,
-        visitor_key: VISITOR_KEY,
-        user_id: currentUser?.id || null
-      })
-      .select()
-      .single();
-
-    if (error) {
-      console.error("Reaction insert error:", error);
-      reactionsList = reactionsList.filter(r => r.id !== tempId);
-      renderBoard();
-    } else if (data) {
-      reactionsList = reactionsList.map(r => (r.id === tempId ? data : r));
-      renderBoard();
-    }
-  }
-}
-
-async function submitComment(workId, nameInput, bodyInput, submitBtn) {
-  if (!sb) return;
-  const defaultMemberName = cleanText(currentProfile?.nickname);
-  const authorName = cleanText(nameInput?.value || defaultMemberName).slice(0, 40);
-  const text = cleanText(bodyInput.value).slice(0, 600);
-  if (!authorName || !text) return;
-
-  submitBtn.disabled = true;
-  try {
-    const { data, error } = await sb
-      .from("work_comments")
-      .insert({
-        work_id: workId,
-        user_id: currentUser?.id || null,
-        author_name: authorName,
-        body: text
-      })
-      .select()
-      .single();
-
-    if (error) {
-      alert(`${t("workSaveError")}: ${error.message}`);
-      return;
-    }
-
-    if (data) {
-      commentsList.push(data);
-    }
-    openCommentsSet.add(workId);
-    renderBoard();
-  } finally {
-    submitBtn.disabled = false;
-  }
-}
-
-async function deleteComment(commentId) {
-  if (!sb || !currentUser) return;
-  const { error } = await sb.from("work_comments").delete().eq("id", commentId);
-  if (error) {
-    alert(error.message);
-    return;
-  }
-  commentsList = commentsList.filter(c => c.id !== commentId);
-  renderBoard();
-}
-
-async function deleteWork(workId) {
-  if (!sb || !currentUser) return;
-  if (!window.confirm(t("confirmDeleteWork"))) return;
-  const { error } = await sb.from("works").delete().eq("id", workId);
-  if (error) {
-    alert(error.message);
-    return;
-  }
-  works = works.filter(w => w.id !== workId);
-  renderBoard();
-}
-
-function buildWorkCard(w, idx) {
-  const card = document.createElement("article");
-  const validStyles = ["pin", "tape", "magnet", "sticker", "terminal"];
-  const styleName = validStyles.includes(w.card_style) ? w.card_style : "pin";
-  card.className = `work-card style-${styleName}`;
-  card.id = `work-${w.id}`;
-
-  const tilt = Number.isFinite(Number(w.tilt_deg)) ? Number(w.tilt_deg) : 0;
-  card.style.setProperty("--tilt", `${tilt}deg`);
-  card.style.animationDelay = `${Math.min(idx, 8) * 40}ms`;
-
-  const author = profilesMap.get(w.author_id);
-  const accent = author && isSafeCssColor(author.accent_color) ? cleanText(author.accent_color) : "#C9718F";
-  card.style.setProperty("--card-accent", accent);
-
-  const topMeta = document.createElement("div");
-  topMeta.className = "work-top-meta";
-
-  const authorLink = document.createElement("a");
-  authorLink.className = "work-author";
-  authorLink.href = author ? `friends.html#friend-${author.id}` : "friends.html";
-
-  const nick = cleanText(author?.nickname) || "Member";
-  const avUrl = cleanText(author?.avatar_url);
-  if (avUrl && isSafeHttpUrl(avUrl)) {
-    const img = document.createElement("img");
-    img.className = "work-author-av";
-    img.referrerPolicy = "no-referrer";
-    img.src = avUrl;
-    img.alt = nick;
-    img.onerror = () => { img.style.display = "none"; };
-    authorLink.appendChild(img);
-  } else {
-    const ph = document.createElement("span");
-    ph.className = "work-author-ph";
-    ph.textContent = cleanText(author?.accent_symbol) || nick.slice(0, 1).toUpperCase();
-    authorLink.appendChild(ph);
-  }
-
-  const nickSpan = document.createElement("span");
-  nickSpan.textContent = `${nick} · ${formatShortDate(w.created_at)}`;
-  authorLink.appendChild(nickSpan);
-  topMeta.appendChild(authorLink);
-
-  const badges = document.createElement("div");
-  badges.className = "work-badges";
-  if (w.is_pinned) {
-    const pinB = document.createElement("span");
-    pinB.className = "pin-badge";
-    pinB.textContent = t("pinnedLabel");
-    badges.appendChild(pinB);
-  }
-  const catB = document.createElement("span");
-  catB.className = "cat-badge";
-  catB.textContent = categoryLabel(w.category);
-  badges.appendChild(catB);
-  topMeta.appendChild(badges);
-
-  card.appendChild(topMeta);
-
-  const titleEl = document.createElement("h2");
-  titleEl.className = "work-title";
-  titleEl.textContent = cleanText(w.title);
-  card.appendChild(titleEl);
-
-  if (cleanText(w.image_url) && isSafeHttpUrl(w.image_url)) {
-    const imgWrap = document.createElement("div");
-    imgWrap.className = "work-img-wrap";
-    const img = document.createElement("img");
-    img.className = "work-img";
-    img.referrerPolicy = "no-referrer";
-    img.loading = "lazy";
-    img.src = cleanText(w.image_url);
-    img.alt = cleanText(w.title);
-    img.onerror = () => { imgWrap.style.display = "none"; };
-    imgWrap.appendChild(img);
-    card.appendChild(imgWrap);
-  }
-
-  if (cleanText(w.body)) {
-    const bodyEl = document.createElement("p");
-    bodyEl.className = "work-body";
-    bodyEl.textContent = cleanText(w.body);
-    card.appendChild(bodyEl);
-  }
-
-  if (cleanText(w.code_snippet)) {
-    const pre = document.createElement("pre");
-    pre.className = "work-code";
-    pre.textContent = w.code_snippet;
-    card.appendChild(pre);
-  }
-
-  if (cleanText(w.link_url) && isSafeHttpUrl(w.link_url)) {
-    const lRow = document.createElement("div");
-    lRow.className = "work-link-row";
-    const a = document.createElement("a");
-    a.className = "work-ext-link";
-    a.href = cleanText(w.link_url);
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.textContent = cleanText(w.link_label) || t("openLinkDefault");
-    lRow.appendChild(a);
-    card.appendChild(lRow);
-  }
-
-  const reactBar = document.createElement("div");
-  reactBar.className = "reactions-bar";
-  const workReacts = reactionsList.filter(r => r.work_id === w.id);
-
-  REACTION_EMOJIS.forEach(emoji => {
-    const count = workReacts.filter(r => r.emoji === emoji).length;
-    const isMine = workReacts.some(r => r.emoji === emoji && r.visitor_key === VISITOR_KEY);
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "react-btn" + (isMine ? " active" : "");
-    btn.textContent = count > 0 ? `${emoji} ${count}` : emoji;
-    btn.onclick = () => toggleReaction(w.id, emoji);
-    reactBar.appendChild(btn);
-  });
-  card.appendChild(reactBar);
-
-  const workComments = commentsList.filter(c => c.work_id === w.id);
-  const actionsRow = document.createElement("div");
-  actionsRow.className = "work-actions-row";
-
-  const comToggle = document.createElement("button");
-  comToggle.type = "button";
-  comToggle.className = "comments-toggle";
-  const isOpen = openCommentsSet.has(w.id);
-  comToggle.textContent = `${isOpen ? "▾" : "▸"} ${t("commentsBtn")} (${workComments.length})`;
-  comToggle.onclick = () => {
-    if (openCommentsSet.has(w.id)) openCommentsSet.delete(w.id);
-    else openCommentsSet.add(w.id);
-    renderBoard();
-  };
-  actionsRow.appendChild(comToggle);
-
-  if (currentUser && (currentUser.id === w.author_id || isAdmin)) {
-    const adminBtns = document.createElement("div");
-    adminBtns.className = "work-admin-btns";
-
-    const editB = document.createElement("button");
-    editB.type = "button";
-    editB.className = "mini-btn";
-    editB.textContent = t("editBtn");
-    editB.onclick = () => openWorkModal(w, editB);
-
-    const delB = document.createElement("button");
-    delB.type = "button";
-    delB.className = "mini-btn danger";
-    delB.textContent = t("deleteBtn");
-    delB.onclick = () => deleteWork(w.id);
-
-    adminBtns.append(editB, delB);
-    actionsRow.appendChild(adminBtns);
-  }
-  card.appendChild(actionsRow);
-
-  const comBox = document.createElement("div");
-  comBox.className = "comments-panel";
-  comBox.hidden = !isOpen;
-
-  workComments.forEach(c => {
-    const item = document.createElement("div");
-    item.className = "comment-item";
-
-    const head = document.createElement("div");
-    head.className = "comment-head";
-
-    const left = document.createElement("span");
-    left.textContent = cleanText(c.author_name) || "Guest";
-
-    const right = document.createElement("span");
-    right.style.display = "inline-flex";
-    right.style.alignItems = "center";
-    right.style.gap = "6px";
-
-    const dt = document.createElement("span");
-    dt.className = "comment-date";
-    dt.textContent = formatShortDate(c.created_at);
-    right.appendChild(dt);
-
-    if (currentUser && (isAdmin || c.user_id === currentUser.id)) {
-      const delC = document.createElement("button");
-      delC.type = "button";
-      delC.className = "mini-btn danger";
-      delC.style.padding = "0 5px";
-      delC.textContent = t("commentDelete");
-      delC.onclick = () => deleteComment(c.id);
-      right.appendChild(delC);
-    }
-
-    head.append(left, right);
-
-    const body = document.createElement("div");
-    body.className = "comment-body";
-    body.textContent = cleanText(c.body);
-
-    item.append(head, body);
-    comBox.appendChild(item);
-  });
-
-  const cForm = document.createElement("form");
-  cForm.className = "comment-form";
-
-  let nameInput = null;
-  if (!currentProfile) {
-    nameInput = document.createElement("input");
-    nameInput.className = "comment-input";
-    nameInput.type = "text";
-    nameInput.maxLength = 40;
-    nameInput.required = true;
-    nameInput.placeholder = t("commentNamePh");
-    cForm.appendChild(nameInput);
-  }
-
-  const row = document.createElement("div");
-  row.className = "comment-form-row";
-
-  const bodyInput = document.createElement("input");
-  bodyInput.className = "comment-input";
-  bodyInput.type = "text";
-  bodyInput.maxLength = 600;
-  bodyInput.required = true;
-  bodyInput.placeholder = currentProfile
-    ? `${cleanText(currentProfile.nickname)}: ${t("commentBodyPh")}`
-    : t("commentBodyPh");
-
-  const subBtn = document.createElement("button");
-  subBtn.type = "submit";
-  subBtn.className = "comment-submit";
-  subBtn.textContent = t("commentSend");
-
-  row.append(bodyInput, subBtn);
-  cForm.appendChild(row);
-
-  cForm.onsubmit = e => {
-    e.preventDefault();
-    submitComment(w.id, nameInput, bodyInput, subBtn);
-  };
-
-  comBox.appendChild(cForm);
-  card.appendChild(comBox);
-
-  return card;
-}
-
-function renderBoard() {
-  worksBoard.innerHTML = "";
-  const list = getFilteredWorks();
-  worksCount.textContent = `${list.length} / ${works.length}`;
-
-  if (!list.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty-state";
-    empty.textContent = t("empty");
-    worksBoard.appendChild(empty);
-    return;
-  }
-
-  list.forEach((w, idx) => {
-    worksBoard.appendChild(buildWorkCard(w, idx));
-  });
-}
-
-async function loadBoard() {
-  if (!sb) {
-    works = [];
-    renderBoard();
-    showStatus(t("dbUnavailable"), true, false);
-    return;
-  }
-
-  hideStatus();
-  worksCount.textContent = t("loading");
-
-  try {
-    const [worksRes, profRes, reactRes, commRes] = await Promise.all([
-      sb.from("works").select("*").order("is_pinned", { ascending: false }).order("created_at", { ascending: false }),
-      sb.from("profiles").select("id, nickname, avatar_url, accent_color, accent_symbol, role, is_active"),
-      sb.from("work_reactions").select("*"),
-      sb.from("work_comments").select("*").order("created_at", { ascending: true })
-    ]);
-
-    if (worksRes.error) {
-      console.error("Works load error:", worksRes.error);
-      works = [];
-      renderBoard();
-      showStatus(`${t("loadError")} (${worksRes.error.message}).`, true, true);
-      return;
-    }
-
-    works = Array.isArray(worksRes.data) ? worksRes.data : [];
-    profilesMap = new Map();
-    if (!profRes.error && Array.isArray(profRes.data)) {
-      profRes.data.forEach(p => profilesMap.set(p.id, p));
-    }
-    reactionsList = !reactRes.error && Array.isArray(reactRes.data) ? reactRes.data : [];
-    commentsList = !commRes.error && Array.isArray(commRes.data) ? commRes.data : [];
-
-    renderBoard();
-  } catch (err) {
-    console.error("Works unexpected error:", err);
-    works = [];
-    renderBoard();
-    showStatus(`${t("loadError")} (${err?.message || err}).`, true, true);
-  }
-}
-
-function randomBoardTilt() {
-  const angles = [-1.4, -0.9, -0.4, 0.5, 1.1, 1.5];
-  return angles[Math.floor(Math.random() * angles.length)];
-}
-
-function openWorkModal(workObj = null, triggerEl = null) {
-  if (!currentUser || !currentProfile) return;
-  editingWorkId = workObj ? workObj.id : null;
-  lastFocusedBeforeModal = triggerEl || document.activeElement;
-  workModalMsg.textContent = "";
-  workModalMsg.className = "modal-msg";
-  workModalHeading.textContent = workObj ? t("editWorkTitle") : t("newWorkTitle");
-
-  document.getElementById("workTitleInput").value = workObj?.title || "";
-  document.getElementById("workCategorySelect").value = workObj ? uiCategoryKey(workObj.category) : "programs";
-  document.getElementById("workStyleSelect").value = workObj?.card_style || "pin";
-  document.getElementById("workBodyInput").value = workObj?.body || "";
-  document.getElementById("workImageInput").value = workObj?.image_url || "";
-  document.getElementById("workLinkInput").value = workObj?.link_url || "";
-  document.getElementById("workLinkLabelInput").value = workObj?.link_label || "";
-  document.getElementById("workCodeInput").value = workObj?.code_snippet || "";
-  document.getElementById("workPinnedInput").checked = Boolean(workObj?.is_pinned);
-
-  workModal.hidden = false;
-  document.getElementById("workTitleInput").focus();
-}
-
-function closeWorkModal() {
-  if (workModal.hidden) return;
-  workModal.hidden = true;
-  editingWorkId = null;
-  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
-    lastFocusedBeforeModal.focus({ preventScroll: true });
-    lastFocusedBeforeModal = null;
-  }
-}
-
-workForm.onsubmit = async e => {
-  e.preventDefault();
-  if (!sb || !currentUser || !currentProfile) return;
-
-  const title = cleanText(document.getElementById("workTitleInput").value).slice(0, 90);
-  if (!title) return;
-
-  saveWorkBtn.disabled = true;
-  saveWorkBtn.textContent = t("savingBtn");
-  workModalMsg.textContent = "";
-  workModalMsg.className = "modal-msg";
-
-  const imgVal = cleanText(document.getElementById("workImageInput").value);
-  const linkVal = cleanText(document.getElementById("workLinkInput").value);
-
-  const payload = {
-    title,
-    category: normalizeDbCategory(document.getElementById("workCategorySelect").value),
-    card_style: document.getElementById("workStyleSelect").value || "pin",
-    body: cleanText(document.getElementById("workBodyInput").value),
-    image_url: imgVal || null,
-    link_url: linkVal || null,
-    link_label: cleanText(document.getElementById("workLinkLabelInput").value),
-    code_snippet: document.getElementById("workCodeInput").value || "",
-    is_pinned: isAdmin ? document.getElementById("workPinnedInput").checked : false
-  };
-
-  try {
-    let err = null;
-    if (editingWorkId) {
-      const res = await sb.from("works").update(payload).eq("id", editingWorkId);
-      err = res.error;
-    } else {
-      const insertPayload = {
-        ...payload,
-        author_id: currentProfile.id,
-        tilt_deg: randomBoardTilt()
-      };
-      const res = await sb.from("works").insert(insertPayload);
-      err = res.error;
-    }
-
-    if (err) {
-      workModalMsg.textContent = `${t("workSaveError")}: ${err.message}${err.code ? ` [${err.code}]` : ""}`;
-      return;
-    }
-
-    await loadBoard();
-    workModalMsg.textContent = t("workSaved");
-    workModalMsg.className = "modal-msg ok";
-    setTimeout(() => closeWorkModal(), 400);
-  } catch (ex) {
-    workModalMsg.textContent = `${t("workSaveError")}: ${ex?.message || ex}`;
-  } finally {
-    saveWorkBtn.disabled = false;
-    saveWorkBtn.textContent = t("publishBtn");
-  }
-};
-
-function renderCornerModal() {
-  cornerBody.innerHTML = "";
-  const nick = cleanText(currentProfile?.nickname) || currentUser?.email || "Member";
-  const roleText = isAdmin ? t("cornerRoleOwner") : t("cornerRoleFriend");
-  const avUrl = cleanText(currentProfile?.avatar_url);
-
-  const top = document.createElement("div");
-  top.className = "corner-top";
-  if (avUrl && isSafeHttpUrl(avUrl)) {
-    const img = document.createElement("img");
-    img.className = "corner-avatar";
-    img.referrerPolicy = "no-referrer";
-    img.src = avUrl;
-    img.alt = nick;
-    img.onerror = () => { img.style.display = "none"; };
-    top.appendChild(img);
-  } else {
-    const ph = document.createElement("div");
-    ph.className = "corner-avatar-ph";
-    ph.textContent = cleanText(currentProfile?.accent_symbol) || nick.slice(0, 1).toUpperCase();
-    top.appendChild(ph);
-  }
-
-  const info = document.createElement("div");
-  const roleEl = document.createElement("div");
-  roleEl.className = "corner-role";
-  roleEl.textContent = roleText;
-  const nickEl = document.createElement("div");
-  nickEl.className = "corner-nick";
-  nickEl.textContent = nick;
-  const intoEl = document.createElement("div");
-  intoEl.className = "corner-into";
-  const intoVal = cleanText(currentProfile?.currently_into);
-  intoEl.textContent = intoVal ? `${t("cornerCurrentlyInto")}: ${intoVal}` : (currentUser?.email || "");
-  info.append(roleEl, nickEl, intoEl);
-  top.appendChild(info);
-  cornerBody.appendChild(top);
-
-  const links = document.createElement("div");
-  links.className = "corner-links";
-  [
-    ["friends.html", t("cornerOpenFriends")],
-    ["works.html", t("cornerOpenWorks")],
-    ["memories.html", t("cornerOpenMemories")],
-    ["guestbook.html", t("cornerOpenGuestbook")]
-  ].forEach(([href, label]) => {
-    const a = document.createElement("a");
-    a.href = href;
-    a.textContent = label;
-    links.appendChild(a);
-  });
-  cornerBody.appendChild(links);
-}
-
-function openCornerModal(triggerEl) {
-  lastFocusedBeforeModal = triggerEl || document.activeElement;
-  renderCornerModal();
-  cornerModal.hidden = false;
-  closeCornerBtn.focus();
-}
-
-function closeCornerModal() {
-  if (cornerModal.hidden) return;
-  cornerModal.hidden = true;
-  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
-    lastFocusedBeforeModal.focus({ preventScroll: true });
-    lastFocusedBeforeModal = null;
-  }
-}
-
-function openAuthModal(triggerEl) {
-  lastFocusedBeforeModal = triggerEl || document.activeElement;
-  authMsg.textContent = "";
-  authModal.hidden = false;
-  if (!sb) {
-    authMsg.textContent = t("needConfig");
-    closeAuthBtn.focus();
-    return;
-  }
-  authEmailInput.focus();
-}
-
-function closeAuthModal() {
-  if (authModal.hidden) return;
-  authModal.hidden = true;
-  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
-    lastFocusedBeforeModal.focus({ preventScroll: true });
-    lastFocusedBeforeModal = null;
-  }
-}
-
-async function resolveMemberState(user) {
-  currentUser = user || null;
-  currentProfile = null;
-  isAdmin = false;
-  isFriend = false;
-
-  if (!sb || !currentUser) {
-    updateHeaderAccountUi();
-    renderBoard();
-    return false;
-  }
-
-  try {
-    const [adminRes, profRes] = await Promise.all([
-      sb.from("admin_users").select("user_id").eq("user_id", currentUser.id).maybeSingle(),
-      sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle()
-    ]);
-
-    if (!adminRes.error && adminRes.data) isAdmin = true;
-    if (!profRes.error && profRes.data && profRes.data.is_active !== false) {
-      currentProfile = profRes.data;
-      if (profRes.data.role === "owner") isAdmin = true;
-      if (profRes.data.role === "friend" || Boolean(profRes.data.is_friend) === true) {
-        isFriend = true;
+    const REACTION_EMOJIS = ["🔥", "❤️", "👍", "✨"];
+
+    function getOrCreateVisitorKey() {
+      try {
+        let key = localStorage.getItem(VISITOR_STORAGE_KEY);
+        if (!key) {
+          key = "v_" + Math.random().toString(36).slice(2) + "_" + Date.now().toString(36);
+          localStorage.setItem(VISITOR_STORAGE_KEY, key);
+        }
+        return key;
+      } catch (_) {
+        return "v_fallback_" + Date.now().toString(36);
       }
     }
-  } catch (err) {
-    console.warn("Works member lookup error:", err);
-  }
 
-  updateHeaderAccountUi();
-  renderBoard();
-  return true;
-}
+    const VISITOR_KEY = getOrCreateVisitorKey();
+    const sb = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
-openNewWorkBtn.onclick = () => openWorkModal(null, openNewWorkBtn);
-closeWorkModalBtn.onclick = closeWorkModal;
+    let currentLang = "ru";
+    let activeCategory = "all";
+    let searchQuery = "";
+    let works = [];
+    let profilesMap = new Map();
+    let reactionsList = [];
+    let commentsList = [];
+    let currentUser = null;
+    let currentProfile = null;
+    let isAdmin = false;
+    let isFriend = false;
+    let editingWorkId = null;
+    let openCommentsSet = new Set();
+    let commentDraftsMap = new Map();
 
-userCornerBtn.onclick = () => {
-  if (currentUser && (isAdmin || isFriend)) openCornerModal(userCornerBtn);
-  else openAuthModal(userCornerBtn);
-};
-document.getElementById("footerCornerBtn").onclick = () => {
-  if (currentUser && (isAdmin || isFriend)) openCornerModal(document.getElementById("footerCornerBtn"));
-  else openAuthModal(document.getElementById("footerCornerBtn"));
-};
-openAuthBtn.onclick = () => openAuthModal(openAuthBtn);
-closeCornerBtn.onclick = closeCornerModal;
-closeAuthBtn.onclick = closeAuthModal;
+    let reactionSessionVersion = 0;
+    const pendingReactionKeys = new Set();
 
-workModal.addEventListener("click", e => { if (e.target === workModal) closeWorkModal(); });
-cornerModal.addEventListener("click", e => { if (e.target === cornerModal) closeCornerModal(); });
-authModal.addEventListener("click", e => { if (e.target === authModal) closeAuthModal(); });
+    let loadBoardVersion = 0;
+    let authEpoch = 0;
+    let claimedSignInKey = null;
+    let activeBoardAuthKey = null;
+    let completedBoardAuthKey = null;
 
-authForm.onsubmit = async e => {
-  e.preventDefault();
-  authMsg.textContent = "";
-  if (!sb) return;
-  try {
-    const { data, error } = await sb.auth.signInWithPassword({
-      email: authEmailInput.value.trim(),
-      password: authPassInput.value
-    });
-    if (error) {
-      authMsg.textContent = `${t("authErrorPrefix")}: ${error.message}`;
-      return;
+    const authEventQueue = [];
+    let drainingAuthQueue = false;
+
+    const worksBoard = document.getElementById("worksBoard");
+    const emptyState = document.getElementById("emptyState");
+    const worksCount = document.getElementById("worksCount");
+    const statusBanner = document.getElementById("statusBanner");
+    const statusText = document.getElementById("statusText");
+    const retryBtn = document.getElementById("retryBtn");
+    const searchInput = document.getElementById("searchInput");
+    const openNewWorkBtn = document.getElementById("openNewWorkBtn");
+
+    const accountChipBtn = document.getElementById("accountChipBtn");
+    const accountChipLabel = document.getElementById("accountChipLabel");
+    const accountRoleBadge = document.getElementById("accountRoleBadge");
+
+    const authModal = document.getElementById("authModal");
+    const authForm = document.getElementById("authForm");
+    const authEmailInput = document.getElementById("authEmailInput");
+    const authPassInput = document.getElementById("authPassInput");
+    const authMsg = document.getElementById("authMsg");
+    const closeAuthModalBtn = document.getElementById("closeAuthModalBtn");
+    const cancelAuthBtn = document.getElementById("cancelAuthBtn");
+
+    const cornerModal = document.getElementById("cornerModal");
+    const cornerTitle = document.getElementById("cornerTitle");
+    const cornerDesc = document.getElementById("cornerDesc");
+    const closeCornerModalBtn = document.getElementById("closeCornerModalBtn");
+    const closeCornerBtn2 = document.getElementById("closeCornerBtn2");
+    const cornerSignOutBtn = document.getElementById("cornerSignOutBtn");
+
+    const workModal = document.getElementById("workModal");
+    const workModalTitle = document.getElementById("workModalTitle");
+    const workForm = document.getElementById("workForm");
+    const workTitleInput = document.getElementById("workTitleInput");
+    const workCatSelect = document.getElementById("workCatSelect");
+    const workImageInput = document.getElementById("workImageInput");
+    const workDescInput = document.getElementById("workDescInput");
+    const workFormMsg = document.getElementById("workFormMsg");
+    const closeWorkModalBtn = document.getElementById("closeWorkModalBtn");
+    const cancelWorkBtn = document.getElementById("cancelWorkBtn");
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ru[key] || key;
     }
-    const allowed = await resolveMemberState(data.user);
-    if (!allowed) {
-      authMsg.textContent = t("noMemberAccess");
-      return;
+
+    function cleanText(val) {
+      return String(val ?? "").trim();
     }
-    authModal.hidden = true;
-    authForm.reset();
-  } catch (err) {
-    authMsg.textContent = `${t("authErrorPrefix")}: ${err?.message || err}`;
-  }
-};
 
-cornerSignOutBtn.onclick = async () => {
-  if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
-  currentUser = null;
-  currentProfile = null;
-  isAdmin = false;
-  isFriend = false;
-  cornerModal.hidden = true;
-  workModal.hidden = true;
-  updateHeaderAccountUi();
-  renderBoard();
-};
-
-document.querySelectorAll("[data-cat-filter]").forEach(btn => {
-  btn.onclick = () => {
-    catFilter = btn.dataset.catFilter;
-    document.querySelectorAll("[data-cat-filter]").forEach(b => {
-      b.setAttribute("aria-pressed", String(b.dataset.catFilter === catFilter));
-    });
-    renderBoard();
-  };
-});
-
-workSearch.addEventListener("input", () => {
-  searchQuery = workSearch.value || "";
-  renderBoard();
-});
-
-function applyTranslations() {
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-t]").forEach(el => {
-    const key = el.dataset.t;
-    if (key) el.textContent = t(key);
-  });
-  workSearch.placeholder = t("searchPlaceholder");
-  document.querySelectorAll("[data-l]").forEach(btn => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
-  });
-  updateHeaderAccountUi();
-  renderBoard();
-  if (!cornerModal.hidden) renderCornerModal();
-}
-
-function setLang(l) {
-  lang = I18N[l] ? l : "ru";
-  try { localStorage.setItem("lang", lang); } catch (e) {}
-  applyTranslations();
-}
-
-document.querySelectorAll("[data-l]").forEach(btn => {
-  btn.onclick = () => setLang(btn.dataset.l);
-});
-
-let savedLang = null;
-try { savedLang = localStorage.getItem("lang"); } catch (e) {}
-lang = savedLang && I18N[savedLang] ? savedLang : "ru";
-applyTranslations();
-
-async function initWorks() {
-  await loadBoard();
-  if (!sb) return;
-  try {
-    const { data } = await sb.auth.getSession();
-    if (data?.session?.user) {
-      await resolveMemberState(data.session.user);
+    function isSafeUrl(raw) {
+      const s = cleanText(raw);
+      if (!s) return false;
+      try {
+        const u = new URL(s);
+        return u.protocol === "https:" || u.protocol === "http:";
+      } catch (_) {
+        return false;
+      }
     }
-    sb.auth.onAuthStateChange(async (event, session) => {
-      if (event === "SIGNED_OUT") {
+
+    function bumpReactionSessionVersion() {
+      reactionSessionVersion += 1;
+      pendingReactionKeys.clear();
+    }
+
+    function getAuthStateKey(userId = currentUser?.id) {
+      return `${authEpoch}:${userId ? String(userId) : "guest"}`;
+    }
+
+    function transitionToGuestState() {
+      const hadUser = currentUser !== null || currentProfile !== null || isAdmin || isFriend;
+      if (hadUser) {
+        bumpReactionSessionVersion();
+        authEpoch += 1;
+      }
+      currentUser = null;
+      currentProfile = null;
+      isAdmin = false;
+      isFriend = false;
+      claimedSignInKey = null;
+      activeBoardAuthKey = null;
+      updateHeaderAccountUi();
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (key && I18N[currentLang] && typeof I18N[currentLang][key] === "string") {
+          el.textContent = I18N[currentLang][key];
+        }
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        const key = el.getAttribute("data-i18n-ph");
+        if (key && I18N[currentLang] && typeof I18N[currentLang][key] === "string") {
+          el.setAttribute("placeholder", I18N[currentLang][key]);
+        }
+      });
+      updateHeaderAccountUi();
+      renderBoard();
+    }
+
+    function canCreateWork() {
+      return Boolean(currentUser && (isAdmin || isFriend));
+    }
+
+    function canEditWork(w) {
+      if (!currentUser || !w) return false;
+      if (isAdmin) return true;
+      return Boolean(isFriend && w.author_id && String(w.author_id) === String(currentUser.id));
+    }
+
+    function canDeleteWork(w) {
+      return canEditWork(w);
+    }
+
+    function canPinWork() {
+      return Boolean(currentUser && isAdmin);
+    }
+
+    function canDeleteComment(c) {
+      if (!currentUser || !c) return false;
+      if (isAdmin) return true;
+      return Boolean(c.user_id && String(c.user_id) === String(currentUser.id));
+    }
+
+    function updateHeaderAccountUi() {
+      openNewWorkBtn.hidden = !canCreateWork();
+      if (!currentUser) {
+        accountChipLabel.textContent = t("signIn");
+        accountRoleBadge.hidden = true;
+        accountRoleBadge.textContent = "";
+        return;
+      }
+      const displayName = cleanText(currentProfile?.nickname) || cleanText(currentUser.email) || "Member";
+      accountChipLabel.textContent = displayName;
+      accountRoleBadge.hidden = false;
+      if (isAdmin) {
+        accountRoleBadge.textContent = t("roleOwner");
+      } else if (isFriend) {
+        accountRoleBadge.textContent = t("roleFriend");
+      } else {
+        accountRoleBadge.textContent = t("roleUser");
+      }
+    }
+
+    function showStatus(msg, isError = false, showRetry = false) {
+      statusText.textContent = msg;
+      statusBanner.classList.toggle("error", Boolean(isError));
+      retryBtn.hidden = !showRetry;
+      statusBanner.hidden = false;
+    }
+
+    function hideStatus() {
+      statusBanner.hidden = true;
+      statusText.textContent = "";
+      retryBtn.hidden = true;
+    }
+
+    function clearBoardState() {
+      works = [];
+      profilesMap = new Map();
+      reactionsList = [];
+      commentsList = [];
+    }
+
+    function captureCommentDrafts() {
+      const nextDrafts = new Map(commentDraftsMap);
+
+      worksBoard.querySelectorAll(".work-card[id^='work-']").forEach(card => {
+        const workId = card.id.slice("work-".length);
+        if (!workId) return;
+
+        const form = card.querySelector(".comment-form");
+        if (!form) return;
+
+        const nameEl = form.querySelector("input[data-comment-field='name']");
+        const bodyEl = form.querySelector("input[data-comment-field='body']");
+        const nameVal = nameEl ? nameEl.value : "";
+        const bodyVal = bodyEl ? bodyEl.value : "";
+
+        if (nameVal === "" && bodyVal === "") {
+          nextDrafts.delete(workId);
+        } else {
+          nextDrafts.set(workId, { name: nameVal, body: bodyVal });
+        }
+      });
+
+      commentDraftsMap = nextDrafts;
+    }
+
+    async function resolveMemberState(user) {
+      if (!sb || !user) {
         currentUser = null;
         currentProfile = null;
         isAdmin = false;
         isFriend = false;
         updateHeaderAccountUi();
-        renderBoard();
-      } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
-        if (session?.user) await resolveMemberState(session.user);
+        return false;
       }
-    });
-  } catch (err) {
-    console.warn("Works session check skipped:", err);
-  }
-}
 
-initWorks();
-</script>
+      const targetUserId = user.id ? String(user.id) : null;
+      const prevUserId = currentUser?.id ? String(currentUser.id) : null;
+      const userChanged = prevUserId !== targetUserId;
+
+      currentUser = user;
+      if (userChanged) {
+        authEpoch += 1;
+        bumpReactionSessionVersion();
+      }
+
+      const startedEpoch = authEpoch;
+      const isStale = () => {
+        const activeUserId = currentUser?.id ? String(currentUser.id) : null;
+        return authEpoch !== startedEpoch || activeUserId !== targetUserId;
+      };
+
+      let adminCheckVerified = false;
+      let profileCheckVerified = false;
+      let adminRow = null;
+      let profileRow = null;
+
+      try {
+        const [adminRes, profRes] = await Promise.all([
+          sb.from("admin_users").select("user_id").eq("user_id", user.id).maybeSingle(),
+          sb.from("profiles").select("*").eq("id", user.id).maybeSingle()
+        ]);
+
+        if (isStale()) return false;
+
+        if (!adminRes.error) {
+          adminCheckVerified = true;
+          adminRow = adminRes.data || null;
+        } else {
+          console.warn("Admin check error:", adminRes.error);
+        }
+
+        if (!profRes.error) {
+          profileCheckVerified = true;
+          profileRow = profRes.data || null;
+        } else {
+          console.warn("Profile check error:", profRes.error);
+        }
+      } catch (err) {
+        if (isStale()) return false;
+        console.warn("Member role check failed:", err);
+      }
+
+      if (isStale()) return false;
+
+      const nextIsAdmin = adminCheckVerified ? Boolean(adminRow) : (userChanged ? false : isAdmin);
+      const nextProfile = profileCheckVerified ? profileRow : (userChanged ? null : currentProfile);
+      const nextIsFriend = profileCheckVerified
+        ? Boolean(
+            profileRow &&
+            profileRow.is_active !== false &&
+            (String(profileRow.role || "").toLowerCase() === "friend" || Boolean(profileRow.is_friend) === true)
+          )
+        : (userChanged ? false : isFriend);
+
+      if (isStale()) return false;
+
+      isAdmin = nextIsAdmin;
+      currentProfile = nextProfile;
+      isFriend = nextIsFriend;
+
+      updateHeaderAccountUi();
+      return true;
+    }
+
+    async function loadBoard() {
+      const version = ++loadBoardVersion;
+      const startedSessionVersion = reactionSessionVersion;
+      const startedUserId = currentUser?.id ? String(currentUser.id) : null;
+      const startedAuthKey = getAuthStateKey(startedUserId);
+      activeBoardAuthKey = startedAuthKey;
+
+      const isStale = () => {
+        const nowUserId = currentUser?.id ? String(currentUser.id) : null;
+        return (
+          version !== loadBoardVersion ||
+          startedSessionVersion !== reactionSessionVersion ||
+          startedUserId !== nowUserId
+        );
+      };
+
+      try {
+        if (!sb) {
+          if (isStale()) return { ok: false, applied: false };
+          clearBoardState();
+          renderBoard();
+          showStatus(t("dbUnavailable"), true, false);
+          return { ok: false, applied: false };
+        }
+
+        hideStatus();
+        worksCount.textContent = t("loading");
+
+        const [worksRes, profRes, reactRes, commRes] = await Promise.all([
+          sb.from("works").select("*").order("is_pinned", { ascending: false }).order("created_at", { ascending: false }),
+          sb.from("profiles").select("id, nickname, avatar_url, accent_color, accent_symbol, role, is_active"),
+          sb.from("work_reactions").select("*"),
+          sb.from("work_comments").select("*").order("created_at", { ascending: true })
+        ]);
+
+        if (isStale()) return { ok: false, applied: false };
+
+        if (worksRes.error) {
+          console.error("Works load error:", worksRes.error);
+          clearBoardState();
+          renderBoard();
+          showStatus(`${t("loadError")} (${worksRes.error.message}).`, true, true);
+          return { ok: false, applied: false };
+        }
+
+        works = Array.isArray(worksRes.data) ? worksRes.data : [];
+        const nextProfiles = new Map();
+        if (!profRes.error && Array.isArray(profRes.data)) {
+          profRes.data.forEach(p => nextProfiles.set(p.id, p));
+        }
+        profilesMap = nextProfiles;
+        reactionsList = !reactRes.error && Array.isArray(reactRes.data) ? reactRes.data : [];
+        commentsList = !commRes.error && Array.isArray(commRes.data) ? commRes.data : [];
+
+        if (isStale()) return { ok: false, applied: false };
+
+        renderBoard();
+        if (isStale()) return { ok: false, applied: false };
+
+        completedBoardAuthKey = startedAuthKey;
+        return { ok: true, applied: true };
+      } catch (err) {
+        if (isStale()) return { ok: false, applied: false };
+        console.error("Works unexpected error:", err);
+        clearBoardState();
+        renderBoard();
+        showStatus(`${t("loadError")} (${err?.message || err}).`, true, true);
+        return { ok: false, applied: false };
+      } finally {
+        if (activeBoardAuthKey === startedAuthKey) {
+          activeBoardAuthKey = null;
+        }
+      }
+    }
+
+    function getFilteredWorks() {
+      const q = cleanText(searchQuery).toLowerCase();
+      return works.filter(w => {
+        const catOk = activeCategory === "all" || String(w.category || "other").toLowerCase() === activeCategory;
+        if (!catOk) return false;
+        if (!q) return true;
+        const title = String(w.title || "").toLowerCase();
+        const desc = String(w.description || "").toLowerCase();
+        const author = String(profilesMap.get(w.author_id)?.nickname || "").toLowerCase();
+        return title.includes(q) || desc.includes(q) || author.includes(q);
+      });
+    }
+
+    function getReactionActorKey() {
+      return currentUser?.id ? String(currentUser.id) : VISITOR_KEY;
+    }
+
+    function buildWorkCard(w) {
+      const card = document.createElement("article");
+      card.className = "work-card" + (w.is_pinned ? " pinned" : "");
+      card.id = `work-${w.id}`;
+
+      const media = document.createElement("div");
+      media.className = "work-media";
+      if (isSafeUrl(w.image_url)) {
+        const img = document.createElement("img");
+        img.src = w.image_url;
+        img.alt = cleanText(w.title) || "Work";
+        img.loading = "lazy";
+        media.appendChild(img);
+      } else {
+        const ph = document.createElement("div");
+        ph.className = "work-media-placeholder";
+        ph.textContent = cleanText(w.title) || "RETOYES";
+        media.appendChild(ph);
+      }
+      card.appendChild(media);
+
+      const body = document.createElement("div");
+      body.className = "work-body";
+
+      const metaTop = document.createElement("div");
+      metaTop.className = "work-meta-top";
+      const catEl = document.createElement("span");
+      catEl.className = "work-cat";
+      const catKey = "cat" + (String(w.category || "other").charAt(0).toUpperCase() + String(w.category || "other").slice(1));
+      catEl.textContent = t(catKey);
+      metaTop.appendChild(catEl);
+
+      if (w.is_pinned) {
+        const pinEl = document.createElement("span");
+        pinEl.className = "pin-tag";
+        pinEl.textContent = t("pinned");
+        metaTop.appendChild(pinEl);
+      }
+      body.appendChild(metaTop);
+
+      const titleEl = document.createElement("h3");
+      titleEl.className = "work-title";
+      titleEl.textContent = cleanText(w.title);
+      body.appendChild(titleEl);
+
+      if (cleanText(w.description)) {
+        const descEl = document.createElement("p");
+        descEl.className = "work-desc";
+        descEl.textContent = w.description;
+        body.appendChild(descEl);
+      }
+
+      const authorProf = profilesMap.get(w.author_id);
+      const authorRow = document.createElement("div");
+      authorRow.className = "work-author";
+      const avatar = document.createElement("span");
+      avatar.className = "author-avatar";
+      if (authorProf && isSafeUrl(authorProf.avatar_url)) {
+        const avImg = document.createElement("img");
+        avImg.src = authorProf.avatar_url;
+        avImg.alt = cleanText(authorProf.nickname) || "";
+        avImg.style.width = "100%";
+        avImg.style.height = "100%";
+        avImg.style.borderRadius = "50%";
+        avImg.style.objectFit = "cover";
+        avatar.appendChild(avImg);
+      } else {
+        avatar.textContent = (cleanText(authorProf?.nickname) || "R").charAt(0).toUpperCase();
+      }
+      const authorName = document.createElement("span");
+      authorName.textContent = cleanText(authorProf?.nickname) || "RETOYES";
+      authorRow.appendChild(avatar);
+      authorRow.appendChild(authorName);
+      body.appendChild(authorRow);
+
+      const workReactions = reactionsList.filter(r => String(r.work_id) === String(w.id));
+      const actorKey = getReactionActorKey();
+      const reactionsBar = document.createElement("div");
+      reactionsBar.className = "reactions-bar";
+
+      REACTION_EMOJIS.forEach(emoji => {
+        const matching = workReactions.filter(r => r.emoji === emoji);
+        const mine = matching.some(r =>
+          currentUser?.id
+            ? String(r.user_id || r.visitor_key) === actorKey
+            : String(r.visitor_key) === actorKey
+        );
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "reaction-btn" + (mine ? " active" : "");
+        btn.textContent = matching.length > 0 ? `${emoji} ${matching.length}` : emoji;
+        btn.onclick = () => toggleReaction(w.id, emoji);
+        reactionsBar.appendChild(btn);
+      });
+
+      const workComments = commentsList.filter(c => String(c.work_id) === String(w.id));
+      const commentsBtn = document.createElement("button");
+      commentsBtn.type = "button";
+      commentsBtn.className = "btn btn-sm";
+      commentsBtn.textContent = `${t("commentsToggle")} (${workComments.length})`;
+
+      const commentsSection = document.createElement("div");
+      commentsSection.className = "comments-section";
+      commentsSection.hidden = !openCommentsSet.has(w.id);
+
+      commentsBtn.onclick = () => {
+        if (openCommentsSet.has(w.id)) {
+          openCommentsSet.delete(w.id);
+          commentsSection.hidden = true;
+        } else {
+          openCommentsSet.add(w.id);
+          commentsSection.hidden = false;
+        }
+      };
+
+      workComments.forEach(c => {
+        const item = document.createElement("div");
+        item.className = "comment-item";
+        const head = document.createElement("div");
+        head.className = "comment-head";
+        const who = document.createElement("strong");
+        who.textContent = cleanText(c.author_name) || "Guest";
+        head.appendChild(who);
+
+        if (canDeleteComment(c)) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger btn-sm";
+          delBtn.textContent = t("del");
+          delBtn.onclick = () => deleteComment(c.id);
+          head.appendChild(delBtn);
+        }
+        item.appendChild(head);
+
+        const cBody = document.createElement("div");
+        cBody.textContent = cleanText(c.body);
+        item.appendChild(cBody);
+        commentsSection.appendChild(item);
+      });
+
+      const cForm = document.createElement("form");
+      cForm.className = "comment-form";
+
+      let nameInput = null;
+      if (!currentProfile) {
+        nameInput = document.createElement("input");
+        nameInput.className = "comment-input";
+        nameInput.dataset.commentField = "name";
+        nameInput.type = "text";
+        nameInput.maxLength = 40;
+        nameInput.required = true;
+        nameInput.placeholder = t("commentNamePh");
+        cForm.appendChild(nameInput);
+      }
+
+      const row = document.createElement("div");
+      row.className = "comment-form-row";
+
+      const bodyInput = document.createElement("input");
+      bodyInput.className = "comment-input";
+      bodyInput.dataset.commentField = "body";
+      bodyInput.type = "text";
+      bodyInput.maxLength = 600;
+      bodyInput.required = true;
+      bodyInput.placeholder = currentProfile
+        ? `${cleanText(currentProfile.nickname)}: ${t("commentBodyPh")}`
+        : t("commentBodyPh");
+
+      const draft = commentDraftsMap.get(String(w.id));
+      if (draft) {
+        if (nameInput && draft.name) nameInput.value = draft.name;
+        if (bodyInput && draft.body) bodyInput.value = draft.body;
+      }
+
+      const sendBtn = document.createElement("button");
+      sendBtn.type = "submit";
+      sendBtn.className = "btn btn-primary btn-sm";
+      sendBtn.textContent = t("commentSend");
+
+      row.appendChild(bodyInput);
+      row.appendChild(sendBtn);
+      cForm.appendChild(row);
+
+      cForm.onsubmit = async e => {
+        e.preventDefault();
+        await submitComment(w.id, nameInput, bodyInput, sendBtn);
+      };
+
+      commentsSection.appendChild(cForm);
+
+      const actions = document.createElement("div");
+      actions.className = "work-actions";
+      actions.appendChild(reactionsBar);
+      actions.appendChild(commentsBtn);
+
+      if (canPinWork()) {
+        const pinBtn = document.createElement("button");
+        pinBtn.type = "button";
+        pinBtn.className = "btn btn-sm";
+        pinBtn.textContent = w.is_pinned ? t("unpin") : t("pin");
+        pinBtn.onclick = () => togglePinWork(w);
+        actions.appendChild(pinBtn);
+      }
+      if (canEditWork(w)) {
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-sm";
+        editBtn.textContent = t("edit");
+        editBtn.onclick = () => openEditWorkModal(w);
+        actions.appendChild(editBtn);
+      }
+      if (canDeleteWork(w)) {
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger btn-sm";
+        delBtn.textContent = t("del");
+        delBtn.onclick = () => deleteWork(w.id);
+        actions.appendChild(delBtn);
+      }
+
+      body.appendChild(actions);
+      body.appendChild(commentsSection);
+      card.appendChild(body);
+      return card;
+    }
+
+    function renderBoard() {
+      captureCommentDrafts();
+      worksBoard.innerHTML = "";
+      const list = getFilteredWorks();
+      worksCount.textContent = t("countFmt")(list.length);
+      emptyState.hidden = list.length > 0;
+      list.forEach(w => worksBoard.appendChild(buildWorkCard(w)));
+    }
+
+    async function toggleReaction(workId, emoji) {
+      if (!sb) return;
+      const lockKey = `${workId}:${emoji}`;
+      if (pendingReactionKeys.has(lockKey)) return;
+      pendingReactionKeys.add(lockKey);
+
+      const sessionVer = reactionSessionVersion;
+      const actorKey = getReactionActorKey();
+      const existingIndex = reactionsList.findIndex(r =>
+        String(r.work_id) === String(workId) &&
+        r.emoji === emoji &&
+        (currentUser?.id
+          ? String(r.user_id || r.visitor_key) === actorKey
+          : String(r.visitor_key) === actorKey)
+      );
+
+      let addedTempId = null;
+      let removedReactionCopy = null;
+
+      if (existingIndex >= 0) {
+        removedReactionCopy = { ...reactionsList[existingIndex] };
+        reactionsList.splice(existingIndex, 1);
+      } else {
+        addedTempId = "tmp_" + Math.random().toString(36).slice(2);
+        reactionsList.push({
+          id: addedTempId,
+          work_id: workId,
+          emoji,
+          visitor_key: actorKey,
+          user_id: currentUser?.id || null
+        });
+      }
+      renderBoard();
+
+      try {
+        if (removedReactionCopy) {
+          const { data: deletedRows, error } = await sb
+            .from("work_reactions")
+            .delete()
+            .eq("id", removedReactionCopy.id)
+            .select("id");
+          if (error) throw error;
+          if (!Array.isArray(deletedRows) || deletedRows.length === 0) {
+            throw new Error("No rows deleted");
+          }
+        } else {
+          const { data: inserted, error } = await sb
+            .from("work_reactions")
+            .insert({
+              work_id: workId,
+              emoji,
+              visitor_key: actorKey,
+              user_id: currentUser?.id || null
+            })
+            .select()
+            .single();
+          if (error) throw error;
+          if (sessionVer === reactionSessionVersion && inserted) {
+            const idx = reactionsList.findIndex(r => r.id === addedTempId);
+            if (idx >= 0) reactionsList[idx] = inserted;
+          }
+        }
+      } catch (err) {
+        console.warn("Reaction toggle failed:", err);
+        if (sessionVer === reactionSessionVersion) {
+          if (addedTempId) {
+            const idx = reactionsList.findIndex(r => r.id === addedTempId);
+            if (idx >= 0) reactionsList.splice(idx, 1);
+          } else if (removedReactionCopy) {
+            reactionsList.push(removedReactionCopy);
+          }
+          renderBoard();
+        }
+      } finally {
+        pendingReactionKeys.delete(lockKey);
+      }
+    }
+
+    async function submitComment(workId, nameInput, bodyInput, submitBtn) {
+      if (!sb) return;
+      const defaultMemberName = cleanText(currentProfile?.nickname);
+      const authorName = cleanText(nameInput?.value || defaultMemberName).slice(0, 40);
+      const text = cleanText(bodyInput.value).slice(0, 600);
+      if (!authorName || !text) return;
+
+      submitBtn.disabled = true;
+      try {
+        const { data, error } = await sb
+          .from("work_comments")
+          .insert({
+            work_id: workId,
+            user_id: currentUser?.id || null,
+            author_name: authorName,
+            body: text
+          })
+          .select()
+          .single();
+
+        if (error) {
+          alert(`${t("workSaveError")}: ${error.message}`);
+          return;
+        }
+
+        if (data) {
+          commentsList.push(data);
+        }
+
+        commentDraftsMap.delete(String(workId));
+        if (nameInput) nameInput.value = "";
+        if (bodyInput) bodyInput.value = "";
+
+        openCommentsSet.add(workId);
+        renderBoard();
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    async function deleteComment(commentId) {
+      if (!sb || !commentId) return;
+      if (!confirm(t("confirmDeleteComment"))) return;
+      const { error } = await sb.from("work_comments").delete().eq("id", commentId);
+      if (error) {
+        alert(`${t("workSaveError")}: ${error.message}`);
+        return;
+      }
+      commentsList = commentsList.filter(c => String(c.id) !== String(commentId));
+      renderBoard();
+    }
+
+    function openNewWorkModal() {
+      if (!canCreateWork()) return;
+      editingWorkId = null;
+      workModalTitle.textContent = t("newWork");
+      workTitleInput.value = "";
+      workCatSelect.value = "code";
+      workImageInput.value = "";
+      workDescInput.value = "";
+      workFormMsg.textContent = "";
+      workModal.hidden = false;
+      workTitleInput.focus();
+    }
+
+    function openEditWorkModal(w) {
+      if (!canEditWork(w)) return;
+      editingWorkId = w.id;
+      workModalTitle.textContent = t("editWork");
+      workTitleInput.value = cleanText(w.title);
+      workCatSelect.value = cleanText(w.category) || "code";
+      workImageInput.value = cleanText(w.image_url);
+      workDescInput.value = cleanText(w.description);
+      workFormMsg.textContent = "";
+      workModal.hidden = false;
+      workTitleInput.focus();
+    }
+
+    function closeWorkModal() {
+      workModal.hidden = true;
+      editingWorkId = null;
+      workFormMsg.textContent = "";
+    }
+
+    workForm.onsubmit = async e => {
+      e.preventDefault();
+      if (!sb) return;
+      const title = cleanText(workTitleInput.value).slice(0, 140);
+      const category = cleanText(workCatSelect.value) || "other";
+      const image_url = cleanText(workImageInput.value) || null;
+      const description = cleanText(workDescInput.value).slice(0, 2000);
+      if (!title) return;
+
+      workFormMsg.textContent = "";
+      if (editingWorkId) {
+        const existing = works.find(item => String(item.id) === String(editingWorkId));
+        if (!canEditWork(existing)) {
+          workFormMsg.textContent = t("noMemberAccess");
+          return;
+        }
+        const { error } = await sb
+          .from("works")
+          .update({ title, category, image_url, description })
+          .eq("id", editingWorkId);
+        if (error) {
+          workFormMsg.textContent = `${t("workSaveError")}: ${error.message}`;
+          return;
+        }
+      } else {
+        if (!canCreateWork()) {
+          workFormMsg.textContent = t("noMemberAccess");
+          return;
+        }
+        const { error } = await sb
+          .from("works")
+          .insert({
+            title,
+            category,
+            image_url,
+            description,
+            author_id: currentUser.id
+          });
+        if (error) {
+          workFormMsg.textContent = `${t("workSaveError")}: ${error.message}`;
+          return;
+        }
+      }
+
+      closeWorkModal();
+      await loadBoard();
+    };
+
+    async function togglePinWork(w) {
+      if (!sb || !canPinWork() || !w) return;
+      const { error } = await sb
+        .from("works")
+        .update({ is_pinned: !w.is_pinned })
+        .eq("id", w.id);
+      if (error) {
+        alert(`${t("workSaveError")}: ${error.message}`);
+        return;
+      }
+      await loadBoard();
+    }
+
+    async function deleteWork(workId) {
+      const w = works.find(item => String(item.id) === String(workId));
+      if (!sb || !canDeleteWork(w)) return;
+      if (!confirm(t("confirmDeleteWork"))) return;
+      const { error } = await sb.from("works").delete().eq("id", workId);
+      if (error) {
+        alert(`${t("workSaveError")}: ${error.message}`);
+        return;
+      }
+      works = works.filter(item => String(item.id) !== String(workId));
+      commentsList = commentsList.filter(c => String(c.work_id) !== String(workId));
+      reactionsList = reactionsList.filter(r => String(r.work_id) !== String(workId));
+      renderBoard();
+    }
+
+    accountChipBtn.onclick = () => {
+      if (!currentUser) {
+        authMsg.textContent = "";
+        authModal.hidden = false;
+        authEmailInput.focus();
+      } else {
+        cornerTitle.textContent = cleanText(currentProfile?.nickname) || cleanText(currentUser.email);
+        cornerDesc.textContent = currentUser.email || "";
+        cornerModal.hidden = false;
+      }
+    };
+
+    closeAuthModalBtn.onclick = () => { authModal.hidden = true; };
+    cancelAuthBtn.onclick = () => { authModal.hidden = true; };
+    closeCornerModalBtn.onclick = () => { cornerModal.hidden = true; };
+    closeCornerBtn2.onclick = () => { cornerModal.hidden = true; };
+    openNewWorkBtn.onclick = openNewWorkModal;
+    closeWorkModalBtn.onclick = closeWorkModal;
+    cancelWorkBtn.onclick = closeWorkModal;
+    retryBtn.onclick = () => { loadBoard(); };
+
+    async function runBoardIfNeededForKey(targetKey) {
+      if (!targetKey) return;
+      if (completedBoardAuthKey === targetKey || activeBoardAuthKey === targetKey) {
+        return;
+      }
+      const res = await loadBoard();
+      if (!res?.applied && claimedSignInKey === targetKey) {
+        claimedSignInKey = null;
+      }
+    }
+
+    authForm.onsubmit = async e => {
+      e.preventDefault();
+      authMsg.textContent = "";
+      if (!sb) return;
+      try {
+        const { data, error } = await sb.auth.signInWithPassword({
+          email: authEmailInput.value.trim(),
+          password: authPassInput.value
+        });
+        if (error) {
+          authMsg.textContent = `${t("authErrorPrefix")}: ${error.message}`;
+          return;
+        }
+
+        const idBeforeResolve = currentUser?.id ? String(currentUser.id) : null;
+        const nextId = data?.user?.id ? String(data.user.id) : null;
+
+        const allowed = await resolveMemberState(data.user);
+        if (!allowed) {
+          authMsg.textContent = t("noMemberAccess");
+          return;
+        }
+
+        const userChanged = nextId !== idBeforeResolve;
+        const currentKey = getAuthStateKey(nextId);
+
+        authModal.hidden = true;
+        authForm.reset();
+
+        if (
+          (userChanged || completedBoardAuthKey !== currentKey) &&
+          activeBoardAuthKey !== currentKey &&
+          claimedSignInKey !== currentKey
+        ) {
+          claimedSignInKey = currentKey;
+          await runBoardIfNeededForKey(currentKey);
+        }
+      } catch (err) {
+        authMsg.textContent = `${t("authErrorPrefix")}: ${err?.message || err}`;
+      }
+    };
+
+    cornerSignOutBtn.onclick = async () => {
+      if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
+      transitionToGuestState();
+      cornerModal.hidden = true;
+      workModal.hidden = true;
+      renderBoard();
+      await runBoardIfNeededForKey(getAuthStateKey(null));
+    };
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.onclick = () => {
+        const lang = btn.getAttribute("data-lang");
+        if (!lang || !I18N[lang]) return;
+        currentLang = lang;
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b === btn));
+        applyTranslations();
+      };
+    });
+
+    document.querySelectorAll("#categoryPills .pill").forEach(pill => {
+      pill.onclick = () => {
+        activeCategory = pill.getAttribute("data-cat") || "all";
+        document.querySelectorAll("#categoryPills .pill").forEach(p => p.classList.toggle("active", p === pill));
+        renderBoard();
+      };
+    });
+
+    searchInput.oninput = () => {
+      searchQuery = searchInput.value;
+      renderBoard();
+    };
+
+    async function processAuthEvent(entry) {
+      const { event, session, epochAtEnqueue } = entry;
+      const nextId = session?.user?.id ? String(session.user.id) : null;
+      const prevId = currentUser?.id ? String(currentUser.id) : null;
+
+      if (event === "INITIAL_SESSION") {
+        return;
+      }
+
+      if (event === "SIGNED_OUT") {
+        transitionToGuestState();
+        await runBoardIfNeededForKey(getAuthStateKey(null));
+        return;
+      }
+
+      if (event === "SIGNED_IN") {
+        if (!session?.user) return;
+        if (sb) {
+          try {
+            const { data: latestSessionData } = await sb.auth.getSession();
+            const activeUserId = latestSessionData?.session?.user?.id
+              ? String(latestSessionData.session.user.id)
+              : null;
+            if (!activeUserId || activeUserId !== nextId || authEpoch !== epochAtEnqueue) {
+              return;
+            }
+          } catch (_) {}
+        }
+
+        const nowPrevId = currentUser?.id ? String(currentUser.id) : null;
+        if (nextId !== nowPrevId) {
+          await resolveMemberState(session.user);
+        }
+        const keyAfterResolve = getAuthStateKey(nextId);
+        if (
+          claimedSignInKey === keyAfterResolve ||
+          completedBoardAuthKey === keyAfterResolve ||
+          activeBoardAuthKey === keyAfterResolve
+        ) {
+          return;
+        }
+        claimedSignInKey = keyAfterResolve;
+        await runBoardIfNeededForKey(keyAfterResolve);
+        return;
+      }
+
+      if (event === "TOKEN_REFRESHED") {
+        if (!session?.user) return;
+        if (nextId !== prevId) {
+          await resolveMemberState(session.user);
+          const keyAfterResolve = getAuthStateKey(nextId);
+          if (claimedSignInKey !== keyAfterResolve) {
+            claimedSignInKey = keyAfterResolve;
+            await runBoardIfNeededForKey(keyAfterResolve);
+          }
+        }
+      }
+    }
+
+    function drainAuthEventQueue() {
+      if (drainingAuthQueue) return;
+      drainingAuthQueue = true;
+      setTimeout(async () => {
+        try {
+          while (authEventQueue.length > 0) {
+            const item = authEventQueue.shift();
+            await processAuthEvent(item);
+          }
+        } finally {
+          drainingAuthQueue = false;
+        }
+      }, 0);
+    }
+
+    function enqueueAuthEvent(event, session) {
+      authEventQueue.push({ event, session, epochAtEnqueue: authEpoch });
+      drainAuthEventQueue();
+    }
+
+    async function initWorks() {
+      if (!sb) {
+        await runBoardIfNeededForKey(getAuthStateKey(null));
+        return;
+      }
+
+      sb.auth.onAuthStateChange((event, session) => {
+        enqueueAuthEvent(event, session);
+      });
+
+      const epochBeforeSession = authEpoch;
+      const userIdBeforeSession = currentUser?.id ? String(currentUser.id) : null;
+
+      try {
+        const { data } = await sb.auth.getSession();
+        const initialUser = data?.session?.user || null;
+        const contextChangedDuringGetSession =
+          authEpoch !== epochBeforeSession ||
+          (currentUser?.id ? String(currentUser.id) : null) !== userIdBeforeSession;
+
+        if (!contextChangedDuringGetSession && initialUser) {
+          const nextId = String(initialUser.id);
+          if (nextId !== userIdBeforeSession) {
+            await resolveMemberState(initialUser);
+          }
+        }
+      } catch (err) {
+        console.warn("Works session check skipped:", err);
+      }
+
+      await runBoardIfNeededForKey(getAuthStateKey(currentUser?.id || null));
+    }
+
+    applyTranslations();
+    initWorks();
+  </script>
 </body>
 </html>
