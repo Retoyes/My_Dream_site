@@ -1225,6 +1225,100 @@ footer a:hover{color:var(--rose)}
 .mod-panel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);margin:0;padding:20px;background:linear-gradient(180deg,#101c3b,#0a1124);border:0;border-left:1px solid var(--rose);box-shadow:-18px 0 48px #000d;z-index:60;overflow-y:auto}
 .mod-head{padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--rose) 22%,transparent)}
 @media(max-width:600px){.mod-panel{padding:14px}}
+
+/* Свободные наклейки на опубликованных записках */
+.note-sticker-layer{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+  overflow:hidden;
+  border-radius:inherit;
+}
+.note-free-sticker{
+  position:absolute;
+  display:grid;
+  place-items:center;
+  min-width:28px;
+  min-height:28px;
+  padding:2px;
+  font-size:clamp(23px,3.2vw,34px);
+  line-height:1;
+  user-select:none;
+  pointer-events:none;
+  filter:drop-shadow(0 2px 3px #0009);
+  transform:translate(-50%,-50%) rotate(var(--sticker-rotation,0deg)) scale(var(--sticker-scale,1));
+  transform-origin:center;
+}
+.note-sticker-layer.is-editing .note-free-sticker{
+  pointer-events:auto;
+  cursor:grab;
+  touch-action:none;
+}
+.note-sticker-layer.is-editing .note-free-sticker.is-selected{
+  outline:1px dashed var(--rose);
+  outline-offset:3px;
+  border-radius:6px;
+}
+.sticker-editor{
+  display:grid;
+  gap:9px;
+  margin-top:11px;
+  padding:11px;
+  background:#080d1b;
+  border:1px solid color-mix(in srgb,var(--rose) 38%,transparent);
+}
+.sticker-editor[hidden]{display:none}
+.sticker-editor-head,.sticker-editor-tools{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
+}
+.sticker-editor-title{
+  margin-right:auto;
+  color:var(--rose);
+  font:11px ui-monospace,Consolas,monospace;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.sticker-tool-btn,.sticker-close-btn{
+  padding:4px 8px;
+  color:var(--text);
+  background:#101b38;
+  border:1px solid #501c3275;
+  font:11px ui-monospace,Consolas,monospace;
+}
+.sticker-tool-btn:hover,.sticker-close-btn:hover{border-color:var(--rose)}
+.sticker-tool-btn:disabled{opacity:.4;cursor:not-allowed}
+.sticker-palette{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.sticker-palette-btn{
+  width:38px;
+  height:38px;
+  padding:2px;
+  display:grid;
+  place-items:center;
+  border:1px solid #501c3266;
+  background:#10172c;
+  font-size:21px;
+}
+.sticker-palette-btn:hover{border-color:var(--rose);background:#182548}
+.sticker-editor-hint,.sticker-editor-status{
+  color:var(--dim);
+  font:11px/1.45 ui-monospace,Consolas,monospace;
+}
+.sticker-editor-status:empty{display:none}
+.sticker-remove-btn{color:#f0a5b9;border-color:#9a4763}
+@media(max-width:600px){
+  .note-free-sticker{font-size:27px}
+  .sticker-editor{padding:9px}
+  .sticker-palette-btn{width:36px;height:36px}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="shared-atmosphere.css">
@@ -1714,7 +1808,18 @@ const I18N = {
     reactionHeart: "Сердце",
     reactionStar: "Звезда",
     reactionSparkle: "Искры",
-    reactionMoon: "Ночь"
+    reactionMoon: "Ночь",
+    stickerDecorate: "Украшать запись",
+    stickerEditorTitle: "Наклейки • твоя композиция",
+    stickerEditorHint: "Выбери наклейку, затем перетаскивай её по карточке. Изменения видны всем.",
+    stickerRotateLeft: "↶ Повернуть",
+    stickerRotateRight: "↷ Повернуть",
+    stickerSmaller: "− Размер",
+    stickerLarger: "+ Размер",
+    stickerRemove: "Убрать",
+    stickerClose: "Готово",
+    stickerSelectHint: "Выбери наклейку на карточке, чтобы изменить её.",
+    stickerSaveError: "Не удалось сохранить наклейку. Попробуй ещё раз."
   },
   uk: {
     home: "← на головну",
@@ -1872,7 +1977,18 @@ const I18N = {
     reactionHeart: "Серце",
     reactionStar: "Зірка",
     reactionSparkle: "Іскри",
-    reactionMoon: "Ніч"
+    reactionMoon: "Ніч",
+    stickerDecorate: "Прикрасити запис",
+    stickerEditorTitle: "Наліпки • твоя композиція",
+    stickerEditorHint: "Обери наліпку й перетягуй її карткою. Зміни бачать усі.",
+    stickerRotateLeft: "↶ Повернути",
+    stickerRotateRight: "↷ Повернути",
+    stickerSmaller: "− Розмір",
+    stickerLarger: "+ Розмір",
+    stickerRemove: "Прибрати",
+    stickerClose: "Готово",
+    stickerSelectHint: "Обери наліпку на картці, щоб змінити її.",
+    stickerSaveError: "Не вдалося зберегти наліпку. Спробуй ще раз."
   },
   en: {
     home: "← home",
@@ -2030,7 +2146,18 @@ const I18N = {
     reactionHeart: "Heart",
     reactionStar: "Star",
     reactionSparkle: "Sparkle",
-    reactionMoon: "Night"
+    reactionMoon: "Night",
+    stickerDecorate: "Decorate this note",
+    stickerEditorTitle: "Stickers • your composition",
+    stickerEditorHint: "Choose a sticker, then drag it around the card. Everyone can see the changes.",
+    stickerRotateLeft: "↶ Rotate",
+    stickerRotateRight: "↷ Rotate",
+    stickerSmaller: "− Size",
+    stickerLarger: "+ Size",
+    stickerRemove: "Remove",
+    stickerClose: "Done",
+    stickerSelectHint: "Select a sticker on the card to edit it.",
+    stickerSaveError: "Couldn't save the sticker. Try again."
   }
 };
 
@@ -2120,6 +2247,10 @@ let emojiSearchQuery = "";
 let isSubmitting = false;
 
 let allApprovedEntries = [];
+let stickersByEntryId = new Map();
+let stickerEditorOpenIds = new Set();
+let selectedStickerByEntryId = new Map();
+let stickerDragState = null;
 let currentPage = 1;
 let isLoadingWall = false;
 let profilesById = new Map();
@@ -2880,6 +3011,293 @@ function buildThreadBox(entryId) {
   return box;
 }
 
+
+const STICKER_PALETTE = EMOJI_CATALOG.map(item => item.e);
+
+function getEntryStickers(entryId) {
+  return stickersByEntryId.get(String(entryId)) || [];
+}
+
+async function loadStickersForEntries(entries) {
+  stickersByEntryId = new Map();
+  if (!sb || !Array.isArray(entries) || !entries.length) return;
+  const ids = entries.map(entry => entry.id).filter(Boolean);
+  if (!ids.length) return;
+  try {
+    const { data, error } = await sb
+      .from("guestbook_stickers")
+      .select("id, entry_id, author_user_id, sticker, x, y, rotation, scale, z_index")
+      .in("entry_id", ids)
+      .order("z_index", { ascending: true })
+      .order("created_at", { ascending: true });
+    if (error) {
+      console.warn("Guestbook stickers unavailable:", error.message);
+      return;
+    }
+    (Array.isArray(data) ? data : []).forEach(item => {
+      const key = String(item.entry_id);
+      if (!stickersByEntryId.has(key)) stickersByEntryId.set(key, []);
+      stickersByEntryId.get(key).push(item);
+    });
+  } catch (err) {
+    console.warn("Guestbook sticker lookup skipped:", err);
+  }
+}
+
+function stickerPositionStyle(sticker) {
+  const x = Math.max(0, Math.min(100, Number(sticker.x) || 50));
+  const y = Math.max(0, Math.min(100, Number(sticker.y) || 50));
+  const rotation = Math.max(-45, Math.min(45, Number(sticker.rotation) || 0));
+  const scale = Math.max(.55, Math.min(1.8, Number(sticker.scale) || 1));
+  return `left:${x}%;top:${y}%;--sticker-rotation:${rotation}deg;--sticker-scale:${scale};z-index:${Math.max(0, Math.min(1000, Number(sticker.z_index) || 0))};`;
+}
+
+function createStickerEditor(entry, layer) {
+  const entryId = String(entry.id);
+  const panel = document.createElement("div");
+  panel.className = "sticker-editor";
+  panel.hidden = !stickerEditorOpenIds.has(entryId);
+
+  const head = document.createElement("div");
+  head.className = "sticker-editor-head";
+  const title = document.createElement("span");
+  title.className = "sticker-editor-title";
+  title.textContent = t("stickerEditorTitle");
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "sticker-close-btn";
+  close.textContent = t("stickerClose");
+  close.onclick = () => {
+    stickerEditorOpenIds.delete(entryId);
+    selectedStickerByEntryId.delete(entryId);
+    renderApprovedStream();
+  };
+  head.append(title, close);
+  panel.appendChild(head);
+
+  const hint = document.createElement("p");
+  hint.className = "sticker-editor-hint";
+  hint.textContent = t("stickerEditorHint");
+  panel.appendChild(hint);
+
+  const palette = document.createElement("div");
+  palette.className = "sticker-palette";
+  palette.setAttribute("aria-label", t("stickerEditorTitle"));
+  STICKER_PALETTE.forEach(glyph => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sticker-palette-btn";
+    btn.textContent = glyph;
+    btn.title = glyph;
+    btn.setAttribute("aria-label", glyph);
+    btn.onclick = () => addStickerToEntry(entry, glyph);
+    palette.appendChild(btn);
+  });
+  panel.appendChild(palette);
+
+  const tools = document.createElement("div");
+  tools.className = "sticker-editor-tools";
+  const selected = getEntryStickers(entryId).find(item => String(item.id) === String(selectedStickerByEntryId.get(entryId)));
+  const toolDefs = [
+    ["stickerRotateLeft", "rotate", -8],
+    ["stickerRotateRight", "rotate", 8],
+    ["stickerSmaller", "scale", -.1],
+    ["stickerLarger", "scale", .1]
+  ];
+  toolDefs.forEach(([key,kind,delta]) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sticker-tool-btn";
+    btn.textContent = t(key);
+    btn.disabled = !selected;
+    btn.onclick = () => {
+      if (!selected) return;
+      const current = Number(selected[kind]) || (kind === "scale" ? 1 : 0);
+      const next = kind === "scale"
+        ? Math.max(.55, Math.min(1.8, Math.round((current + delta) * 100) / 100))
+        : Math.max(-45, Math.min(45, current + delta));
+      saveStickerPatch(entryId, selected.id, { [kind]: next });
+    };
+    tools.appendChild(btn);
+  });
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "sticker-tool-btn sticker-remove-btn";
+  remove.textContent = t("stickerRemove");
+  remove.disabled = !selected;
+  remove.onclick = () => selected && removeSticker(entryId, selected.id);
+  tools.appendChild(remove);
+  panel.appendChild(tools);
+
+  const status = document.createElement("div");
+  status.className = "sticker-editor-status";
+  status.setAttribute("aria-live", "polite");
+  status.textContent = "";
+  panel.appendChild(status);
+  return panel;
+}
+
+function renderStickerLayer(article, entry) {
+  const entryId = String(entry.id);
+  const ownEntry = Boolean(
+    canUseMemberMode() &&
+    entry.author_mode === "member" &&
+    entry.author_user_id &&
+    entry.author_user_id === currentUser.id
+  );
+  const editing = ownEntry && stickerEditorOpenIds.has(entryId);
+  const layer = document.createElement("div");
+  layer.className = "note-sticker-layer" + (editing ? " is-editing" : "");
+  layer.setAttribute("aria-label", t("stickerEditorTitle"));
+
+  getEntryStickers(entryId).forEach(item => {
+    const sticker = document.createElement("span");
+    sticker.className = "note-free-sticker";
+    sticker.textContent = item.sticker;
+    sticker.style.cssText = stickerPositionStyle(item);
+    sticker.dataset.stickerId = String(item.id);
+    if (editing && String(selectedStickerByEntryId.get(entryId)) === String(item.id)) {
+      sticker.classList.add("is-selected");
+    }
+    if (editing) {
+      sticker.title = t("stickerSelectHint");
+      sticker.addEventListener("pointerdown", event => {
+        if (event.button !== undefined && event.button !== 0) return;
+        event.preventDefault();
+        selectedStickerByEntryId.set(entryId, String(item.id));
+        const rect = layer.getBoundingClientRect();
+        stickerDragState = {
+          entryId,
+          stickerId: String(item.id),
+          layer,
+          element: sticker,
+          rect,
+          moved: false
+        };
+        sticker.setPointerCapture?.(event.pointerId);
+        sticker.classList.add("is-selected");
+      });
+      sticker.addEventListener("pointermove", event => {
+        if (!stickerDragState || stickerDragState.element !== sticker) return;
+        const x = Math.max(2, Math.min(98, ((event.clientX - stickerDragState.rect.left) / stickerDragState.rect.width) * 100));
+        const y = Math.max(2, Math.min(98, ((event.clientY - stickerDragState.rect.top) / stickerDragState.rect.height) * 100));
+        stickerDragState.moved = true;
+        sticker.dataset.x = String(x);
+        sticker.dataset.y = String(y);
+        sticker.style.left = x + "%";
+        sticker.style.top = y + "%";
+      });
+      const finishDrag = () => {
+        if (!stickerDragState || stickerDragState.element !== sticker) return;
+        const state = stickerDragState;
+        stickerDragState = null;
+        if (state.moved) {
+          saveStickerPatch(entryId, item.id, {
+            x: Math.round(Number(sticker.dataset.x) * 100) / 100,
+            y: Math.round(Number(sticker.dataset.y) * 100) / 100
+          });
+        } else {
+          renderApprovedStream();
+        }
+      };
+      sticker.addEventListener("pointerup", finishDrag);
+      sticker.addEventListener("pointercancel", finishDrag);
+    }
+    layer.appendChild(sticker);
+  });
+
+  article.appendChild(layer);
+  if (ownEntry) article.appendChild(createStickerEditor(entry, layer));
+
+  if (ownEntry) {
+    const actions = article.querySelector(".note-actions-bar");
+    if (actions) {
+      const decorate = document.createElement("button");
+      decorate.type = "button";
+      decorate.className = "thread-toggle-btn";
+      decorate.textContent = "✦ " + t("stickerDecorate");
+      decorate.setAttribute("aria-expanded", String(editing));
+      decorate.onclick = () => {
+        if (stickerEditorOpenIds.has(entryId)) stickerEditorOpenIds.delete(entryId);
+        else stickerEditorOpenIds.add(entryId);
+        renderApprovedStream();
+      };
+      actions.appendChild(decorate);
+    }
+  }
+}
+
+async function addStickerToEntry(entry, glyph) {
+  if (!sb || !currentUser || !entry?.id || !STICKER_PALETTE.includes(glyph)) return;
+  const entryId = String(entry.id);
+  const existing = getEntryStickers(entryId);
+  const count = existing.length;
+  // Небольшое смещение зависит от порядка наклеивания, поэтому композиция не строится по сетке.
+  const x = 12 + ((count * 23 + 17) % 72);
+  const y = 14 + ((count * 29 + 23) % 68);
+  const rotations = [-7, 4, -3, 8, -5, 2];
+  const scales = [1, .92, 1.08, .96, 1.14, .88];
+  const payload = {
+    entry_id: entry.id,
+    author_user_id: currentUser.id,
+    sticker: glyph,
+    x,
+    y,
+    rotation: rotations[count % rotations.length],
+    scale: scales[count % scales.length],
+    z_index: count + 1
+  };
+  const { data, error } = await sb.from("guestbook_stickers").insert(payload).select("id, entry_id, author_user_id, sticker, x, y, rotation, scale, z_index").single();
+  if (error) {
+    console.error("Guestbook sticker insert error:", error);
+    showWallStatus(t("stickerSaveError") + " (" + error.message + ")", true, false);
+    return;
+  }
+  if (!stickersByEntryId.has(entryId)) stickersByEntryId.set(entryId, []);
+  stickersByEntryId.get(entryId).push(data);
+  stickerEditorOpenIds.add(entryId);
+  selectedStickerByEntryId.set(entryId, String(data.id));
+  renderApprovedStream();
+}
+
+async function saveStickerPatch(entryId, stickerId, patch) {
+  if (!sb || !currentUser) return;
+  const { data, error } = await sb
+    .from("guestbook_stickers")
+    .update(patch)
+    .eq("id", stickerId)
+    .eq("entry_id", entryId)
+    .select("id, entry_id, author_user_id, sticker, x, y, rotation, scale, z_index")
+    .single();
+  if (error) {
+    console.error("Guestbook sticker update error:", error);
+    showWallStatus(t("stickerSaveError") + " (" + error.message + ")", true, false);
+    return;
+  }
+  const list = getEntryStickers(entryId);
+  const index = list.findIndex(item => String(item.id) === String(stickerId));
+  if (index >= 0) list[index] = data;
+  stickersByEntryId.set(entryId, list);
+  renderApprovedStream();
+}
+
+async function removeSticker(entryId, stickerId) {
+  if (!sb || !currentUser) return;
+  const { error } = await sb
+    .from("guestbook_stickers")
+    .delete()
+    .eq("id", stickerId)
+    .eq("entry_id", entryId);
+  if (error) {
+    console.error("Guestbook sticker delete error:", error);
+    showWallStatus(t("stickerSaveError") + " (" + error.message + ")", true, false);
+    return;
+  }
+  stickersByEntryId.set(entryId, getEntryStickers(entryId).filter(item => String(item.id) !== String(stickerId)));
+  selectedStickerByEntryId.delete(entryId);
+  renderApprovedStream();
+}
+
 function buildNoteCardElement(entry, idx = 0, options = {}) {
   const { isPreview = false } = options;
   const styleId = normalizeStyle(entry.card_style);
@@ -3070,6 +3488,7 @@ function buildNoteCardElement(entry, idx = 0, options = {}) {
     actionsBar.append(reactBar, threadBtn);
     article.appendChild(actionsBar);
     article.appendChild(buildThreadBox(entry.id));
+    renderStickerLayer(article, entry);
   }
 
   return article;
@@ -3537,6 +3956,7 @@ async function loadApprovedEntries(reset = true) {
     allApprovedEntries = rows;
 
     await Promise.all([
+      loadStickersForEntries(rows),
       hydrateProfilesForEntries(rows),
       hydrateReactionsForEntries(rows),
       hydrateRepliesForEntries(rows)
