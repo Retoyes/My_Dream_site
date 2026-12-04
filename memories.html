@@ -35,26 +35,25 @@ section{padding:44px 0 24px}
   border:0;background:transparent;cursor:pointer;overflow:hidden;
   color:rgba(181,195,220,.8);isolation:isolate;
 }
-.memory-quest-reflection::before{
+.memory-quest-reflection::before,.memory-quest-reflection::after{
   content:"";position:absolute;left:var(--reflect-x,50%);top:var(--reflect-y,50%);
+  opacity:0;pointer-events:none;transition:opacity .16s ease,left .08s linear,top .08s linear;
+}
+.memory-quest-reflection::before{
   width:13px;height:19px;transform:translate(5px,5px) rotate(-9deg);
   clip-path:polygon(0 0,0 100%,28% 74%,47% 100%,62% 92%,44% 68%,79% 66%);
-  background:rgba(174,190,218,.13);
-  filter:blur(.35px);
-  transition:left .08s linear,top .08s linear;
+  background:rgba(174,190,218,.13);filter:blur(.35px);
 }
 .memory-quest-reflection::after{
-  content:"";position:absolute;left:var(--reflect-x,50%);top:var(--reflect-y,50%);
-  width:13px;height:19px;transform:translate(7px,7px) rotate(-9deg);
-  clip-path:polygon(0 0,0 100%,28% 74%,47% 100%,62% 92%,44% 68%,79% 66%);
-  background:rgba(174,190,218,.055);
-  filter:blur(1.2px);
-  transition:left .08s linear,top .08s linear;
+  width:15px;height:19px;transform:translate(5px,5px);
+  clip-path:polygon(38% 0,58% 0,58% 45%,72% 29%,88% 34%,100% 47%,76% 76%,62% 100%,38% 100%,22% 78%,0 60%,12% 47%,34% 60%);
+  background:rgba(174,190,218,.13);filter:blur(.4px);
 }
-.memory-quest-reflection:hover::before,.memory-quest-reflection:focus-visible::before{
-  background:rgba(174,190,218,.18);
-}
-.memory-quest-reflection.is-revealing::before{background:rgba(201,160,177,.32)}
+.memory-quest-reflection:hover::before,.memory-quest-reflection:focus-visible::before{opacity:1}
+.memory-quest-reflection:hover::after,.memory-quest-reflection:focus-visible::after{opacity:1}
+.memory-quest-reflection:hover::before{opacity:0}
+.memory-quest-reflection:hover::after{background:rgba(174,190,218,.16)}
+.memory-quest-reflection.is-revealing::after{background:rgba(201,160,177,.32)}
 .memory-quest-digit{
   position:absolute;inset:0;display:grid;place-items:center;z-index:2;
   color:rgba(201,160,177,.95);font:12px/1 ui-monospace,Consolas,monospace;
