@@ -29,6 +29,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em}
 h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 section{padding:44px 0 24px}
+.memory-quest-reflection{
+  position:absolute;right:2px;bottom:-9px;width:66px;height:42px;padding:0;
+  border:0;background:transparent;opacity:.12;cursor:pointer;overflow:hidden;
+  color:rgba(201,113,143,.9);
+  transition:opacity .35s ease;
+  background-image:radial-gradient(ellipse 24px 15px at var(--reflect-x,50%) var(--reflect-y,50%),rgba(170,184,215,.22),transparent 72%);
+}
+.memory-quest-reflection::before{
+  content:"";position:absolute;inset:8px 12px;
+  border:1px solid rgba(170,184,215,.13);border-radius:50%;
+  transform:scaleY(.32) rotate(-8deg);
+  filter:blur(.2px);
+}
+.memory-quest-reflection::after{
+  content:"";position:absolute;left:50%;top:50%;width:26px;height:1px;
+  background:rgba(170,184,215,.16);transform:translate(-50%,-50%) rotate(-8deg);
+}
+.memory-quest-reflection:hover,.memory-quest-reflection:focus-visible{opacity:.42}
+.memory-quest-reflection.is-revealing{opacity:.72}
+.memory-quest-digit{
+  position:absolute;inset:0;display:grid;place-items:center;
+  color:rgba(201,160,177,.95);font:12px/1 ui-monospace,Consolas,monospace;
+  letter-spacing:.08em;opacity:0;transition:opacity .25s ease;
+  text-shadow:0 0 8px rgba(201,113,143,.3);
+}
+.memory-quest-reflection.is-revealing .memory-quest-digit{opacity:1}
+@media(max-width:620px){.memory-quest-reflection{right:0;bottom:-12px;width:54px;height:34px}}
+@media(prefers-reduced-motion:reduce){.memory-quest-reflection,.memory-quest-digit{transition:none}}
 h2{font:400 28px Georgia,serif;margin-bottom:18px}
 footer{padding-top:54px;padding-bottom:40px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer a{color:var(--dim)}
@@ -243,6 +271,9 @@ main{padding-top:46px}
   <section>
     <h1 data-t="title"></h1>
     <p class="lead" data-t="lead"></p>
+    <button type="button" class="memory-quest-reflection" id="memoryQuestReflection" aria-label="A faint reflection">
+      <span class="memory-quest-digit" aria-hidden="true"></span>
+    </button>
   </section>
 
 
@@ -1781,6 +1812,37 @@ let savedLang = null;
 try { savedLang = localStorage.getItem("lang"); } catch (e) {}
 lang = savedLang && I18N[savedLang] ? savedLang : "ru";
 applyTranslations();
+
+/* A faint cursor reflection conceals the third fragment of the site-wide quest. */
+(() => {
+  const reflection = document.getElementById("memoryQuestReflection");
+  if (!reflection) return;
+  const digit = reflection.querySelector(".memory-quest-digit");
+  let hideTimer;
+  reflection.addEventListener("pointermove", (event) => {
+    const rect = reflection.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+    reflection.style.setProperty("--reflect-x", x + "%");
+    reflection.style.setProperty("--reflect-y", y + "%");
+  });
+  reflection.addEventListener("pointerleave", () => {
+    reflection.style.setProperty("--reflect-x", "50%");
+    reflection.style.setProperty("--reflect-y", "50%");
+  });
+  reflection.addEventListener("click", () => {
+    digit.textContent = "2";
+    reflection.classList.remove("is-revealing");
+    void reflection.offsetWidth;
+    reflection.classList.add("is-revealing");
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(() => {
+      reflection.classList.remove("is-revealing");
+      digit.textContent = "";
+    }, 1700);
+    try { localStorage.setItem("retoyes_quest_digit_memories", "1"); } catch (e) {}
+  });
+})();
 
 async function initPage() {
   if (window.RetoyesAuth) {
