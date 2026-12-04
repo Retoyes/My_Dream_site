@@ -273,23 +273,6 @@ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset
 let saved;try{saved=localStorage.getItem("lang")}catch(e){}
 setLang(T[saved]?saved:"ru");
 
-const marginNotes = {
-  ru: [
-    ["Не помню, кто написал это. Но почерк знакомый.", "— неизвестно кем оставлено"],
-    ["Кажется, сегодня здесь было больше света.", "— заметка без даты"],
-    ["Если найдёшь начало, не спеши его включать.", "— с полей старой страницы"]
-  ],
-  uk: [
-    ["Не пам'ятаю, хто це написав. Але почерк знайомий.", "— залишено невідомо ким"],
-    ["Здається, сьогодні тут було більше світла.", "— нотатка без дати"],
-    ["Якщо знайдеш початок, не поспішай його вмикати.", "— з полів старої сторінки"]
-  ],
-  en: [
-    ["I don't remember who wrote this. But the handwriting feels familiar.", "— left by someone unknown"],
-    ["I think there was more light here today.", "— undated note"],
-    ["If you find the beginning, don't rush to play it.", "— from the margin of an old page"]
-  ]
-};
 /* One shared lock keeps atmospheric events from overlapping. */
 const atmosphereEvents = window.RETOYES_ATMOSPHERE || (window.RETOYES_ATMOSPHERE = {
   active: null,
