@@ -905,7 +905,7 @@ function loadIntoDeck(idx, autoPlay = true) {
   syncSourceKeys();
   deckFrameWrap.hidden = !deckScreenOpen;
   if (deckScreenOpen || autoPlay) renderDeckStage(item, autoPlay);
-  else { deckStage.innerHTML = ""; deckPlaying = false; }
+  else { stopYouTubePlayer(); deckStage.innerHTML = ""; deckPlaying = false; }
   syncDeckCassetteState();
 }
 
