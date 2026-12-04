@@ -4,7 +4,7 @@
   if (window.RetoyesAdmin) return;
 
   const state = { isAdmin: false, user: null, profile: null, editors: new Map(), activeEditor: null };
-  let tab, backdrop, drawer, title, userLabel, content;
+  let tab, backdrop, drawer, title, userLabel, content, editorSelect;
 
   function buildShell() {
     if (document.getElementById("retoyesAdminTab")) return;
@@ -32,12 +32,14 @@
         <div><h2 id="retoyesAdminTitle">RETOYES // CMS</h2><span id="retoyesAdminUser" class="ra-user"></span></div>
         <div class="ra-head-actions"><button type="button" id="retoyesAdminLogout">Выйти</button><button type="button" id="retoyesAdminClose" aria-label="Закрыть">✕</button></div>
       </div>
-      <div id="retoyesAdminContent"></div>`;
+      <label class="ra-editor-switch">РАЗДЕЛ CMS<select id="retoyesAdminEditorSelect" aria-label="Раздел CMS"></select></label><div id="retoyesAdminContent"></div>`;
 
     document.body.append(tab, backdrop, drawer);
     title = drawer.querySelector("#retoyesAdminTitle");
     userLabel = drawer.querySelector("#retoyesAdminUser");
     content = drawer.querySelector("#retoyesAdminContent");
+    editorSelect = drawer.querySelector("#retoyesAdminEditorSelect");
+    editorSelect.addEventListener("change", () => activate(editorSelect.value));
 
     tab.addEventListener("click", open);
     backdrop.addEventListener("click", close);
@@ -72,6 +74,12 @@
   function registerEditor(editor) {
     if (!editor || !editor.id || typeof editor.mount !== "function") return;
     state.editors.set(editor.id, editor);
+    if (editorSelect) {
+      const option = document.createElement("option");
+      option.value = editor.id;
+      option.textContent = editor.title || editor.id;
+      editorSelect.appendChild(option);
+    }
     if (content && !state.activeEditor) activate(editor.id);
   }
 
@@ -80,6 +88,7 @@
     if (!editor || !content) return;
     if (state.activeEditor?.unmount) state.activeEditor.unmount();
     state.activeEditor = editor;
+    if (editorSelect) editorSelect.value = id;
     title.textContent = editor.title || "RETOYES // CMS";
     content.replaceChildren();
     editor.mount(content, {
