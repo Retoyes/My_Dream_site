@@ -1706,15 +1706,7 @@ function buildNullQuestCard(idx) {
 
   const note = document.createElement("span");
   note.className = "null-quest-note";
-  const notes = {
-    ru: "запись существует, содержимое отсутствует",
-    uk: "запис існує, вміст відсутній",
-    en: "record exists, contents are missing"
-  };
-  const setNote = () => {
-    note.textContent = notes[lang] || notes.ru;
-  };
-  setNote();
+  note.textContent = "∅";
 
   let hideTimer;
   trigger.addEventListener("click", () => {
@@ -1730,8 +1722,6 @@ function buildNullQuestCard(idx) {
       digit.textContent = "";
     }, 1800);
   });
-  window.addEventListener("languagechange", setNote);
-
   card.append(meta, trigger, note);
   return card;
 }
