@@ -61,10 +61,24 @@
     }
 
     if (!document.querySelector('script[data-random-whispers]')) {
-      const script = document.createElement("script");
-      script.src = "random-whispers.js";
-      script.dataset.randomWhispers = "true";
-      document.body.append(script);
+      const loadMainScript = () => {
+        if (document.querySelector('script[data-random-whispers]')) return;
+        const script = document.createElement("script");
+        script.src = "random-whispers.js";
+        script.dataset.randomWhispers = "true";
+        document.body.append(script);
+      };
+
+      if (window.RANDOM_WHISPERS_RARE) {
+        loadMainScript();
+      } else {
+        const rareScript = document.createElement("script");
+        rareScript.src = "random-whispers-rare.js";
+        rareScript.dataset.randomWhispersRare = "true";
+        rareScript.onload = loadMainScript;
+        rareScript.onerror = loadMainScript;
+        document.body.append(rareScript);
+      }
     }
   }
 
