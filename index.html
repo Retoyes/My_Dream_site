@@ -274,7 +274,7 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 .floor-code-form[hidden],#floorCodeForm[hidden]{display:none}
 .floor-cursor-question{position:fixed;z-index:120;left:0;top:0;pointer-events:none;opacity:0;transform:translateY(3px) scale(.8);color:rgba(224,190,198,.9);font:italic 17px Georgia,serif;text-shadow:0 0 9px rgba(221,180,174,.65);transition:opacity .16s ease,transform .16s ease}
 .floor-cursor-question.is-visible{opacity:.9;transform:translateY(0) scale(1)}
-@media(prefers-reduced-motion:reduce){.floor-modal__card.is-opened .floor-door__leaf{transform:none}.floor-modal__card.is-opened .floor-door__light{opacity:1}.floor-cursor-question{transition:none}}
+@media(prefers-reduced-motion:reduce){.floor-modal__card.is-opened .floor-door__leaf,.floor-modal__card.is-preview-open .floor-door__leaf{transform:none}.floor-modal__card.is-opened .floor-door__light,.floor-modal__card.is-preview-open .floor-door__light{opacity:1}.floor-cursor-question{transition:none}}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -492,6 +492,7 @@ function applyFloorDoorState(){
   }
 }
 window.addEventListener("retoyes:door-state-preview",applyFloorDoorState);
+window.addEventListener("languagechange",applyFloorDoorState);
 function closeFloorModal(){
   if(floorIsOpening)return;
   floorModal.hidden=true;
