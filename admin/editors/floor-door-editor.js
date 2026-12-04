@@ -17,8 +17,9 @@
 
   function readState() {
     try {
-      const value = localStorage.getItem(KEY);
-      return STATES.some(item => item.value === value) ? value : "new";
+      const preview = localStorage.getItem(KEY);
+      if (STATES.some(item => item.value === preview)) return preview;
+      return localStorage.getItem("retoyes_floor_door_seen_open") === "1" ? "remembered" : "new";
     } catch (e) {
       return "new";
     }
@@ -26,11 +27,11 @@
 
   function apply(value) {
     if (!isAdmin) return;
-    selected = value;
     try {
-      if (value === "new") localStorage.removeItem(KEY);
+      if (value === "reset") localStorage.removeItem(KEY);
       else localStorage.setItem(KEY, value);
     } catch (e) {}
+    selected = readState();
     window.dispatchEvent(new Event("retoyes:door-state-preview"));
     render();
   }
@@ -75,7 +76,7 @@
     reset.type = "button";
     reset.className = "fd-editor-reset";
     reset.textContent = "Сбросить тестовый режим";
-    reset.addEventListener("click", () => apply("new"));
+    reset.addEventListener("click", () => apply("reset"));
     wrap.appendChild(reset);
 
     const note = document.createElement("p");
