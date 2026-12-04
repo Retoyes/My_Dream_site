@@ -233,6 +233,13 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 .floor-door__seal::after{content:"";position:absolute;inset:-5px;border:1px dashed rgba(208,151,168,.38);border-radius:50%}
 
 .floor-door__seal::after{content:"R";position:absolute;left:50%;top:50%;transform:translate(-50%,-53%);color:rgba(224,190,198,.62);font:12px Georgia,serif;letter-spacing:0}
+.floor-modal__card.is-remembered .floor-door__seal{transform:translate(-50%,-50%) rotate(-17deg);filter:brightness(.78) saturate(.72)}
+.floor-modal__card.is-remembered .floor-door__seal::before{border-color:rgba(230,173,184,.18);border-radius:43% 57% 48% 52%;transform:rotate(28deg)}
+.floor-modal__card.is-remembered .floor-door__tape--one{opacity:.68;filter:brightness(.76)}
+.floor-modal__card.is-remembered .floor-door__tape--two{opacity:.84;filter:brightness(.84)}
+.floor-modal__card.is-preview-open .floor-door__leaf{transform:translateY(2px) rotateY(-75deg) rotateZ(1.3deg);filter:none}
+.floor-modal__card.is-preview-open .floor-door__light{opacity:1}
+.floor-modal__card.is-preview-open .floor-modal__content{opacity:.22;transition:opacity .55s ease}
 .floor-scene__floor{position:absolute;bottom:0;left:3%;right:3%;height:24px;background:linear-gradient(180deg,rgba(125,107,137,.1),transparent);filter:blur(5px)}
 .floor-modal__content{position:relative;z-index:1;min-width:0}
 .floor-modal__eyebrow{display:block;color:#8790aa;font:9px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.2em;margin:0 0 14px}
@@ -454,6 +461,37 @@ let floorDoorOpened=false;
 let floorNavigateTimer=null;
 let floorPreviousFocus=null;
 let floorIsOpening=false;
+const floorDoorHistoryKey="retoyes_floor_door_seen_open";
+const floorDoorPreviewKey="retoyes_floor_door_preview";
+const floorRememberedWhispers={
+  ru:"Ты уже был здесь. Печать этого не забыла.",
+  uk:"Ти вже був тут. Печатка цього не забула.",
+  en:"You have been here before. The seal remembers."
+};
+const floorPreviewWhispers={
+  ru:"Сейчас это только воспоминание о том, что ещё не произошло.",
+  uk:"Поки що це лише спогад про те, що ще не сталося.",
+  en:"For now, this is only a memory of something yet to happen."
+};
+function applyFloorDoorState(){
+  let state="new";
+  try{
+    const isAdmin=Boolean(window.RetoyesAuth?.getState?.().isAdmin);
+    const preview=isAdmin?localStorage.getItem(floorDoorPreviewKey):null;
+    if(["new","remembered","open"].includes(preview))state=preview;
+    else if(localStorage.getItem(floorDoorHistoryKey)==="1")state="remembered";
+  }catch(e){}
+  floorModalCard.classList.remove("is-remembered","is-preview-open");
+  floorModalCard.dataset.doorState=state;
+  if(state==="remembered"){
+    floorModalCard.classList.add("is-remembered");
+    floorModalInscription.textContent=floorRememberedWhispers[document.documentElement.lang]||floorRememberedWhispers.ru;
+  }else if(state==="open"){
+    floorModalCard.classList.add("is-preview-open");
+    floorModalInscription.textContent=floorPreviewWhispers[document.documentElement.lang]||floorPreviewWhispers.ru;
+  }
+}
+window.addEventListener("retoyes:door-state-preview",applyFloorDoorState);
 function closeFloorModal(){
   if(floorIsOpening)return;
   floorModal.hidden=true;
@@ -480,6 +518,7 @@ floorDoorBtn.addEventListener("click",()=>{
   if (whisperCount > 1 && nextWhisper === floorWhisperIndex) nextWhisper = (nextWhisper + 1) % whisperCount;
   floorWhisperIndex = nextWhisper;
   refreshFloorWhisper();
+  applyFloorDoorState();
   floorCodeInput.focus();
 });
 floorModalClose.addEventListener("click",closeFloorModal);
@@ -512,6 +551,7 @@ floorCodeForm.addEventListener("submit",event=>{
   event.preventDefault();
   if(floorIsOpening)return;
   if(floorCodeInput.value==="472916"){
+    try{localStorage.setItem(floorDoorHistoryKey,"1")}catch(e){}
     floorIsOpening=true;
     floorDoorOpened=true;
     floorModalMessage.textContent="";
@@ -732,5 +772,6 @@ if (marginNote && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 <script src="admin/editors/home-editor.js"></script>
 <script src="navigation.js"></script>
 <script src="auth-ui.js"></script>
+<script src="admin/editors/floor-door-editor.js"></script>
 </body>
 </html>
