@@ -249,6 +249,19 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 @media(prefers-reduced-motion:reduce){.floor-door-trigger,.floor-modal__input,.floor-door-art,.floor-door__crack{transition:none}.floor-modal__card,.floor-modal__card.is-wrong{animation:none}.floor-modal__card.is-opening .floor-door-art{transform:none}.floor-modal__card.is-opening .floor-modal__content{opacity:1}}
 
 
+
+/* The opened door is the invitation; no visible "enter" button. */
+.floor-door-art{cursor:default}
+.floor-modal__card.is-opening .floor-door-art{transform:rotateY(-48deg);filter:brightness(1.2)}
+.floor-modal__card.is-opened .floor-door-art{cursor:help;pointer-events:auto;filter:brightness(1.28) drop-shadow(8px 0 24px rgba(221,180,174,.22))}
+.floor-modal__card.is-opened .floor-door__crack{width:30px;opacity:1;box-shadow:0 0 42px 19px rgba(221,180,174,.62)}
+.floor-modal__card.is-opened .floor-modal__content{opacity:.18;transition:opacity .8s ease}
+.floor-modal__card.is-opened .floor-modal__inscription{opacity:1}
+.floor-code-form[hidden],#floorCodeForm[hidden]{display:none}
+.floor-cursor-question{position:fixed;z-index:120;left:0;top:0;pointer-events:none;opacity:0;transform:translateY(3px) scale(.8);color:rgba(224,190,198,.9);font:italic 17px Georgia,serif;text-shadow:0 0 9px rgba(221,180,174,.65);transition:opacity .16s ease,transform .16s ease}
+.floor-cursor-question.is-visible{opacity:.9;transform:translateY(0) scale(1)}
+@media(prefers-reduced-motion:reduce){.floor-modal__card.is-opened .floor-door-art{transform:none}.floor-cursor-question{transition:none}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="admin/admin-panel.css">
@@ -321,8 +334,8 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 
 <div class="floor-modal" id="floorModal" hidden>
   <section class="floor-modal__card" id="floorModalCard" role="dialog" aria-modal="true" aria-labelledby="floorModalTitle">
-    <div class="floor-scene" aria-hidden="true">
-      <div class="floor-door-art">
+    <div class="floor-scene">
+      <div class="floor-door-art" id="floorDoorArt" tabindex="-1" role="link" aria-label="Проход за дверью">
         <span class="floor-door__plate">ARCHIVE // 02</span>
         <span class="floor-door__panel"></span>
         <span class="floor-door__seal" data-t="floorSeal"></span>
@@ -361,9 +374,9 @@ if (window.supabase && !window.retoyesSupabase) {
 }
 
 const T={
-ru:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Музыка →",guestbook:"Гостевая →",memories:"Воспоминания →",friends:"Друзья →",works:"Работы →",lead:"Тихий уголок, где остаётся то, что хочется помнить.",now:"Сейчас",doing:"Занимаюсь",dream:"сайтом мечты",listen:"Слушаю",play:"Играю",games:"прохожу Cyberpunk, играю в Dota",also:"А ещё",burn:"пытаюсь не выгореть",discord:"Дверь приоткрыта.",soon:"Приглашение скоро появится.",traces:"Последние следы",u1:"Появился первый макет новой главной.",u2:"Выбраны цвета ночи.",u3:"Старый сайт решено сохранить.",floor:"2-й этаж закрыт",floorTitle:"Второй этаж",floorPrompt:"Дверь не заперта. Она просто ждёт правильную последовательность.",floorSeal:"ОПЕЧАТАНО",floorCodeLabel:"КОД ДОСТУПА",floorSubmit:"Открыть",floorClose:"Закрыть",floorWrong:"Код не подошёл."},
-uk:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Музика →",guestbook:"Гостьова →",memories:"Спогади →",friends:"Друзі →",works:"Роботи →",lead:"Тихий куточок, де лишається те, що хочеться пам'ятати.",now:"Зараз",doing:"Займаюся",dream:"сайтом мрії",listen:"Слухаю",play:"Граю",games:"проходжу Cyberpunk, граю в Dota",also:"А ще",burn:"намагаюся не вигоріти",discord:"Двері прочинені.",soon:"Запрошення скоро з'явиться.",traces:"Останні сліди",u1:"З'явився перший макет нової головної.",u2:"Обрано кольори ночі.",u3:"Старий сайт вирішено зберегти.",floor:"2-й поверх зачинено",floorTitle:"Другий поверх",floorPrompt:"Двері не замкнені. Вони просто чекають на правильну послідовність.",floorSeal:"ОПЕЧАТАНО",floorCodeLabel:"КОД ДОСТУПУ",floorSubmit:"Відчинити",floorClose:"Закрити",floorWrong:"Код не підійшов."},
-en:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Music →",guestbook:"Guestbook →",memories:"Memories →",friends:"Friends →",works:"Works →",lead:"A quiet corner that keeps what we want to remember.",now:"Now",doing:"Working on",dream:"my dream website",listen:"Listening to",play:"Playing",games:"working through Cyberpunk, playing Dota",also:"Also",burn:"trying not to burn out",discord:"The door is ajar.",soon:"An invite is coming soon.",traces:"Latest traces",u1:"The first draft of the new home page appeared.",u2:"The colours of the night were chosen.",u3:"We decided to keep the old site.",floor:"2nd floor is closed",floorTitle:"The Second Floor",floorPrompt:"The door is not locked. It is only waiting for the right sequence.",floorSeal:"SEALED",floorCodeLabel:"ACCESS CODE",floorSubmit:"Open",floorClose:"Close",floorWrong:"The code was not accepted."}};
+ru:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Музыка →",guestbook:"Гостевая →",memories:"Воспоминания →",friends:"Друзья →",works:"Работы →",lead:"Тихий уголок, где остаётся то, что хочется помнить.",now:"Сейчас",doing:"Занимаюсь",dream:"сайтом мечты",listen:"Слушаю",play:"Играю",games:"прохожу Cyberpunk, играю в Dota",also:"А ещё",burn:"пытаюсь не выгореть",discord:"Дверь приоткрыта.",soon:"Приглашение скоро появится.",traces:"Последние следы",u1:"Появился первый макет новой главной.",u2:"Выбраны цвета ночи.",u3:"Старый сайт решено сохранить.",floor:"2-й этаж закрыт",floorTitle:"Второй этаж",floorPrompt:"Дверь не заперта. Она просто ждёт правильную последовательность.",floorSeal:"ОПЕЧАТАНО",floorCodeLabel:"КОД ДОСТУПА",floorSubmit:"Открыть",floorClose:"Закрыть",floorWrong:"Код не подошёл.",floorPass:"Проход открыт. Но дверь не удержится долго.",floorDoorLabel:"Пройти за дверь"},
+uk:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Музика →",guestbook:"Гостьова →",memories:"Спогади →",friends:"Друзі →",works:"Роботи →",lead:"Тихий куточок, де лишається те, що хочеться пам'ятати.",now:"Зараз",doing:"Займаюся",dream:"сайтом мрії",listen:"Слухаю",play:"Граю",games:"проходжу Cyberpunk, граю в Dota",also:"А ще",burn:"намагаюся не вигоріти",discord:"Двері прочинені.",soon:"Запрошення скоро з'явиться.",traces:"Останні сліди",u1:"З'явився перший макет нової головної.",u2:"Обрано кольори ночі.",u3:"Старий сайт вирішено зберегти.",floor:"2-й поверх зачинено",floorTitle:"Другий поверх",floorPrompt:"Двері не замкнені. Вони просто чекають на правильну послідовність.",floorSeal:"ОПЕЧАТАНО",floorCodeLabel:"КОД ДОСТУПУ",floorSubmit:"Відчинити",floorClose:"Закрити",floorWrong:"Код не підійшов.",floorPass:"Прохід відкрито. Але двері довго не триматимуться.",floorDoorLabel:"Пройти за двері"},
+en:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Music →",guestbook:"Guestbook →",memories:"Memories →",friends:"Friends →",works:"Works →",lead:"A quiet corner that keeps what we want to remember.",now:"Now",doing:"Working on",dream:"my dream website",listen:"Listening to",play:"Playing",games:"working through Cyberpunk, playing Dota",also:"Also",burn:"trying not to burn out",discord:"The door is ajar.",soon:"An invite is coming soon.",traces:"Latest traces",u1:"The first draft of the new home page appeared.",u2:"The colours of the night were chosen.",u3:"We decided to keep the old site.",floor:"2nd floor is closed",floorTitle:"The Second Floor",floorPrompt:"The door is not locked. It is only waiting for the right sequence.",floorSeal:"SEALED",floorCodeLabel:"ACCESS CODE",floorSubmit:"Open",floorClose:"Close",floorWrong:"The code was not accepted.",floorPass:"The way is open. But the door won’t stay this way for long.",floorDoorLabel:"Pass through the door"}};
 const floorWhispers = {
   ru: [
     "Дверь была запечатана изнутри.",
@@ -381,6 +394,24 @@ const floorWhispers = {
     "Access denied even to the archive."
   ]
 };
+const floorDeniedWhispers = {
+  ru: ["Ты уверен, что вводил его впервые?", "Архив не узнаёт этот код.", "Здесь уже однажды ошибались. Этого хватило.", "Не стучи. За дверью всё равно слышат."],
+  uk: ["Ти впевнений, що вводиш його вперше?", "Архів не впізнає цей код.", "Тут уже одного разу помилилися. Цього вистачило.", "Не стукай. За дверима все одно чують."],
+  en: ["Are you sure this is your first attempt?", "The archive does not recognize this code.", "Someone made this mistake before. Once was enough.", "Don't knock. They can hear you anyway."]
+};
+const floorPassWhispers = {
+  ru: ["Ты всё-таки вспомнил дорогу.", "Странно. Я думал, прохода больше нет.", "Дверь была запечатана изнутри."],
+  uk: ["Ти все-таки згадав дорогу.", "Дивно. Я думав, проходу більше немає.", "Двері були запечатані зсередини."],
+  en: ["You remembered the way after all.", "Strange. I thought there was no way through.", "The door was sealed from the inside."]
+};
+function floorLanguagePool(source) {
+  const lang = ["ru","uk","en"].includes(document.documentElement.lang) ? document.documentElement.lang : "ru";
+  return source[lang] || source.ru;
+}
+function floorRandomLine(source) {
+  const pool = floorLanguagePool(source);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
 let floorWhisperIndex = -1;
 function refreshFloorWhisper() {
   const lang = ["ru","uk","en"].includes(document.documentElement.lang) ? document.documentElement.lang : "ru";
@@ -407,20 +438,29 @@ const floorCodeForm=document.getElementById("floorCodeForm");
 const floorModalMessage=document.getElementById("floorModalMessage");
 const floorModalClose=document.getElementById("floorModalClose");
 const floorSubmitBtn=document.getElementById("floorSubmitBtn");
+const floorDoorArt=document.getElementById("floorDoorArt");
+let floorDoorOpened=false;
+let floorNavigateTimer=null;
 let floorPreviousFocus=null;
 let floorIsOpening=false;
 function closeFloorModal(){
   if(floorIsOpening)return;
   floorModal.hidden=true;
   floorModalMessage.textContent="";
-  floorModalCard.classList.remove("is-wrong","is-opening");
+  floorDoorOpened=false;
+  floorModalCard.classList.remove("is-wrong","is-opening","is-opened");
+  floorCodeForm.hidden=false;
+  floorDoorArt.setAttribute("tabindex","-1");
   if(floorPreviousFocus&&typeof floorPreviousFocus.focus==="function")floorPreviousFocus.focus({preventScroll:true});
 }
 floorDoorBtn.addEventListener("click",()=>{
   floorPreviousFocus=document.activeElement;
   floorModal.hidden=false;
   floorIsOpening=false;
-  floorModalCard.classList.remove("is-wrong","is-opening");
+  floorDoorOpened=false;
+  floorModalCard.classList.remove("is-wrong","is-opening","is-opened");
+  floorCodeForm.hidden=false;
+  floorDoorArt.setAttribute("tabindex","-1");
   floorSubmitBtn.disabled=false;
   floorCodeInput.value="";
   floorModalMessage.textContent="";
@@ -432,22 +472,49 @@ floorDoorBtn.addEventListener("click",()=>{
   floorCodeInput.focus();
 });
 floorModalClose.addEventListener("click",closeFloorModal);
+function enterOldArchive(){
+  if(!floorDoorOpened)return;
+  window.location.href="https://retoyes.github.io/Special/";
+}
+floorDoorArt.addEventListener("click",enterOldArchive);
+floorDoorArt.addEventListener("keydown",event=>{
+  if(floorDoorOpened&&(event.key==="Enter"||event.key===" ")){
+    event.preventDefault();
+    enterOldArchive();
+  }
+});
+const floorCursorQuestion=document.createElement("span");
+floorCursorQuestion.className="floor-cursor-question";
+floorCursorQuestion.textContent="?";
+floorCursorQuestion.setAttribute("aria-hidden","true");
+document.body.appendChild(floorCursorQuestion);
+const finePointer=window.matchMedia("(pointer:fine)");
+floorDoorArt.addEventListener("pointermove",event=>{
+  if(!floorDoorOpened||!finePointer.matches)return;
+  floorCursorQuestion.style.left=(event.clientX+13)+"px";
+  floorCursorQuestion.style.top=(event.clientY+8)+"px";
+  floorCursorQuestion.classList.add("is-visible");
+});
+floorDoorArt.addEventListener("pointerleave",()=>floorCursorQuestion.classList.remove("is-visible"));
 floorModal.addEventListener("click",event=>{if(event.target===floorModal)closeFloorModal()});
 floorCodeForm.addEventListener("submit",event=>{
   event.preventDefault();
   if(floorIsOpening)return;
   if(floorCodeInput.value==="472916"){
     floorIsOpening=true;
+    floorDoorOpened=true;
     floorModalMessage.textContent="";
-    floorSubmitBtn.disabled=true;
-    floorModalCard.classList.add("is-opening");
-    window.setTimeout(()=>{window.location.href="https://retoyes.github.io/Special/"},1450);
+    floorCodeForm.hidden=true;
+    floorModalInscription.textContent=floorRandomLine(floorPassWhispers);
+    floorDoorArt.setAttribute("tabindex","0");
+    floorDoorArt.setAttribute("aria-label",T[document.documentElement.lang]?.floorDoorLabel||T.ru.floorDoorLabel);
+    floorModalCard.classList.add("is-opening","is-opened");
     return;
   }
   floorModalCard.classList.remove("is-wrong");
   void floorModalCard.offsetWidth;
   floorModalCard.classList.add("is-wrong");
-  floorModalMessage.textContent=T[document.documentElement.lang]?.floorWrong||T.ru.floorWrong;
+  floorModalMessage.textContent=floorRandomLine(floorDeniedWhispers);
   floorCodeInput.select();
 });
 document.addEventListener("keydown",event=>{
