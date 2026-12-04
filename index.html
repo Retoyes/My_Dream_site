@@ -247,7 +247,7 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 .floor-modal__actions .floor-submit{border-color:rgba(201,113,143,.55);color:#e6dce2;background:linear-gradient(110deg,rgba(80,28,50,.48),rgba(30,35,62,.55))}
 .floor-modal__message{min-height:20px;margin-top:15px;color:#c58a9e;font:11px/1.6 ui-monospace,Consolas,monospace}
 .floor-modal__card.is-wrong{animation:floor-denied .36s ease}
-.floor-modal__card.is-opening .floor-door__leaf{transform:translateY(2px) rotateY(-75deg);filter:none}
+.floor-modal__card.is-opening .floor-door__leaf{transform:translateY(2px) rotateY(-75deg) rotateZ(1.3deg);filter:none}
 .floor-modal__card.is-opening .floor-modal__content{opacity:.25;transition:opacity .55s ease}
 .floor-modal__card.is-opening{box-shadow:0 0 120px rgba(201,157,173,.2),0 30px 100px #000e}
 @keyframes floor-arrive{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
@@ -259,7 +259,7 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 
 /* The opened door is the invitation; no visible "enter" button. */
 .floor-door-art{cursor:default}.floor-door__leaf{cursor:default}
-.floor-modal__card.is-opening .floor-door__leaf{transform:translateY(2px) rotateY(-75deg);filter:none}
+.floor-modal__card.is-opening .floor-door__leaf{transform:translateY(2px) rotateY(-75deg) rotateZ(1.3deg);filter:none}
 .floor-modal__card.is-opened .floor-door-art{cursor:help;pointer-events:auto}.floor-modal__card.is-opened .floor-door__leaf{cursor:help}.floor-modal__card.is-opened .floor-door__leaf{filter:none}
 .floor-modal__card.is-opening .floor-door__light,.floor-modal__card.is-opened .floor-door__light{opacity:1}
 .floor-modal__card.is-opened .floor-modal__content{opacity:.18;transition:opacity .8s ease}
