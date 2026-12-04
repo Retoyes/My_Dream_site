@@ -334,6 +334,10 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   letter-spacing:.12em;cursor:help;
 }
 .null-quest-trigger:hover{color:#b7bfd2}
+.null-quest-trigger.is-progress{color:#b7bfd2;text-shadow:0 0 10px #8c9ab944}
+.null-quest-progress{display:inline-block;max-width:150px;overflow:hidden;white-space:nowrap;color:#9aa8c4;font:10px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.04em;opacity:0;transition:opacity .2s ease}
+.null-quest-trigger.is-progress .null-quest-progress{opacity:.72}
+
 .null-quest-note{
   display:block;margin-top:12px;color:#737d96;
   font:italic 13px/1.5 Georgia,serif;opacity:.72;
@@ -1717,9 +1721,17 @@ function buildNullQuestCard(idx) {
   let activePointerId = null;
   let activeKey = null;
 
+  const progress = document.createElement("span");
+  progress.className = "null-quest-progress";
+  progress.setAttribute("aria-live", "polite");
+  progress.setAttribute("aria-label", "Sequence progress");
+  trigger.appendChild(progress);
+
   function resetMorseSequence() {
     sequence = [];
     lastSignalAt = 0;
+    progress.textContent = "";
+    trigger.classList.remove("is-progress");
     window.clearTimeout(sequenceTimer);
     sequenceTimer = null;
   }
@@ -1740,34 +1752,36 @@ function buildNullQuestCard(idx) {
 
   function registerMorseSignal(duration) {
     const now = Date.now();
-    if (lastSignalAt && now - lastSignalAt > 1700) resetMorseSequence();
+    if (lastSignalAt && now - lastSignalAt > 2500) resetMorseSequence();
 
     let signal = null;
-    if (duration >= 70 && duration <= 300) signal = "short";
-    else if (duration >= 450 && duration <= 1200) signal = "long";
+    if (duration >= 0 && duration <= 450) signal = "short";
+    else if (duration >= 600 && duration <= 2000) signal = "long";
 
     if (!signal) {
       resetMorseSequence();
       return;
     }
 
+    const expected = morsePattern[sequence.length];
+    if (signal !== expected) {
+      resetMorseSequence();
+      return;
+    }
+
     sequence.push(signal);
     lastSignalAt = now;
+    progress.textContent = sequence.map(part => part === "short" ? "·" : "—").join(" ");
+    trigger.classList.add("is-progress");
     window.clearTimeout(sequenceTimer);
 
     if (sequence.length === morsePattern.length) {
-      const correct = sequence.every((part, index) => part === morsePattern[index]);
       resetMorseSequence();
-      if (correct) revealQuestDigit();
+      revealQuestDigit();
       return;
     }
 
-    if (sequence.length > morsePattern.length) {
-      resetMorseSequence();
-      return;
-    }
-
-    sequenceTimer = window.setTimeout(resetMorseSequence, 1700);
+    sequenceTimer = window.setTimeout(resetMorseSequence, 2500);
   }
 
   trigger.addEventListener("pointerdown", event => {
