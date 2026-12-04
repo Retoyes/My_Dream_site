@@ -29,33 +29,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em}
 h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 section{padding:44px 0 24px}
+.memory-quest-section{position:relative}
 .memory-quest-reflection{
-  position:absolute;right:2px;bottom:-9px;width:66px;height:42px;padding:0;
-  border:0;background:transparent;opacity:.12;cursor:pointer;overflow:hidden;
-  color:rgba(201,113,143,.9);
-  transition:opacity .35s ease;
-  background-image:radial-gradient(ellipse 24px 15px at var(--reflect-x,50%) var(--reflect-y,50%),rgba(170,184,215,.22),transparent 72%);
+  position:absolute;right:2px;bottom:-9px;width:78px;height:48px;padding:0;
+  border:0;background:transparent;cursor:crosshair;overflow:hidden;
+  color:rgba(201,160,177,.95);isolation:isolate;
 }
 .memory-quest-reflection::before{
-  content:"";position:absolute;inset:8px 12px;
-  border:1px solid rgba(170,184,215,.13);border-radius:50%;
-  transform:scaleY(.32) rotate(-8deg);
-  filter:blur(.2px);
+  content:"";position:absolute;left:var(--reflect-x,50%);top:var(--reflect-y,50%);
+  width:32px;height:17px;transform:translate(-50%,-50%) rotate(-11deg);
+  border:1px solid rgba(181,195,220,.17);border-radius:50%;
+  background:radial-gradient(ellipse at 38% 35%,rgba(205,218,239,.22),rgba(142,160,193,.06) 48%,transparent 76%);
+  box-shadow:0 0 10px rgba(160,178,210,.08);
+  transition:left .08s linear,top .08s linear;
 }
 .memory-quest-reflection::after{
-  content:"";position:absolute;left:50%;top:50%;width:26px;height:1px;
-  background:rgba(170,184,215,.16);transform:translate(-50%,-50%) rotate(-8deg);
+  content:"";position:absolute;left:var(--reflect-x,50%);top:var(--reflect-y,50%);
+  width:19px;height:1px;transform:translate(-50%,-50%) rotate(-11deg);
+  background:linear-gradient(90deg,transparent,rgba(220,228,243,.34),transparent);
+  filter:blur(.25px);transition:left .08s linear,top .08s linear;
 }
-.memory-quest-reflection:hover,.memory-quest-reflection:focus-visible{opacity:.42}
-.memory-quest-reflection.is-revealing{opacity:.72}
+.memory-quest-reflection:hover::before,.memory-quest-reflection:focus-visible::before{
+  border-color:rgba(181,195,220,.24);
+  background:radial-gradient(ellipse at 38% 35%,rgba(205,218,239,.28),rgba(142,160,193,.08) 48%,transparent 76%);
+}
+.memory-quest-reflection.is-revealing::before{border-color:rgba(201,160,177,.45)}
 .memory-quest-digit{
-  position:absolute;inset:0;display:grid;place-items:center;
+  position:absolute;inset:0;display:grid;place-items:center;z-index:2;
   color:rgba(201,160,177,.95);font:12px/1 ui-monospace,Consolas,monospace;
   letter-spacing:.08em;opacity:0;transition:opacity .25s ease;
   text-shadow:0 0 8px rgba(201,113,143,.3);
 }
 .memory-quest-reflection.is-revealing .memory-quest-digit{opacity:1}
-@media(max-width:620px){.memory-quest-reflection{right:0;bottom:-12px;width:54px;height:34px}}
+@media(max-width:620px){.memory-quest-reflection{right:0;bottom:-12px;width:62px;height:40px}}
 @media(prefers-reduced-motion:reduce){.memory-quest-reflection,.memory-quest-digit{transition:none}}
 h2{font:400 28px Georgia,serif;margin-bottom:18px}
 footer{padding-top:54px;padding-bottom:40px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -268,7 +274,7 @@ main{padding-top:46px}
     <a href="index.html" data-t="home"></a>
   </div>
 
-  <section>
+  <section class="memory-quest-section">
     <h1 data-t="title"></h1>
     <p class="lead" data-t="lead"></p>
     <button type="button" class="memory-quest-reflection" id="memoryQuestReflection" aria-label="A faint reflection">
