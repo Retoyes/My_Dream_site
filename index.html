@@ -43,6 +43,82 @@ time{display:block;color:var(--dim);font:13px ui-monospace,Consolas,monospace}
 footer{padding-top:50px;padding-bottom:40px;font-size:14px}
 footer a{color:var(--dim)}
 footer a:hover{color:var(--rose)}
+
+/* --- subtle dreamcore refresh: home page only --- */
+body{
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(54,76,126,.16),transparent 42%),
+    radial-gradient(ellipse at 82% 68%,rgba(80,28,50,.18),transparent 38%),
+    var(--bg);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(2,4,12,.34) 100%);
+}
+header{
+  position:relative;padding-bottom:15px;
+  border-bottom:1px solid rgba(154,151,173,.13);
+}
+header::after{
+  content:"";position:absolute;left:22px;right:22px;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,113,143,.28),transparent);
+}
+.hero{position:relative}
+.hero>div:first-child{position:relative}
+.hero>div:first-child::before{
+  content:"A PLACE BETWEEN MEMORIES";display:block;margin-bottom:15px;
+  color:rgba(154,151,173,.72);font:10px/1.4 ui-monospace,Consolas,monospace;
+  letter-spacing:.22em;
+}
+h1{text-shadow:0 0 34px rgba(80,28,50,.18)}
+.night{
+  filter:drop-shadow(0 12px 34px rgba(35,49,91,.18));
+}
+section:not(.door){position:relative}
+h2{letter-spacing:.015em}
+dl{
+  background:linear-gradient(135deg,rgba(23,33,59,.82),rgba(16,27,56,.72));
+  border:1px solid rgba(154,151,173,.13);
+  box-shadow:0 18px 65px rgba(28,19,43,.22),inset 0 1px rgba(232,225,230,.025);
+  backdrop-filter:blur(5px);
+}
+dl div{border-bottom-color:rgba(154,151,173,.15)}
+dt{
+  font:11px/1.5 ui-monospace,Consolas,monospace;
+  letter-spacing:.11em;text-transform:uppercase;
+}
+dd{min-width:0}
+dd a{color:#c58a9e;text-decoration-color:rgba(197,138,158,.35)}
+dd a:hover{color:#e8b0c2}
+.door{
+  position:relative;padding:34px 26px;
+  border:1px solid rgba(154,151,173,.12);
+  background:linear-gradient(110deg,rgba(16,27,56,.48),rgba(80,28,50,.10));
+}
+.door i{
+  box-shadow:0 0 28px rgba(201,113,143,.10),12px 0 36px rgba(232,201,168,.12);
+}
+.door h2{margin-bottom:8px}
+.soon{font:11px ui-monospace,Consolas,monospace;letter-spacing:.06em}
+ul{border-left-color:rgba(201,113,143,.42)}
+li{position:relative}
+li::before{
+  content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;
+  border-radius:50%;background:var(--wine);box-shadow:0 0 12px rgba(201,113,143,.22);
+}
+time{letter-spacing:.06em}
+footer{border-top:1px solid rgba(154,151,173,.12)}
+.go{box-shadow:0 5px 20px rgba(35,15,29,.12)}
+.go--ghost{border-color:rgba(154,151,173,.17)}
+.go--ghost:hover{box-shadow:0 6px 24px rgba(35,49,91,.20)}
+@media(prefers-reduced-motion:no-preference){
+  .night{animation:night-breathe 12s ease-in-out infinite alternate}
+  @keyframes night-breathe{
+    from{filter:drop-shadow(0 10px 28px rgba(35,49,91,.13))}
+    to{filter:drop-shadow(0 14px 38px rgba(80,28,50,.20))}
+  }
+}
+
 @media(max-width:760px){header{flex-wrap:wrap}.header-right{flex-wrap:wrap}.top-links{flex-wrap:wrap}}
 @media(max-width:620px){.hero{grid-template-columns:1fr;padding:50px 0;min-height:0}dl div{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){.smoke{animation:none}h1:hover{text-shadow:none}.go,.top-links a,h1,button{transition:none}.go:hover{transform:none}}
