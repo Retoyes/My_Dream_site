@@ -51,8 +51,26 @@
     }
   }
 
+  function loadRandomWhispers() {
+    if (!document.querySelector('link[data-random-whispers]')) {
+      const style = document.createElement("link");
+      style.rel = "stylesheet";
+      style.href = "random-whispers.css";
+      style.dataset.randomWhispers = "true";
+      document.head.append(style);
+    }
+
+    if (!document.querySelector('script[data-random-whispers]')) {
+      const script = document.createElement("script");
+      script.src = "random-whispers.js";
+      script.dataset.randomWhispers = "true";
+      document.body.append(script);
+    }
+  }
+
   function init() {
     renderNavigation();
+    loadRandomWhispers();
     window.setTimeout(renderNavigation, 0);
     window.setTimeout(renderNavigation, 250);
     const observer = new MutationObserver(renderNavigation);
