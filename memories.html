@@ -446,6 +446,7 @@ main{padding-top:46px}
 
 
 
+<script src="auth-ui.js"></script>
 <script>
 window.RETOYES_SUPABASE_URL = window.RETOYES_SUPABASE_URL || "https://xzqgikrzxvlmgqaiziag.supabase.co";
 window.RETOYES_SUPABASE_ANON_KEY = window.RETOYES_SUPABASE_ANON_KEY || "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
@@ -1711,7 +1712,59 @@ document.querySelectorAll("[data-cms-content]").forEach(b=>b.onclick=()=>{cmsCon
 document.querySelectorAll("[data-comment-status]").forEach(b=>b.onclick=()=>{cmsCommentStatus=b.dataset.commentStatus;renderCmsList();});
 memoryCommentForm.onsubmit=submitMemoryComment;
 document.getElementById("cmsNewBtn").onclick=()=>{resetCmsForm();openMemoryEditor();};
-suggestMemoryBtn.onclick=()=>{if(!currentUser){window.RetoyesAuth?.openAuth("login");return;}if(!canManageMemories()){showStatus(t("noMemberAccess"),true,false);return;}resetCmsForm();openMemoryEditor();};
+async function waitForSharedAuthUser(userId) {
+  const authApi = window.RetoyesAuth;
+  if (!authApi || !userId) return null;
+  const existing = authApi.getState?.();
+  if (existing?.user?.id === userId) return existing;
+
+  return await new Promise(resolve => {
+    let settled = false;
+    let unsubscribe = null;
+    const finish = state => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      if (typeof unsubscribe === "function") unsubscribe();
+      resolve(state || null);
+    };
+    const timer = window.setTimeout(() => finish(null), 10000);
+    unsubscribe = authApi.onChange(state => {
+      if (state?.user?.id === userId) finish(state);
+    });
+  });
+}
+
+async function syncMemoryAuthBeforeAction() {
+  if (currentUser) return true;
+  if (!sb || !window.RetoyesAuth) return false;
+  try {
+    const { data, error } = await sb.auth.getSession();
+    if (error || !data?.session?.user) return false;
+    const state = await waitForSharedAuthUser(data.session.user.id);
+    if (!state) return false;
+    await applySharedAuthState(state);
+    return currentUser?.id === data.session.user.id;
+  } catch (error) {
+    return false;
+  }
+}
+
+suggestMemoryBtn.onclick = async () => {
+  if (!currentUser) {
+    const restored = await syncMemoryAuthBeforeAction();
+    if (!restored) {
+      window.RetoyesAuth?.openAuth("login");
+      return;
+    }
+  }
+  if (!canManageMemories()) {
+    showStatus(t("noMemberAccess"), true, false);
+    return;
+  }
+  resetCmsForm();
+  openMemoryEditor();
+};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!memoryEditorDrawer.hidden)closeMemoryEditor();else if(e.key==="Escape"&&!cmsPanel.hidden)closeMemoriesCms();});
 
 memoryViewer.addEventListener("click", e => {
@@ -1862,5 +1915,4 @@ async function initPage() {
 initPage();
 </script>
 <script src="navigation.js"></script>
-<script src="auth-ui.js"></script>
 </body></html>
