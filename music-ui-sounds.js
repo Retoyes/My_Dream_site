@@ -2,8 +2,8 @@
   "use strict";
 
   const files = {
-    click: { src: "assets/audio/button-click.mp3", volume: 0.035 },
-    insert: { src: "assets/audio/cassette-insert.mp3", volume: 0.05 },
+    click: { src: "assets/audio/button-click.mp3", volume: 0.012 },
+    insert: { src: "assets/audio/cassette-insert.mp3", volume: 0.02 },
     eject: { src: "assets/audio/cassette-eject.mp3", volume: 0.05 }
   };
 
@@ -44,12 +44,12 @@
       return;
     }
 
-    if (target.closest("#deckPrevBtn, #deckNextBtn, .deck-trigger")) {
+    if (target.closest(".deck-trigger")) {
       play("insert");
       return;
     }
 
-    if (target.closest(".mini-deck button, .tape .spine, .tape .acts button, .tape .branch-toggle-btn, button[data-l]")) {
+    if (target.closest("#keyYt, #keySp")) {
       play("click");
     }
   }, true);
