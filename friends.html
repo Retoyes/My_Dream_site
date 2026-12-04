@@ -967,7 +967,7 @@ function buildFriendCard(p) {
     avatarWrap.appendChild(ph);
   }
 
-  const questTarget = profiles.find(profile => classifyProfileRole(profile) === "friend");
+  const questTarget = profiles.find(profile => classifyProfileRole(profile) === "owner");
   if (questTarget && questTarget.id === p.id) {
     const trigger = document.createElement("button");
     trigger.type = "button";
