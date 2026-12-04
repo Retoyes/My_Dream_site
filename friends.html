@@ -185,6 +185,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 }
 .friend-card{
   position:relative;
+  overflow:hidden;
   padding:20px 22px;
   background:linear-gradient(180deg,rgba(16,27,56,.95),rgba(10,16,34,.97));
   border:1px solid #501c3270;
@@ -201,10 +202,15 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   border-color:var(--rose);
   box-shadow:0 0 0 1px var(--rose),0 14px 36px #501c3266;
 }
-.friend-head{display:flex;gap:14px;align-items:center}
+.friend-banner{
+  position:relative;height:118px;margin:-20px -22px 0;overflow:hidden;
+  background:linear-gradient(135deg,#1a2b50,#321b35);border-bottom:1px solid #ffffff12;flex-shrink:0;
+}
+.friend-banner img{width:100%;height:100%;display:block;object-fit:cover}
+.friend-head{display:flex;gap:14px;align-items:center;position:relative;margin-top:-42px;z-index:1}
 .friend-avatar{
-  width:56px;
-  height:56px;
+  width:72px;
+  height:72px;
   border-radius:50%;
   object-fit:cover;
   border:2px solid var(--friend-accent,var(--rose));
@@ -212,8 +218,8 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   flex-shrink:0;
 }
 .friend-avatar-ph{
-  width:56px;
-  height:56px;
+  width:72px;
+  height:72px;
   border-radius:50%;
   display:flex;
   align-items:center;
@@ -339,6 +345,11 @@ footer a:hover{color:var(--rose)}
   font:14px/1.5 system-ui,-apple-system,sans-serif;
 }
 .field textarea{min-height:84px;resize:vertical}
+.field input[type="color"]{height:42px;padding:4px;cursor:pointer}
+.field input[type="file"]{font-size:12px}
+.banner-preview{position:relative;height:112px;overflow:hidden;border:1px solid #501c3275;background:linear-gradient(135deg,#1a2b50,#321b35)}
+.banner-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.banner-preview-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e8e1e6aa;font:11px ui-monospace,Consolas,monospace;text-shadow:0 1px 4px #000}
 .modal-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .modal-actions button{border:1px solid var(--wine);color:var(--text)}
 .modal-msg{margin-top:10px;font-size:13px;color:var(--rose);min-height:18px;overflow-wrap:anywhere}
@@ -473,6 +484,19 @@ footer a:hover{color:var(--rose)}
           <input id="profAccent" type="text" maxlength="20" placeholder="#C9718F">
         </div>
         <div class="field">
+          <label data-t="lblBanner"></label>
+          <div id="profBannerPreview" class="banner-preview"><img id="profBannerPreviewImage" alt="" hidden><span id="profBannerPreviewNote" class="banner-preview-note"></span></div>
+        </div>
+        <div class="field">
+          <label for="profBannerColor" data-t="lblBannerColor"></label>
+          <input id="profBannerColor" type="color" value="#26375f">
+        </div>
+        <div class="field">
+          <label for="profBannerFile" data-t="lblBannerImage"></label>
+          <input id="profBannerFile" type="file" accept="image/png,image/jpeg,image/webp">
+        </div>
+        <div class="field"><button type="button" id="clearBannerBtn" data-t="clearBanner"></button></div>
+        <div class="field">
           <label for="profInto" data-t="lblInto"></label>
           <input id="profInto" type="text" maxlength="100">
         </div>
@@ -557,6 +581,13 @@ const I18N = {
     lblMusic: "Музыка",
     lblInterests: "Интересы",
     lblBio: "О себе",
+    lblBanner: "Баннер профиля",
+    lblBannerColor: "Цвет баннера",
+    lblBannerImage: "Картинка баннера (PNG/JPG/WEBP, до 2 МБ)",
+    clearBanner: "Убрать баннер",
+    bannerTooLarge: "Изображение больше 2 МБ.",
+    bannerBadType: "Подойдут только PNG, JPG или WEBP.",
+    bannerUploadError: "Не удалось загрузить баннер",
     saveBtn: "Сохранить",
     savingBtn: "Сохранение...",
     profileSaved: "Профиль обновлён.",
@@ -626,6 +657,13 @@ const I18N = {
     lblMusic: "Музика",
     lblInterests: "Інтереси",
     lblBio: "Про себе",
+    lblBanner: "Банер профілю",
+    lblBannerColor: "Колір банера",
+    lblBannerImage: "Зображення банера (PNG/JPG/WEBP, до 2 МБ)",
+    clearBanner: "Прибрати банер",
+    bannerTooLarge: "Зображення більше 2 МБ.",
+    bannerBadType: "Підходять лише PNG, JPG або WEBP.",
+    bannerUploadError: "Не вдалося завантажити банер",
     saveBtn: "Зберегти",
     savingBtn: "Збереження...",
     profileSaved: "Профіль оновлено.",
@@ -695,6 +733,13 @@ const I18N = {
     lblMusic: "Music",
     lblInterests: "Interests",
     lblBio: "Bio",
+    lblBanner: "Profile banner",
+    lblBannerColor: "Banner color",
+    lblBannerImage: "Banner image (PNG/JPG/WEBP, up to 2 MB)",
+    clearBanner: "Remove banner",
+    bannerTooLarge: "Image is larger than 2 MB.",
+    bannerBadType: "Only PNG, JPG, or WEBP images are supported.",
+    bannerUploadError: "Could not upload banner",
     saveBtn: "Save",
     savingBtn: "Saving...",
     profileSaved: "Profile updated.",
@@ -750,6 +795,16 @@ const editProfileForm = document.getElementById("editProfileForm");
 const editProfileMsg = document.getElementById("editProfileMsg");
 const saveProfileBtn = document.getElementById("saveProfileBtn");
 const closeEditProfileBtn = document.getElementById("closeEditProfileBtn");
+const profBannerColor = document.getElementById("profBannerColor");
+const profBannerFile = document.getElementById("profBannerFile");
+const profBannerPreview = document.getElementById("profBannerPreview");
+const profBannerPreviewImage = document.getElementById("profBannerPreviewImage");
+const profBannerPreviewNote = document.getElementById("profBannerPreviewNote");
+const clearBannerBtn = document.getElementById("clearBannerBtn");
+let editingProfileTarget = null;
+let bannerMode = "none";
+let selectedBannerFile = null;
+let bannerPreviewObjectUrl = null;
 
 let lang = "ru";
 let roleFilter = "all";
@@ -846,6 +901,22 @@ function buildFriendCard(p) {
   }
 
   const nick = cleanText(p.nickname) || "User";
+  const bannerUrl = cleanText(p.banner_url);
+  const bannerColor = cleanText(p.banner_color);
+  if ((bannerUrl && isSafeHttpUrl(bannerUrl)) || isSafeCssColor(bannerColor)) {
+    const banner = document.createElement("div");
+    banner.className = "friend-banner";
+    if (isSafeCssColor(bannerColor)) banner.style.background = bannerColor;
+    if (bannerUrl && isSafeHttpUrl(bannerUrl)) {
+      const bannerImg = document.createElement("img");
+      bannerImg.src = bannerUrl;
+      bannerImg.alt = "";
+      bannerImg.referrerPolicy = "no-referrer";
+      bannerImg.onerror = () => { bannerImg.style.display = "none"; };
+      banner.appendChild(bannerImg);
+    }
+    card.appendChild(banner);
+  }
   const head = document.createElement("div");
   head.className = "friend-head";
 
@@ -974,7 +1045,7 @@ async function loadProfiles() {
   try {
     const { data, error } = await sb
       .from("public_profiles")
-      .select("id, nickname, avatar_url, accent_color, accent_symbol, bio, currently_into, favorite_games, favorite_music, interests, role, is_friend, is_active, created_at")
+      .select("id, nickname, avatar_url, accent_color, accent_symbol, banner_url, banner_color, bio, currently_into, favorite_games, favorite_music, interests, role, is_friend, is_active, created_at")
       .eq("is_active", true)
       .order("created_at", { ascending: true });
 
@@ -1155,6 +1226,12 @@ function openEditProfileModal(profileObj, triggerEl) {
   const target = profileObj || currentProfile;
   if (!target || !currentUser) return;
   editingProfileId = target.id;
+  editingProfileTarget = target;
+  selectedBannerFile = null;
+  bannerMode = cleanText(target.banner_url) && isSafeHttpUrl(target.banner_url) ? "image" : (isSafeCssColor(target.banner_color) ? "color" : "none");
+  profBannerFile.value = "";
+  profBannerColor.value = /^#[0-9a-f]{6}$/i.test(cleanText(target.banner_color)) ? target.banner_color : (isSafeCssColor(target.accent_color) && /^#[0-9a-f]{6}$/i.test(cleanText(target.accent_color)) ? target.accent_color : "#26375f");
+  updateBannerPreview();
   lastFocusedBeforeModal = triggerEl || document.activeElement;
   editProfileMsg.textContent = "";
   editProfileMsg.className = "modal-msg";
@@ -1177,6 +1254,10 @@ function closeEditProfileModal() {
   if (editProfileModal.hidden) return;
   editProfileModal.hidden = true;
   editingProfileId = null;
+  editingProfileTarget = null;
+  selectedBannerFile = null;
+  if (bannerPreviewObjectUrl) URL.revokeObjectURL(bannerPreviewObjectUrl);
+  bannerPreviewObjectUrl = null;
   if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
     lastFocusedBeforeModal.focus({ preventScroll: true });
     lastFocusedBeforeModal = null;
@@ -1189,6 +1270,14 @@ editProfileForm.onsubmit = async e => {
 
   const nick = cleanText(document.getElementById("profNickname").value).slice(0, 30);
   if (!nick) return;
+  if (selectedBannerFile && selectedBannerFile.size > 2 * 1024 * 1024) {
+    editProfileMsg.textContent = t("bannerTooLarge");
+    return;
+  }
+  if (selectedBannerFile && !["image/png", "image/jpeg", "image/webp"].includes(selectedBannerFile.type)) {
+    editProfileMsg.textContent = t("bannerBadType");
+    return;
+  }
 
   saveProfileBtn.disabled = true;
   saveProfileBtn.textContent = t("savingBtn");
@@ -1204,19 +1293,47 @@ editProfileForm.onsubmit = async e => {
     favorite_games: cleanText(document.getElementById("profGames").value) || "",
     favorite_music: cleanText(document.getElementById("profMusic").value) || "",
     interests: cleanText(document.getElementById("profInterests").value) || "",
-    bio: cleanText(document.getElementById("profBio").value) || ""
+    bio: cleanText(document.getElementById("profBio").value) || "",
+    banner_url: editingProfileTarget?.banner_url || "",
+    banner_color: editingProfileTarget?.banner_color || ""
   };
+  if (bannerMode === "color") {
+    rawPayload.banner_url = "";
+    rawPayload.banner_color = profBannerColor.value;
+  } else if (bannerMode === "none") {
+    rawPayload.banner_url = "";
+    rawPayload.banner_color = "";
+  }
 
   const forbiddenProfileKeys = new Set(["id", "role", "is_friend", "is_active", "created_at"]);
 const payload = {};
 for (const [k, v] of Object.entries(rawPayload)) {
   if (forbiddenProfileKeys.has(k)) continue;
-  if (k === "nickname" || (currentProfile && Object.prototype.hasOwnProperty.call(currentProfile, k))) {
+  if (k === "nickname" || k === "banner_url" || k === "banner_color" || (currentProfile && Object.prototype.hasOwnProperty.call(currentProfile, k))) {
     payload[k] = v;
   }
 }
 
   try {
+    if (bannerMode === "image" && selectedBannerFile) {
+      const extension = selectedBannerFile.type === "image/png" ? "png" : (selectedBannerFile.type === "image/webp" ? "webp" : "jpg");
+      const storagePath = `${editingProfileId}/banner.${extension}`;
+      const { error: uploadError } = await sb.storage.from("avatars").upload(storagePath, selectedBannerFile, {
+        upsert: true, contentType: selectedBannerFile.type, cacheControl: "3600"
+      });
+      if (uploadError) {
+        editProfileMsg.textContent = `${t("bannerUploadError")}: ${uploadError.message}`;
+        return;
+      }
+      const { data: publicData } = sb.storage.from("avatars").getPublicUrl(storagePath);
+      rawPayload.banner_url = publicData?.publicUrl || "";
+      rawPayload.banner_color = "";
+      payload.banner_url = rawPayload.banner_url;
+      payload.banner_color = "";
+    } else if (bannerMode === "image") {
+      payload.banner_url = editingProfileTarget?.banner_url || "";
+      payload.banner_color = "";
+    }
     const { error } = await sb
       .from("profiles")
       .update(payload)
@@ -1280,6 +1397,40 @@ openAuthBtn.onclick = () => {
 };
 refreshRequestsBtn.onclick = () => loadAdminRequests();
 closeEditProfileBtn.onclick = closeEditProfileModal;
+
+function updateBannerPreview() {
+  if (bannerPreviewObjectUrl) URL.revokeObjectURL(bannerPreviewObjectUrl);
+  bannerPreviewObjectUrl = null;
+  profBannerPreviewImage.hidden = true;
+  profBannerPreviewImage.removeAttribute("src");
+  profBannerPreview.style.background = "linear-gradient(135deg,#1a2b50,#321b35)";
+  profBannerPreviewNote.textContent = t("lblBanner");
+  if (bannerMode === "color") {
+    profBannerPreview.style.background = profBannerColor.value;
+    profBannerPreviewNote.textContent = "";
+  } else if (bannerMode === "image") {
+    const source = selectedBannerFile ? URL.createObjectURL(selectedBannerFile) : cleanText(editingProfileTarget?.banner_url);
+    if (selectedBannerFile) bannerPreviewObjectUrl = source;
+    if ((source && isSafeHttpUrl(source)) || selectedBannerFile) {
+      profBannerPreviewImage.src = source;
+      profBannerPreviewImage.hidden = false;
+      profBannerPreviewNote.textContent = "";
+    }
+  }
+}
+profBannerColor.addEventListener("input", () => {
+  bannerMode = "color"; selectedBannerFile = null; profBannerFile.value = ""; updateBannerPreview();
+});
+profBannerFile.addEventListener("change", () => {
+  const file = profBannerFile.files?.[0] || null;
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { editProfileMsg.textContent = t("bannerTooLarge"); profBannerFile.value = ""; return; }
+  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) { editProfileMsg.textContent = t("bannerBadType"); profBannerFile.value = ""; return; }
+  editProfileMsg.textContent = ""; selectedBannerFile = file; bannerMode = "image"; updateBannerPreview();
+});
+clearBannerBtn.onclick = () => {
+  bannerMode = "none"; selectedBannerFile = null; profBannerFile.value = ""; editProfileMsg.textContent = ""; updateBannerPreview();
+};
 editProfileModal.addEventListener("click", e => { if (e.target === editProfileModal) closeEditProfileModal(); });
 
 document.addEventListener("keydown", e => {
