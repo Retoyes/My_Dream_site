@@ -338,7 +338,7 @@ if (marginNote && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   window.setTimeout(() => {
     marginNote.classList.remove("is-visible");
     marginNote.classList.add("is-leaving");
-    atmosphereEvents.release("margin-note");
+    window.setTimeout(() => atmosphereEvents.release("margin-note"), 1150);
   }, 6400);
   window.addEventListener("languagechange", () => {
     if (!marginNote.classList.contains("is-visible")) return;
