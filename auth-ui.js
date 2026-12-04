@@ -14,6 +14,7 @@
     ru: {
       signInShort: "Войти",
       signOutShort: "exit",
+      themeTitle: "Цветовая тема", themeHint: "Акцентный цвет будет применён ко всем страницам только для твоего аккаунта.", themeSave: "Сохранить тему", themeReset: "Вернуть розовый", themeSaving: "Сохраняю тему...", themeSaved: "Тема сохранена.", themeSaveError: "Не удалось сохранить тему",
       cornerHeading: "Личный уголок",
       cornerRoleOwner: "OWNER / ADMIN",
       cornerRoleFriend: "FRIEND",
@@ -64,6 +65,7 @@
     uk: {
       signInShort: "Увійти",
       signOutShort: "exit",
+      themeTitle: "Кольорова тема", themeHint: "Акцентний колір буде застосовано до всіх сторінок лише для твого акаунта.", themeSave: "Зберегти тему", themeReset: "Повернути рожевий", themeSaving: "Зберігаю тему...", themeSaved: "Тему збережено.", themeSaveError: "Не вдалося зберегти тему",
       cornerHeading: "Особистий куточок",
       cornerRoleOwner: "OWNER / ADMIN",
       cornerRoleFriend: "FRIEND",
@@ -114,6 +116,7 @@
     en: {
       signInShort: "Sign in",
       signOutShort: "exit",
+      themeTitle: "Color theme", themeHint: "Your accent color will be applied across all pages for your account only.", themeSave: "Save theme", themeReset: "Restore pink", themeSaving: "Saving theme...", themeSaved: "Theme saved.", themeSaveError: "Could not save theme",
       cornerHeading: "Personal corner",
       cornerRoleOwner: "OWNER / ADMIN",
       cornerRoleFriend: "FRIEND",
@@ -202,6 +205,13 @@
     return null;
   }
 
+  const DEFAULT_THEME_ACCENT="#C9718F";
+  const THEME_PRESETS=[{name:"Original",color:"#C9718F"},{name:"Cold Blue",color:"#789ACB"},{name:"Dream Purple",color:"#A58ACB"},{name:"Quiet Green",color:"#83A995"},{name:"Old Gold",color:"#C4A36A"},{name:"Dried Rose",color:"#A85D68"}];
+  let pendingThemeAccent=DEFAULT_THEME_ACCENT;
+  function isValidThemeAccent(v){return /^#[0-9a-f]{6}$/i.test(cleanText(v));}
+  function getThemeAccent(){const v=currentProfile?.theme_accent||currentUser?.user_metadata?.retoyes_theme_accent;return isValidThemeAccent(v)?v:DEFAULT_THEME_ACCENT;}
+  function applyThemeAccent(v){const c=isValidThemeAccent(v)?v:DEFAULT_THEME_ACCENT;document.documentElement.style.setProperty("--rose",c);window.dispatchEvent(new CustomEvent("retoyes:theme-changed",{detail:{accent:c}}));}
+  async function persistThemeAccent(v,msg,btn){const c=isValidThemeAccent(v)?v:DEFAULT_THEME_ACCENT;const sb=getSupabase();if(!sb||!currentUser)return;if(btn)btn.disabled=true;if(msg)msg.textContent=t("themeSaving");try{const metadata={...(currentUser.user_metadata||{}),retoyes_theme_accent:c};const result=await sb.auth.updateUser({data:metadata});if(result.error)throw result.error;currentUser=result.data?.user||{...currentUser,user_metadata:metadata};currentProfile=normalizeProfile({...currentProfile,theme_accent:c},currentUser);pendingThemeAccent=c;applyThemeAccent(c);if(msg)msg.textContent=t("themeSaved");emitAuthChange();}catch(err){if(msg)msg.textContent=t("themeSaveError")+": "+(err?.message||err);}finally{if(btn)btn.disabled=false;}}
   function normalizeProfile(row, user) {
     const raw = row && typeof row === "object" ? row : {};
     const fallbackNick =
@@ -230,6 +240,7 @@
       music,
       interests,
       currently_into: into,
+      theme_accent: isValidThemeAccent(raw.theme_accent)?raw.theme_accent:(isValidThemeAccent(user?.user_metadata?.retoyes_theme_accent)?user.user_metadata.retoyes_theme_accent:DEFAULT_THEME_ACCENT),
       role: roleRaw,
       is_friend: Boolean(raw.is_friend) || roleRaw === "friend",
       is_active: raw.is_active !== false
@@ -314,6 +325,16 @@
       .r-corner-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
       .r-corner-links a{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:5px 9px;border:1px solid #501c3275;border-radius:4px;background:#090D19;color:var(--rose,#C9718F);text-decoration:none}
       .r-corner-links a:hover{border-color:var(--rose,#C9718F)}
+      .r-theme-box{padding:12px;background:#090D19;border:1px solid color-mix(in srgb,var(--rose) 30%,transparent);border-radius:4px;margin:12px 0;display:grid;gap:9px}
+      .r-theme-title{font:11px/1.4 ui-monospace,Consolas,monospace;color:var(--rose);letter-spacing:.08em;text-transform:uppercase}
+      .r-theme-hint{font-size:12px;line-height:1.5;color:var(--dim)}
+      .r-theme-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+      .r-theme-swatch{display:flex;align-items:center;gap:7px;padding:6px 7px!important;border:1px solid rgba(154,151,173,.18)!important;border-radius:4px!important;background:#101B38!important;color:var(--text)!important;font:11px ui-monospace,Consolas,monospace!important;text-align:left}
+      .r-theme-swatch:hover,.r-theme-swatch.is-selected{border-color:var(--swatch-color)!important}.r-theme-swatch.is-selected{box-shadow:inset 0 0 0 1px var(--swatch-color)}
+      .r-theme-dot{width:15px;height:15px;flex:0 0 15px;border-radius:50%;background:var(--swatch-color)}
+      .r-theme-custom{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--dim);font:12px ui-monospace,Consolas,monospace}.r-theme-custom input{width:42px;height:30px;padding:2px;border:1px solid var(--rose);border-radius:4px;background:#101B38;cursor:pointer}
+      .r-theme-actions{display:flex;gap:7px;flex-wrap:wrap}.r-theme-actions button{font:12px ui-monospace,Consolas,monospace;padding:6px 9px;border:1px solid var(--rose);border-radius:4px;background:#101B38;color:var(--text);cursor:pointer}
+      .r-theme-msg{min-height:16px;font-size:12px;color:var(--rose)}@media(max-width:420px){.r-theme-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
     `;
     document.head.appendChild(style);
   }
@@ -525,7 +546,7 @@
         </div>
       `;
       cMod.addEventListener("click", (e) => {
-        if (e.target === cMod || e.target.id === "rCornerClose") cMod.hidden = true;
+        if (e.target === cMod || e.target.id === "rCornerClose") { cMod.hidden = true; applyThemeAccent(getThemeAccent()); }
       });
       cMod.querySelector("#rCornerEditProfile").addEventListener("click", () => {
         cMod.hidden = true;
@@ -772,6 +793,19 @@
     top.append(bigAva, info);
     body.appendChild(top);
 
+    pendingThemeAccent=getThemeAccent();const themeBox=document.createElement("section");themeBox.className="r-theme-box";
+    const themeTitle=document.createElement("div");themeTitle.className="r-theme-title";themeTitle.textContent=t("themeTitle");
+    const themeHint=document.createElement("div");themeHint.className="r-theme-hint";themeHint.textContent=t("themeHint");
+    const swatches=document.createElement("div");swatches.className="r-theme-swatches";const themeMsg=document.createElement("div");themeMsg.className="r-theme-msg";
+    const customRow=document.createElement("label");customRow.className="r-theme-custom";const customLabel=document.createElement("span");customLabel.textContent=getLang()==="en"?"Custom color":(getLang()==="uk"?"Власний колір":"Свой цвет");
+    const colorInput=document.createElement("input");colorInput.type="color";colorInput.value=pendingThemeAccent;colorInput.setAttribute("aria-label",customLabel.textContent);
+    const updateThemeSelection=(color)=>{pendingThemeAccent=color;applyThemeAccent(color);swatches.querySelectorAll(".r-theme-swatch").forEach((b)=>{const selected=b.dataset.color.toLowerCase()===color.toLowerCase();b.classList.toggle("is-selected",selected);b.setAttribute("aria-pressed",selected?"true":"false");});colorInput.value=color;themeMsg.textContent="";};
+    THEME_PRESETS.forEach((preset)=>{const b=document.createElement("button");b.type="button";b.className="r-theme-swatch";b.dataset.color=preset.color;b.style.setProperty("--swatch-color",preset.color);const dot=document.createElement("span");dot.className="r-theme-dot";dot.setAttribute("aria-hidden","true");const label=document.createElement("span");label.textContent=preset.name;b.append(dot,label);b.addEventListener("click",()=>updateThemeSelection(preset.color));swatches.appendChild(b);});
+    colorInput.addEventListener("input",()=>updateThemeSelection(colorInput.value.toUpperCase()));customRow.append(customLabel,colorInput);
+    const actions=document.createElement("div");actions.className="r-theme-actions";const saveBtn=document.createElement("button");saveBtn.type="button";saveBtn.textContent=t("themeSave");saveBtn.addEventListener("click",()=>persistThemeAccent(pendingThemeAccent,themeMsg,saveBtn));
+    const resetBtn=document.createElement("button");resetBtn.type="button";resetBtn.textContent=t("themeReset");resetBtn.addEventListener("click",()=>{updateThemeSelection(DEFAULT_THEME_ACCENT);persistThemeAccent(DEFAULT_THEME_ACCENT,themeMsg,saveBtn);});
+    actions.append(saveBtn,resetBtn);themeBox.append(themeTitle,themeHint,swatches,customRow,actions,themeMsg);updateThemeSelection(pendingThemeAccent);body.appendChild(themeBox);
+
     const detailRows = [];
     if (cleanText(currentProfile?.favorite_games)) detailRows.push([t("cornerGames"), currentProfile.favorite_games]);
     if (cleanText(currentProfile?.favorite_music)) detailRows.push([t("cornerMusic"), currentProfile.favorite_music]);
@@ -938,6 +972,7 @@
     const sb = getSupabase();
 
     if (!sb || !currentUser) {
+      applyThemeAccent(DEFAULT_THEME_ACCENT);
       renderSlots();
       emitAuthChange();
       return false;
@@ -962,6 +997,7 @@
     } catch (e) {}
 
     if (gen !== resolveGen) return false;
+    applyThemeAccent(getThemeAccent());
     renderSlots();
     const cMod = document.getElementById("rSharedCornerModal");
     if (cMod && !cMod.hidden) renderCornerBody();
@@ -971,6 +1007,7 @@
 
   async function init() {
     injectStyles();
+    applyThemeAccent(DEFAULT_THEME_ACCENT);
     renderSlots();
     const sb = getSupabase();
     if (!sb) return;
