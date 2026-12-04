@@ -290,87 +290,166 @@ const marginNotes = {
     ["If you find the beginning, don't rush to play it.", "— from the margin of an old page"]
   ]
 };
+/* One shared lock keeps atmospheric events from overlapping. */
+const atmosphereEvents = window.RETOYES_ATMOSPHERE || (window.RETOYES_ATMOSPHERE = {
+  active: null,
+  claim(name) {
+    if (this.active) return false;
+    this.active = name;
+    return true;
+  },
+  release(name) {
+    if (this.active === name) this.active = null;
+  },
+  isBusy() {
+    return Boolean(this.active);
+  }
+});
+
+const marginNotes = {
+  ru: [
+    ["Не помню, кто написал это. Но почерк знакомый.", "— неизвестно кем оставлено"],
+    ["Кажется, сегодня здесь было больше света.", "— заметка без даты"],
+    ["Если найдёшь начало, не спеши его включать.", "— с полей старой страницы"]
+  ],
+  uk: [
+    ["Не пам'ятаю, хто це написав. Але почерк знайомий.", "— залишено невідомо ким"],
+    ["Здається, сьогодні тут було більше світла.", "— нотатка без дати"],
+    ["Якщо знайдеш початок, не поспішай його вмикати.", "— з полів старої сторінки"]
+  ],
+  en: [
+    ["I don't remember who wrote this. But the handwriting feels familiar.", "— left by someone unknown"],
+    ["I think there was more light here today.", "— undated note"],
+    ["If you find the beginning, don't rush to play it.", "— from the margin of an old page"]
+  ]
+};
 const marginNote = document.getElementById("marginNote");
-if (marginNote && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && Math.random() < 0.24) {
-  const showMarginNote = () => {
+if (marginNote && !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    Math.random() < 0.10 && atmosphereEvents.claim("margin-note")) {
+  const getMarginNote = () => {
     const lang = ["ru","uk","en"].includes(document.documentElement.lang) ? document.documentElement.lang : "ru";
     const pool = marginNotes[lang];
-    const note = pool[Math.floor(Math.random() * pool.length)];
-    document.getElementById("marginNoteText").textContent = note[0];
-    document.getElementById("marginNoteBy").textContent = note[1];
-    window.setTimeout(() => marginNote.classList.add("is-visible"), 650);
-    window.setTimeout(() => {
-      marginNote.classList.remove("is-visible");
-      marginNote.classList.add("is-leaving");
-    }, 5200);
+    return pool[Math.floor(Math.random() * pool.length)];
   };
+  const note = getMarginNote();
+  document.getElementById("marginNoteText").textContent = note[0];
+  document.getElementById("marginNoteBy").textContent = note[1];
+  window.setTimeout(() => marginNote.classList.add("is-visible"), 650);
+  window.setTimeout(() => {
+    marginNote.classList.remove("is-visible");
+    marginNote.classList.add("is-leaving");
+    atmosphereEvents.release("margin-note");
+  }, 6400);
   window.addEventListener("languagechange", () => {
     if (!marginNote.classList.contains("is-visible")) return;
-    const lang = ["ru","uk","en"].includes(document.documentElement.lang) ? document.documentElement.lang : "ru";
-    const pool = marginNotes[lang];
-    const note = pool[Math.floor(Math.random() * pool.length)];
-    document.getElementById("marginNoteText").textContent = note[0];
-    document.getElementById("marginNoteBy").textContent = note[1];
+    const translated = getMarginNote();
+    document.getElementById("marginNoteText").textContent = translated[0];
+    document.getElementById("marginNoteBy").textContent = translated[1];
   });
-  showMarginNote();
 }
 
-
-/* The eye is placed only in verified empty space, then anchored to document coordinates. */
+/* The eye is document-anchored and only appears in measured empty space. */
 (() => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const width = window.innerWidth <= 620 ? 66 : 88;
   const height = window.innerWidth <= 620 ? 32 : 42;
-  const pageWidth = document.documentElement.clientWidth;
-  const pageHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-  const maxTop = Math.min(window.innerHeight - height - 24, pageHeight - height - 24);
-  if (pageWidth < width + 48 || maxTop < 90) return;
+  const protectedSelector = [
+    "header", "footer", "nav", "h1", "h2", "h3", "p", "a", "button",
+    "input", "textarea", "select", "label", "summary", "dt", "dd", "li",
+    "svg", "img", "video", "iframe", "dl", ".door", ".actions", ".margin-note",
+    "[role='dialog']", "[aria-modal='true']"
+  ].join(",");
+  let lastEyeAt = 0;
 
-  const protectedElements = document.querySelectorAll(
-    "header,h1,h2,p,a,button,dt,dd,li,svg,dl,.door,.actions,.margin-note,footer"
-  );
-  const blocked = Array.from(protectedElements, element => {
-    const r = element.getBoundingClientRect();
-    return {
-      left: r.left + window.scrollX - 20,
-      right: r.right + window.scrollX + 20,
-      top: r.top + window.scrollY - 18,
-      bottom: r.bottom + window.scrollY + 18
-    };
-  }).filter(r => r.right > 0 && r.left < pageWidth && r.bottom > 0 && r.top < pageHeight);
+  function findFreePosition() {
+    const pageWidth = document.documentElement.clientWidth;
+    const pageHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    if (pageWidth < width + 48 || pageHeight < height + 110) return null;
 
-  let position = null;
-  for (let attempt = 0; attempt < 90; attempt++) {
-    const x = 24 + Math.random() * (pageWidth - width - 48);
-    const y = 70 + Math.random() * (maxTop - 70);
-    const candidate = {left:x, right:x + width, top:y, bottom:y + height};
-    if (!blocked.some(r =>
-      candidate.left < r.right && candidate.right > r.left &&
-      candidate.top < r.bottom && candidate.bottom > r.top
-    )) {
-      position = {x, y};
-      break;
+    const blocked = Array.from(document.querySelectorAll(protectedSelector), element => {
+      const style = getComputedStyle(element);
+      if (style.display === "none" || style.visibility === "hidden" ||
+          Number(style.opacity) === 0) return null;
+      const r = element.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) return null;
+      return {
+        left: r.left + window.scrollX - 22,
+        right: r.right + window.scrollX + 22,
+        top: r.top + window.scrollY - 20,
+        bottom: r.bottom + window.scrollY + 20
+      };
+    }).filter(Boolean);
+
+    // Fixed/sticky interface elements are protected at their current screen position too.
+    document.querySelectorAll("body *").forEach(element => {
+      if (element.matches(protectedSelector)) return;
+      const style = getComputedStyle(element);
+      if (style.position !== "fixed" && style.position !== "sticky") return;
+      if (style.display === "none" || style.visibility === "hidden" ||
+          Number(style.opacity) === 0) return;
+      const r = element.getBoundingClientRect();
+      if (r.width > 1 && r.height > 1) {
+        blocked.push({
+          left: r.left + window.scrollX - 22,
+          right: r.right + window.scrollX + 22,
+          top: r.top + window.scrollY - 20,
+          bottom: r.bottom + window.scrollY + 20
+        });
+      }
+    });
+
+    const maxTop = pageHeight - height - 30;
+    for (let attempt = 0; attempt < 140; attempt++) {
+      const x = 24 + Math.random() * (pageWidth - width - 48);
+      const y = 80 + Math.random() * (maxTop - 80);
+      const candidate = {left:x, right:x + width, top:y, bottom:y + height};
+      if (!blocked.some(r =>
+        candidate.left < r.right && candidate.right > r.left &&
+        candidate.top < r.bottom && candidate.bottom > r.top
+      )) return {x, y};
     }
+    return null;
   }
 
-  // No clear space means no eye; only after placement do we roll the rare chance.
-  if (!position || Math.random() >= 0.025) return;
+  function attemptEye(chance) {
+    if (atmosphereEvents.isBusy() || Date.now() - lastEyeAt < 180000) return false;
 
-  const eye = document.createElement("div");
-  eye.className = "dream-eye";
-  eye.setAttribute("aria-hidden", "true");
-  eye.style.left = position.x + "px";
-  eye.style.top = position.y + "px";
-  eye.innerHTML = `<svg viewBox="0 0 100 48" xmlns="http://www.w3.org/2000/svg">
-    <path d="M5 24C17 9 32 4 50 4s33 5 45 20C83 39 68 44 50 44S17 39 5 24Z"
-      fill="rgba(16,27,56,.16)" stroke="currentColor" stroke-width="1.35"/>
-    <circle class="dream-eye__iris" cx="51" cy="24" r="11.5"/>
-    <circle class="dream-eye__pupil" cx="51" cy="24" r="4.2"/>
-    <path d="M5 24C17 9 32 4 50 4s33 5 45 20" class="dream-eye__lid" opacity=".72"/>
-  </svg>`;
-  document.body.appendChild(eye);
-  window.setTimeout(() => eye.remove(), 2900);
+    // Verify a safe location before rolling the appearance chance.
+    const position = findFreePosition();
+    if (!position || Math.random() >= chance) return false;
+    if (!atmosphereEvents.claim("dream-eye")) return false;
+
+    const eye = document.createElement("div");
+    eye.className = "dream-eye";
+    eye.setAttribute("aria-hidden", "true");
+    eye.style.left = position.x + "px";
+    eye.style.top = position.y + "px";
+    eye.innerHTML = `<svg viewBox="0 0 100 48" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 24C17 9 32 4 50 4s33 5 45 20C83 39 68 44 50 44S17 39 5 24Z"
+        fill="rgba(16,27,56,.16)" stroke="currentColor" stroke-width="1.35"/>
+      <circle class="dream-eye__iris" cx="51" cy="24" r="11.5"/>
+      <circle class="dream-eye__pupil" cx="51" cy="24" r="4.2"/>
+      <path d="M5 24C17 9 32 4 50 4s33 5 45 20" class="dream-eye__lid" opacity=".72"/>
+    </svg>`;
+    document.body.appendChild(eye);
+    lastEyeAt = Date.now();
+    window.setTimeout(() => {
+      eye.remove();
+      atmosphereEvents.release("dream-eye");
+    }, 2900);
+    return true;
+  }
+
+  // One very small chance on entry, then quiet checks while the page remains open.
+  attemptEye(0.01);
+  function scheduleNextCheck() {
+    window.setTimeout(() => {
+      if (!document.hidden) attemptEye(0.007);
+      scheduleNextCheck();
+    }, 60000 + Math.random() * 30000);
+  }
+  scheduleNextCheck();
 })();
 
 </script>
