@@ -212,6 +212,37 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   font-size:13px;
   color:#9bb2e0;
 }
+.guestbook-quest-entry{
+  opacity:.72;
+  border-style:dashed;
+  border-color:rgba(111,152,235,.28);
+  box-shadow:0 5px 16px #0003,inset 0 0 18px rgba(70,104,181,.07);
+}
+.guestbook-quest-entry:hover{
+  opacity:.9;
+  border-color:rgba(111,152,235,.48);
+}
+.guestbook-quest-trigger{
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#d5def1;
+  text-align:left;
+  font:400 15px/1.65 ui-monospace,Consolas,monospace;
+  cursor:help;
+}
+.guestbook-quest-trigger:hover{color:#f0f3ff}
+.guestbook-quest-entry.is-revealing{
+  border-color:rgba(201,160,177,.55);
+  box-shadow:0 0 22px rgba(201,113,143,.12),inset 0 0 18px rgba(201,113,143,.08);
+}
+.guestbook-quest-entry.is-revealing .guestbook-quest-trigger{
+  color:#e6b8c9;
+  font-size:18px;
+  letter-spacing:.12em;
+}
 
 .note-deco-strip{
   display:flex;
@@ -1736,6 +1767,10 @@ const I18N = {
     submitBtn: "Отправить записку",
     sendingBtn: "Отправка...",
     wallHeading: "Записки на стене",
+    questEntryAuthor: "неизвестно",
+    questEntryText: "Я уже оставлял это здесь.",
+    questEntrySignature: "запись не найдена в архиве",
+    questEntryAria: "Странная запись в гостевой книге",
     pageSummary: "страница {page} из {pages} • всего {total}",
     prevPage: "← Назад",
     nextPage: "Далее →",
@@ -1905,6 +1940,10 @@ const I18N = {
     submitBtn: "Надіслати записку",
     sendingBtn: "Надсилання...",
     wallHeading: "Записки на стіні",
+    questEntryAuthor: "невідомо",
+    questEntryText: "Я вже залишав це тут.",
+    questEntrySignature: "запис не знайдено в архіві",
+    questEntryAria: "Дивний запис у гостьовій книзі",
     pageSummary: "сторінка {page} з {pages} • всього {total}",
     prevPage: "← Назад",
     nextPage: "Далі →",
@@ -2074,6 +2113,10 @@ const I18N = {
     submitBtn: "Send note",
     sendingBtn: "Sending...",
     wallHeading: "Notes on the wall",
+    questEntryAuthor: "unknown",
+    questEntryText: "I left this here before.",
+    questEntrySignature: "entry not found in archive",
+    questEntryAria: "A strange guestbook entry",
     pageSummary: "page {page} of {pages} • {total} total",
     prevPage: "← Prev",
     nextPage: "Next →",
@@ -3879,6 +3922,51 @@ function renderWallFilters() {
   sortFilterRow.appendChild(resetBtn);
 }
 
+function appendGuestbookQuestEntry() {
+  if (currentPage !== 1 || hasActiveWallFilters()) return;
+
+  const article = document.createElement("article");
+  article.className = "note-card style-old_message guestbook-quest-entry";
+  article.setAttribute("aria-label", t("questEntryAria"));
+
+  const top = document.createElement("div");
+  top.className = "note-top";
+
+  const author = document.createElement("span");
+  author.className = "note-author";
+  author.textContent = t("questEntryAuthor");
+
+  const date = document.createElement("span");
+  date.className = "note-date";
+  date.textContent = "??:??";
+  top.append(author, date);
+
+  const body = document.createElement("button");
+  body.type = "button";
+  body.className = "guestbook-quest-trigger";
+  body.textContent = t("questEntryText");
+  body.setAttribute("aria-label", t("questEntryAria"));
+
+  const signature = document.createElement("div");
+  signature.className = "note-signature";
+  signature.textContent = t("questEntrySignature");
+
+  let hideTimer;
+  body.addEventListener("click", () => {
+    body.textContent = "9";
+    article.classList.add("is-revealing");
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(() => {
+      article.classList.remove("is-revealing");
+      body.textContent = t("questEntryText");
+    }, 1800);
+    try { localStorage.setItem("retoyes_quest_digit_guestbook", "1"); } catch (e) {}
+  });
+
+  article.append(top, body, signature);
+  notesStream.appendChild(article);
+}
+
 function renderApprovedStream() {
   notesStream.innerHTML = "";
   const sorted = getSortedFilteredEntries();
@@ -3896,6 +3984,7 @@ function renderApprovedStream() {
       ? t("emptyFilteredWall")
       : t("emptyWall");
     notesStream.appendChild(empty);
+    appendGuestbookQuestEntry();
     renderPagination(0, 1);
     return;
   }
@@ -3912,6 +4001,7 @@ function renderApprovedStream() {
     notesStream.appendChild(buildNoteCardElement(entry, idx, { isPreview: false }));
   });
 
+  appendGuestbookQuestEntry();
   renderPagination(totalItems, totalPages);
 }
 
