@@ -1,0 +1,43 @@
+.random-whisper {
+  position: fixed;
+  z-index: 20;
+  max-width: min(230px, 42vw);
+  padding: 5px 9px;
+  color: rgba(226, 218, 235, .78);
+  font: italic 14px/1.45 Georgia, "Times New Roman", serif;
+  letter-spacing: .025em;
+  text-shadow: 0 1px 12px rgba(8, 10, 22, .9), 0 0 22px rgba(174, 143, 190, .16);
+  opacity: 0;
+  transform: translateY(4px);
+  filter: blur(2px);
+  pointer-events: auto;
+  cursor: default;
+  user-select: none;
+  transition: opacity .48s ease, transform .65s ease, filter .65s ease;
+  animation: whisper-float 3.8s ease-in-out infinite alternate;
+}
+.random-whisper.is-visible {
+  opacity: .88;
+  transform: translateY(0);
+  filter: blur(0);
+}
+.random-whisper.is-leaving {
+  opacity: 0;
+  transform: translateY(-3px);
+  filter: blur(5px);
+  pointer-events: none;
+}
+@keyframes whisper-float {
+  from { margin-top: -2px; }
+  to { margin-top: 2px; }
+}
+@media (max-width: 600px) {
+  .random-whisper {
+    max-width: min(185px, 48vw);
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .random-whisper { animation: none; transition: none; }
+}
