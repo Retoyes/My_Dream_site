@@ -15,7 +15,7 @@
     en: { label:"INCOMING BROADCAST", soundOn:"Enable sound", soundOff:"Disable sound", close:"Close broadcast", from:"Source", error:"Signal temporarily unavailable" }
   };
   const t = key => (TEXT[LANG()] || TEXT.ru)[key];
-  let client = null, channel = null, currentId = null, soundEnabled = false, audioContext = null, host = null;
+  let client = null, channel = null, currentId = null, soundEnabled = false, audioContext = null, host = null, expiryTimer = null;
 
   function getClient() {
     if (window.retoyesSupabase || window.supabaseClient) return window.retoyesSupabase || window.supabaseClient;
@@ -95,6 +95,11 @@
     const node = ensureHost();
     if (currentId === String(row.id) && node.classList.contains("is-visible")) return;
     currentId = String(row.id);
+    if (expiryTimer) window.clearTimeout(expiryTimer);
+    if (row.expires_at) {
+      const remaining = new Date(row.expires_at).getTime() - Date.now();
+      if (remaining > 0) expiryTimer = window.setTimeout(() => { node.classList.remove("is-visible"); currentId = null; }, remaining);
+    }
     node.querySelector(".rb-label").textContent = t("label");
     node.querySelector(".rb-message").textContent = String(row.message).slice(0, 500);
     node.querySelector(".rb-source").textContent = t("from") + ": " + String(row.sender_label || "RETOYES").slice(0, 40);
@@ -119,7 +124,7 @@
       .on("postgres_changes", { event:"*", schema:"public", table:TABLE }, payload => {
         const row = payload.new || payload.old;
         if (payload.eventType === "INSERT" && row?.is_active) show(row, true);
-        if (payload.eventType === "UPDATE" && row?.id && String(row.id) === currentId && !row.is_active) {
+        if ((payload.eventType === "UPDATE" || payload.eventType === "DELETE") && row?.id && String(row.id) === currentId && (payload.eventType === "DELETE" || !row.is_active)) {
           host?.classList.remove("is-visible");
           currentId = null;
         }
