@@ -178,6 +178,18 @@ main{padding-top:50px}
 .deck-volume input:disabled{opacity:.28;cursor:not-allowed}
 .deck-volume-value{min-width:34px;text-align:right;font:10px ui-monospace,Consolas,monospace;color:var(--dim)}
 .deck-volume-hint{font:10px ui-monospace,Consolas,monospace;color:var(--dim);white-space:nowrap}
+.deck-timeline{margin-top:8px;padding:8px 9px 6px;background:#070b15;border:1px solid #9a97ad30;border-radius:5px}
+.deck-timeline[hidden]{display:none}
+.deck-time-row,.deck-seek-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.deck-time{font:10px ui-monospace,Consolas,monospace;color:var(--text);font-variant-numeric:tabular-nums;min-width:34px}
+.deck-timeline-label,.deck-seek-hint{font:9px ui-monospace,Consolas,monospace;letter-spacing:.07em;color:var(--dim);text-align:center}
+.deck-progress{display:block;width:100%;height:3px;margin:9px 0 7px;appearance:none;-webkit-appearance:none;background:linear-gradient(90deg,var(--rose),#4b5272);border-radius:999px;cursor:pointer}
+.deck-progress::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#e8dce4;border:1px solid var(--rose);box-shadow:0 0 7px #c9718f66}
+.deck-progress::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:#e8dce4;border:1px solid var(--rose);box-shadow:0 0 7px #c9718f66}
+.deck-progress:disabled{opacity:.3;cursor:not-allowed}
+.deck-seek-btn{padding:1px 5px!important;border:1px solid #501c3277!important;border-radius:3px;color:var(--rose)!important;font:10px ui-monospace,Consolas,monospace!important}
+.deck-seek-btn:hover:not(:disabled){background:#501c3244!important}
+.deck-seek-btn:disabled{opacity:.3;cursor:not-allowed}
 .deck-frame-wrap{margin-top:10px;border-top:1px solid #9a97ad26;padding-top:10px}
 .deck-frame-wrap[hidden]{display:none}
 .deck-embed{position:relative;width:100%;background:#060912;border:1px solid #501c32;border-radius:6px;overflow:hidden}
@@ -391,6 +403,19 @@ main{padding-top:50px}
         <button type="button" id="deckCloseBtn" title="Close">×</button>
       </div>
     </div>
+    <div class="deck-timeline" id="deckTimeline" hidden>
+      <div class="deck-time-row">
+        <span id="deckCurrentTime" class="deck-time">0:00</span>
+        <span class="deck-timeline-label">TAPE POSITION</span>
+        <span id="deckDuration" class="deck-time">0:00</span>
+      </div>
+      <input id="deckProgress" class="deck-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek through track" disabled>
+      <div class="deck-seek-row">
+        <button type="button" id="deckBackBtn" class="deck-seek-btn" disabled>↶ 10s</button>
+        <span id="deckSeekHint" class="deck-seek-hint">YOUTUBE · SCRUB TO SEEK</span>
+        <button type="button" id="deckForwardBtn" class="deck-seek-btn" disabled>10s ↷</button>
+      </div>
+    </div>
     <div class="deck-volume" aria-label="Playback volume">
       <span class="deck-volume-label">LEVEL</span>
       <input id="deckVolume" type="range" min="0" max="100" step="1" value="60" aria-label="YouTube volume">
@@ -560,6 +585,13 @@ const deckTogglePlayBtn = document.getElementById("deckTogglePlayBtn");
 const deckVolume = document.getElementById("deckVolume");
 const deckVolumeValue = document.getElementById("deckVolumeValue");
 const deckVolumeHint = document.getElementById("deckVolumeHint");
+const deckTimeline = document.getElementById("deckTimeline");
+const deckProgress = document.getElementById("deckProgress");
+const deckCurrentTime = document.getElementById("deckCurrentTime");
+const deckDuration = document.getElementById("deckDuration");
+const deckBackBtn = document.getElementById("deckBackBtn");
+const deckForwardBtn = document.getElementById("deckForwardBtn");
+const deckSeekHint = document.getElementById("deckSeekHint");
 const deckViewBtn = document.getElementById("deckViewBtn");
 const keyYt = document.getElementById("keyYt");
 const keySp = document.getElementById("keySp");
@@ -571,6 +603,11 @@ let deckSource = "yt";
 let deckPlaying = false;
 let deckScreenOpen = false;
 let deckVolumeLevel = 60;
+let ytPlayer = null;
+let ytProgressTimer = null;
+let ytLoadToken = 0;
+let ytApiPromise = null;
+let ytDuration = 0;
 try {
   const savedVolume = Number(localStorage.getItem("retoyes_music_volume"));
   if (Number.isFinite(savedVolume)) deckVolumeLevel = Math.max(0, Math.min(100, savedVolume));
@@ -584,7 +621,104 @@ function syncDeckVolumeUI() {
   deckVolume.setAttribute("aria-label", isYouTube ? "YouTube volume" : "Volume is controlled inside Spotify");
   deckVolumeHint.textContent = isYouTube ? "YT" : "SPOTIFY · IN PLAYER";
   deckVolumeValue.textContent = isYouTube ? deckVolumeLevel + "%" : "—";
+  deckTimeline.hidden = !isYouTube;
+  deckSeekHint.textContent = isYouTube ? "YOUTUBE · SCRUB TO SEEK" : "SPOTIFY · IN PLAYER";
 }
+
+function formatDeckTime(seconds) {
+  const safe = Math.max(0, Math.floor(Number(seconds) || 0));
+  return Math.floor(safe / 60) + ":" + String(safe % 60).padStart(2, "0");
+}
+
+function resetDeckTimeline() {
+  ytDuration = 0;
+  deckCurrentTime.textContent = "0:00";
+  deckDuration.textContent = "0:00";
+  deckProgress.value = "0";
+  deckProgress.disabled = true;
+  deckBackBtn.disabled = true;
+  deckForwardBtn.disabled = true;
+}
+
+function stopYouTubePlayer() {
+  ytLoadToken++;
+  if (ytProgressTimer) { clearInterval(ytProgressTimer); ytProgressTimer = null; }
+  if (ytPlayer) {
+    try { ytPlayer.destroy(); } catch (_) {}
+    ytPlayer = null;
+  }
+  resetDeckTimeline();
+}
+
+function loadYouTubeAPI() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise((resolve, reject) => {
+    const previousReady = window.onYouTubeIframeAPIReady;
+    const timer = setTimeout(() => reject(new Error("YouTube player API timed out")), 15000);
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof previousReady === "function") {
+        try { previousReady(); } catch (_) {}
+      }
+      clearTimeout(timer);
+      resolve(window.YT);
+    };
+    let script = document.querySelector('script[src="https://www.youtube.com/iframe_api"]');
+    if (!script) {
+      script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      document.head.appendChild(script);
+    }
+    script.addEventListener("error", () => {
+      clearTimeout(timer);
+      ytApiPromise = null;
+      reject(new Error("YouTube player API failed to load"));
+    }, { once: true });
+  });
+  return ytApiPromise;
+}
+
+function updateDeckProgress() {
+  if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+  const current = Math.max(0, ytPlayer.getCurrentTime() || 0);
+  const duration = Math.max(0, ytPlayer.getDuration() || ytDuration || 0);
+  if (duration > 0) {
+    ytDuration = duration;
+    deckCurrentTime.textContent = formatDeckTime(current);
+    deckDuration.textContent = formatDeckTime(duration);
+    deckProgress.value = String(Math.round(Math.min(1, current / duration) * 1000));
+    deckProgress.disabled = false;
+    deckBackBtn.disabled = false;
+    deckForwardBtn.disabled = false;
+  }
+}
+
+function seekDeckBy(seconds) {
+  if (!ytPlayer || !ytDuration) return;
+  const current = ytPlayer.getCurrentTime() || 0;
+  ytPlayer.seekTo(Math.max(0, Math.min(ytDuration, current + seconds)), true);
+  updateDeckProgress();
+}
+
+deckVolume.addEventListener("input", () => {
+  deckVolumeLevel = Math.max(0, Math.min(100, Number(deckVolume.value) || 0));
+  deckVolumeValue.textContent = deckVolumeLevel + "%";
+  if (ytPlayer && typeof ytPlayer.setVolume === "function") ytPlayer.setVolume(deckVolumeLevel);
+  try { localStorage.setItem("retoyes_music_volume", String(deckVolumeLevel)); } catch (_) {}
+});
+
+deckProgress.addEventListener("input", () => {
+  if (!ytPlayer || !ytDuration) return;
+  const target = (Number(deckProgress.value) / 1000) * ytDuration;
+  deckCurrentTime.textContent = formatDeckTime(target);
+});
+deckProgress.addEventListener("change", () => {
+  if (!ytPlayer || !ytDuration) return;
+  ytPlayer.seekTo((Number(deckProgress.value) / 1000) * ytDuration, true);
+});
+deckBackBtn.addEventListener("click", () => seekDeckBy(-10));
+deckForwardBtn.addEventListener("click", () => seekDeckBy(10));
 
 function renderAvatarNode(avatarVal, nameVal, sizePx = 22) {
   const span = document.createElement("span");
@@ -646,6 +780,7 @@ function syncSourceKeys() {
 }
 
 function renderDeckStage(item, autoPlay) {
+  stopYouTubePlayer();
   syncSourceKeys();
   deckStage.innerHTML = "";
   const dict = U[lang] || U.ru;
@@ -653,12 +788,55 @@ function renderDeckStage(item, autoPlay) {
     const vid = extractYouTubeId(item.u);
     if (vid) {
       deckPlaying = Boolean(autoPlay);
-      const iframe = document.createElement("iframe");
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      iframe.allowFullscreen = true;
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?enablejsapi=1&autoplay=${autoPlay ? 1 : 0}&rel=0&origin=${encodeURIComponent(location.origin)}`;
-      iframe.addEventListener("load", () => sendYtCommand("setVolume", [deckVolumeLevel]));
-      deckStage.appendChild(iframe);
+      const mount = document.createElement("div");
+      mount.id = "deckYTMount";
+      deckStage.appendChild(mount);
+      const token = ytLoadToken;
+      loadYouTubeAPI().then(YT => {
+        if (token !== ytLoadToken || deckSource !== "yt" || !deckStage.contains(mount)) return;
+        ytPlayer = new YT.Player(mount, {
+          host: "https://www.youtube-nocookie.com",
+          width: "100%",
+          height: "100%",
+          videoId: vid,
+          playerVars: { autoplay: autoPlay ? 1 : 0, rel: 0, playsinline: 1, origin: location.origin },
+          events: {
+            onReady: event => {
+              if (token !== ytLoadToken) return;
+              event.target.setVolume(deckVolumeLevel);
+              ytDuration = event.target.getDuration() || 0;
+              updateDeckProgress();
+              if (ytProgressTimer) clearInterval(ytProgressTimer);
+              ytProgressTimer = setInterval(updateDeckProgress, 500);
+            },
+            onStateChange: event => {
+              if (token !== ytLoadToken) return;
+              deckPlaying = event.data === YT.PlayerState.PLAYING;
+              if (event.data === YT.PlayerState.ENDED) updateDeckProgress();
+              syncDeckCassetteState();
+            },
+            onError: () => {
+              if (token !== ytLoadToken) return;
+              deckPlaying = false;
+              syncDeckCassetteState();
+            }
+          }
+        });
+      }).catch(() => {
+        if (token !== ytLoadToken) return;
+        const box = document.createElement("div");
+        box.className = "deck-fallback";
+        box.textContent = "Не удалось загрузить управление YouTube. Открой видео напрямую.";
+        const link = document.createElement("a");
+        link.href = item.u || "#";
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = dict.y;
+        box.appendChild(link);
+        deckStage.replaceChildren(box);
+        deckPlaying = false;
+        syncDeckCassetteState();
+      });
     } else {
       deckPlaying = false;
       const box = document.createElement("div");
@@ -700,9 +878,10 @@ function renderDeckStage(item, autoPlay) {
 }
 
 function sendYtCommand(func, args = []) {
-  const iframe = deckStage.querySelector("iframe");
-  if (!iframe || !iframe.contentWindow) return;
-  iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+  if (!ytPlayer) return;
+  if (func === "playVideo") ytPlayer.playVideo();
+  else if (func === "pauseVideo") ytPlayer.pauseVideo();
+  else if (func === "setVolume") ytPlayer.setVolume(Number(args[0]) || 0);
 }
 
 function syncDeckCassetteState() {
@@ -748,8 +927,9 @@ deckTogglePlayBtn.onclick = () => {
     syncDeckCassetteState();
     return;
   }
-  if (deckPlaying) { sendYtCommand("pauseVideo"); deckPlaying = false; }
-  else { sendYtCommand("playVideo"); deckPlaying = true; }
+  if (!ytPlayer) return;
+  if (deckPlaying) ytPlayer.pauseVideo();
+  else ytPlayer.playVideo();
   syncDeckCassetteState();
 };
 
@@ -760,7 +940,7 @@ deckViewBtn.onclick = () => {
   deckFrameWrap.hidden = !deckScreenOpen;
   if (deckScreenOpen && deckIndex >= 0 && !deckStage.querySelector("iframe")) renderDeckStage(D[deckIndex], false);
 };
-document.getElementById("deckCloseBtn").onclick = () => { deckIndex = -1; deckPlaying = false; deckStage.innerHTML = ""; miniDeck.hidden = true; syncDeckCassetteState(); };
+document.getElementById("deckCloseBtn").onclick = () => { stopYouTubePlayer(); deckIndex = -1; deckPlaying = false; deckStage.innerHTML = ""; miniDeck.hidden = true; syncDeckCassetteState(); };
 
 function normalizeLines(val) {
   if (Array.isArray(val)) return val.map(s => String(s).trim()).filter(Boolean);
