@@ -41,3 +41,25 @@
 @media (prefers-reduced-motion: reduce) {
   .random-whisper { animation: none; transition: none; }
 }
+
+.random-whisper.is-rare {
+  color: rgba(224, 229, 242, .86);
+  text-shadow:
+    0 1px 12px rgba(8, 10, 22, .95),
+    0 0 22px rgba(145, 177, 211, .22);
+}
+.random-whisper.is-rare::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: rgba(151, 190, 224, .24);
+  text-shadow: 1px 0 rgba(190, 145, 190, .18);
+  opacity: 0;
+  pointer-events: none;
+  animation: whisper-glitch 6.5s steps(1, end) infinite;
+}
+@keyframes whisper-glitch {
+  0%, 91%, 94%, 100% { opacity: 0; transform: translateX(0); clip-path: inset(0); }
+  92% { opacity: .55; transform: translateX(1px); clip-path: inset(18% 0 62%); }
+  93% { opacity: .35; transform: translateX(-1px); clip-path: inset(66% 0 12%); }
+}
