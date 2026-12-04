@@ -66,6 +66,7 @@
 
   const audio = modal.querySelector("audio");
   audio.src = AUDIO_SRC;
+  audio.volume = 0.18; // Keep the cassette hiss deliberately quiet.
   const playButton = modal.querySelector(".cassette-zero-play");
   const transcript = modal.querySelector(".cassette-zero-transcript");
   let audioFailed = false;
