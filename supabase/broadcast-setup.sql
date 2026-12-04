@@ -11,11 +11,12 @@ create table if not exists public.site_broadcasts (
 alter table public.site_broadcasts enable row level security;
 
 grant select on public.site_broadcasts to anon, authenticated;
-grant insert, update on public.site_broadcasts to authenticated;
+grant insert, update, delete on public.site_broadcasts to authenticated;
 
 drop policy if exists "Anyone can read active broadcasts" on public.site_broadcasts;
 drop policy if exists "Admins manage broadcasts" on public.site_broadcasts;
 drop policy if exists "Admins update broadcasts" on public.site_broadcasts;
+drop policy if exists "Admins delete broadcasts" on public.site_broadcasts;
 
 create policy "Anyone can read active broadcasts"
 on public.site_broadcasts for select
@@ -44,3 +45,7 @@ begin
     alter publication supabase_realtime add table public.site_broadcasts;
   end if;
 end $$;
+create policy "Admins delete broadcasts"
+on public.site_broadcasts for delete
+to authenticated
+using (public.is_admin());
