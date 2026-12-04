@@ -64,6 +64,34 @@ header::after{
   background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--rose) 28%,transparent),transparent);
 }
 .hero{position:relative}
+.home-rhombus{
+  position:absolute;z-index:3;right:13.5%;top:66%;
+  width:17px;height:17px;padding:0;border:0;background:transparent;
+  transform:rotate(45deg);cursor:pointer;opacity:.16;
+  transition:opacity .35s ease,filter .35s ease,transform .35s ease;
+}
+.home-rhombus::before{
+  content:"";position:absolute;inset:1px;border:1px solid rgba(154,151,173,.8);
+  background:rgba(16,27,56,.18);box-shadow:0 0 10px rgba(111,133,177,.08);
+}
+.home-rhombus:hover,.home-rhombus:focus-visible{
+  opacity:.72;filter:drop-shadow(0 0 5px rgba(154,166,194,.5));
+  transform:rotate(45deg) scale(1.12);
+}
+.home-rhombus__digit{
+  position:absolute;left:23px;top:-5px;transform:rotate(-45deg);
+  color:rgba(197,138,158,.92);font:11px/1 ui-monospace,Consolas,monospace;
+  letter-spacing:.08em;white-space:nowrap;opacity:0;
+  transition:opacity .45s ease;
+}
+.home-rhombus.is-found{opacity:.68;cursor:default}
+.home-rhombus.is-found .home-rhombus__digit{opacity:1}
+@media(max-width:620px){
+  .home-rhombus{right:22%;top:84%}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-rhombus,.home-rhombus__digit{transition:none}
+}
 .hero>div:first-child{position:relative}
 .hero>div:first-child::before{
   content:"A PLACE BETWEEN MEMORIES";display:block;margin-bottom:15px;
@@ -226,6 +254,8 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <path class="smoke" d="M105 250C80 215 130 195 103 158S125 100 108 68S120 30 112 12"/>
 <path d="M20 285h260" stroke="#9A97AD" opacity=".35"/>
 </svg>
+<button class="home-rhombus" id="homeRhombus" type="button"
+  aria-label="Незаметная фигура" title=" "><span class="home-rhombus__digit" aria-live="polite"></span></button>
 <div class="margin-note" id="marginNote" aria-hidden="true">
   <span class="margin-note__label">MARGIN NOTE · 003</span>
   <p id="marginNoteText"></p>
@@ -272,6 +302,36 @@ window.dispatchEvent(new Event("languagechange"));
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 let saved;try{saved=localStorage.getItem("lang")}catch(e){}
 setLang(T[saved]?saved:"ru");
+
+/* The first key is hidden in a quiet geometric detail on the home page. */
+(() => {
+  const rhombus = document.getElementById("homeRhombus");
+  if (!rhombus) return;
+  const digit = rhombus.querySelector(".home-rhombus__digit");
+  const foundKey = "retoyes_quest_digit_home";
+  const labels = {
+    ru: "Незаметная фигура",
+    uk: "Ледь помітна фігура",
+    en: "A barely noticeable shape"
+  };
+  const reveal = () => {
+    let found = false;
+    try { found = localStorage.getItem(foundKey) === "1"; } catch (e) {}
+    if (!found) return;
+    rhombus.classList.add("is-found");
+    digit.textContent = "4";
+  };
+  rhombus.setAttribute("aria-label", labels[document.documentElement.lang] || labels.ru);
+  rhombus.addEventListener("click", () => {
+    if (rhombus.classList.contains("is-found")) return;
+    try { localStorage.setItem(foundKey, "1"); } catch (e) {}
+    reveal();
+  });
+  window.addEventListener("languagechange", () => {
+    rhombus.setAttribute("aria-label", labels[document.documentElement.lang] || labels.ru);
+  });
+  reveal();
+})();
 
 /* One shared lock keeps atmospheric events from overlapping. */
 const atmosphereEvents = window.RETOYES_ATMOSPHERE || (window.RETOYES_ATMOSPHERE = {
