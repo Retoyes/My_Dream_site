@@ -32,14 +32,98 @@
     }
   };
 
+  const protectedSelector = [
+    "header", "nav", "footer", "button", "a", "input", "textarea", "select",
+    "iframe", "video", "img", "[role='dialog']", "[aria-modal='true']",
+    ".mini-deck", ".cassette-zero", ".random-whisper",
+    "[data-whisper-ignore]"
+  ].join(",");
+
+  function intersects(a, b, gap = 10) {
+    return a.left < b.right + gap && a.right > b.left - gap &&
+      a.top < b.bottom + gap && a.bottom > b.top - gap;
+  }
+
+  function shuffle(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+
+  function findFreePosition(whisper) {
+    const vw = document.documentElement.clientWidth;
+    const vh = document.documentElement.clientHeight;
+    const marginX = Math.max(18, vw * 0.08);
+    const marginY = Math.max(18, vh * 0.10);
+
+    const occupied = [...document.querySelectorAll(protectedSelector)]
+      .filter(el => el !== whisper && !el.closest(".random-whisper"))
+      .map(el => {
+        const style = getComputedStyle(el);
+        if (style.display === "none" || style.visibility === "hidden" ||
+            Number(style.opacity) === 0) return null;
+        const r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2 || r.bottom <= 0 || r.right <= 0 ||
+            r.top >= vh || r.left >= vw) return null;
+        return {
+          left: Math.max(0, r.left), top: Math.max(0, r.top),
+          right: Math.min(vw, r.right), bottom: Math.min(vh, r.bottom)
+        };
+      }).filter(Boolean);
+
+    // Also protect any fixed or sticky interface element, even if it has no known class.
+    document.querySelectorAll("body *").forEach(el => {
+      if (el === whisper || el.closest(".random-whisper") ||
+          el.matches(protectedSelector)) return;
+      const style = getComputedStyle(el);
+      if (style.position !== "fixed" && style.position !== "sticky") return;
+      if (style.display === "none" || style.visibility === "hidden" ||
+          Number(style.opacity) === 0) return;
+      const r = el.getBoundingClientRect();
+      if (r.width > 1 && r.height > 1 && r.bottom > 0 && r.right > 0 &&
+          r.top < vh && r.left < vw) {
+        occupied.push({
+          left: Math.max(0, r.left), top: Math.max(0, r.top),
+          right: Math.min(vw, r.right), bottom: Math.min(vh, r.bottom)
+        });
+      }
+    });
+
+    const w = whisper.getBoundingClientRect().width;
+    const h = whisper.getBoundingClientRect().height;
+    const candidates = [];
+
+    // Use a loose set of anchors rather than a rigid grid.
+    for (let row = 0; row < 5; row++) {
+      for (let col = 0; col < 4; col++) {
+        candidates.push({
+          x: marginX + (vw - w - marginX * 2) * (col / 3) + (Math.random() - 0.5) * 34,
+          y: marginY + (vh - h - marginY * 2) * (row / 4) + (Math.random() - 0.5) * 28
+        });
+      }
+    }
+
+    for (const point of shuffle(candidates)) {
+      const x = Math.max(marginX, Math.min(vw - w - marginX, point.x));
+      const y = Math.max(marginY, Math.min(vh - h - marginY, point.y));
+      const rect = { left: x, top: y, right: x + w, bottom: y + h };
+      if (!occupied.some(area => intersects(rect, area))) {
+        return { left: x + "px", top: y + "px" };
+      }
+    }
+    return null;
+  }
+
   function init() {
     if (!document.body || document.querySelector(".random-whisper")) return;
 
     const lang = ["ru", "uk", "en"].includes(document.documentElement.lang)
       ? document.documentElement.lang : "ru";
     const rarePool = window.RANDOM_WHISPERS_RARE;
-    const isRare = rarePool && Math.random() < 0.008;
-
+    // Rare whispers keep their own independent 0.8% chance.
+    const isRare = Boolean(rarePool && Math.random() < 0.008);
     if (!isRare && Math.random() > 0.30) return;
 
     const pool = isRare
@@ -52,19 +136,16 @@
     whisper.textContent = message;
     whisper.dataset.text = message;
     whisper.setAttribute("aria-hidden", "true");
+    whisper.style.visibility = "hidden";
+    document.body.append(whisper);
 
-    const positions = [
-      { top: "18%", left: "12%" },
-      { top: "25%", right: "12%" },
-      { top: "48%", left: "12%" },
-      { top: "62%", right: "12%" },
-      { bottom: "19%", left: "14%" },
-      { bottom: "14%", right: "13%" },
-      { top: "14%", right: "19%" },
-      { bottom: "29%", left: "27%" }
-    ];
-    const position = positions[Math.floor(Math.random() * positions.length)];
+    const position = findFreePosition(whisper);
+    if (!position) {
+      whisper.remove();
+      return;
+    }
     Object.assign(whisper.style, position);
+    whisper.style.visibility = "";
 
     let removed = false;
     const remove = () => {
@@ -76,8 +157,6 @@
 
     whisper.addEventListener("pointerenter", remove, { once: true });
     whisper.addEventListener("focusin", remove, { once: true });
-    document.body.append(whisper);
-
     window.setTimeout(() => whisper.classList.add("is-visible"), 40);
     window.setTimeout(remove, 2500 + Math.random() * 1300);
   }
