@@ -85,7 +85,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   font-size:13px;
   letter-spacing:.03em;
 }
-.primary-action-btn:hover{background:#501c32;box-shadow:0 0 18px #c9718f33}
+.primary-action-btn:hover{background:#501c32;box-shadow:0 0 18px color-mix(in srgb,var(--rose) 20%,transparent)}
 
 /* Corkboard / Pinboard wrapper */
 .board-wrap{
@@ -207,7 +207,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   transform:translateX(-50%) rotate(-2deg);
   width:78px;
   height:18px;
-  background:rgba(201,113,143,.28);
+  background:color-mix(in srgb,var(--rose) 28%,transparent);
   border-left:1px dashed rgba(232,225,230,.3);
   border-right:1px dashed rgba(232,225,230,.3);
   backdrop-filter:blur(2px);
@@ -432,7 +432,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 }
 .work-status-badge.pending{border-color:#d6a85b;color:#f0ca83}
 .work-status-badge.approved{border-color:#6da88a;color:#9bd4b2}
-.work-status-badge.rejected{border-color:#c9718f;color:#e6a0b6}
+.work-status-badge.rejected{border-color:var(--rose);color:#e6a0b6}
 .moderation-row{
   display:flex;
   align-items:center;
@@ -599,7 +599,7 @@ footer a:hover{color:var(--rose)}
 .works-cms-tab[hidden],.works-cms-backdrop[hidden],.works-cms-drawer[hidden]{display:none}
 .works-cms-backdrop{position:fixed;inset:0;background:#05081199;z-index:55}
 .works-cms-drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);padding:20px;background:linear-gradient(180deg,#101c3b,#0a1124);border-left:1px solid var(--rose);box-shadow:-18px 0 48px #000d;z-index:60;overflow-y:auto}
-.works-cms-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #c9718f38}
+.works-cms-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--rose) 22%,transparent)}
 .works-cms-head h2{font:400 21px Georgia,serif}
 .works-cms-tabs,.works-cms-filter,.works-cms-actions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
 .works-cms-tabs button,.works-cms-filter button,.works-cms-actions button{border:1px solid #501c3288;background:#090d19;color:var(--text);padding:5px 9px;font:11px ui-monospace,Consolas,monospace}
@@ -1371,7 +1371,7 @@ function buildWorkCard(w, idx) {
   card.style.animationDelay = `${Math.min(idx, 8) * 40}ms`;
 
   const author = profilesMap.get(w.author_id);
-  const accent = author && isSafeCssColor(author.accent_color) ? cleanText(author.accent_color) : "#C9718F";
+  const accent = author && isSafeCssColor(author.accent_color) ? cleanText(author.accent_color) : "var(--rose)";
   card.style.setProperty("--card-accent", accent);
 
   const topMeta = document.createElement("div");
