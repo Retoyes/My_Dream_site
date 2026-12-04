@@ -728,12 +728,6 @@ function renderDeckStage(item, autoPlay) {
           return;
         }
         spotifyController = controller;
-        controller.addListener("ready", () => {
-          if (renderToken !== spotifyRenderToken) return;
-          if (autoPlay) {
-            try { controller.play(); } catch (_) {}
-          }
-        });
         controller.addListener("playback_started", () => {
           if (renderToken !== spotifyRenderToken) return;
           deckPlaying = true;
@@ -744,6 +738,9 @@ function renderDeckStage(item, autoPlay) {
           deckPlaying = !event.data.isPaused;
           syncDeckCassetteState();
         });
+        if (autoPlay) {
+          try { controller.play(); } catch (_) {}
+        }
       });
     }).catch(() => {
       if (!mount.isConnected || renderToken !== spotifyRenderToken) return;
