@@ -10,9 +10,9 @@
     return value.startsWith("uk") || value.startsWith("ua") ? "uk" : value.startsWith("en") ? "en" : "ru";
   };
   const TEXT = {
-    ru: { label:"ВХОДЯЩАЯ ТРАНСЛЯЦИЯ", soundOn:"Включить звук", soundOff:"Выключить звук", close:"Закрыть трансляцию", from:"Источник", error:"Сигнал временно недоступен" },
-    uk: { label:"ВХІДНА ТРАНСЛЯЦІЯ", soundOn:"Увімкнути звук", soundOff:"Вимкнути звук", close:"Закрити трансляцію", from:"Джерело", error:"Сигнал тимчасово недоступний" },
-    en: { label:"INCOMING BROADCAST", soundOn:"Enable sound", soundOff:"Disable sound", close:"Close broadcast", from:"Source", error:"Signal temporarily unavailable" }
+    ru: { label:"ВХОДЯЩАЯ ТРАНСЛЯЦИЯ", soundOn:"Включить звук", soundOff:"Выключить звук", close:"Закрыть трансляцию", from:"Источник" },
+    uk: { label:"ВХІДНА ТРАНСЛЯЦІЯ", soundOn:"Увімкнути звук", soundOff:"Вимкнути звук", close:"Закрити трансляцію", from:"Джерело" },
+    en: { label:"INCOMING BROADCAST", soundOn:"Enable sound", soundOff:"Disable sound", close:"Close broadcast", from:"Source" }
   };
   const t = key => (TEXT[LANG()] || TEXT.ru)[key];
   let client = null, channel = null, currentId = null, soundEnabled = false, audioContext = null, host = null, expiryTimer = null;
@@ -29,24 +29,31 @@
     if (host) return host;
     const style = document.createElement("style");
     style.textContent = `
-      #retoyesBroadcast{position:fixed;z-index:95;top:18px;left:50%;width:min(560px,calc(100vw - 28px));transform:translate(-50%,-14px);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease}
-      #retoyesBroadcast.is-visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-      #retoyesBroadcast .rb-shell{position:relative;padding:13px 42px 14px 16px;background:linear-gradient(112deg,rgba(10,17,34,.97),rgba(29,24,45,.96));border:1px solid rgba(154,166,194,.34);box-shadow:0 14px 45px rgba(0,0,0,.42),inset 0 1px rgba(232,225,230,.05);backdrop-filter:blur(12px)}
-      #retoyesBroadcast .rb-top{display:flex;align-items:center;gap:8px;margin-bottom:7px;color:rgba(165,181,211,.8);font:9px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.16em}
-      #retoyesBroadcast .rb-dot{width:6px;height:6px;border-radius:50%;background:#8b9fc5;box-shadow:0 0 9px rgba(139,159,197,.7)}
-      #retoyesBroadcast .rb-message{color:rgba(235,229,236,.95);font:italic 16px/1.5 Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}
-      #retoyesBroadcast .rb-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;color:rgba(154,151,173,.65);font:9px ui-monospace,Consolas,monospace;letter-spacing:.06em}
-      #retoyesBroadcast button{padding:3px 5px;border:0;background:transparent;color:rgba(177,181,202,.72);font:inherit;cursor:pointer}
+      #retoyesBroadcast{position:fixed;z-index:95;top:0;left:0;width:100%;transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .45s ease,opacity .35s ease}
+      #retoyesBroadcast.is-visible{transform:translateY(0);opacity:1;pointer-events:auto}
+      #retoyesBroadcast .rb-shell{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;min-height:48px;padding:8px 16px;background:linear-gradient(100deg,rgba(8,14,29,.98),rgba(25,22,42,.98));border-bottom:1px solid rgba(154,166,194,.38);box-shadow:0 9px 28px rgba(0,0,0,.3);backdrop-filter:blur(12px)}
+      #retoyesBroadcast .rb-top{display:flex;align-items:center;gap:8px;white-space:nowrap;color:rgba(165,181,211,.82);font:9px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.13em}
+      #retoyesBroadcast .rb-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#a2b2d1;box-shadow:0 0 9px rgba(139,159,197,.65)}
+      #retoyesBroadcast .rb-viewport{min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+      #retoyesBroadcast .rb-track{display:flex;width:max-content;align-items:center;gap:72px;animation:rb-marquee var(--rb-duration,24s) linear infinite}
+      #retoyesBroadcast .rb-viewport:hover .rb-track,#retoyesBroadcast .rb-viewport:focus-within .rb-track{animation-play-state:paused}
+      #retoyesBroadcast .rb-copy{flex:0 0 auto;color:rgba(238,232,239,.96);font:italic 15px/1.45 Georgia,serif;white-space:nowrap}
+      #retoyesBroadcast .rb-copy::before{content:"✦";margin-right:14px;color:rgba(177,151,183,.72);font:10px Georgia,serif}
+      #retoyesBroadcast .rb-controls{display:flex;align-items:center;gap:9px;white-space:nowrap}
+      #retoyesBroadcast .rb-source{color:rgba(154,151,173,.7);font:9px ui-monospace,Consolas,monospace}
+      #retoyesBroadcast button{padding:4px 6px;border:0;background:transparent;color:rgba(177,181,202,.78);font:10px ui-monospace,Consolas,monospace;cursor:pointer}
       #retoyesBroadcast button:hover{color:#e8dce5}
-      #retoyesBroadcast .rb-close{position:absolute;right:9px;top:8px;font-size:15px}
-      @media(prefers-reduced-motion:reduce){#retoyesBroadcast{transition:none}}
+      #retoyesBroadcast .rb-close{font-size:16px;line-height:1}
+      @keyframes rb-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+      @media(max-width:700px){#retoyesBroadcast .rb-shell{grid-template-columns:1fr auto;gap:5px 12px;padding:8px 12px}#retoyesBroadcast .rb-top{grid-column:1;grid-row:1;font-size:8px}#retoyesBroadcast .rb-controls{grid-column:2;grid-row:1}#retoyesBroadcast .rb-viewport{grid-column:1/-1;grid-row:2}#retoyesBroadcast .rb-copy{font-size:14px}}
+      @media(prefers-reduced-motion:reduce){#retoyesBroadcast{transition:none}#retoyesBroadcast .rb-track{animation:none!important;width:100%}#retoyesBroadcast .rb-copy:nth-child(2){display:none}#retoyesBroadcast .rb-copy{white-space:normal}}
     `;
     document.head.appendChild(style);
     host = document.createElement("section");
     host.id = "retoyesBroadcast";
     host.setAttribute("aria-live","polite");
     host.setAttribute("aria-atomic","true");
-    host.innerHTML = '<div class="rb-shell"><button class="rb-close" type="button" aria-label="Close">×</button><div class="rb-top"><span class="rb-dot"></span><span class="rb-label"></span></div><div class="rb-message"></div><div class="rb-footer"><span class="rb-source"></span><button class="rb-sound" type="button"></button></div></div>';
+    host.innerHTML = '<div class="rb-shell"><div class="rb-top"><span class="rb-dot"></span><span class="rb-label"></span></div><div class="rb-viewport"><div class="rb-track"><span class="rb-copy"></span><span class="rb-copy" aria-hidden="true"></span></div></div><div class="rb-controls"><span class="rb-source"></span><button class="rb-sound" type="button"></button><button class="rb-close" type="button" aria-label="Close">×</button></div></div>';
     document.body.appendChild(host);
     host.querySelector(".rb-close").addEventListener("click", () => host.classList.remove("is-visible"));
     host.querySelector(".rb-sound").addEventListener("click", toggleSound);
@@ -85,7 +92,9 @@
   function renderSoundButton() {
     if (!host) return;
     const button = host.querySelector(".rb-sound");
-    button.textContent = soundEnabled ? t("soundOff") : t("soundOn");
+    button.textContent = soundEnabled ? "♫" : "♪";
+    button.title = soundEnabled ? t("soundOff") : t("soundOn");
+    button.setAttribute("aria-label", button.title);
     button.setAttribute("aria-pressed", String(soundEnabled));
   }
 
@@ -100,9 +109,12 @@
       const remaining = new Date(row.expires_at).getTime() - Date.now();
       if (remaining > 0) expiryTimer = window.setTimeout(() => { node.classList.remove("is-visible"); currentId = null; }, remaining);
     }
+    const message = String(row.message).slice(0, 500);
     node.querySelector(".rb-label").textContent = t("label");
-    node.querySelector(".rb-message").textContent = String(row.message).slice(0, 500);
-    node.querySelector(".rb-source").textContent = t("from") + ": " + String(row.sender_label || "RETOYES").slice(0, 40);
+    node.querySelectorAll(".rb-copy").forEach(copy => copy.textContent = message);
+    const track = node.querySelector(".rb-track");
+    track.style.setProperty("--rb-duration", Math.max(18, Math.min(65, message.length * .42)) + "s");
+    node.querySelector(".rb-source").textContent = String(row.sender_label || "RETOYES").slice(0, 40);
     node.querySelector(".rb-close").setAttribute("aria-label", t("close"));
     renderSoundButton();
     node.classList.add("is-visible");
@@ -137,7 +149,6 @@
   window.addEventListener("languagechange", () => {
     if (!host) return;
     host.querySelector(".rb-label").textContent = t("label");
-    host.querySelector(".rb-source").textContent = t("from") + ": " + host.querySelector(".rb-source").textContent.split(": ").slice(1).join(": ");
     host.querySelector(".rb-close").setAttribute("aria-label", t("close"));
     renderSoundButton();
   });
