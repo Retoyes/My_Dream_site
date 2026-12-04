@@ -3923,7 +3923,7 @@ function renderWallFilters() {
 }
 
 function appendGuestbookQuestEntry() {
-  if (currentPage !== 1 || hasActiveWallFilters()) return;
+  if (currentPage !== 1 || filterAuthor !== "guest") return;
 
   const article = document.createElement("article");
   article.className = "note-card style-old_message guestbook-quest-entry";
