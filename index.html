@@ -146,6 +146,31 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
   .margin-note{transition:none;transform:none;filter:none}
 }
 
+
+/* A quiet observer, anchored to the document rather than the viewport. */
+.dream-eye{
+  position:absolute;z-index:2;width:88px;height:42px;pointer-events:none;
+  opacity:0;filter:blur(5px);transform:scale(.94);
+  color:rgba(154,166,194,.42);
+  animation:eye-arrive 2.7s ease forwards;
+}
+.dream-eye svg{display:block;width:100%;height:100%;overflow:visible}
+.dream-eye__iris{fill:rgba(111,133,177,.34);stroke:rgba(154,166,194,.48);stroke-width:1}
+.dream-eye__pupil{fill:rgba(9,13,25,.78)}
+.dream-eye__lid{fill:none;stroke:rgba(154,166,194,.58);stroke-width:1.15;stroke-linecap:round}
+@keyframes eye-arrive{
+  0%{opacity:0;filter:blur(5px);transform:scale(.94)}
+  22%{opacity:.72;filter:blur(.2px);transform:scale(1)}
+  58%{opacity:.58;filter:blur(.4px);transform:scale(1)}
+  100%{opacity:0;filter:blur(7px);transform:scale(1.035)}
+}
+@media(max-width:620px){
+  .dream-eye{width:66px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dream-eye{display:none;animation:none}
+}
+
 @media(max-width:760px){header{flex-wrap:wrap}.header-right{flex-wrap:wrap}.top-links{flex-wrap:wrap}}
 @media(max-width:620px){.hero{grid-template-columns:1fr;padding:50px 0;min-height:0}dl div{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){.smoke{animation:none}h1:hover{text-shadow:none}.go,.top-links a,h1,button{transition:none}.go:hover{transform:none}}
@@ -289,6 +314,64 @@ if (marginNote && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   });
   showMarginNote();
 }
+
+
+/* The eye is placed only in verified empty space, then anchored to document coordinates. */
+(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const width = window.innerWidth <= 620 ? 66 : 88;
+  const height = window.innerWidth <= 620 ? 32 : 42;
+  const pageWidth = document.documentElement.clientWidth;
+  const pageHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+  const maxTop = Math.min(window.innerHeight - height - 24, pageHeight - height - 24);
+  if (pageWidth < width + 48 || maxTop < 90) return;
+
+  const protectedElements = document.querySelectorAll(
+    "header,h1,h2,p,a,button,dt,dd,li,svg,dl,.door,.actions,.margin-note,footer"
+  );
+  const blocked = Array.from(protectedElements, element => {
+    const r = element.getBoundingClientRect();
+    return {
+      left: r.left + window.scrollX - 20,
+      right: r.right + window.scrollX + 20,
+      top: r.top + window.scrollY - 18,
+      bottom: r.bottom + window.scrollY + 18
+    };
+  }).filter(r => r.right > 0 && r.left < pageWidth && r.bottom > 0 && r.top < pageHeight);
+
+  let position = null;
+  for (let attempt = 0; attempt < 90; attempt++) {
+    const x = 24 + Math.random() * (pageWidth - width - 48);
+    const y = 70 + Math.random() * (maxTop - 70);
+    const candidate = {left:x, right:x + width, top:y, bottom:y + height};
+    if (!blocked.some(r =>
+      candidate.left < r.right && candidate.right > r.left &&
+      candidate.top < r.bottom && candidate.bottom > r.top
+    )) {
+      position = {x, y};
+      break;
+    }
+  }
+
+  // No clear space means no eye; only after placement do we roll the rare chance.
+  if (!position || Math.random() >= 0.025) return;
+
+  const eye = document.createElement("div");
+  eye.className = "dream-eye";
+  eye.setAttribute("aria-hidden", "true");
+  eye.style.left = position.x + "px";
+  eye.style.top = position.y + "px";
+  eye.innerHTML = `<svg viewBox="0 0 100 48" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 24C17 9 32 4 50 4s33 5 45 20C83 39 68 44 50 44S17 39 5 24Z"
+      fill="rgba(16,27,56,.16)" stroke="currentColor" stroke-width="1.35"/>
+    <circle class="dream-eye__iris" cx="51" cy="24" r="11.5"/>
+    <circle class="dream-eye__pupil" cx="51" cy="24" r="4.2"/>
+    <path d="M5 24C17 9 32 4 50 4s33 5 45 20" class="dream-eye__lid" opacity=".72"/>
+  </svg>`;
+  document.body.appendChild(eye);
+  window.setTimeout(() => eye.remove(), 2900);
+})();
 
 </script>
 <script src="admin/admin-panel.js"></script>
