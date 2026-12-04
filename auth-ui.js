@@ -445,6 +445,7 @@
     const pMod = document.getElementById("rSharedProfileModal");
     if (cMod) cMod.hidden = true;
     if (pMod) pMod.hidden = true;
+    applyThemeAccent(DEFAULT_THEME_ACCENT);
     renderSlots();
     emitAuthChange();
   }
@@ -588,7 +589,10 @@
         </div>
       `;
       pMod.addEventListener("click", (e) => {
-        if (e.target === pMod || e.target.id === "rProfCloseBtn") pMod.hidden = true;
+        if (e.target === pMod || e.target.id === "rProfCloseBtn") {
+          pMod.hidden = true;
+          applyThemeAccent(getThemeAccent());
+        }
       });
       pMod.querySelector("#rProfForm").addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -755,6 +759,7 @@
           if (el && !el.hidden) {
             e.preventDefault();
             el.hidden = true;
+            if (id === "rSharedCornerModal" || id === "rSharedProfileModal") applyThemeAccent(getThemeAccent());
             return;
           }
         }
