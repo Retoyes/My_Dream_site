@@ -122,19 +122,22 @@
     const lang = ["ru", "uk", "en"].includes(document.documentElement.lang)
       ? document.documentElement.lang : "ru";
     const rarePool = window.RANDOM_WHISPERS_RARE;
-    // Rare whispers keep their own independent 0.8% chance.
-    const isRare = Boolean(rarePool && Math.random() < 0.008);
-    if (!isRare && Math.random() > 0.30) return;
 
-    const pool = isRare
-      ? (rarePool[lang] || rarePool.ru)
-      : [...(common[lang] || common.ru), ...((themed[page]?.[lang]) || [])];
-    const message = pool[Math.floor(Math.random() * pool.length)];
+    // Measure a worst-case message first, so placement is checked before
+    // either probability roll and the eventual whisper will fit the same space.
+    const allMessages = [
+      ...Object.values(common).flat(),
+      ...Object.values(themed).flatMap(pagePool => Object.values(pagePool).flat()),
+      ...Object.values(rarePool || {}).flat()
+    ];
+    const probeText = allMessages.reduce(
+      (longest, message) => message.length > longest.length ? message : longest,
+      ""
+    );
 
     const whisper = document.createElement("div");
-    whisper.className = isRare ? "random-whisper is-rare" : "random-whisper";
-    whisper.textContent = message;
-    whisper.dataset.text = message;
+    whisper.className = "random-whisper";
+    whisper.textContent = probeText;
     whisper.setAttribute("aria-hidden", "true");
     whisper.style.visibility = "hidden";
     document.body.append(whisper);
@@ -144,6 +147,23 @@
       whisper.remove();
       return;
     }
+
+    // Only roll for a whisper after confirming that a clear position exists.
+    // Rare: 0.8% per eligible page load. Ordinary: 30%.
+    const isRare = Boolean(rarePool && Math.random() < 0.008);
+    if (!isRare && Math.random() > 0.30) {
+      whisper.remove();
+      return;
+    }
+
+    const pool = isRare
+      ? (rarePool[lang] || rarePool.ru)
+      : [...(common[lang] || common.ru), ...((themed[page]?.[lang]) || [])];
+    const message = pool[Math.floor(Math.random() * pool.length)];
+
+    whisper.className = isRare ? "random-whisper is-rare" : "random-whisper";
+    whisper.textContent = message;
+    whisper.dataset.text = message;
     Object.assign(whisper.style, position);
     whisper.style.visibility = "";
 
