@@ -12,6 +12,7 @@
     const audio = new Audio(config.src);
     audio.preload = "auto";
     audio.volume = config.volume;
+    audio.preservesPitch = false;
     players[name] = audio;
   }
 
@@ -43,12 +44,12 @@
       return;
     }
 
-    if (target.closest(".deck-trigger")) {
+    if (target.closest("#deckPrevBtn, #deckNextBtn, .deck-trigger")) {
       play("insert");
       return;
     }
 
-    if (target.closest(".mini-deck button, .tape button, .tape .spine, button[data-l]")) {
+    if (target.closest(".mini-deck button, .tape .spine, .tape .acts button, .tape .branch-toggle-btn, button[data-l]")) {
       play("click");
     }
   }, true);
