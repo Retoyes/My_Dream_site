@@ -1233,6 +1233,22 @@ function getFilteredWorks() {
   });
 }
 
+document.querySelectorAll("[data-cat-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    const nextFilter = button.dataset.catFilter || "all";
+    catFilter = nextFilter;
+    document.querySelectorAll("[data-cat-filter]").forEach(item => {
+      item.setAttribute("aria-pressed", String(item.dataset.catFilter === catFilter));
+    });
+    renderBoard();
+  });
+});
+
+workSearch.addEventListener("input", () => {
+  searchQuery = workSearch.value;
+  renderBoard();
+});
+
 async function toggleReaction(workId, emoji) {
   if (!sb) return;
   const existing = reactionsList.find(
@@ -1997,6 +2013,7 @@ document.addEventListener("keydown", e => {
 });
 function applyTranslations() {
   document.documentElement.lang = lang;
+  workSearch.placeholder = t("searchPlaceholder");
 
   document.querySelectorAll("[data-t]").forEach(el => {
     const key = el.dataset.t;
