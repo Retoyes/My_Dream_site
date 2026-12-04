@@ -20,7 +20,7 @@ drop policy if exists "Admins update broadcasts" on public.site_broadcasts;
 create policy "Anyone can read active broadcasts"
 on public.site_broadcasts for select
 to anon, authenticated
-using (true);
+using (is_active = true or public.is_admin());
 
 create policy "Admins manage broadcasts"
 on public.site_broadcasts for insert
