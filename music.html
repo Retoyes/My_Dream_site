@@ -170,6 +170,14 @@ main{padding-top:50px}
 .deck-controls{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .deck-controls button:not(.analog-key){color:var(--text);border:1px solid #501c32;background:#090d19aa;border-radius:4px;padding:4px 8px;font-size:12px}
 .deck-controls button:not(.analog-key):hover{border-color:var(--rose);color:var(--rose)}
+.deck-volume{display:flex;align-items:center;gap:10px;margin-top:8px;padding:7px 9px;background:#070b15;border:1px solid #9a97ad30;border-radius:5px}
+.deck-volume-label{font:10px ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--rose);white-space:nowrap}
+.deck-volume input{appearance:none;-webkit-appearance:none;flex:1;min-width:70px;height:3px;background:linear-gradient(90deg,var(--rose),#4b5272);border-radius:999px;cursor:pointer}
+.deck-volume input::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:#e8dce4;border:1px solid var(--rose);box-shadow:0 0 7px #c9718f66}
+.deck-volume input::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#e8dce4;border:1px solid var(--rose);box-shadow:0 0 7px #c9718f66}
+.deck-volume input:disabled{opacity:.28;cursor:not-allowed}
+.deck-volume-value{min-width:34px;text-align:right;font:10px ui-monospace,Consolas,monospace;color:var(--dim)}
+.deck-volume-hint{font:10px ui-monospace,Consolas,monospace;color:var(--dim);white-space:nowrap}
 .deck-frame-wrap{margin-top:10px;border-top:1px solid #9a97ad26;padding-top:10px}
 .deck-frame-wrap[hidden]{display:none}
 .deck-embed{position:relative;width:100%;background:#060912;border:1px solid #501c32;border-radius:6px;overflow:hidden}
@@ -383,6 +391,12 @@ main{padding-top:50px}
         <button type="button" id="deckCloseBtn" title="Close">×</button>
       </div>
     </div>
+    <div class="deck-volume" aria-label="Playback volume">
+      <span class="deck-volume-label">LEVEL</span>
+      <input id="deckVolume" type="range" min="0" max="100" step="1" value="60" aria-label="YouTube volume">
+      <span id="deckVolumeValue" class="deck-volume-value">60%</span>
+      <span id="deckVolumeHint" class="deck-volume-hint">YT</span>
+    </div>
   </div>
   <div id="deckFrameWrap" class="deck-frame-wrap" hidden>
     <div id="deckStage" class="deck-embed is-yt"></div>
@@ -543,6 +557,9 @@ const deckTrack = document.getElementById("deckTrack");
 const deckFrameWrap = document.getElementById("deckFrameWrap");
 const deckStage = document.getElementById("deckStage");
 const deckTogglePlayBtn = document.getElementById("deckTogglePlayBtn");
+const deckVolume = document.getElementById("deckVolume");
+const deckVolumeValue = document.getElementById("deckVolumeValue");
+const deckVolumeHint = document.getElementById("deckVolumeHint");
 const deckViewBtn = document.getElementById("deckViewBtn");
 const keyYt = document.getElementById("keyYt");
 const keySp = document.getElementById("keySp");
@@ -553,6 +570,49 @@ let deckIndex = -1;
 let deckSource = "yt";
 let deckPlaying = false;
 let deckScreenOpen = false;
+let spotifyController = null;
+let spotifyApiPromise = null;
+let spotifyRenderToken = 0;
+let deckVolumeLevel = 60;
+try {
+  const savedVolume = Number(localStorage.getItem("retoyes_music_volume"));
+  if (Number.isFinite(savedVolume)) deckVolumeLevel = Math.max(0, Math.min(100, savedVolume));
+} catch (_) {}
+deckVolume.value = String(deckVolumeLevel);
+deckVolumeValue.textContent = deckVolumeLevel + "%";
+
+function syncDeckVolumeUI() {
+  const isYouTube = deckSource === "yt";
+  deckVolume.disabled = !isYouTube;
+  deckVolume.setAttribute("aria-label", isYouTube ? "YouTube volume" : "Volume is controlled inside Spotify");
+  deckVolumeHint.textContent = isYouTube ? "YT" : "SPOTIFY · IN PLAYER";
+  deckVolumeValue.textContent = isYouTube ? deckVolumeLevel + "%" : "—";
+}
+
+function loadSpotifyIframeApi() {
+  if (window.SpotifyIframeApi) return Promise.resolve(window.SpotifyIframeApi);
+  if (spotifyApiPromise) return spotifyApiPromise;
+  spotifyApiPromise = new Promise((resolve, reject) => {
+    const previousReady = window.onSpotifyIframeApiReady;
+    window.onSpotifyIframeApiReady = api => {
+      window.SpotifyIframeApi = api;
+      if (typeof previousReady === "function") {
+        try { previousReady(api); } catch (_) {}
+      }
+      resolve(api);
+    };
+    let script = document.querySelector('script[data-spotify-iframe-api]');
+    if (!script) {
+      script = document.createElement("script");
+      script.src = "https://open.spotify.com/embed/iframe-api/v1";
+      script.async = true;
+      script.dataset.spotifyIframeApi = "true";
+      script.onerror = () => reject(new Error("Spotify Embed API failed to load"));
+      document.body.appendChild(script);
+    }
+  });
+  return spotifyApiPromise;
+}
 
 function renderAvatarNode(avatarVal, nameVal, sizePx = 22) {
   const span = document.createElement("span");
@@ -610,10 +670,17 @@ function syncSourceKeys() {
   keySp.setAttribute("aria-pressed", String(deckSource === "sp"));
   deckStage.classList.toggle("is-yt", deckSource === "yt");
   deckStage.classList.toggle("is-sp", deckSource === "sp");
+  syncDeckVolumeUI();
 }
 
 function renderDeckStage(item, autoPlay) {
   syncSourceKeys();
+  spotifyRenderToken++;
+  const renderToken = spotifyRenderToken;
+  if (spotifyController) {
+    try { spotifyController.destroy(); } catch (_) {}
+    spotifyController = null;
+  }
   deckStage.innerHTML = "";
   const dict = U[lang] || U.ru;
   if (deckSource === "yt") {
@@ -623,7 +690,8 @@ function renderDeckStage(item, autoPlay) {
       const iframe = document.createElement("iframe");
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       iframe.allowFullscreen = true;
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?enablejsapi=1&autoplay=${autoPlay ? 1 : 0}&rel=0`;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?enablejsapi=1&autoplay=${autoPlay ? 1 : 0}&rel=0&origin=${encodeURIComponent(location.origin)}`;
+      iframe.addEventListener("load", () => sendYtCommand("setVolume", [deckVolumeLevel]));
       deckStage.appendChild(iframe);
     } else {
       deckPlaying = false;
@@ -643,12 +711,47 @@ function renderDeckStage(item, autoPlay) {
   }
   const spPath = extractSpotifyEmbedPath(item.sp);
   if (spPath) {
-    deckPlaying = true;
-    const iframe = document.createElement("iframe");
-    iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    iframe.loading = "lazy";
-    iframe.src = `https://open.spotify.com/embed/${spPath}?utm_source=generator&theme=0`;
-    deckStage.appendChild(iframe);
+    deckPlaying = false;
+    const mount = document.createElement("div");
+    mount.className = "spotify-embed-mount";
+    mount.style.width = "100%";
+    deckStage.appendChild(mount);
+    loadSpotifyIframeApi().then(api => {
+      if (!mount.isConnected || renderToken !== spotifyRenderToken || deckSource !== "sp") return;
+      api.createController(mount, {
+        width: "100%",
+        height: 152,
+        url: item.sp
+      }, controller => {
+        if (!mount.isConnected || renderToken !== spotifyRenderToken || deckSource !== "sp") {
+          try { controller.destroy(); } catch (_) {}
+          return;
+        }
+        spotifyController = controller;
+        controller.addListener("ready", () => {
+          if (renderToken !== spotifyRenderToken) return;
+          if (autoPlay) {
+            try { controller.play(); } catch (_) {}
+          }
+        });
+        controller.addListener("playback_started", () => {
+          if (renderToken !== spotifyRenderToken) return;
+          deckPlaying = true;
+          syncDeckCassetteState();
+        });
+        controller.addListener("playback_update", event => {
+          if (renderToken !== spotifyRenderToken) return;
+          deckPlaying = !event.data.isPaused;
+          syncDeckCassetteState();
+        });
+      });
+    }).catch(() => {
+      if (!mount.isConnected || renderToken !== spotifyRenderToken) return;
+      const fallback = document.createElement("div");
+      fallback.className = "deck-fallback";
+      fallback.textContent = "Spotify не удалось загрузить. Открой виджет и запусти воспроизведение внутри него.";
+      mount.replaceWith(fallback);
+    });
   } else {
     deckPlaying = false;
     const box = document.createElement("div");
@@ -665,10 +768,10 @@ function renderDeckStage(item, autoPlay) {
   }
 }
 
-function sendYtCommand(func) {
+function sendYtCommand(func, args = []) {
   const iframe = deckStage.querySelector("iframe");
   if (!iframe || !iframe.contentWindow) return;
-  iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
+  iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
 }
 
 function syncDeckCassetteState() {
@@ -702,13 +805,37 @@ keySp.onclick = () => { deckSource = "sp"; syncSourceKeys(); if (deckIndex >= 0)
 deckTogglePlayBtn.onclick = () => {
   if (deckIndex < 0) return;
   const item = D[deckIndex];
-  if (deckSource === "sp" || !extractYouTubeId(item?.u) || !deckStage.querySelector("iframe")) {
-    deckScreenOpen = true; deckFrameWrap.hidden = false; renderDeckStage(item, true); syncDeckCassetteState(); return;
+  deckScreenOpen = true;
+  deckFrameWrap.hidden = false;
+  if (deckSource === "sp") {
+    if (!spotifyController) {
+      if (!deckStage.querySelector(".spotify-embed-mount")) renderDeckStage(item, false);
+      return;
+    }
+    try {
+      if (deckPlaying) spotifyController.pause();
+      else spotifyController.play();
+      deckPlaying = !deckPlaying;
+      syncDeckCassetteState();
+    } catch (_) {}
+    return;
+  }
+  if (!extractYouTubeId(item?.u) || !deckStage.querySelector("iframe")) {
+    renderDeckStage(item, true);
+    syncDeckCassetteState();
+    return;
   }
   if (deckPlaying) { sendYtCommand("pauseVideo"); deckPlaying = false; }
   else { sendYtCommand("playVideo"); deckPlaying = true; }
   syncDeckCassetteState();
 };
+
+deckVolume.addEventListener("input", () => {
+  deckVolumeLevel = Math.max(0, Math.min(100, Number(deckVolume.value) || 0));
+  deckVolumeValue.textContent = deckVolumeLevel + "%";
+  try { localStorage.setItem("retoyes_music_volume", String(deckVolumeLevel)); } catch (_) {}
+  if (deckSource === "yt") sendYtCommand("setVolume", [deckVolumeLevel]);
+});
 
 document.getElementById("deckPrevBtn").onclick = () => { if (D.length) loadIntoDeck(deckIndex - 1, deckScreenOpen || deckPlaying); };
 document.getElementById("deckNextBtn").onclick = () => { if (D.length) loadIntoDeck(deckIndex + 1, deckScreenOpen || deckPlaying); };
