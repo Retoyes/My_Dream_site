@@ -61,7 +61,7 @@ header{
 }
 header::after{
   content:"";position:absolute;left:22px;right:22px;bottom:-1px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(201,113,143,.28),transparent);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--rose) 28%,transparent),transparent);
 }
 .hero{position:relative}
 .hero>div:first-child{position:relative}
@@ -96,15 +96,15 @@ dd a:hover{color:#e8b0c2}
   background:linear-gradient(110deg,rgba(16,27,56,.48),rgba(80,28,50,.10));
 }
 .door i{
-  box-shadow:0 0 28px rgba(201,113,143,.10),12px 0 36px rgba(232,201,168,.12);
+  box-shadow:0 0 28px color-mix(in srgb,var(--rose) 10%,transparent),12px 0 36px rgba(232,201,168,.12);
 }
 .door h2{margin-bottom:8px}
 .soon{font:11px ui-monospace,Consolas,monospace;letter-spacing:.06em}
-ul{border-left-color:rgba(201,113,143,.42)}
+ul{border-left-color:color-mix(in srgb,var(--rose) 42%,transparent)}
 li{position:relative}
 li::before{
   content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;
-  border-radius:50%;background:var(--wine);box-shadow:0 0 12px rgba(201,113,143,.22);
+  border-radius:50%;background:var(--wine);box-shadow:0 0 12px color-mix(in srgb,var(--rose) 22%,transparent);
 }
 time{letter-spacing:.06em}
 footer{border-top:1px solid rgba(154,151,173,.12)}
@@ -123,7 +123,7 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 /* A fleeting note, like something left in the margin long ago. */
 .margin-note{
   position:absolute;right:8px;bottom:18px;width:min(270px,42%);
-  padding:12px 15px 13px;border-left:1px solid rgba(201,113,143,.42);
+  padding:12px 15px 13px;border-left:1px solid color-mix(in srgb,var(--rose) 42%,transparent);
   background:linear-gradient(100deg,rgba(16,27,56,.34),rgba(16,27,56,0));
   opacity:0;transform:translateY(5px);filter:blur(2px);
   pointer-events:none;transition:opacity 1.1s ease,transform 1.1s ease,filter 1.1s ease;
