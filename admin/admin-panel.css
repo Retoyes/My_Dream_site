@@ -41,3 +41,21 @@
 .fd-editor-option strong{font:13px system-ui,sans-serif}
 .fd-editor-option span{color:var(--dim,#9A97AD);font:11px/1.5 system-ui,sans-serif}
 .ra-drawer .fd-editor-reset{justify-self:start;margin-top:2px}
+
+
+/* Broadcast CMS: spaced fields and clear action hierarchy */
+.ra-section{display:grid;gap:15px}
+.ra-section h3{margin:0;color:var(--text,#E8E1E6);font:400 19px/1.3 Georgia,serif}
+.ra-section .ra-hint{margin:0;color:var(--dim,#9A97AD);font:12px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+.ra-field{display:grid;gap:7px;min-width:0}
+.ra-field>span{color:var(--dim,#9A97AD);font:10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.06em}
+.ra-field input,.ra-field textarea,.ra-field select{box-sizing:border-box;width:100%;min-width:0;padding:10px 11px;border:1px solid #6f5268;background:#090D19;color:var(--text,#E8E1E6);border-radius:4px;font:13px/1.55 system-ui,sans-serif}
+.ra-field textarea{min-height:112px;resize:vertical}
+.ra-field input:focus,.ra-field textarea:focus,.ra-field select:focus{outline:1px solid var(--rose,#C9718F);outline-offset:1px}
+.ra-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:2px}
+.ra-drawer .ra-primary{padding:10px 15px;border-color:var(--rose,#C9718F);background:linear-gradient(110deg,#501c3266,#101b38);letter-spacing:.05em}
+.ra-status{color:var(--dim,#9A97AD);font:11px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.ra-divider{height:1px;background:#9a97ad35;margin:5px 0}
+#rbAdminCurrent{padding:12px;background:#090D19;border-left:2px solid var(--rose,#C9718F);overflow-wrap:anywhere}
+#rbAdminStop{justify-self:start}
+@media(max-width:560px){.ra-actions{align-items:flex-start;flex-direction:column}.ra-status{min-height:18px}}
