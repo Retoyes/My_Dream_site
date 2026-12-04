@@ -34,7 +34,7 @@
 
   function init() {
     if (!document.body || document.querySelector(".random-whisper")) return;
-    if (Math.random() > 0.62) return;
+    if (Math.random() > 0.30) return;
 
     const lang = ["ru", "uk", "en"].includes(document.documentElement.lang)
       ? document.documentElement.lang : "ru";
@@ -47,13 +47,13 @@
     whisper.setAttribute("aria-hidden", "true");
 
     const positions = [
-      { top: "17%", left: "7%" },
-      { top: "25%", right: "8%" },
-      { top: "48%", left: "5%" },
-      { top: "62%", right: "7%" },
-      { bottom: "19%", left: "12%" },
-      { bottom: "14%", right: "11%" },
-      { top: "12%", right: "19%" },
+      { top: "18%", left: "12%" },
+      { top: "25%", right: "12%" },
+      { top: "48%", left: "12%" },
+      { top: "62%", right: "12%" },
+      { bottom: "19%", left: "14%" },
+      { bottom: "14%", right: "13%" },
+      { top: "14%", right: "19%" },
       { bottom: "29%", left: "27%" }
     ];
     const position = positions[Math.floor(Math.random() * positions.length)];
