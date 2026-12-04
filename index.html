@@ -217,9 +217,9 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 .floor-modal__card{position:relative;display:grid;grid-template-columns:minmax(220px,.9fr) minmax(250px,1fr);gap:clamp(22px,4vw,48px);align-items:center;width:min(100%,760px);min-height:470px;padding:clamp(22px,4vw,42px);overflow:hidden;background:linear-gradient(135deg,rgba(17,27,51,.97),rgba(7,10,21,.98) 72%);border:1px solid rgba(151,151,177,.24);box-shadow:0 30px 100px #000e,inset 0 1px rgba(232,225,230,.05);animation:floor-arrive .65s cubic-bezier(.2,.7,.2,1) both}
 .floor-modal__card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(119,91,117,.07),transparent 75%)}
 .floor-scene{position:relative;display:flex;align-items:center;justify-content:center;min-height:390px;perspective:1000px}
-.floor-door-art{position:relative;width:min(100%,250px);height:370px;padding:12px;background:linear-gradient(90deg,#090d19,#343047 12%,#11182b 22%,#090e1a 88%,#252238);border:1px solid rgba(172,155,173,.4);box-shadow:0 0 0 5px rgba(4,7,15,.75),0 0 0 6px rgba(151,137,160,.2),18px 22px 45px #000b;transform-origin:left center;transition:transform 1.45s cubic-bezier(.55,.02,.25,1),filter 1.2s ease}
-.floor-door-art::before{content:"";position:absolute;inset:13px;background:repeating-linear-gradient(90deg,rgba(3,7,16,.28) 0 2px,transparent 2px 28px),linear-gradient(90deg,#10182a,#20243a 48%,#101528);border:1px solid rgba(178,157,169,.22);box-shadow:inset 0 0 35px #02050c}
-.floor-door-art::after{content:"";position:absolute;top:13px;bottom:13px;left:50%;width:1px;background:rgba(196,164,174,.12);box-shadow:0 0 14px rgba(196,164,174,.08)}
+.floor-door-art{position:relative;width:min(100%,250px);height:370px;padding:12px;background:linear-gradient(90deg,#090d19,#343047 12%,#11182b 22%,#090e1a 88%,#252238);border:1px solid rgba(172,155,173,.4);box-shadow:0 0 0 5px rgba(4,7,15,.75),0 0 0 6px rgba(151,137,160,.2),18px 22px 45px #000b}
+.floor-door__leaf{position:absolute;inset:0;transform-origin:left center;transition:transform 1.45s cubic-bezier(.55,.02,.25,1),filter 1.2s ease;background:repeating-linear-gradient(90deg,rgba(3,7,16,.28) 0 2px,transparent 2px 28px),linear-gradient(90deg,#10182a,#20243a 48%,#101528);border:1px solid rgba(178,157,169,.22);box-shadow:inset 0 0 35px #02050c}
+.floor-door__leaf::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(196,164,174,.12);box-shadow:0 0 14px rgba(196,164,174,.08)}
 .floor-door__panel{position:absolute;z-index:1;left:27px;right:27px;top:40px;bottom:40px;border:1px solid rgba(178,157,169,.12);box-shadow:inset 0 0 20px rgba(0,0,0,.2)}
 .floor-door__panel::before,.floor-door__panel::after{content:"";position:absolute;left:12px;right:12px;height:34%;border:1px solid rgba(178,157,169,.1)}
 .floor-door__panel::before{top:12px}.floor-door__panel::after{bottom:12px}
@@ -239,28 +239,28 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 .floor-modal__actions .floor-submit{border-color:rgba(201,113,143,.55);color:#e6dce2;background:linear-gradient(110deg,rgba(80,28,50,.48),rgba(30,35,62,.55))}
 .floor-modal__message{min-height:20px;margin-top:15px;color:#c58a9e;font:11px/1.6 ui-monospace,Consolas,monospace}
 .floor-modal__card.is-wrong{animation:floor-denied .36s ease}
-.floor-modal__card.is-opening .floor-door-art{transform:rotateY(-76deg);filter:brightness(1.35)}
+.floor-modal__card.is-opening .floor-door__leaf{transform:rotateY(-48deg);filter:brightness(1.2)}
 .floor-modal__card.is-opening .floor-door__crack{width:22px;opacity:.9;box-shadow:0 0 35px 15px rgba(221,180,174,.55)}
 .floor-modal__card.is-opening .floor-modal__content{opacity:.25;transition:opacity .55s ease}
 .floor-modal__card.is-opening{box-shadow:0 0 120px rgba(201,157,173,.2),0 30px 100px #000e}
 @keyframes floor-arrive{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes floor-denied{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@media(max-width:620px){.floor-modal{padding:12px}.floor-modal__card{grid-template-columns:1fr;gap:8px;min-height:0;padding:20px;max-height:94vh;overflow:auto}.floor-scene{min-height:220px}.floor-door-art{width:132px;height:205px;padding:7px}.floor-door-art::before{inset:8px}.floor-door__panel{left:16px;right:16px;top:23px;bottom:23px}.floor-door__panel::before,.floor-door__panel::after{left:7px;right:7px;height:34%}.floor-door__panel::before{top:7px}.floor-door__panel::after{bottom:7px}.floor-door__handle{right:13px;width:7px;height:7px}.floor-door__plate{font-size:6px}.floor-modal__hint{margin-bottom:18px}.floor-modal__title{font-size:25px}}
-@media(prefers-reduced-motion:reduce){.floor-door-trigger,.floor-modal__input,.floor-door-art,.floor-door__crack{transition:none}.floor-modal__card,.floor-modal__card.is-wrong{animation:none}.floor-modal__card.is-opening .floor-door-art{transform:none}.floor-modal__card.is-opening .floor-modal__content{opacity:1}}
+@media(max-width:620px){.floor-modal{padding:12px}.floor-modal__card{grid-template-columns:1fr;gap:8px;min-height:0;padding:20px;max-height:94vh;overflow:auto}.floor-scene{min-height:220px}.floor-door-art{width:132px;height:205px;padding:7px}.floor-door-art::before{inset:8px}.floor-door__leaf{inset:0}.floor-door__panel{left:16px;right:16px;top:23px;bottom:23px}.floor-door__panel::before,.floor-door__panel::after{left:7px;right:7px;height:34%}.floor-door__panel::before{top:7px}.floor-door__panel::after{bottom:7px}.floor-door__handle{right:13px;width:7px;height:7px}.floor-door__plate{font-size:6px}.floor-modal__hint{margin-bottom:18px}.floor-modal__title{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.floor-door-trigger,.floor-modal__input,.floor-door-art,.floor-door__leaf,.floor-door__crack{transition:none}.floor-modal__card,.floor-modal__card.is-wrong{animation:none}.floor-modal__card.is-opening .floor-door__leaf{transform:none}.floor-modal__card.is-opening .floor-modal__content{opacity:1}}
 
 
 
 /* The opened door is the invitation; no visible "enter" button. */
-.floor-door-art{cursor:default}
-.floor-modal__card.is-opening .floor-door-art{transform:rotateY(-48deg);filter:brightness(1.2)}
-.floor-modal__card.is-opened .floor-door-art{cursor:help;pointer-events:auto;filter:brightness(1.28) drop-shadow(8px 0 24px rgba(221,180,174,.22))}
+.floor-door-art{cursor:default}.floor-door__leaf{cursor:default}
+.floor-modal__card.is-opening .floor-door__leaf{transform:rotateY(-48deg);filter:brightness(1.2)}
+.floor-modal__card.is-opened .floor-door-art{cursor:help;pointer-events:auto}.floor-modal__card.is-opened .floor-door__leaf{cursor:help}.floor-modal__card.is-opened .floor-door__leaf{filter:brightness(1.28) drop-shadow(8px 0 24px rgba(221,180,174,.22))}
 .floor-modal__card.is-opened .floor-door__crack{width:30px;opacity:1;box-shadow:0 0 42px 19px rgba(221,180,174,.62)}
 .floor-modal__card.is-opened .floor-modal__content{opacity:.18;transition:opacity .8s ease}
 .floor-modal__card.is-opened .floor-modal__inscription{opacity:1}
 .floor-code-form[hidden],#floorCodeForm[hidden]{display:none}
 .floor-cursor-question{position:fixed;z-index:120;left:0;top:0;pointer-events:none;opacity:0;transform:translateY(3px) scale(.8);color:rgba(224,190,198,.9);font:italic 17px Georgia,serif;text-shadow:0 0 9px rgba(221,180,174,.65);transition:opacity .16s ease,transform .16s ease}
 .floor-cursor-question.is-visible{opacity:.9;transform:translateY(0) scale(1)}
-@media(prefers-reduced-motion:reduce){.floor-modal__card.is-opened .floor-door-art{transform:none}.floor-cursor-question{transition:none}}
+@media(prefers-reduced-motion:reduce){.floor-modal__card.is-opened .floor-door__leaf{transform:none}.floor-cursor-question{transition:none}}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -336,11 +336,13 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
   <section class="floor-modal__card" id="floorModalCard" role="dialog" aria-modal="true" aria-labelledby="floorModalTitle">
     <div class="floor-scene">
       <div class="floor-door-art" id="floorDoorArt" tabindex="-1" role="link" aria-label="Проход за дверью">
-        <span class="floor-door__plate">ARCHIVE // 02</span>
-        <span class="floor-door__panel"></span>
-        <span class="floor-door__seal" data-t="floorSeal"></span>
-        <span class="floor-door__crack"></span>
-        <span class="floor-door__handle"></span>
+        <div class="floor-door__leaf">
+          <span class="floor-door__plate">ARCHIVE // 02</span>
+          <span class="floor-door__panel"></span>
+          <span class="floor-door__seal" data-t="floorSeal"></span>
+          <span class="floor-door__crack"></span>
+          <span class="floor-door__handle"></span>
+        </div>
       </div>
       <span class="floor-scene__floor"></span>
     </div>
