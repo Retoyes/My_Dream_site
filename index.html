@@ -207,6 +207,45 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 .go--ghost:hover{border-color:var(--rose);background:#16254d}
 .ico{opacity:.9}
 
+
+/* The sealed entrance to the old archive. */
+.floor-door-trigger{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 12px;border:1px solid rgba(154,151,173,.18);
+  background:linear-gradient(110deg,rgba(16,27,56,.62),rgba(80,28,50,.18));
+  color:var(--dim);font:11px ui-monospace,Consolas,monospace;
+  letter-spacing:.08em;transition:border-color .25s ease,color .25s ease,box-shadow .25s ease;
+}
+.floor-door-trigger::before{
+  content:"";display:inline-block;width:10px;height:17px;
+  border:1px solid #68758f;background:linear-gradient(90deg,#101b38 78%,#c58a9e 78%);
+  opacity:.7;box-shadow:2px 0 7px rgba(197,138,158,.12);
+}
+.floor-door-trigger:hover{color:var(--text);border-color:rgba(197,138,158,.5);box-shadow:0 0 18px rgba(80,28,50,.16)}
+.floor-modal{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  padding:18px;background:rgba(3,5,12,.84);backdrop-filter:blur(5px);
+}
+.floor-modal[hidden]{display:none}
+.floor-modal__card{
+  width:min(100%,390px);padding:24px;background:linear-gradient(155deg,#121d3a,#090e1d 78%);
+  border:1px solid rgba(197,138,158,.34);box-shadow:0 22px 70px #000c, inset 0 1px rgba(232,225,230,.04);
+}
+.floor-modal__eyebrow{color:#77839d;font:9px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.2em;margin-bottom:12px}
+.floor-modal__title{font:400 25px/1.2 Georgia,serif;margin-bottom:8px}
+.floor-modal__hint{color:var(--dim);font:13px/1.6 Georgia,serif;margin-bottom:18px}
+.floor-modal__input{
+  display:block;width:100%;padding:11px 12px;background:#070b16;border:1px solid #394666;
+  color:var(--text);font:16px ui-monospace,Consolas,monospace;letter-spacing:.28em;
+  outline:none;transition:border-color .2s ease,box-shadow .2s ease;
+}
+.floor-modal__input:focus{border-color:var(--rose);box-shadow:0 0 0 2px rgba(201,113,143,.12)}
+.floor-modal__actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.floor-modal__actions button{border:1px solid rgba(154,151,173,.24);padding:7px 12px;font:11px ui-monospace,Consolas,monospace}
+.floor-modal__actions .floor-submit{border-color:rgba(201,113,143,.55);color:var(--text);background:rgba(80,28,50,.28)}
+.floor-modal__message{min-height:18px;margin-top:12px;color:#c58a9e;font:11px/1.5 ui-monospace,Consolas,monospace}
+@media(prefers-reduced-motion:reduce){.floor-door-trigger{transition:none}.floor-modal__input{transition:none}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="admin/admin-panel.css">
@@ -275,7 +314,25 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 </section>
 </main>
 
-<footer><a href="https://retoyes.github.io/Special/" data-t="floor"></a></footer>
+<footer><button class="floor-door-trigger" id="floorDoorBtn" type="button" data-t="floor"></button></footer>
+
+<div class="floor-modal" id="floorModal" hidden>
+  <section class="floor-modal__card" role="dialog" aria-modal="true" aria-labelledby="floorModalTitle">
+    <p class="floor-modal__eyebrow">ARCHIVE ACCESS // 02</p>
+    <h2 class="floor-modal__title" id="floorModalTitle" data-t="floorTitle"></h2>
+    <p class="floor-modal__hint" data-t="floorPrompt"></p>
+    <form id="floorCodeForm">
+      <label class="floor-modal__eyebrow" for="floorCodeInput" data-t="floorCodeLabel"></label>
+      <input class="floor-modal__input" id="floorCodeInput" type="password" inputmode="numeric"
+        autocomplete="off" maxlength="6" pattern="[0-9]{6}" required>
+      <p class="floor-modal__message" id="floorModalMessage" role="status" aria-live="polite"></p>
+      <div class="floor-modal__actions">
+        <button type="button" id="floorModalClose" data-t="floorClose"></button>
+        <button class="floor-submit" type="submit" data-t="floorSubmit"></button>
+      </div>
+    </form>
+  </section>
+</div>
 <script>
 window.RETOYES_SUPABASE_URL = window.RETOYES_SUPABASE_URL || "https://xzqgikrzxvlmgqaiziag.supabase.co";
 window.RETOYES_SUPABASE_ANON_KEY = window.RETOYES_SUPABASE_ANON_KEY || "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
@@ -288,9 +345,9 @@ if (window.supabase && !window.retoyesSupabase) {
 }
 
 const T={
-ru:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Музыка →",guestbook:"Гостевая →",memories:"Воспоминания →",friends:"Друзья →",works:"Работы →",lead:"Тихий уголок, где остаётся то, что хочется помнить.",now:"Сейчас",doing:"Занимаюсь",dream:"сайтом мечты",listen:"Слушаю",play:"Играю",games:"прохожу Cyberpunk, играю в Dota",also:"А ещё",burn:"пытаюсь не выгореть",discord:"Дверь приоткрыта.",soon:"Приглашение скоро появится.",traces:"Последние следы",u1:"Появился первый макет новой главной.",u2:"Выбраны цвета ночи.",u3:"Старый сайт решено сохранить.",floor:"2-й этаж закрыт"},
-uk:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Музика →",guestbook:"Гостьова →",memories:"Спогади →",friends:"Друзі →",works:"Роботи →",lead:"Тихий куточок, де лишається те, що хочеться пам'ятати.",now:"Зараз",doing:"Займаюся",dream:"сайтом мрії",listen:"Слухаю",play:"Граю",games:"проходжу Cyberpunk, граю в Dota",also:"А ще",burn:"намагаюся не вигоріти",discord:"Двері прочинені.",soon:"Запрошення скоро з'явиться.",traces:"Останні сліди",u1:"З'явився перший макет нової головної.",u2:"Обрано кольори ночі.",u3:"Старий сайт вирішено зберегти.",floor:"2-й поверх зачинено"},
-en:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Music →",guestbook:"Guestbook →",memories:"Memories →",friends:"Friends →",works:"Works →",lead:"A quiet corner that keeps what we want to remember.",now:"Now",doing:"Working on",dream:"my dream website",listen:"Listening to",play:"Playing",games:"working through Cyberpunk, playing Dota",also:"Also",burn:"trying not to burn out",discord:"The door is ajar.",soon:"An invite is coming soon.",traces:"Latest traces",u1:"The first draft of the new home page appeared.",u2:"The colours of the night were chosen.",u3:"We decided to keep the old site.",floor:"2nd floor is closed"}};
+ru:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Музыка →",guestbook:"Гостевая →",memories:"Воспоминания →",friends:"Друзья →",works:"Работы →",lead:"Тихий уголок, где остаётся то, что хочется помнить.",now:"Сейчас",doing:"Занимаюсь",dream:"сайтом мечты",listen:"Слушаю",play:"Играю",games:"прохожу Cyberpunk, играю в Dota",also:"А ещё",burn:"пытаюсь не выгореть",discord:"Дверь приоткрыта.",soon:"Приглашение скоро появится.",traces:"Последние следы",u1:"Появился первый макет новой главной.",u2:"Выбраны цвета ночи.",u3:"Старый сайт решено сохранить.",floor:"2-й этаж закрыт",floorTitle:"Второй этаж",floorPrompt:"Дверь не заперта. Она просто ждёт правильную последовательность.",floorCodeLabel:"КОД ДОСТУПА",floorSubmit:"Открыть",floorClose:"Закрыть",floorWrong:"Код не подошёл."},
+uk:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Музика →",guestbook:"Гостьова →",memories:"Спогади →",friends:"Друзі →",works:"Роботи →",lead:"Тихий куточок, де лишається те, що хочеться пам'ятати.",now:"Зараз",doing:"Займаюся",dream:"сайтом мрії",listen:"Слухаю",play:"Граю",games:"проходжу Cyberpunk, граю в Dota",also:"А ще",burn:"намагаюся не вигоріти",discord:"Двері прочинені.",soon:"Запрошення скоро з'явиться.",traces:"Останні сліди",u1:"З'явився перший макет нової головної.",u2:"Обрано кольори ночі.",u3:"Старий сайт вирішено зберегти.",floor:"2-й поверх зачинено",floorTitle:"Другий поверх",floorPrompt:"Двері не замкнені. Вони просто чекають на правильну послідовність.",floorCodeLabel:"КОД ДОСТУПУ",floorSubmit:"Відчинити",floorClose:"Закрити",floorWrong:"Код не підійшов."},
+en:{navGuestbook:"Guestbook",navMemories:"Memories",navFriends:"Friends",navWorks:"Works",music:"Music →",guestbook:"Guestbook →",memories:"Memories →",friends:"Friends →",works:"Works →",lead:"A quiet corner that keeps what we want to remember.",now:"Now",doing:"Working on",dream:"my dream website",listen:"Listening to",play:"Playing",games:"working through Cyberpunk, playing Dota",also:"Also",burn:"trying not to burn out",discord:"The door is ajar.",soon:"An invite is coming soon.",traces:"Latest traces",u1:"The first draft of the new home page appeared.",u2:"The colours of the night were chosen.",u3:"We decided to keep the old site.",floor:"2nd floor is closed",floorTitle:"The Second Floor",floorPrompt:"The door is not locked. It is only waiting for the right sequence.",floorCodeLabel:"ACCESS CODE",floorSubmit:"Open",floorClose:"Close",floorWrong:"The code was not accepted."}};
 function setLang(l){
 document.documentElement.lang=l;
 document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
@@ -299,6 +356,42 @@ try{localStorage.setItem("lang",l)}catch(e){}
 window.dispatchEvent(new Event("languagechange"));
 }
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+const floorModal=document.getElementById("floorModal");
+const floorDoorBtn=document.getElementById("floorDoorBtn");
+const floorCodeInput=document.getElementById("floorCodeInput");
+const floorCodeForm=document.getElementById("floorCodeForm");
+const floorModalMessage=document.getElementById("floorModalMessage");
+const floorModalClose=document.getElementById("floorModalClose");
+let floorPreviousFocus=null;
+function closeFloorModal(){
+  floorModal.hidden=true;
+  floorModalMessage.textContent="";
+  if(floorPreviousFocus&&typeof floorPreviousFocus.focus==="function")floorPreviousFocus.focus({preventScroll:true});
+}
+floorDoorBtn.addEventListener("click",()=>{
+  floorPreviousFocus=document.activeElement;
+  floorModal.hidden=false;
+  floorCodeInput.value="";
+  floorModalMessage.textContent="";
+  floorCodeInput.focus();
+});
+floorModalClose.addEventListener("click",closeFloorModal);
+floorModal.addEventListener("click",event=>{if(event.target===floorModal)closeFloorModal()});
+floorCodeForm.addEventListener("submit",event=>{
+  event.preventDefault();
+  if(floorCodeInput.value==="472916"){
+    floorModalMessage.textContent="";
+    window.location.href="https://retoyes.github.io/Special/";
+    return;
+  }
+  floorModalMessage.textContent=T[document.documentElement.lang]?.floorWrong||T.ru.floorWrong;
+  floorCodeInput.select();
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&!floorModal.hidden){event.preventDefault();closeFloorModal()}
+});
+
 let saved;try{saved=localStorage.getItem("lang")}catch(e){}
 setLang(T[saved]?saved:"ru");
 
