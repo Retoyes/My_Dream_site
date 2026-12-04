@@ -3099,8 +3099,8 @@ function createStickerEditor(entry, layer) {
   tools.className = "sticker-editor-tools";
   const selected = getEntryStickers(entryId).find(item => String(item.id) === String(selectedStickerByEntryId.get(entryId)));
   const toolDefs = [
-    ["stickerRotateLeft", "rotate", -8],
-    ["stickerRotateRight", "rotate", 8],
+    ["stickerRotateLeft", "rotation", -8],
+    ["stickerRotateRight", "rotation", 8],
     ["stickerSmaller", "scale", -.1],
     ["stickerLarger", "scale", .1]
   ];
