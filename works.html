@@ -1706,10 +1706,25 @@ function buildNullQuestCard(idx) {
 
   const note = document.createElement("span");
   note.className = "null-quest-note";
-  note.textContent = "∅";
+  note.textContent = "Corners become distorted in reflections, echoes take shapes, and voices still calling those who forgot.";
 
-  let hideTimer;
-  trigger.addEventListener("click", () => {
+  const morsePattern = ["short", "short", "short", "long", "long", "long", "short", "short", "short"];
+  let pressStartedAt = 0;
+  let lastSignalAt = 0;
+  let sequence = [];
+  let sequenceTimer = null;
+  let hideTimer = null;
+  let activePointerId = null;
+  let activeKey = null;
+
+  function resetMorseSequence() {
+    sequence = [];
+    lastSignalAt = 0;
+    window.clearTimeout(sequenceTimer);
+    sequenceTimer = null;
+  }
+
+  function revealQuestDigit() {
     const digit = trigger.querySelector(".null-quest-digit");
     try { localStorage.setItem("retoyes_quest_digit_works", "1"); } catch (e) {}
     digit.textContent = "6";
@@ -1721,6 +1736,78 @@ function buildNullQuestCard(idx) {
       card.classList.remove("is-revealing");
       digit.textContent = "";
     }, 1800);
+  }
+
+  function registerMorseSignal(duration) {
+    const now = Date.now();
+    if (lastSignalAt && now - lastSignalAt > 1700) resetMorseSequence();
+
+    let signal = null;
+    if (duration >= 70 && duration <= 300) signal = "short";
+    else if (duration >= 450 && duration <= 1200) signal = "long";
+
+    if (!signal) {
+      resetMorseSequence();
+      return;
+    }
+
+    sequence.push(signal);
+    lastSignalAt = now;
+    window.clearTimeout(sequenceTimer);
+
+    if (sequence.length === morsePattern.length) {
+      const correct = sequence.every((part, index) => part === morsePattern[index]);
+      resetMorseSequence();
+      if (correct) revealQuestDigit();
+      return;
+    }
+
+    if (sequence.length > morsePattern.length) {
+      resetMorseSequence();
+      return;
+    }
+
+    sequenceTimer = window.setTimeout(resetMorseSequence, 1700);
+  }
+
+  trigger.addEventListener("pointerdown", event => {
+    if (event.button !== 0) return;
+    activePointerId = event.pointerId;
+    pressStartedAt = Date.now();
+    try { trigger.setPointerCapture(event.pointerId); } catch (e) {}
+  });
+
+  trigger.addEventListener("pointerup", event => {
+    if (activePointerId !== event.pointerId) return;
+    const duration = Date.now() - pressStartedAt;
+    activePointerId = null;
+    registerMorseSignal(duration);
+  });
+
+  trigger.addEventListener("pointercancel", () => {
+    activePointerId = null;
+    resetMorseSequence();
+  });
+
+  trigger.addEventListener("keydown", event => {
+    if ((event.key !== " " && event.key !== "Enter") || event.repeat || activeKey) return;
+    event.preventDefault();
+    activeKey = event.key;
+    pressStartedAt = Date.now();
+  });
+
+  trigger.addEventListener("keyup", event => {
+    if (event.key !== activeKey) return;
+    event.preventDefault();
+    const duration = Date.now() - pressStartedAt;
+    activeKey = null;
+    registerMorseSignal(duration);
+  });
+
+  trigger.addEventListener("blur", () => {
+    activePointerId = null;
+    activeKey = null;
+    resetMorseSequence();
   });
   card.append(meta, trigger, note);
   return card;
