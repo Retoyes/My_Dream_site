@@ -42,18 +42,20 @@
   .random-whisper { animation: none; transition: none; }
 }
 
+/* Rare whispers carry a faint icy-blue tint, like a signal from elsewhere. */
 .random-whisper.is-rare {
-  color: rgba(224, 229, 242, .86);
+  color: rgba(174, 199, 226, .94);
   text-shadow:
-    0 1px 12px rgba(8, 10, 22, .95),
-    0 0 22px rgba(145, 177, 211, .22);
+    0 1px 12px rgba(8, 10, 22, .96),
+    0 0 18px rgba(112, 166, 211, .24),
+    0 0 28px rgba(145, 177, 211, .12);
 }
 .random-whisper.is-rare::after {
   content: attr(data-text);
   position: absolute;
   inset: 0;
-  color: rgba(151, 190, 224, .24);
-  text-shadow: 1px 0 rgba(190, 145, 190, .18);
+  color: rgba(151, 190, 224, .30);
+  text-shadow: 1px 0 rgba(190, 145, 190, .20);
   opacity: 0;
   pointer-events: none;
   animation: whisper-glitch 6.5s steps(1, end) infinite;
