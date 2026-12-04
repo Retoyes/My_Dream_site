@@ -1371,7 +1371,7 @@ function buildWorkCard(w, idx) {
   card.style.animationDelay = `${Math.min(idx, 8) * 40}ms`;
 
   const author = profilesMap.get(w.author_id);
-  const accent = author && isSafeCssColor(author.accent_color) ? cleanText(author.accent_color) : "var(--rose)";
+  const accent = author && isSafeCssColor(author.accent_color) ? cleanText(author.accent_color) : (getComputedStyle(document.documentElement).getPropertyValue("--rose").trim() || "#C9718F");
   card.style.setProperty("--card-accent", accent);
 
   const topMeta = document.createElement("div");
