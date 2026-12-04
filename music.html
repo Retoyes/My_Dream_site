@@ -34,19 +34,19 @@ section{padding:44px 0 18px}
 section:has(> h1[data-t="h"]){position:relative}
 .music-quest-glitch{
   position:absolute;right:8px;top:22px;width:25px;height:20px;padding:0;
-  border:0;background:transparent;opacity:.15;cursor:pointer;
+  border:0;background:transparent;opacity:.07;cursor:pointer;
   transition:opacity .25s ease,filter .25s ease;
 }
 .music-quest-glitch::before,.music-quest-glitch::after{
   content:"";position:absolute;left:2px;right:2px;height:3px;
   background:linear-gradient(90deg,transparent 0 8%,rgba(154,166,194,.9) 8% 72%,transparent 72%);
-  filter:drop-shadow(2px 0 rgba(201,113,143,.65));
-  animation:music-quest-flicker 8.5s steps(1,end) infinite;
+  filter:drop-shadow(1px 0 rgba(201,113,143,.28));
+  animation:music-quest-flicker 15s steps(1,end) infinite;
 }
 .music-quest-glitch::before{top:5px}
 .music-quest-glitch::after{top:12px;left:7px;right:0;animation-delay:2.7s}
 .music-quest-glitch:hover,.music-quest-glitch:focus-visible{
-  opacity:.68;filter:drop-shadow(0 0 5px rgba(154,166,194,.45));
+  opacity:.38;filter:drop-shadow(0 0 3px rgba(154,166,194,.25));
 }
 .music-quest-digit{
   position:absolute;right:30px;top:3px;color:rgba(197,138,158,.92);
@@ -55,9 +55,9 @@ section:has(> h1[data-t="h"]){position:relative}
 }
 .music-quest-glitch.is-revealing .music-quest-digit{opacity:1}
 @keyframes music-quest-flicker{
-  0%,8%,10%,42%,44%,100%{opacity:.08;transform:translateX(0)}
-  9%{opacity:.8;transform:translateX(-2px) scaleX(.78)}
-  43%{opacity:.55;transform:translateX(2px) scaleX(1.08)}
+  0%,8%,10%,42%,44%,100%{opacity:.025;transform:translateX(0)}
+  9%{opacity:.22;transform:translateX(-1px) scaleX(.9)}
+  43%{opacity:.13;transform:translateX(1px) scaleX(1.03)}
 }
 @media(prefers-reduced-motion:reduce){
   .music-quest-glitch::before,.music-quest-glitch::after{animation:none}
