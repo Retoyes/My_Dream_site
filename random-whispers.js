@@ -149,9 +149,20 @@
     }
 
     // Only roll for a whisper after confirming that a clear position exists.
-    // Rare: 0.8% per eligible page load. Ordinary: 30%.
-    const isRare = Boolean(rarePool && Math.random() < 0.008);
-    if (!isRare && Math.random() > 0.30) {
+    // Rare: 0.4% per eligible page load. Ordinary: 15%.
+    const isRare = Boolean(rarePool && Math.random() < 0.004);
+    if (!isRare && Math.random() > 0.15) {
+      whisper.remove();
+      return;
+    }
+
+    const atmosphereEvents = window.RETOYES_ATMOSPHERE || (window.RETOYES_ATMOSPHERE = {
+      active: null,
+      claim(name) { if (this.active) return false; this.active = name; return true; },
+      release(name) { if (this.active === name) this.active = null; },
+      isBusy() { return Boolean(this.active); }
+    });
+    if (!atmosphereEvents.claim("whisper")) {
       whisper.remove();
       return;
     }
@@ -172,7 +183,10 @@
       if (removed) return;
       removed = true;
       whisper.classList.add("is-leaving");
-      window.setTimeout(() => whisper.remove(), 420);
+      window.setTimeout(() => {
+        whisper.remove();
+        atmosphereEvents.release("whisper");
+      }, 420);
     };
 
     whisper.addEventListener("pointerenter", remove, { once: true });
