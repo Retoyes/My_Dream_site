@@ -68,7 +68,7 @@
         stop.disabled = true;
         status.textContent = "Завершаю...";
         try {
-          const { error } = await client().from(TABLE).update({ is_active:false }).eq("id", active.id);
+          const { error } = await client().from(TABLE).delete().eq("id", active.id);
           if (error) throw error;
           status.textContent = "Трансляция завершена.";
           await refresh();
