@@ -316,6 +316,36 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   color:var(--text);
 }
 
+/* The last key is hidden in a card that should not be here. */
+.null-quest-card{
+  border-color:#4668b544;
+  border-top-color:#68758f;
+  background:linear-gradient(180deg,rgba(11,17,34,.97),rgba(7,10,20,.98));
+  box-shadow:0 10px 26px #00000055;
+}
+.null-quest-card:hover{
+  border-color:#68758f88;
+  box-shadow:0 12px 30px #00000077;
+}
+.null-quest-trigger{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:0;border:0;background:transparent;color:#8994ad;
+  font:400 22px/1.25 ui-monospace,Consolas,monospace;
+  letter-spacing:.12em;cursor:help;
+}
+.null-quest-trigger:hover{color:#b7bfd2}
+.null-quest-note{
+  display:block;margin-top:12px;color:#737d96;
+  font:italic 13px/1.5 Georgia,serif;opacity:.72;
+}
+.null-quest-digit{
+  display:inline-block;min-width:12px;color:#c58a9e;
+  font:12px ui-monospace,Consolas,monospace;letter-spacing:.08em;
+  opacity:0;transition:opacity .35s ease;
+}
+.null-quest-card.is-revealing .null-quest-digit{opacity:1}
+@media(prefers-reduced-motion:reduce){.null-quest-digit{transition:none}}
+
 .work-title{
   font:400 21px/1.25 Georgia,serif;
   color:var(--text);
@@ -1646,6 +1676,64 @@ function renderBoard() {
   list.forEach((w, idx) => {
     worksBoard.appendChild(buildWorkCard(w, idx));
   });
+
+  if (catFilter === "all" && !searchQuery.trim()) {
+    worksBoard.appendChild(buildNullQuestCard(list.length));
+  }
+}
+
+function buildNullQuestCard(idx) {
+  const card = document.createElement("article");
+  card.className = "work-card style-terminal null-quest-card";
+  card.style.setProperty("--tilt", "0.3deg");
+  card.style.animationDelay = `${Math.min(idx, 8) * 40}ms`;
+
+  const meta = document.createElement("div");
+  meta.className = "work-top-meta";
+  const label = document.createElement("span");
+  label.className = "work-author";
+  label.textContent = "ARCHIVE // ?";
+  const badge = document.createElement("span");
+  badge.className = "cat-badge";
+  badge.textContent = "—";
+  meta.append(label, badge);
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "null-quest-trigger";
+  trigger.setAttribute("aria-label", "NULL");
+  trigger.innerHTML = '<span>NULL</span><span class="null-quest-digit" aria-live="polite"></span>';
+
+  const note = document.createElement("span");
+  note.className = "null-quest-note";
+  const notes = {
+    ru: "запись существует, содержимое отсутствует",
+    uk: "запис існує, вміст відсутній",
+    en: "record exists, contents are missing"
+  };
+  const setNote = () => {
+    note.textContent = notes[lang] || notes.ru;
+  };
+  setNote();
+
+  let hideTimer;
+  trigger.addEventListener("click", () => {
+    const digit = trigger.querySelector(".null-quest-digit");
+    try { localStorage.setItem("retoyes_quest_digit_works", "1"); } catch (e) {}
+    digit.textContent = "6";
+    card.classList.remove("is-revealing");
+    void card.offsetWidth;
+    card.classList.add("is-revealing");
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(() => {
+      card.classList.remove("is-revealing");
+      digit.textContent = "";
+    }, 1800);
+  });
+  window.addEventListener("languagechange", setNote);
+
+  card.append(meta, trigger, note);
+  return card;
 }
 
 async function loadBoard() {
