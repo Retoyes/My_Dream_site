@@ -4,7 +4,7 @@
   --atmosphere-wine:rgba(80,28,50,.20);
   --atmosphere-edge:rgba(2,4,12,.38);
   --atmosphere-line:rgba(154,151,173,.16);
-  --atmosphere-accent:rgba(201,113,143,.34);
+  --atmosphere-accent:color-mix(in srgb,var(--rose) 34%,transparent);
 }
 
 body{
