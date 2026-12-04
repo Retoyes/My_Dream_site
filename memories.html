@@ -459,7 +459,7 @@ const CATEGORIES = ["all", "friends", "games", "moments", "events", "other"];
 const I18N = {
   ru: {
     home: "← на главную",
-    navMemories: "Memories",
+    navMemories: "Воспоминания",
     navGuestbook: "Guestbook",
     navFriends: "Friends",
     navWorks: "Our Works",
@@ -476,7 +476,7 @@ const I18N = {
     cornerOpenWorks: "Our Works",
     cornerOpenMemories: "Memories",
     cornerOpenGuestbook: "Guestbook",
-    title: "Memories",
+    title: "Воспоминания",
     lead: "Некоторые моменты не хочется оставлять только в прошлом.",
     prevPage: "Назад", nextPage: "Вперёд",
     submitHint: "Есть смешная история, цитата или момент, который стоит сохранить? Поделись им с друзьями.",
@@ -550,7 +550,7 @@ const I18N = {
   },
   uk: {
     home: "← на головну",
-    navMemories: "Memories",
+    navMemories: "Спогади",
     navGuestbook: "Guestbook",
     navFriends: "Friends",
     navWorks: "Our Works",
@@ -567,7 +567,7 @@ const I18N = {
     cornerOpenWorks: "Our Works",
     cornerOpenMemories: "Memories",
     cornerOpenGuestbook: "Guestbook",
-    title: "Memories",
+    title: "Спогади",
     lead: "Деякі моменти не хочеться залишати лише в минулому.",
     prevPage: "Назад", nextPage: "Далі",
     submitHint: "Є кумедна історія, цитата або момент, який варто зберегти? Поділися ним із друзями.",
@@ -1843,6 +1843,7 @@ cmsForm.addEventListener("submit", async (event) => {
 
 function applyTranslations() {
   document.documentElement.lang = lang;
+  document.title = `RETOYES — ${t("title")}`;
 
   document.querySelectorAll("[data-t]").forEach(el => {
     const key = el.dataset.t;
