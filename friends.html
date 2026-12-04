@@ -225,20 +225,22 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   color:transparent;cursor:help;background:transparent;z-index:2;
 }
 .friend-quest-trigger::before{
-  content:"";position:absolute;width:13px;height:13px;border-radius:50%;
-  left:31px;top:15px;background:rgba(190,202,225,.0);
-  box-shadow:0 17px 0 5px rgba(190,202,225,0);
-  opacity:0;transform:translate(3px,2px);transition:opacity .35s ease,background .35s ease,box-shadow .35s ease;
+  content:"";position:absolute;width:9px;height:9px;border-radius:50%;
+  left:78px;top:10px;background:rgba(190,202,225,0);
+  box-shadow:0 13px 0 3px rgba(190,202,225,0);
+  opacity:0;transform:translateY(2px);
+  transition:opacity .35s ease,background .35s ease,box-shadow .35s ease;
 }
 .friend-quest-avatar:hover .friend-quest-trigger::before,
 .friend-quest-avatar:focus-within .friend-quest-trigger::before{
-  opacity:.42;background:rgba(190,202,225,.55);
-  box-shadow:0 17px 0 5px rgba(190,202,225,.22);
+  opacity:.48;background:rgba(190,202,225,.62);
+  box-shadow:0 13px 0 3px rgba(190,202,225,.25);
 }
 .friend-quest-trigger .friend-quest-digit{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  border-radius:50%;background:#090d19d9;color:#e8e1e6;
-  font:24px ui-monospace,Consolas,monospace;opacity:0;transition:opacity .15s ease;
+  position:absolute;left:76px;top:28px;width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:#090d19e8;color:#e8e1e6;
+  font:13px ui-monospace,Consolas,monospace;opacity:0;transition:opacity .15s ease;
 }
 .friend-quest-trigger.is-revealing .friend-quest-digit{opacity:1}
 @media(prefers-reduced-motion:reduce){.friend-quest-trigger::before,.friend-quest-trigger .friend-quest-digit{transition:none}}
