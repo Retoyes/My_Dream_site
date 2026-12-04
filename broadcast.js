@@ -29,9 +29,9 @@
     if (host) return host;
     const style = document.createElement("style");
     style.textContent = `
-      #retoyesBroadcast{position:fixed;z-index:95;top:0;left:0;width:100%;transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .45s ease,opacity .35s ease}
+      #retoyesBroadcast{position:fixed;z-index:55;top:0;left:0;width:100%;transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .45s ease,opacity .35s ease}
       #retoyesBroadcast.is-visible{transform:translateY(0);opacity:1;pointer-events:auto}
-      #retoyesBroadcast .rb-shell{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;min-height:48px;padding:8px 16px;background:linear-gradient(100deg,rgba(8,14,29,.72),rgba(25,22,42,.64));border-bottom:1px solid rgba(154,166,194,.38);box-shadow:0 7px 22px rgba(0,0,0,.16);backdrop-filter:blur(8px) saturate(125%)}
+      #retoyesBroadcast .rb-shell{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;min-height:48px;padding:8px 16px;background:linear-gradient(100deg,rgba(8,14,29,.12),rgba(25,22,42,.09));border-bottom:1px solid rgba(154,166,194,.10);box-shadow:0 4px 14px rgba(0,0,0,.045);backdrop-filter:blur(2px) saturate(110%)}
       #retoyesBroadcast .rb-top{display:flex;align-items:center;gap:8px;white-space:nowrap;color:rgba(165,181,211,.82);font:9px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.13em}
       #retoyesBroadcast .rb-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#a2b2d1;box-shadow:0 0 9px rgba(139,159,197,.65)}
       #retoyesBroadcast .rb-viewport{min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
