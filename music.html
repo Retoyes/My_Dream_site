@@ -31,6 +31,38 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 h1{font:400 clamp(44px,9vw,84px)/1.1 Georgia,serif;letter-spacing:.06em}
 h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 section{padding:44px 0 18px}
+section:has(> h1[data-t="h"]){position:relative}
+.music-quest-glitch{
+  position:absolute;right:8px;top:22px;width:25px;height:20px;padding:0;
+  border:0;background:transparent;opacity:.15;cursor:pointer;
+  transition:opacity .25s ease,filter .25s ease;
+}
+.music-quest-glitch::before,.music-quest-glitch::after{
+  content:"";position:absolute;left:2px;right:2px;height:3px;
+  background:linear-gradient(90deg,transparent 0 8%,rgba(154,166,194,.9) 8% 72%,transparent 72%);
+  filter:drop-shadow(2px 0 rgba(201,113,143,.65));
+  animation:music-quest-flicker 8.5s steps(1,end) infinite;
+}
+.music-quest-glitch::before{top:5px}
+.music-quest-glitch::after{top:12px;left:7px;right:0;animation-delay:2.7s}
+.music-quest-glitch:hover,.music-quest-glitch:focus-visible{
+  opacity:.68;filter:drop-shadow(0 0 5px rgba(154,166,194,.45));
+}
+.music-quest-digit{
+  position:absolute;right:30px;top:3px;color:rgba(197,138,158,.92);
+  font:11px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;
+  opacity:0;white-space:nowrap;transition:opacity .35s ease;
+}
+.music-quest-glitch.is-revealing .music-quest-digit{opacity:1}
+@keyframes music-quest-flicker{
+  0%,8%,10%,42%,44%,100%{opacity:.08;transform:translateX(0)}
+  9%{opacity:.8;transform:translateX(-2px) scaleX(.78)}
+  43%{opacity:.55;transform:translateX(2px) scaleX(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  .music-quest-glitch::before,.music-quest-glitch::after{animation:none}
+  .music-quest-glitch,.music-quest-digit{transition:none}
+}
 footer{padding-top:50px;padding-bottom:40px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer a{color:var(--dim)}
 footer a:hover{color:var(--rose)}
@@ -267,7 +299,10 @@ main{padding-top:50px}
 
 <main>
 <a href="index.html" data-t="home"></a>
-<section><h1 data-t="h"></h1><p class="intro" data-t="i"></p></section>
+<section><h1 data-t="h"></h1><p class="intro" data-t="i"></p>
+  <button type="button" class="music-quest-glitch" id="musicQuestGlitch"
+    aria-label="Странное искажение"><span class="music-quest-digit" aria-live="polite"></span></button>
+</section>
 
 <div class="cabinet-section">
   <div class="cabinet" aria-labelledby="ch1Title">
@@ -1473,6 +1508,36 @@ let savedLang = null;
 try { savedLang = localStorage.getItem("lang"); } catch (e) {}
 lang = savedLang && U[savedLang] ? savedLang : "ru";
 setLang(lang);
+
+/* A brief interface glitch hides the second digit of the site-wide quest. */
+(() => {
+  const glitch = document.getElementById("musicQuestGlitch");
+  if (!glitch) return;
+  const digit = glitch.querySelector(".music-quest-digit");
+  const labels = {
+    ru: "Странное искажение",
+    uk: "Дивне спотворення",
+    en: "A strange glitch"
+  };
+  let hideDigitTimer;
+  const updateLabel = () => {
+    glitch.setAttribute("aria-label", labels[lang] || labels.ru);
+  };
+  updateLabel();
+  glitch.addEventListener("click", () => {
+    digit.textContent = "7";
+    glitch.classList.remove("is-revealing");
+    void glitch.offsetWidth;
+    glitch.classList.add("is-revealing");
+    window.clearTimeout(hideDigitTimer);
+    hideDigitTimer = window.setTimeout(() => {
+      glitch.classList.remove("is-revealing");
+      digit.textContent = "";
+    }, 1800);
+    try { localStorage.setItem("retoyes_quest_digit_music", "1"); } catch (e) {}
+  });
+  window.addEventListener("languagechange", updateLabel);
+})();
 
 (async () => {
   await loadTracks();
