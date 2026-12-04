@@ -32,28 +32,29 @@ section{padding:44px 0 24px}
 .memory-quest-section{position:relative}
 .memory-quest-reflection{
   position:absolute;right:2px;bottom:-9px;width:78px;height:48px;padding:0;
-  border:0;background:transparent;cursor:crosshair;overflow:hidden;
-  color:rgba(201,160,177,.95);isolation:isolate;
+  border:0;background:transparent;cursor:pointer;overflow:hidden;
+  color:rgba(181,195,220,.8);isolation:isolate;
 }
 .memory-quest-reflection::before{
   content:"";position:absolute;left:var(--reflect-x,50%);top:var(--reflect-y,50%);
-  width:32px;height:17px;transform:translate(-50%,-50%) rotate(-11deg);
-  border:1px solid rgba(181,195,220,.17);border-radius:50%;
-  background:radial-gradient(ellipse at 38% 35%,rgba(205,218,239,.22),rgba(142,160,193,.06) 48%,transparent 76%);
-  box-shadow:0 0 10px rgba(160,178,210,.08);
+  width:13px;height:19px;transform:translate(5px,5px) rotate(-9deg);
+  clip-path:polygon(0 0,0 100%,28% 74%,47% 100%,62% 92%,44% 68%,79% 66%);
+  background:rgba(174,190,218,.13);
+  filter:blur(.35px);
   transition:left .08s linear,top .08s linear;
 }
 .memory-quest-reflection::after{
   content:"";position:absolute;left:var(--reflect-x,50%);top:var(--reflect-y,50%);
-  width:19px;height:1px;transform:translate(-50%,-50%) rotate(-11deg);
-  background:linear-gradient(90deg,transparent,rgba(220,228,243,.34),transparent);
-  filter:blur(.25px);transition:left .08s linear,top .08s linear;
+  width:13px;height:19px;transform:translate(7px,7px) rotate(-9deg);
+  clip-path:polygon(0 0,0 100%,28% 74%,47% 100%,62% 92%,44% 68%,79% 66%);
+  background:rgba(174,190,218,.055);
+  filter:blur(1.2px);
+  transition:left .08s linear,top .08s linear;
 }
 .memory-quest-reflection:hover::before,.memory-quest-reflection:focus-visible::before{
-  border-color:rgba(181,195,220,.24);
-  background:radial-gradient(ellipse at 38% 35%,rgba(205,218,239,.28),rgba(142,160,193,.08) 48%,transparent 76%);
+  background:rgba(174,190,218,.18);
 }
-.memory-quest-reflection.is-revealing::before{border-color:rgba(201,160,177,.45)}
+.memory-quest-reflection.is-revealing::before{background:rgba(201,160,177,.32)}
 .memory-quest-digit{
   position:absolute;inset:0;display:grid;place-items:center;z-index:2;
   color:rgba(201,160,177,.95);font:12px/1 ui-monospace,Consolas,monospace;
