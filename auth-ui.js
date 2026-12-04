@@ -273,14 +273,14 @@
     const style = document.createElement("style");
     style.id = "retoyes-corner-auth-styles";
     style.textContent = `
-      .r-account-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 6px 3px 5px;background:rgba(16,27,56,.92);border:1px solid rgba(201,113,143,.45);border-radius:999px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--text,#E8E1E6)}
+      .r-account-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 6px 3px 5px;background:rgba(16,27,56,.92);border:1px solid color-mix(in srgb,var(--rose) 45%,transparent);border-radius:999px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--text,#E8E1E6)}
       .r-corner-btn{display:inline-flex;align-items:center;gap:7px;padding:2px 7px 2px 2px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--text,#E8E1E6);font-family:ui-monospace,Consolas,monospace;font-size:12px;cursor:pointer;transition:border-color .2s ease,background .2s ease}
-      .r-corner-btn:hover{border-color:rgba(201,113,143,.45);background:rgba(80,28,50,.28)}
-      .r-guest-btn{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(201,113,143,.4);background:rgba(16,27,56,.88);color:var(--text,#E8E1E6);font-family:ui-monospace,Consolas,monospace;font-size:12px;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+      .r-corner-btn:hover{border-color:color-mix(in srgb,var(--rose) 45%,transparent);background:rgba(80,28,50,.28)}
+      .r-guest-btn{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--rose) 40%,transparent);background:rgba(16,27,56,.88);color:var(--text,#E8E1E6);font-family:ui-monospace,Consolas,monospace;font-size:12px;cursor:pointer;transition:border-color .2s ease,background .2s ease}
       .r-guest-btn:hover{border-color:var(--rose,#C9718F);background:rgba(80,28,50,.35)}
       .r-exit-btn{padding:2px 7px!important;font-family:ui-monospace,Consolas,monospace!important;font-size:11px!important;border-radius:999px!important;border:1px solid rgba(154,151,173,.3)!important;background:transparent!important;color:var(--dim,#9A97AD)!important;cursor:pointer}
       .r-exit-btn:hover{color:var(--text,#E8E1E6)!important;border-color:var(--rose,#C9718F)!important}
-      .r-mini-ava{width:22px;height:22px;border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;background:#1a2952;color:var(--rose,#C9718F);border:1px solid rgba(201,113,143,.55);font-size:11px;font-weight:700;flex-shrink:0;overflow:hidden}
+      .r-mini-ava{width:22px;height:22px;border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;background:#1a2952;color:var(--rose,#C9718F);border:1px solid color-mix(in srgb,var(--rose) 55%,transparent);font-size:11px;font-weight:700;flex-shrink:0;overflow:hidden}
       .r-mini-ava img{width:100%;height:100%;object-fit:cover;display:block}
       .r-modal-backdrop{position:fixed;inset:0;background:#050811d9;display:flex;align-items:center;justify-content:center;padding:18px;z-index:80;overflow-y:auto}
       .r-modal-backdrop[hidden]{display:none}
