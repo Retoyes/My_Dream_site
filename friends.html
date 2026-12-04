@@ -218,6 +218,30 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   background:#090D19;
   flex-shrink:0;
 }
+.friend-quest-avatar{position:relative;width:72px;height:72px;flex-shrink:0}
+.friend-quest-avatar .friend-avatar,.friend-quest-avatar .friend-avatar-ph{width:72px;height:72px}
+.friend-quest-trigger{
+  position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:50%;
+  color:transparent;cursor:help;background:transparent;z-index:2;
+}
+.friend-quest-trigger::before{
+  content:"";position:absolute;width:13px;height:13px;border-radius:50%;
+  left:31px;top:15px;background:rgba(190,202,225,.0);
+  box-shadow:0 17px 0 5px rgba(190,202,225,0);
+  opacity:0;transform:translate(3px,2px);transition:opacity .35s ease,background .35s ease,box-shadow .35s ease;
+}
+.friend-quest-avatar:hover .friend-quest-trigger::before,
+.friend-quest-avatar:focus-within .friend-quest-trigger::before{
+  opacity:.42;background:rgba(190,202,225,.55);
+  box-shadow:0 17px 0 5px rgba(190,202,225,.22);
+}
+.friend-quest-trigger .friend-quest-digit{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:#090d19d9;color:#e8e1e6;
+  font:24px ui-monospace,Consolas,monospace;opacity:0;transition:opacity .15s ease;
+}
+.friend-quest-trigger.is-revealing .friend-quest-digit{opacity:1}
+@media(prefers-reduced-motion:reduce){.friend-quest-trigger::before,.friend-quest-trigger .friend-quest-digit{transition:none}}
 .friend-avatar-ph{
   width:72px;
   height:72px;
@@ -571,6 +595,9 @@ const I18N = {
     loadError: "Не удалось загрузить профили из Supabase",
     retry: "Повторить",
     viewGuestbookNotes: "Записки в Guestbook →",
+    questFigureLabel: "A strange silhouette",
+    questFigureLabel: "Дивний силует",
+    questFigureLabel: "Странный силуэт",
     editProfileBtn: "Редактировать профиль",
     editProfileTitle: "Мой профиль",
     lblNickname: "Никнейм *",
@@ -922,6 +949,8 @@ function buildFriendCard(p) {
   const head = document.createElement("div");
   head.className = "friend-head";
 
+  const avatarWrap = document.createElement("div");
+  avatarWrap.className = "friend-quest-avatar";
   const avUrl = cleanText(p.avatar_url);
   if (avUrl && isSafeHttpUrl(avUrl)) {
     const img = document.createElement("img");
@@ -930,13 +959,32 @@ function buildFriendCard(p) {
     img.src = avUrl;
     img.alt = nick;
     img.onerror = () => { img.style.display = "none"; };
-    head.appendChild(img);
+    avatarWrap.appendChild(img);
   } else {
     const ph = document.createElement("div");
     ph.className = "friend-avatar-ph";
     ph.textContent = cleanText(p.accent_symbol) || nick.slice(0, 1).toUpperCase();
-    head.appendChild(ph);
+    avatarWrap.appendChild(ph);
   }
+
+  const questTarget = profiles.find(profile => classifyProfileRole(profile) === "friend");
+  if (questTarget && questTarget.id === p.id) {
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "friend-quest-trigger";
+    trigger.setAttribute("aria-label", t("questFigureLabel"));
+    const digit = document.createElement("span");
+    digit.className = "friend-quest-digit";
+    digit.textContent = "1";
+    trigger.appendChild(digit);
+    trigger.onclick = () => {
+      trigger.classList.add("is-revealing");
+      try { localStorage.setItem("retoyes_quest_digit_friends", "1"); } catch (e) {}
+      window.setTimeout(() => trigger.classList.remove("is-revealing"), 1800);
+    };
+    avatarWrap.appendChild(trigger);
+  }
+  head.appendChild(avatarWrap);
 
   const metaCol = document.createElement("div");
   metaCol.className = "friend-meta-col";
