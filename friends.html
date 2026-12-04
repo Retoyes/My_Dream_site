@@ -207,7 +207,8 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   background:linear-gradient(135deg,#1a2b50,#321b35);border-bottom:1px solid #ffffff12;flex-shrink:0;
 }
 .friend-banner img{width:100%;height:100%;display:block;object-fit:cover}
-.friend-head{display:flex;gap:14px;align-items:center;position:relative;margin-top:-42px;z-index:1}
+.friend-head{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.friend-card.has-banner .friend-head{margin-top:-42px}
 .friend-avatar{
   width:72px;
   height:72px;
@@ -905,6 +906,7 @@ function buildFriendCard(p) {
   const bannerColor = cleanText(p.banner_color);
   if ((bannerUrl && isSafeHttpUrl(bannerUrl)) || isSafeCssColor(bannerColor)) {
     const banner = document.createElement("div");
+    card.classList.add("has-banner");
     banner.className = "friend-banner";
     if (isSafeCssColor(bannerColor)) banner.style.background = bannerColor;
     if (bannerUrl && isSafeHttpUrl(bannerUrl)) {
