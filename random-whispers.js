@@ -34,16 +34,23 @@
 
   function init() {
     if (!document.body || document.querySelector(".random-whisper")) return;
-    if (Math.random() > 0.30) return;
 
     const lang = ["ru", "uk", "en"].includes(document.documentElement.lang)
       ? document.documentElement.lang : "ru";
-    const pool = [...(common[lang] || common.ru), ...((themed[page]?.[lang]) || [])];
+    const rarePool = window.RANDOM_WHISPERS_RARE;
+    const isRare = rarePool && Math.random() < 0.008;
+
+    if (!isRare && Math.random() > 0.30) return;
+
+    const pool = isRare
+      ? (rarePool[lang] || rarePool.ru)
+      : [...(common[lang] || common.ru), ...((themed[page]?.[lang]) || [])];
     const message = pool[Math.floor(Math.random() * pool.length)];
 
     const whisper = document.createElement("div");
-    whisper.className = "random-whisper";
+    whisper.className = isRare ? "random-whisper is-rare" : "random-whisper";
     whisper.textContent = message;
+    whisper.dataset.text = message;
     whisper.setAttribute("aria-hidden", "true");
 
     const positions = [
