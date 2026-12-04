@@ -321,16 +321,22 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <circle cx="205" cy="75" r="95" fill="#501C32" opacity=".22"/>
 <rect x="45" y="55" width="210" height="230" fill="#101B38"/>
 <defs>
-  <filter id="homeDoorGlow" x="-100%" y="-10%" width="300%" height="120%">
-    <feGaussianBlur stdDeviation="7"/>
+  <linearGradient id="doorSpill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4dfc5" stop-opacity=".3"/>
+    <stop offset=".32" stop-color="#e8c9a8" stop-opacity=".19"/>
+    <stop offset=".72" stop-color="#e8c9a8" stop-opacity=".07"/>
+    <stop offset="1" stop-color="#e8c9a8" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="homeDoorGlow" x="-250%" y="-100%" width="600%" height="350%">
+    <feGaussianBlur stdDeviation="11"/>
   </filter>
 </defs>
 <rect x="164" y="125" width="62" height="160" fill="#501C32"/>
-<rect x="210" y="124" width="18" height="164" fill="#e8c9a8" opacity=".34" filter="url(#homeDoorGlow)"/>
+<rect x="210" y="124" width="18" height="164" fill="#e8c9a8" opacity=".3" filter="url(#homeDoorGlow)"/>
 <rect x="214" y="127" width="10" height="158" fill="#f4dfc5" opacity=".96"/>
 <rect x="177" y="104" width="36" height="5" fill="#e8c9a8"/>
-<path d="M211 285h16l56 49H151z" fill="#e8c9a8" opacity=".22" filter="url(#homeDoorGlow)"/>
-<path d="M214 285h10l38 40h-74z" fill="#e8c9a8" opacity=".24"/>
+<path d="M211 285h16l56 49H151z" fill="url(#doorSpill)" opacity=".8" filter="url(#homeDoorGlow)"/>
+<path d="M214 285h10l38 40h-74z" fill="url(#doorSpill)" opacity=".9"/>
 <rect x="72" y="256" width="34" height="29" fill="#090D19"/><rect x="112" y="264" width="25" height="21" fill="#090D19"/>
 <path class="smoke" d="M105 250C80 215 130 195 103 158S125 100 108 68S120 30 112 12"/>
 <path d="M20 285h260" stroke="#9A97AD" opacity=".35"/>
