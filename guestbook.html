@@ -126,7 +126,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 .note-card.is-pinned{
   border-color:var(--rose);
   border-left:4px solid var(--rose);
-  box-shadow:0 10px 30px rgba(201,113,143,.16), 0 8px 24px #00000066;
+  box-shadow:0 10px 30px color-mix(in srgb,var(--rose) 16%,transparent), 0 8px 24px #00000066;
 }
 .note-card.tone-alt{
   background:var(--note-alt);
@@ -142,7 +142,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 
 .note-card.style-sticky_note{
   background:linear-gradient(155deg,#43203b 0%,#281428 100%);
-  border:1px solid #c9718f99;
+  border:1px solid color-mix(in srgb,var(--rose) 60%,transparent);
   border-left:4px solid var(--rose);
   border-bottom-right-radius:16px;
   box-shadow:0 12px 30px #0000007a, inset 0 1px 0 #f3c4d533;
@@ -155,20 +155,20 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 
 .note-card.style-postcard{
   background:linear-gradient(180deg,rgba(20,38,78,.96),rgba(12,22,46,.98));
-  border:2px double #c9718f99;
+  border:2px double color-mix(in srgb,var(--rose) 60%,transparent);
   border-left:4px double var(--rose);
   padding:20px 22px;
   box-shadow:0 10px 28px #0000006e, inset 0 0 0 1px rgba(154,151,173,.14);
 }
 .note-card.style-postcard .note-top{
   padding-bottom:10px;
-  border-bottom:1px dashed rgba(201,113,143,.32);
+  border-bottom:1px dashed color-mix(in srgb,var(--rose) 32%,transparent);
 }
 
 .note-card.style-torn_paper{
   background:linear-gradient(180deg,#182548 0%,#0f1830 100%);
   border-top:3px dashed rgba(232,201,168,.55);
-  border-bottom:3px dashed rgba(201,113,143,.55);
+  border-bottom:3px dashed color-mix(in srgb,var(--rose) 55%,transparent);
   border-left:2px dashed var(--wine);
   border-right:1px solid rgba(154,151,173,.22);
   padding:20px;
@@ -183,7 +183,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 }
 .note-card.style-ticket .note-signature{
   border-top-style:dashed;
-  border-top-color:rgba(201,113,143,.35);
+  border-top-color:color-mix(in srgb,var(--rose) 35%,transparent);
 }
 
 .note-card.style-old_message{
@@ -230,7 +230,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   padding:3px 9px;
   border-radius:3px;
   color:#ffd6e5;
-  background:rgba(201,113,143,.22);
+  background:color-mix(in srgb,var(--rose) 22%,transparent);
   border:1px solid var(--rose);
   text-transform:uppercase;
   letter-spacing:.04em;
@@ -246,7 +246,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   border-radius:3px;
   color:#f5d5e1;
   background:rgba(80,28,50,.48);
-  border:1px solid rgba(201,113,143,.58);
+  border:1px solid color-mix(in srgb,var(--rose) 58%,transparent);
 }
 .note-deco-badge.deco-tape{
   background:rgba(232,201,168,.16);
@@ -255,8 +255,8 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   border-radius:1px;
 }
 .note-deco-badge.deco-star,.note-deco-badge.deco-heart{
-  background:rgba(201,113,143,.18);
-  border-color:rgba(201,113,143,.75);
+  background:color-mix(in srgb,var(--rose) 18%,transparent);
+  border-color:color-mix(in srgb,var(--rose) 75%,transparent);
   color:#ffd6e5;
 }
 .note-deco-badge.deco-stamp{
@@ -302,7 +302,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   font-size:14px;
   color:var(--text);
   text-decoration:none;
-  border-bottom:1px dashed rgba(201,113,143,.65);
+  border-bottom:1px dashed color-mix(in srgb,var(--rose) 65%,transparent);
 }
 .note-member-link:hover{
   color:var(--rose);
@@ -312,7 +312,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   font-family:ui-monospace,Consolas,monospace;
   font-size:10px;
   padding:1px 6px;
-  border:1px solid rgba(201,113,143,.55);
+  border:1px solid color-mix(in srgb,var(--rose) 55%,transparent);
   color:#f5d5e1;
   background:rgba(80,28,50,.45);
 }
@@ -333,7 +333,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   font-size:11px;
   color:var(--rose);
   padding:2px 8px;
-  border:1px solid #c9718f66;
+  border:1px solid color-mix(in srgb,var(--rose) 40%,transparent);
   background:#501c3238;
 }
 .note-date{
@@ -441,7 +441,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   font-size:11px;
   padding:4px 9px;
   color:var(--rose);
-  border:1px solid rgba(201,113,143,.45);
+  border:1px solid color-mix(in srgb,var(--rose) 45%,transparent);
   margin-left:auto;
 }
 .filter-reset-btn[hidden]{display:none}
@@ -514,7 +514,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   padding:4px 10px;
   color:var(--rose);
   background:#090D19;
-  border:1px solid rgba(201,113,143,.45);
+  border:1px solid color-mix(in srgb,var(--rose) 45%,transparent);
   border-radius:3px;
 }
 .thread-toggle-btn:hover,.thread-toggle-btn[aria-expanded="true"]{
@@ -646,7 +646,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   height:46px;
   padding:0;
   border:0;
-  background:linear-gradient(225deg,#c9718f 0%,#6b2842 48%,rgba(16,27,56,0) 52%);
+  background:linear-gradient(225deg,var(--rose) 0%,#6b2842 48%,rgba(16,27,56,0) 52%);
   clip-path:polygon(0 0,100% 0,100% 100%);
   box-shadow:-3px 3px 10px rgba(0,0,0,.55);
   z-index:4;
@@ -681,7 +681,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 .composer-body-inner{overflow:hidden;min-height:0}
 .guestbook-composer.is-collapsed{
   padding-bottom:16px;
-  border-color:rgba(201,113,143,.45);
+  border-color:color-mix(in srgb,var(--rose) 45%,transparent);
 }
 .guestbook-composer.is-collapsed .composer-top{
   margin-bottom:0;
@@ -708,7 +708,7 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
 
 .booklet-shell{
   position:relative;
-  border:1px solid rgba(201,113,143,.42);
+  border:1px solid color-mix(in srgb,var(--rose) 42%,transparent);
   border-radius:8px;
   background:linear-gradient(180deg,#111d3d 0%,#0b1328 100%);
   box-shadow:inset 0 0 0 1px rgba(232,201,168,.09);
@@ -914,7 +914,7 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   color:var(--text);
   background:var(--panel);
   border-color:var(--rose);
-  box-shadow:0 0 0 1px #c9718f33;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--rose) 20%,transparent);
 }
 .style-mini{
   width:100%;
@@ -932,19 +932,19 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 }
 .style-mini.s-sticky_note{
   background:linear-gradient(135deg,#47213d,#291529);
-  border:1px solid #c9718f99;
+  border:1px solid color-mix(in srgb,var(--rose) 60%,transparent);
   border-left:3px solid var(--rose);
   border-bottom-right-radius:10px;
   color:#f5d5e1;
 }
 .style-mini.s-postcard{
   background:linear-gradient(180deg,#152852,#0d1833);
-  border:2px double #c9718faa;
+  border:2px double color-mix(in srgb,var(--rose) 67%,transparent);
   color:#e8e1e6;
 }
 .style-mini.s-torn_paper{
   background:linear-gradient(180deg,#18264c,#0e172f);
-  border:1px dashed #c9718f88;
+  border:1px dashed color-mix(in srgb,var(--rose) 53%,transparent);
   border-top:2px solid var(--rose);
   border-bottom:2px solid var(--wine);
   color:#e8e1e6;
@@ -1223,7 +1223,7 @@ footer a:hover{color:var(--rose)}
 .gb-cms-tab[hidden],.gb-cms-backdrop[hidden],.mod-panel[hidden]{display:none}
 .gb-cms-backdrop{position:fixed;inset:0;background:#05081199;z-index:55}
 .mod-panel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);margin:0;padding:20px;background:linear-gradient(180deg,#101c3b,#0a1124);border:0;border-left:1px solid var(--rose);box-shadow:-18px 0 48px #000d;z-index:60;overflow-y:auto}
-.mod-head{padding-bottom:12px;border-bottom:1px solid #c9718f38}
+.mod-head{padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--rose) 22%,transparent)}
 @media(max-width:600px){.mod-panel{padding:14px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
