@@ -1,0 +1,32 @@
+.cassette-zero-mount{margin:22px 10px 4px;display:none}
+.cassette-zero-mount.is-visible{display:block}
+.cassette-zero-card{position:relative;width:min(100%,420px);margin:0 auto;padding:12px 14px 14px;background:linear-gradient(180deg,#10182d,#090f20);border:1px solid rgba(132,157,190,.42);border-radius:9px;box-shadow:0 8px 22px #0008,inset 0 1px 0 #ffffff12;opacity:.86;transition:opacity .35s ease,border-color .35s ease,transform .35s ease}
+.cassette-zero-card:hover{opacity:1;border-color:rgba(165,190,220,.7);transform:translateY(-2px)}
+.cassette-zero-card:before,.cassette-zero-card:after{content:"";position:absolute;top:7px;width:5px;height:5px;border-radius:50%;background:#080d18;border:1px solid #8296b855}
+.cassette-zero-card:before{left:8px}.cassette-zero-card:after{right:8px}
+.cassette-zero-label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 9px;background:linear-gradient(90deg,#1a2944,#202338 55%,#17233b);border:1px solid #8296b844;border-left:3px solid #879db9;border-radius:3px;color:#dce3ee;font:12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.07em}
+.cassette-zero-mark{font-size:10px;color:#9caec6;border:1px solid #8296b855;padding:2px 6px;border-radius:3px}
+.cassette-zero-window{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 8px 8px;padding:7px 12px;background:#050912;border:1px solid #8296b833;border-radius:5px;box-shadow:inset 0 2px 8px #000c}
+.cassette-zero-reel{width:22px;height:22px;border:2px dashed #8c9bb5;border-radius:50%;opacity:.7;position:relative}
+.cassette-zero-reel:after{content:"";position:absolute;inset:6px;border:1px solid #8c9bb5;border-radius:50%}
+.cassette-zero-ribbon{height:4px;flex:1;border-radius:99px;background:linear-gradient(90deg,#667b9b66,#202a40,#667b9b66)}
+.cassette-zero-caption{text-align:center;color:#8e9db4;font:italic 11px Georgia,serif;letter-spacing:.04em}
+.cassette-zero-open{display:block;width:100%;margin-top:10px;color:#b9c7da!important;border:1px solid #657b9b66!important;border-radius:4px;font-size:12px!important}
+.cassette-zero-open:hover{background:#18243a!important;color:#e8edf5!important;border-color:#9aadc8!important}
+.cassette-zero-modal{position:fixed;inset:0;z-index:100;background:rgba(3,6,13,.82);backdrop-filter:blur(5px);display:grid;place-items:center;padding:18px}
+.cassette-zero-modal[hidden]{display:none}
+.cassette-zero-dialog{position:relative;width:min(460px,100%);padding:24px 22px 20px;background:linear-gradient(155deg,#141d32,#090f1e);border:1px solid #8499b866;border-radius:8px;box-shadow:0 22px 60px #000d,0 0 28px #8296b91c;color:#dce3ee}
+.cassette-zero-dialog:before{content:"";position:absolute;top:0;left:22px;right:22px;height:2px;background:linear-gradient(90deg,transparent,#8fa5c2,transparent);opacity:.65}
+.cassette-zero-meta{display:flex;justify-content:space-between;gap:10px;color:#91a2bc;font:10px ui-monospace,Consolas,monospace;letter-spacing:.1em}
+.cassette-zero-dialog h2{margin:22px 0 8px;font:400 25px/1.2 Georgia,serif;color:#e5eaf2}
+.cassette-zero-dialog p{color:#aebbd0;font:italic 15px/1.65 Georgia,serif}
+.cassette-zero-play{margin-top:20px;padding:7px 13px!important;border:1px solid #758baa99!important;border-radius:4px;color:#dce3ee!important}
+.cassette-zero-play:hover{background:#1a2942!important}
+.cassette-zero-transcript{margin-top:18px;padding:14px 15px;border-left:2px solid #8095b5;background:#101a2b;color:#d7dfeb;font:italic 16px/1.65 Georgia,serif;animation:zeroReveal .7s ease both}
+.cassette-zero-transcript[hidden]{display:none}
+.cassette-zero-foot{margin-top:18px;color:#71819a;font:10px ui-monospace,Consolas,monospace;letter-spacing:.08em}
+.cassette-zero-close{position:absolute;top:10px;right:12px;color:#93a3bb!important;font-size:18px!important}
+.cassette-zero-close:hover{color:#e5eaf2!important}
+@keyframes zeroReveal{from{opacity:0;filter:blur(4px);transform:translateY(4px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@media(max-width:600px){.cassette-zero-mount{margin:18px 2px 2px}.cassette-zero-dialog{padding:22px 18px 18px}}
+@media(prefers-reduced-motion:reduce){.cassette-zero-card,.cassette-zero-transcript{animation:none!important;transition:none!important}}
