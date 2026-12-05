@@ -390,6 +390,8 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <stop offset=".12" stop-color="#ffe0ad" stop-opacity=".76"/>
     <stop offset=".36" stop-color="#ffd79a" stop-opacity=".48"/>
     <stop offset=".68" stop-color="#f0b978" stop-opacity=".2"/>
+    <stop offset=".84" stop-color="#f0b978" stop-opacity=".045"/>
+    <stop offset=".89" stop-color="#f0b978" stop-opacity="0"/>
     <stop offset="1" stop-color="#f0b978" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="doorFloorCore" x1="0" y1="281" x2="0" y2="320" gradientUnits="userSpaceOnUse">
@@ -440,9 +442,9 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <!-- A tapered floor beam begins at the threshold and widens with perspective; the door leaf occludes its left side. -->
 <!-- The floor beam continues directly from the right-hand opening: its near edge follows the light at the threshold, then fans leftward and downward across the floor. -->
 <!-- Soft spill sits underneath the defined beam; the beam itself keeps its perspective edges. -->
-<path d="M207 280L219.5 281.8L286 344L176 344Z" fill="url(#doorFloorDiffuse)" filter="url(#homeDoorSoftGlow)" opacity=".9"/>
-<path d="M207 280L219.5 281.8L286 344L176 344Z" fill="url(#doorFloorBeam)" opacity=".98"/>
-<path d="M207 280L222.5 282.5L258 326L190 326Z" fill="url(#doorFloorCore)" opacity=".88"/>
+<path d="M210 280.4L219.5 281.8L286 344L176 344Z" fill="url(#doorFloorDiffuse)" filter="url(#homeDoorSoftGlow)" opacity=".9"/>
+<path d="M210 280.4L219.5 281.8L286 344L176 344Z" fill="url(#doorFloorBeam)" opacity=".98"/>
+<path d="M210 280.4L222.5 282.5L258 326L190 326Z" fill="url(#doorFloorCore)" opacity=".88"/>
 <!-- Door leaf turned toward the viewer; its narrow side face follows the same perspective. -->
 <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
 <path d="M207 133L207.7 132.7V280.1L207 280Z" fill="#292a38" stroke="#9a97ad" stroke-opacity=".1" stroke-width=".3"/>
