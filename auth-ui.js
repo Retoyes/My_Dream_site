@@ -967,6 +967,23 @@
     });
   }
 
+  function showBlockedNotice(reason = "") {
+    let modal=document.getElementById("rAccountBlockedNotice");
+    if(!modal){
+      modal=document.createElement("div");modal.id="rAccountBlockedNotice";
+      modal.style.cssText="position:fixed;inset:0;z-index:10000;background:#050811e8;display:flex;align-items:center;justify-content:center;padding:20px";
+      const card=document.createElement("div");card.style.cssText="width:min(440px,100%);padding:24px;background:linear-gradient(160deg,#16244a,#090d19);border:1px solid #8b5267;box-shadow:0 18px 55px #000b;color:#e8e1e6";
+      const title=document.createElement("div");title.textContent="RETOYES // ACCESS RESTRICTED";title.style.cssText="font:12px ui-monospace,Consolas,monospace;letter-spacing:.1em;color:#c9718f;margin-bottom:14px";
+      const msg=document.createElement("p");msg.dataset.blockedMessage="1";msg.style.cssText="font:16px/1.6 Georgia,serif;margin-bottom:10px";
+      const detail=document.createElement("p");detail.dataset.blockedReason="1";detail.style.cssText="font:13px/1.5 system-ui;color:#9a97ad;white-space:pre-wrap;overflow-wrap:anywhere";
+      const close=document.createElement("button");close.type="button";close.textContent="OK";close.style.cssText="margin-top:18px;border:1px solid #8b5267;padding:7px 14px;color:#e8e1e6;background:#090d19;cursor:pointer";close.onclick=()=>modal.remove();
+      card.append(title,msg,detail,close);modal.appendChild(card);document.body.appendChild(modal);
+    }
+    const lang=getLang();
+    modal.querySelector("[data-blocked-message]").textContent=lang==="en"?"Access to this RETOYES account has been restricted by moderation.":lang==="uk"?"Доступ до цього акаунта RETOYES обмежено модерацією.":"Доступ к этому аккаунту RETOYES ограничен модерацией.";
+    modal.querySelector("[data-blocked-reason]").textContent=cleanText(reason)?(lang==="en"?"Reason: ":"Причина: ")+cleanText(reason):"";
+  }
+
   async function resolveMember(user, opts = {}) {
     const gen = ++resolveGen;
     currentUser = user || null;
@@ -989,6 +1006,15 @@
         ensureProfileRow(currentUser, opts.nickname)
       ]);
       if (gen !== resolveGen) return false;
+
+      if (prof?.is_blocked === true) {
+        const reason=prof.blocked_reason||"";
+        try { await sb.auth.signOut(); } catch(e) {}
+        if(gen!==resolveGen)return false;
+        currentUser=null;currentProfile=null;isAdmin=false;isFriend=false;myFriendRequest=null;
+        applyThemeAccent(DEFAULT_THEME_ACCENT);renderSlots();emitAuthChange();showBlockedNotice(reason);
+        return false;
+      }
 
       if (!adminRes.error && adminRes.data) isAdmin = true;
       if (prof && prof.is_active !== false) {
