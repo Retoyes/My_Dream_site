@@ -363,15 +363,15 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <stop offset="1" stop-color="#e8c9a8" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="doorVoidGlow" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#e8c9a8" stop-opacity=".08"/>
-    <stop offset=".38" stop-color="#f4dfc5" stop-opacity=".42"/>
-    <stop offset=".72" stop-color="#e8c9a8" stop-opacity=".3"/>
-    <stop offset="1" stop-color="#d9bda9" stop-opacity=".08"/>
+    <stop offset="0" stop-color="#e8c9a8" stop-opacity=".18"/>
+    <stop offset=".34" stop-color="#fff0d9" stop-opacity=".76"/>
+    <stop offset=".7" stop-color="#f4d9bc" stop-opacity=".58"/>
+    <stop offset="1" stop-color="#d9bda9" stop-opacity=".16"/>
   </linearGradient>
   <linearGradient id="doorVoidDepth" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#f4dfc5" stop-opacity=".28"/>
-    <stop offset=".18" stop-color="#e8c9a8" stop-opacity=".12"/>
-    <stop offset=".78" stop-color="#e8c9a8" stop-opacity=".08"/>
+    <stop offset="0" stop-color="#fff0d9" stop-opacity=".48"/>
+    <stop offset=".18" stop-color="#f4dfc5" stop-opacity=".3"/>
+    <stop offset=".78" stop-color="#e8c9a8" stop-opacity=".18"/>
     <stop offset="1" stop-color="#e8c9a8" stop-opacity="0"/>
   </linearGradient>
   <filter id="homeDoorGlow" x="-250%" y="-100%" width="600%" height="350%">
@@ -382,12 +382,12 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
   </filter>
 </defs>
 <path d="M160 124H228V287H160Z" fill="#0d1529" opacity=".98"/>
-<!-- The empty wedge beyond the open door is the light source: broad, soft, and visibly deeper than the door leaf. -->
-<path d="M212 130L225 125V285L212 282Z" fill="url(#doorVoidGlow)" filter="url(#homeDoorSoftGlow)" opacity=".95"/>
-<path d="M213 130L225 125V285L213 282Z" fill="url(#doorVoidDepth)" opacity=".9"/>
-<path d="M214 132L224 128V280L214 278Z" fill="#f4dfc5" opacity=".12"/>
-<path d="M213 130L225 125" fill="none" stroke="#f4dfc5" stroke-width="5" stroke-opacity=".16" filter="url(#homeDoorSoftGlow)"/>
-<path d="M213 130L225 125" fill="none" stroke="#f4dfc5" stroke-width="1.4" stroke-opacity=".24"/>
+<!-- Brighter warm room light fills the open wedge, with a soft core and gentle falloff. -->
+<path d="M212 130L225 125V285L212 282Z" fill="url(#doorVoidGlow)" filter="url(#homeDoorSoftGlow)" opacity="1"/>
+<path d="M213 130L225 125V285L213 282Z" fill="url(#doorVoidDepth)" opacity="1"/>
+<path d="M214 132L224 128V280L214 278Z" fill="#fff0d9" opacity=".28"/>
+<path d="M213 130L225 125" fill="none" stroke="#fff0d9" stroke-width="7" stroke-opacity=".3" filter="url(#homeDoorSoftGlow)"/>
+<path d="M213 130L225 125" fill="none" stroke="#fff0d9" stroke-width="1.8" stroke-opacity=".42"/>
 <!-- Door leaf turned toward the viewer; its angled top and bottom edges establish the perspective. -->
 <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
 <path d="M207 133L213 130V282L207 280Z" fill="#25263a" opacity=".92"/>
