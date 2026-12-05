@@ -336,27 +336,25 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <feGaussianBlur stdDeviation="11"/>
   </filter>
 </defs>
-<path d="M160 124H228V287H160Z" fill="#0d1529" opacity=".96"/>
-<!-- The door is turned slightly toward the room: a narrow triangular side face
-     makes the top and bottom clearances converge instead of reading as a flat rectangle. -->
-<path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".28" stroke-width="1"/>
-<path d="M207 133L225 125V285L207 280Z" fill="#29243a" opacity=".82"/>
-<path d="M165 128L207 133L225 125" fill="none" stroke="#9a97ad" stroke-opacity=".34" stroke-width="1"/>
-<path d="M165 284L207 280L225 285" fill="none" stroke="#9a97ad" stroke-opacity=".2" stroke-width="1"/>
+<path d="M160 124H228V287H160Z" fill="#0d1529" opacity=".98"/>
+<!-- Recessed room behind the open door: broad, low-contrast light rather than a bright point. -->
+<path d="M207 130L225 125V285L207 280Z" fill="#b9a99d" opacity=".13"/>
+<path d="M211 132L224 128V282L211 279Z" fill="#e8c9a8" opacity=".16" filter="url(#homeDoorGlow)"/>
+<path d="M165 128L207 133L225 125L228 124L207 139L165 134Z" fill="#e8c9a8" opacity=".12" filter="url(#homeDoorGlow)"/>
+<path d="M165 128L207 133L225 125" fill="none" stroke="#e8c9a8" stroke-width="5" stroke-opacity=".13" filter="url(#homeDoorGlow)"/>
+<!-- Door leaf turned toward the viewer; its angled top and bottom edges establish the perspective. -->
+<path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
+<path d="M207 133L213 130V282L207 280Z" fill="#25263a" opacity=".92"/>
+<path d="M165 128L207 133L213 130" fill="none" stroke="#9a97ad" stroke-opacity=".25" stroke-width="1"/>
+<path d="M165 284L207 280L213 282" fill="none" stroke="#9a97ad" stroke-opacity=".2" stroke-width="1"/>
 <path d="M174 145L198 148V265L174 268Z" fill="none" stroke="#9a97ad" stroke-opacity=".17" stroke-width="1"/>
 <path d="M178 151L194 153V260L178 262Z" fill="none" stroke="#9a97ad" stroke-opacity=".08" stroke-width="1"/>
-<circle cx="202" cy="208" r="2.2" fill="#aeb5c8" opacity=".78"/>
-<path d="M225 126L228 124V286L225 285Z" fill="#e8c9a8" opacity=".2"/>
-<!-- A soft wash follows the angled upper reveal, so the light belongs to the doorway rather than a point source. -->
-<path d="M177 104H213L225 125L165 128Z" fill="url(#doorTopGlow)" opacity=".9" filter="url(#homeDoorGlow)"/>
-<path d="M165 128L207 133L225 125" fill="none" stroke="#e8c9a8" stroke-width="7" stroke-opacity=".13" filter="url(#homeDoorGlow)"/>
-<path d="M165 128L207 133L225 125" fill="none" stroke="#e8c9a8" stroke-width="1.5" stroke-opacity=".2"/>
-<path d="M207 126Q220 116 233 126L231 286H207Z" fill="#e8c9a8" opacity=".1" filter="url(#homeDoorGlow)"/>
-<rect x="210" y="124" width="18" height="164" fill="#e8c9a8" opacity=".22" filter="url(#homeDoorGlow)"/>
-<path d="M214 127L224 126V285L214 283Z" fill="#f4dfc5" opacity=".48"/>
+<circle cx="200" cy="208" r="2.2" fill="#aeb5c8" opacity=".78"/>
+<path d="M225 126L228 124V286L225 285Z" fill="#e8c9a8" opacity=".18"/>
 <path d="M177 104H213" stroke="#77809a" stroke-width="3" opacity=".48"/>
-<path d="M211 285h16l56 49H151z" fill="url(#doorSpill)" opacity=".8" filter="url(#homeDoorGlow)"/>
-<path d="M214 285h10l38 40h-74z" fill="url(#doorSpill)" opacity=".9"/>
+<!-- Light spills softly onto the floor from the full opening, not from a single source. -->
+<path d="M207 280L225 285L276 334H151Z" fill="url(#doorSpill)" opacity=".58" filter="url(#homeDoorGlow)"/>
+<path d="M213 282L225 285L258 325L184 325Z" fill="url(#doorSpill)" opacity=".48"/>
 <rect x="72" y="256" width="34" height="29" fill="#090D19"/><rect x="112" y="264" width="25" height="21" fill="#090D19"/>
 <path class="smoke" d="M105 250C80 215 130 195 103 158S125 100 108 68S120 30 112 12"/>
 <path d="M20 285h260" stroke="#9A97AD" opacity=".35"/>
