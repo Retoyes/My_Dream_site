@@ -415,6 +415,12 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
   <filter id="homeDoorSoftGlow" x="-240%" y="-65%" width="580%" height="230%">
     <feGaussianBlur stdDeviation="8"/>
   </filter>
+  <filter id="doorFloorEdgeSoft" x="-90%" y="-45%" width="280%" height="190%">
+    <feGaussianBlur stdDeviation="5.5"/>
+  </filter>
+  <filter id="doorFloorCoreSoft" x="-55%" y="-35%" width="210%" height="170%">
+    <feGaussianBlur stdDeviation="3.2"/>
+  </filter>
 </defs>
 <path d="M160 124H228V287H160Z" fill="#0d1529" opacity=".98"/>
 <!-- A luminous warm core blooms inside the opening, then softly spills around its edges. -->
@@ -433,9 +439,9 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <!-- The shared gradient now carries the same colour continuously around the upper-right corner. -->
 <!-- A tapered floor beam begins at the threshold and widens with perspective; the door leaf occludes its left side. -->
 <!-- The floor beam continues directly from the right-hand opening: its near edge follows the light at the threshold, then fans leftward and downward across the floor. -->
-<path d="M207 280L219.5 281.8L286 344L176 344Z" fill="url(#doorFloorBeam)" opacity=".98"/>
-<path d="M207 280L222.5 282.5L258 326L190 326Z" fill="url(#doorFloorCore)" opacity=".78"/>
-<path d="M207 280L219.5 281.8L286 344L176 344Z" fill="url(#doorFloorDiffuse)" filter="url(#homeDoorSoftGlow)" opacity=".9"/>
+<path d="M207 280L219.5 281.8L286 344L176 344Z" fill="url(#doorFloorBeam)" filter="url(#doorFloorEdgeSoft)" opacity=".98"/>
+<path d="M207 280L222.5 282.5L258 326L190 326Z" fill="url(#doorFloorCore)" filter="url(#doorFloorCoreSoft)" opacity=".78"/>
+<path d="M207 280L219.5 281.8L286 344L176 344Z" fill="url(#doorFloorDiffuse)" filter="url(#homeDoorSoftGlow)" opacity=".72"/>
 <!-- Door leaf turned toward the viewer; its narrow side face follows the same perspective. -->
 <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
 <path d="M207 133L207.7 132.7V280.1L207 280Z" fill="#292a38" stroke="#9a97ad" stroke-opacity=".1" stroke-width=".3"/>
