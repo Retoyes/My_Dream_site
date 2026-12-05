@@ -406,11 +406,11 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <path d="M214 132L224 128V280L214 278Z" fill="#ffe7bf" opacity=".52"/>
 <path d="M213 130L225 125" fill="none" stroke="#ffd49a" stroke-width="11" stroke-opacity=".54" filter="url(#homeDoorSoftGlow)"/>
 <path d="M213 130L225 125" fill="none" stroke="#ffe2b8" stroke-width="2" stroke-opacity=".66"/>
-<!-- The glow rounds the upper-right corner and overlaps both openings, avoiding a visible seam. -->
-<ellipse cx="222" cy="132" rx="25" ry="20" fill="url(#doorCornerBlend)" filter="url(#homeDoorSoftGlow)"/>
-<!-- The upper spill is broad and soft at its source, then narrows naturally along the angled gap. -->
-<path d="M158 123L230 123L228 126L225 127L213 132L207 134L165 129Z" fill="url(#doorTopVoidGlow)" opacity=".7" filter="url(#homeDoorSoftGlow)"/>
-<path d="M160 124L228 124L225 125L213 130L207 133L165 128Z" fill="url(#doorTopVoidGlow)" opacity=".62"/>
+<!-- One continuous light pocket joins the upper slit to the side opening; the soft blur hides the meeting point. -->
+<path d="M158 123L230 123L225 285L213 282L213 132L207 134L165 129Z" fill="url(#doorCornerBlend)" opacity=".72" filter="url(#homeDoorGlow)"/>
+<path d="M160 124L228 124L225 285L213 282L213 132L207 133L165 128Z" fill="url(#doorCornerBlend)" opacity=".28" filter="url(#homeDoorSoftGlow)"/>
+<!-- A restrained upper reflection follows the slanted edge and fades away from the shared source. -->
+<path d="M160 124L228 124L225 125L213 130L207 133L165 128Z" fill="url(#doorTopVoidGlow)" opacity=".42"/>
 <!-- Door leaf turned toward the viewer; its angled top and bottom edges establish the perspective. -->
 <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
 <path d="M207 133L213 130V282L207 280Z" fill="#25263a" opacity=".92"/>
