@@ -385,24 +385,26 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <stop offset=".7" stop-color="#f4bd80" stop-opacity=".24"/>
     <stop offset="1" stop-color="#e4aa70" stop-opacity="0"/>
   </radialGradient>
-  <linearGradient id="doorFloorBeam" x1="0" y1="281" x2="0" y2="344" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#ffe3b5" stop-opacity=".84"/>
-    <stop offset=".14" stop-color="#ffe0ad" stop-opacity=".72"/>
-    <stop offset=".38" stop-color="#ffd79a" stop-opacity=".43"/>
-    <stop offset=".68" stop-color="#f0b978" stop-opacity=".16"/>
-    <stop offset=".84" stop-color="#f0b978" stop-opacity=".035"/>
-    <stop offset=".89" stop-color="#f0b978" stop-opacity="0"/>
+  <linearGradient id="doorFloorBeam" x1="216" y1="280" x2="228" y2="344" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ffe5bc" stop-opacity=".92"/>
+    <stop offset=".16" stop-color="#ffe0ad" stop-opacity=".76"/>
+    <stop offset=".42" stop-color="#ffd79a" stop-opacity=".42"/>
+    <stop offset=".72" stop-color="#f0b978" stop-opacity=".14"/>
+    <stop offset=".92" stop-color="#f0b978" stop-opacity="0"/>
     <stop offset="1" stop-color="#f0b978" stop-opacity="0"/>
   </linearGradient>
-  <linearGradient id="doorFloorCore" x1="0" y1="281" x2="0" y2="320" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#ffe5bd" stop-opacity=".78"/>
-    <stop offset=".2" stop-color="#ffe0ad" stop-opacity=".62"/>
-    <stop offset=".55" stop-color="#ffd79a" stop-opacity=".3"/>
+
+  <linearGradient id="doorFloorCore" x1="215" y1="280" x2="224" y2="328" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ffebd0" stop-opacity=".88"/>
+    <stop offset=".24" stop-color="#ffe2b3" stop-opacity=".64"/>
+    <stop offset=".58" stop-color="#ffd79a" stop-opacity=".24"/>
     <stop offset="1" stop-color="#f0b978" stop-opacity="0"/>
   </linearGradient>
-  <linearGradient id="doorFloorDiffuse" x1="0" y1="318" x2="0" y2="344" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#ffd79a" stop-opacity=".12"/>
-    <stop offset=".42" stop-color="#f0b978" stop-opacity=".07"/>
+
+  <linearGradient id="doorFloorDiffuse" x1="216" y1="280" x2="232" y2="346" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ffe3b5" stop-opacity=".48"/>
+    <stop offset=".35" stop-color="#ffd79a" stop-opacity=".22"/>
+    <stop offset=".75" stop-color="#f0b978" stop-opacity=".06"/>
     <stop offset="1" stop-color="#f0b978" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="doorVoidDepth" x1="0" y1="0" x2="0" y2="1">
@@ -441,10 +443,18 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <!-- The shared gradient now carries the same colour continuously around the upper-right corner. -->
 <!-- A tapered floor beam begins at the threshold and widens with perspective; the door leaf occludes its left side. -->
 <!-- The floor beam continues directly from the right-hand opening: its near edge follows the light at the threshold, then fans leftward and downward across the floor. -->
-<!-- Soft spill sits underneath the defined beam; the beam itself keeps its perspective edges. -->
-<path d="M212 280.5L225 282.5L286 344L205 344Z" fill="url(#doorFloorDiffuse)" filter="url(#homeDoorSoftGlow)" opacity=".9"/>
-<path d="M212 280.5L225 282.5L286 344L205 344Z" fill="url(#doorFloorBeam)" opacity=".98"/>
-<path d="M212 280.5L225 282.5L260 326L218 326Z" fill="url(#doorFloorCore)" opacity=".88"/>
+<!-- 1. Мягкий рассеянный ореол по краям -->
+<path d="M207.7 280.1 L225 279.5 L288 344 L194 344 Z"
+      fill="url(#doorFloorDiffuse)"
+      filter="url(#homeDoorSoftGlow)"/>
+
+<!-- 2. Основной световой поток из проёма -->
+<path d="M207.7 280.1 L225 279.5 L278 344 L199 344 Z"
+      fill="url(#doorFloorBeam)"/>
+
+<!-- 3. Яркое ядро света прямо у порога -->
+<path d="M207.7 280.1 L224.5 279.5 L254 328 L206 328 Z"
+      fill="url(#doorFloorCore)"/>
 <!-- Door leaf turned toward the viewer; its narrow side face follows the same perspective. -->
 <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
 <path d="M207 133L207.7 132.7V280.1L207 280Z" fill="#292a38" stroke="#9a97ad" stroke-opacity=".1" stroke-width=".3"/>
