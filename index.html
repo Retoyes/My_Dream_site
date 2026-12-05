@@ -348,128 +348,111 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
   </div>
 </div>
 <svg class="night" viewBox="0 -25 310 365" aria-hidden="true">
-<circle cx="205" cy="75" r="95" fill="#501C32" opacity=".22"/>
-<rect x="45" y="55" width="210" height="230" fill="#101B38"/>
-<defs>
-  <linearGradient id="doorSpill" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#f4dfc5" stop-opacity=".3"/>
-    <stop offset=".32" stop-color="#e8c9a8" stop-opacity=".19"/>
-    <stop offset=".72" stop-color="#e8c9a8" stop-opacity=".07"/>
-    <stop offset="1" stop-color="#e8c9a8" stop-opacity="0"/>
-  </linearGradient>
-  <linearGradient id="doorTopGlow" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#e8c9a8" stop-opacity=".2"/>
-    <stop offset=".55" stop-color="#e8c9a8" stop-opacity=".1"/>
-    <stop offset="1" stop-color="#e8c9a8" stop-opacity="0"/>
-  </linearGradient>
-  <linearGradient id="doorVoidGlow" x1="158" y1="0" x2="225" y2="0" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#efb879" stop-opacity=".56"/>
-    <stop offset=".34" stop-color="#ffe0ad" stop-opacity=".99"/>
-    <stop offset=".7" stop-color="#ffd79a" stop-opacity=".94"/>
-    <stop offset="1" stop-color="#f0b978" stop-opacity=".62"/>
-  </linearGradient>
-  <radialGradient id="doorVoidCore" cx="50%" cy="48%" r="62%">
-    <stop offset="0" stop-color="#ffe7b9" stop-opacity="1"/>
-    <stop offset=".42" stop-color="#ffd18f" stop-opacity=".78"/>
-    <stop offset="1" stop-color="#e9a96d" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="doorTopVoidGlow" x1="225" y1="127" x2="160" y2="124" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#ffcc88" stop-opacity=".5"/>
-    <stop offset=".28" stop-color="#ffdda9" stop-opacity=".58"/>
-    <stop offset=".68" stop-color="#e4aa70" stop-opacity=".24"/>
-    <stop offset="1" stop-color="#d99a61" stop-opacity="0"/>
-  </linearGradient>
-  <radialGradient id="doorCornerBlend" cx="55%" cy="48%" r="62%">
-    <stop offset="0" stop-color="#ffdda9" stop-opacity=".76"/>
-    <stop offset=".32" stop-color="#ffcf91" stop-opacity=".58"/>
-    <stop offset=".7" stop-color="#f4bd80" stop-opacity=".24"/>
-    <stop offset="1" stop-color="#e4aa70" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="doorFloorBeam" x1="216" y1="280" x2="228" y2="344" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#ffe5bc" stop-opacity=".92"/>
-    <stop offset=".16" stop-color="#ffe0ad" stop-opacity=".76"/>
-    <stop offset=".42" stop-color="#ffd79a" stop-opacity=".42"/>
-    <stop offset=".72" stop-color="#f0b978" stop-opacity=".14"/>
-    <stop offset=".92" stop-color="#f0b978" stop-opacity="0"/>
-    <stop offset="1" stop-color="#f0b978" stop-opacity="0"/>
-  </linearGradient>
+  <circle cx="205" cy="75" r="95" fill="#501C32" opacity=".22" />
+  <rect x="45" y="55" width="210" height="230" fill="#101B38" />
 
-  <linearGradient id="doorFloorCore" x1="215" y1="280" x2="224" y2="328" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#ffebd0" stop-opacity=".88"/>
-    <stop offset=".24" stop-color="#ffe2b3" stop-opacity=".64"/>
-    <stop offset=".58" stop-color="#ffd79a" stop-opacity=".24"/>
-    <stop offset="1" stop-color="#f0b978" stop-opacity="0"/>
-  </linearGradient>
+  <defs>
+    <linearGradient id="doorVoidGlow" x1="160" y1="0" x2="230" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efb879" stop-opacity=".6" />
+      <stop offset=".35" stop-color="#ffe0ad" stop-opacity=".99" />
+      <stop offset=".75" stop-color="#ffd79a" stop-opacity=".96" />
+      <stop offset="1" stop-color="#f5c284" stop-opacity=".88" />
+    </linearGradient>
 
-  <linearGradient id="doorFloorDiffuse" x1="216" y1="280" x2="232" y2="346" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#ffe3b5" stop-opacity=".48"/>
-    <stop offset=".35" stop-color="#ffd79a" stop-opacity=".22"/>
-    <stop offset=".75" stop-color="#f0b978" stop-opacity=".06"/>
-    <stop offset="1" stop-color="#f0b978" stop-opacity="0"/>
-  </linearGradient>
-  <linearGradient id="doorVoidDepth" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#fff0d9" stop-opacity=".48"/>
-    <stop offset=".18" stop-color="#f4dfc5" stop-opacity=".3"/>
-    <stop offset=".78" stop-color="#e8c9a8" stop-opacity=".18"/>
-    <stop offset="1" stop-color="#e8c9a8" stop-opacity="0"/>
-  </linearGradient>
-  <filter id="homeDoorGlow" x="-250%" y="-100%" width="600%" height="350%">
-    <feGaussianBlur stdDeviation="11"/>
-  </filter>
-  <filter id="homeDoorSoftGlow" x="-240%" y="-65%" width="580%" height="230%">
-    <feGaussianBlur stdDeviation="8"/>
-  </filter>
-  <filter id="doorFloorEdgeSoft" x="-90%" y="-45%" width="280%" height="190%">
-    <feGaussianBlur stdDeviation="5.5"/>
-  </filter>
-  <filter id="doorFloorCoreSoft" x="-55%" y="-35%" width="210%" height="170%">
-    <feGaussianBlur stdDeviation="3.2"/>
-  </filter>
-</defs>
-<path d="M160 124H228V287H160Z" fill="#0d1529" opacity=".98"/>
-<!-- A luminous warm core blooms inside the opening, then softly spills around its edges. -->
-<path d="M212 130L225 125V285L212 282Z" fill="url(#doorVoidGlow)" opacity="1"/>
-<path d="M213 130L225 125V285L213 282Z" fill="url(#doorVoidDepth)" opacity="1"/>
+    <radialGradient id="doorVoidCore" cx="58%" cy="48%" r="65%">
+      <stop offset="0" stop-color="#ffe7b9" stop-opacity="1" />
+      <stop offset=".45" stop-color="#ffd18f" stop-opacity=".78" />
+      <stop offset="1" stop-color="#e9a96d" stop-opacity="0" />
+    </radialGradient>
 
-<ellipse cx="220" cy="205" rx="15" ry="76" fill="url(#doorVoidCore)" filter="url(#homeDoorSoftGlow)" opacity=".95"/>
-<ellipse cx="220" cy="130" rx="17" ry="18" fill="url(#doorCornerBlend)" filter="url(#homeDoorSoftGlow)" opacity=".62"/>
+    <radialGradient id="doorCornerBlend" cx="55%" cy="48%" r="62%">
+      <stop offset="0" stop-color="#ffdda9" stop-opacity=".76" />
+      <stop offset=".32" stop-color="#ffcf91" stop-opacity=".58" />
+      <stop offset=".7" stop-color="#f4bd80" stop-opacity=".24" />
+      <stop offset="1" stop-color="#e4aa70" stop-opacity="0" />
+    </radialGradient>
 
+    <linearGradient id="doorVoidDepth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0d9" stop-opacity=".48" />
+      <stop offset=".18" stop-color="#f4dfc5" stop-opacity=".3" />
+      <stop offset=".78" stop-color="#e8c9a8" stop-opacity=".18" />
+      <stop offset="1" stop-color="#e8c9a8" stop-opacity="0" />
+    </linearGradient>
 
-<path d="M213 130L225 125" fill="none" stroke="#ffd49a" stroke-width="11" stroke-opacity=".54" filter="url(#homeDoorSoftGlow)"/>
-<path d="M213 130L225 125" fill="none" stroke="#ffe2b8" stroke-width="2" stroke-opacity=".66"/>
-<!-- The upper gap is filled with the exact same light as the right-hand opening: one warm source, continuing around the corner. -->
-<path d="M158 123L230 123L225 132L213 134L207 135L165 130Z" fill="url(#doorVoidGlow)" opacity=".72" filter="url(#homeDoorGlow)"/>
-<path d="M160 124L228 124L225 125L213 130L207 133L165 128Z" fill="url(#doorVoidGlow)" opacity=".96"/>
-<!-- The shared gradient now carries the same colour continuously around the upper-right corner. -->
-<!-- A tapered floor beam begins at the threshold and widens with perspective; the door leaf occludes its left side. -->
-<!-- The floor beam continues directly from the right-hand opening: its near edge follows the light at the threshold, then fans leftward and downward across the floor. -->
-<!-- 1. Мягкий рассеянный ореол по краям -->
-<path d="M207.7 280.1 L225 279.5 L288 344 L194 344 Z"
-      fill="url(#doorFloorDiffuse)"
-      filter="url(#homeDoorSoftGlow)"/>
+    <linearGradient id="floorLightGrad" x1="216" y1="280" x2="238" y2="333" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffebd0" stop-opacity=".92" />
+      <stop offset=".24" stop-color="#ffe0a8" stop-opacity=".76" />
+      <stop offset=".58" stop-color="#f5c78c" stop-opacity=".34" />
+      <stop offset=".82" stop-color="#ebb478" stop-opacity=".10" />
+      <stop offset="1" stop-color="#ebb478" stop-opacity="0" />
+    </linearGradient>
 
-<!-- 2. Основной световой поток из проёма -->
-<path d="M207.7 280.1 L225 279.5 L278 344 L199 344 Z"
-      fill="url(#doorFloorBeam)"/>
+    <radialGradient id="floorAmbientScatter" cx="232" cy="312" r="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffdca3" stop-opacity=".24" />
+      <stop offset=".55" stop-color="#f0ba7a" stop-opacity=".09" />
+      <stop offset="1" stop-color="#e3a268" stop-opacity="0" />
+    </radialGradient>
 
-<!-- 3. Яркое ядро света прямо у порога -->
-<path d="M207.7 280.1 L224.5 279.5 L254 328 L206 328 Z"
-      fill="url(#doorFloorCore)"/>
-<!-- Door leaf turned toward the viewer; its narrow side face follows the same perspective. -->
-<path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
-<path d="M207 133L207.7 132.7V280.1L207 280Z" fill="#292a38" stroke="#9a97ad" stroke-opacity=".1" stroke-width=".3"/>
-<path d="M165 128L207 133L208.2 132.5" fill="none" stroke="#9a97ad" stroke-opacity=".2" stroke-width=".8"/>
-<path d="M165 284L207 280L208.2 280.2" fill="none" stroke="#9a97ad" stroke-opacity=".16" stroke-width=".8"/>
-<path d="M207 133L212 130V281.05L206.7 280.2Z" fill="url(#doorVoidGlow)" opacity=".9"/>
-<path d="M174 145L198 148V265L174 268Z" fill="none" stroke="#9a97ad" stroke-opacity=".17" stroke-width="1"/>
-<path d="M178 151L194 153V260L178 262Z" fill="none" stroke="#9a97ad" stroke-opacity=".08" stroke-width="1"/>
-<circle cx="200" cy="208" r="2.2" fill="#aeb5c8" opacity=".78"/>
-<!-- The main opening glow now carries the right edge without a second strip. -->
-<path d="M177 104H213" stroke="#77809a" stroke-width="3" opacity=".48"/>
-<!-- The floor glow is rendered behind the door leaf, with no hard-edged spill strip. -->
-<rect x="72" y="256" width="34" height="29" fill="#090D19"/><rect x="112" y="264" width="25" height="21" fill="#090D19"/>
-<path class="smoke" d="M105 250C80 215 130 195 103 158S125 100 108 68S120 30 112 12"/>
-<path d="M20 285H205 M230 285H280" fill="none" stroke="#9A97AD" opacity=".35"/>
+    <filter id="homeDoorGlow" x="-250%" y="-100%" width="600%" height="350%">
+      <feGaussianBlur stdDeviation="11" />
+    </filter>
+
+    <filter id="homeDoorSoftGlow" x="-240%" y="-65%" width="580%" height="230%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+
+    <filter id="floorLightSoft" x="-70%" y="-60%" width="240%" height="220%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+
+    <filter id="floorLightCoreSoft" x="-55%" y="-45%" width="210%" height="190%">
+      <feGaussianBlur stdDeviation="2.2" />
+    </filter>
+  </defs>
+
+  <path d="M160 124H212V287H160Z" fill="#0d1529" opacity=".98" />
+
+  <!-- Soft light just outside the opening, kept behind the crisp opening shape. -->
+  <path d="M212 130L228 125V285L212 282Z" fill="#ffd49a" opacity=".28" filter="url(#homeDoorSoftGlow)" />
+  <path d="M212 130L228 125V285L212 282Z" fill="url(#doorVoidGlow)" opacity="1" />
+  <path d="M212 130L228 125V285L212 282Z" fill="url(#doorVoidDepth)" opacity="1" />
+
+  <ellipse cx="221" cy="205" rx="15" ry="76" fill="url(#doorVoidCore)" filter="url(#homeDoorSoftGlow)" opacity=".95" />
+  <ellipse cx="220" cy="130" rx="17" ry="18" fill="url(#doorCornerBlend)" filter="url(#homeDoorSoftGlow)" opacity=".62" />
+
+  <path d="M213 130L225 125" fill="none" stroke="#ffd49a" stroke-width="11" stroke-opacity=".54" filter="url(#homeDoorSoftGlow)" />
+  <path d="M213 130L225 125" fill="none" stroke="#ffe2b8" stroke-width="2" stroke-opacity=".66" />
+
+  <path d="M158 123L230 123L228 132L213 134L207 135L165 130Z" fill="url(#doorVoidGlow)" opacity=".72" filter="url(#homeDoorGlow)" />
+  <path d="M160 124L228 124V126L213 130L207 133L165 128Z" fill="url(#doorVoidGlow)" opacity=".96" />
+
+  <!-- A broad, faint spill softens the beam into the floor without hiding its perspective. -->
+  <ellipse cx="234" cy="314" rx="54" ry="30" fill="url(#floorAmbientScatter)" filter="url(#homeDoorSoftGlow)" />
+  <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorLightGrad)" opacity=".42" filter="url(#floorLightSoft)" />
+  <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorLightGrad)" />
+
+  <!-- A restrained bright core anchors the light at the threshold. -->
+  <path d="M207.2 280L219 282.8L249 316L205 312Z" fill="url(#floorLightGrad)" opacity=".48" filter="url(#floorLightCoreSoft)" />
+
+  <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1" />
+  <path d="M207 133L207.7 132.7V280.1L207 280Z" fill="#292a38" stroke="#9a97ad" stroke-opacity=".1" stroke-width=".3" />
+  <path d="M165 128L207 133L208.2 132.5" fill="none" stroke="#9a97ad" stroke-opacity=".2" stroke-width=".8" />
+  <path d="M165 284L207 280L208.2 280.2" fill="none" stroke="#9a97ad" stroke-opacity=".16" stroke-width=".8" />
+
+  <path d="M207 133L212 130V281.05L206.7 280.2Z" fill="url(#doorVoidGlow)" opacity=".9" />
+
+  <path d="M174 145L198 148V265L174 268Z" fill="none" stroke="#9a97ad" stroke-opacity=".17" stroke-width="1" />
+  <path d="M178 151L194 153V260L178 262Z" fill="none" stroke="#9a97ad" stroke-opacity=".08" stroke-width="1" />
+  <circle cx="200" cy="208" r="2.2" fill="#aeb5c8" opacity=".78" />
+
+  <path d="M177 104H213" stroke="#77809a" stroke-width="3" opacity=".48" />
+
+  <rect x="72" y="256" width="34" height="29" fill="#090D19" />
+  <rect x="112" y="264" width="25" height="21" fill="#090D19" />
+
+  <path class="smoke" fill="none" d="M105 250C80 215 130 195 103 158S125 100 108 68S120 30 112 12" />
+
+  <path d="M20 285H205 M230 285H280" fill="none" stroke="#9A97AD" opacity=".35" />
 </svg>
 <button class="home-rhombus" id="homeRhombus" type="button"
   aria-label="Незаметная фигура" title=" "><span class="home-rhombus__digit" aria-live="polite"></span></button>
