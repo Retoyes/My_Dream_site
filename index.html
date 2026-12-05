@@ -282,6 +282,51 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 .floor-cursor-question.is-visible{opacity:.9;transform:translateY(0) scale(1)}
 @media(prefers-reduced-motion:reduce){.floor-modal__card.is-opened .floor-door__leaf,.floor-modal__card.is-preview-open .floor-door__leaf{transform:none}.floor-modal__card.is-opened .floor-door__light,.floor-modal__card.is-preview-open .floor-door__light{opacity:1}.floor-cursor-question{transition:none}}
 
+
+/* Doorway light refinement — home page Discord section */
+.door i{
+  position:relative;
+  isolation:isolate;
+  background:linear-gradient(90deg,#101b38 0 76%,#f0cfad 76% 100%);
+  box-shadow:
+    0 0 22px rgba(232,201,168,.18),
+    10px 0 30px rgba(232,201,168,.22),
+    0 0 48px rgba(201,143,160,.10);
+}
+.door i::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:18%;
+  right:-18%;
+  top:-13px;
+  height:28px;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 55% 100%,
+    rgba(255,220,188,.34),
+    rgba(232,174,166,.16) 42%,
+    transparent 76%);
+  filter:blur(8px);
+}
+.door i::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:5%;
+  bottom:4%;
+  left:76%;
+  width:44px;
+  pointer-events:none;
+  background:linear-gradient(90deg,
+    rgba(255,218,190,.26),
+    rgba(232,174,166,.13) 38%,
+    transparent 100%);
+  filter:blur(9px);
+}
+@media(prefers-reduced-motion:reduce){
+  .door i::before,.door i::after{filter:none}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="admin/admin-panel.css?v=20261205-3">
