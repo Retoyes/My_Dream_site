@@ -17,6 +17,10 @@ create table if not exists public.profile_reports (
 create index if not exists profile_reports_pending_created_idx
   on public.profile_reports(status, created_at);
 
+create unique index if not exists profile_reports_one_pending_per_pair_idx
+  on public.profile_reports(reporter_user_id, target_user_id)
+  where status = 'pending';
+
 alter table public.profile_reports enable row level security;
 grant select, insert, update on public.profile_reports to authenticated;
 grant usage, select on sequence public.profile_reports_id_seq to authenticated;
