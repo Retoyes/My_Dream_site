@@ -362,7 +362,7 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <stop offset=".55" stop-color="#e8c9a8" stop-opacity=".1"/>
     <stop offset="1" stop-color="#e8c9a8" stop-opacity="0"/>
   </linearGradient>
-  <linearGradient id="doorVoidGlow" x1="0" y1="0" x2="1" y2="0">
+  <linearGradient id="doorVoidGlow" x1="158" y1="0" x2="225" y2="0" gradientUnits="userSpaceOnUse">
     <stop offset="0" stop-color="#e4aa70" stop-opacity=".38"/>
     <stop offset=".34" stop-color="#ffdda9" stop-opacity=".99"/>
     <stop offset=".7" stop-color="#ffcc88" stop-opacity=".86"/>
@@ -409,8 +409,7 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <!-- The upper gap is filled with the exact same light as the right-hand opening: one warm source, continuing around the corner. -->
 <path d="M158 123L230 123L225 132L213 134L207 135L165 130Z" fill="url(#doorVoidGlow)" opacity=".72" filter="url(#homeDoorGlow)"/>
 <path d="M160 124L228 124L225 125L213 130L207 133L165 128Z" fill="url(#doorVoidGlow)" opacity=".88"/>
-<!-- A soft overlap at the corner lets the upper light melt into the vertical opening. -->
-<path d="M207 128L230 123L228 151L213 145Z" fill="url(#doorVoidGlow)" opacity=".48" filter="url(#homeDoorSoftGlow)"/>
+<!-- The shared gradient now carries the same colour continuously around the upper-right corner. -->
 <!-- Door leaf turned toward the viewer; its angled top and bottom edges establish the perspective. -->
 <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
 <path d="M207 133L213 130V282L207 280Z" fill="#25263a" opacity=".92"/>
