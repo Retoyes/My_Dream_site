@@ -327,6 +327,11 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <stop offset=".72" stop-color="#e8c9a8" stop-opacity=".07"/>
     <stop offset="1" stop-color="#e8c9a8" stop-opacity="0"/>
   </linearGradient>
+  <linearGradient id="doorTopGlow" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e8c9a8" stop-opacity=".2"/>
+    <stop offset=".55" stop-color="#e8c9a8" stop-opacity=".1"/>
+    <stop offset="1" stop-color="#e8c9a8" stop-opacity="0"/>
+  </linearGradient>
   <filter id="homeDoorGlow" x="-250%" y="-100%" width="600%" height="350%">
     <feGaussianBlur stdDeviation="11"/>
   </filter>
@@ -341,11 +346,14 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <path d="M174 145L198 148V265L174 268Z" fill="none" stroke="#9a97ad" stroke-opacity=".17" stroke-width="1"/>
 <path d="M178 151L194 153V260L178 262Z" fill="none" stroke="#9a97ad" stroke-opacity=".08" stroke-width="1"/>
 <circle cx="202" cy="208" r="2.2" fill="#aeb5c8" opacity=".78"/>
-<path d="M225 126L228 124V286L225 285Z" fill="#e8c9a8" opacity=".28"/>
-<ellipse cx="220" cy="128" rx="34" ry="24" fill="#f4dfc5" opacity=".22" filter="url(#homeDoorGlow)"/>
-<path d="M207 126Q220 116 233 126L231 286H207Z" fill="#e8c9a8" opacity=".17" filter="url(#homeDoorGlow)"/>
-<rect x="210" y="124" width="18" height="164" fill="#e8c9a8" opacity=".38" filter="url(#homeDoorGlow)"/>
-<path d="M214 127L224 126V285L214 283Z" fill="#f4dfc5" opacity=".72"/>
+<path d="M225 126L228 124V286L225 285Z" fill="#e8c9a8" opacity=".2"/>
+<!-- A soft wash follows the angled upper reveal, so the light belongs to the doorway rather than a point source. -->
+<path d="M177 104H213L225 125L165 128Z" fill="url(#doorTopGlow)" opacity=".9" filter="url(#homeDoorGlow)"/>
+<path d="M165 128L207 133L225 125" fill="none" stroke="#e8c9a8" stroke-width="7" stroke-opacity=".13" filter="url(#homeDoorGlow)"/>
+<path d="M165 128L207 133L225 125" fill="none" stroke="#e8c9a8" stroke-width="1.5" stroke-opacity=".2"/>
+<path d="M207 126Q220 116 233 126L231 286H207Z" fill="#e8c9a8" opacity=".1" filter="url(#homeDoorGlow)"/>
+<rect x="210" y="124" width="18" height="164" fill="#e8c9a8" opacity=".22" filter="url(#homeDoorGlow)"/>
+<path d="M214 127L224 126V285L214 283Z" fill="#f4dfc5" opacity=".48"/>
 <path d="M177 104H213" stroke="#77809a" stroke-width="3" opacity=".48"/>
 <path d="M211 285h16l56 49H151z" fill="url(#doorSpill)" opacity=".8" filter="url(#homeDoorGlow)"/>
 <path d="M214 285h10l38 40h-74z" fill="url(#doorSpill)" opacity=".9"/>
