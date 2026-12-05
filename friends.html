@@ -416,6 +416,29 @@ footer a:hover{color:var(--rose)}
 @media(prefers-reduced-motion:reduce){
   h1:hover,.friend-card,.friend-card:hover{animation:none;transition:none;transform:none}
 }
+
+.moderation-panel{margin:0 0 22px;padding:16px 18px;background:linear-gradient(180deg,rgba(22,36,74,.78),rgba(11,17,36,.9));border:1px solid #7c526b;display:grid;gap:14px}
+.moderation-panel[hidden],.moderation-view[hidden]{display:none}
+.moderation-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:12px ui-monospace,Consolas,monospace;color:var(--rose);letter-spacing:.06em}
+.moderation-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.moderation-tabs button,.moderation-action{border:1px solid #501c3275;background:#090d19;color:var(--dim);padding:6px 10px;font:11px ui-monospace,Consolas,monospace}
+.moderation-tabs button[aria-pressed=true]{border-color:var(--rose);color:var(--text);background:#101b38}
+.moderation-list{display:grid;gap:9px}
+.moderation-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 12px;background:#090d19;border:1px solid #501c3255}
+.moderation-meta{display:grid;gap:3px;min-width:0;flex:1}
+.moderation-name{font:17px Georgia,serif;color:var(--text);overflow-wrap:anywhere}
+.moderation-sub{font:11px ui-monospace,Consolas,monospace;color:var(--dim);overflow-wrap:anywhere}
+.moderation-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.moderation-action:hover{border-color:var(--rose);color:var(--text)}
+.moderation-action.danger{border-color:#8b5267;color:#e5b7c7}
+.moderation-empty{color:var(--dim);font-size:13px;padding:8px 2px}
+.moderation-select{background:#090d19;color:var(--text);border:1px solid #501c3275;padding:6px 8px;font:12px ui-monospace,Consolas,monospace}
+.report-profile-btn{border:1px solid #501c3275;color:var(--dim);font:11px ui-monospace,Consolas,monospace;padding:4px 8px}
+.report-profile-btn:hover{border-color:var(--rose);color:var(--text)}
+.report-modal-card{max-width:500px}
+.report-reason{width:100%;padding:9px 11px;background:#090d19;color:var(--text);border:1px solid #501c3275;font:14px system-ui}
+.report-details{width:100%;min-height:100px;padding:9px 11px;background:#090d19;color:var(--text);border:1px solid #501c3275;font:14px/1.5 system-ui;resize:vertical}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="shared-atmosphere.css">
@@ -450,6 +473,21 @@ footer a:hover{color:var(--rose)}
   <section class="hero-head">
     <h1 data-t="title"></h1>
     <p class="lead" data-t="lead"></p>
+  </section>
+
+  <section id="moderationPanel" class="moderation-panel" hidden aria-label="RETOYES moderation">
+    <div class="moderation-head"><span>RETOYES // MODERATION</span><span id="moderationStatus"></span></div>
+    <div class="moderation-tabs" role="tablist" aria-label="Moderation sections">
+      <button type="button" id="moderationUsersTab" aria-pressed="true">ПОЛЬЗОВАТЕЛИ</button>
+      <button type="button" id="moderationReportsTab" aria-pressed="false">ЖАЛОБЫ <span id="moderationReportCount"></span></button>
+    </div>
+    <section id="moderationUsersView" class="moderation-view">
+      <div id="moderationUsersList" class="moderation-list"></div>
+    </section>
+    <section id="moderationReportsView" class="moderation-view" hidden>
+      <div id="moderationReportsList" class="moderation-list"></div>
+    </section>
+    <div id="moderationMessage" class="modal-msg" role="status" aria-live="polite"></div>
   </section>
 
   <section id="adminRequestsPanel" class="admin-requests-panel" hidden aria-label="Friend role requests">
@@ -557,6 +595,26 @@ footer a:hover{color:var(--rose)}
 
 
 
+<div id="reportProfileModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="reportProfileHeading">
+  <div class="modal-card report-modal-card">
+    <h3 id="reportProfileHeading">Сообщить о профиле</h3>
+    <form id="reportProfileForm" class="form-grid">
+      <div class="field"><label for="reportReason">Причина</label>
+        <select id="reportReason" class="report-reason" required>
+          <option value="harassment">Оскорбления / травля</option>
+          <option value="spam">Спам / реклама</option>
+          <option value="inappropriate">Неподходящий контент</option>
+          <option value="impersonation">Выдаёт себя за другого</option>
+          <option value="other">Другое</option>
+        </select>
+      </div>
+      <div class="field"><label for="reportDetails">Подробности (необязательно)</label><textarea id="reportDetails" class="report-details" maxlength="1000"></textarea></div>
+      <div class="modal-actions"><button type="submit" id="submitProfileReport">Отправить жалобу</button><button type="button" id="closeReportProfile">Закрыть</button></div>
+      <div id="reportProfileMessage" class="modal-msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
 <script>
 const SUPABASE_URL = "https://xzqgikrzxvlmgqaiziag.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_We24K1rWCDd-nDKYj0SrBA_Fq5-xpE5";
@@ -639,7 +697,31 @@ const I18N = {
     btnApprove: "Принять",
     btnReject: "Отклонить",
     reqUpdated: "Решение применено.",
-    reqActionError: "Ошибка обработки заявки"
+    reqActionError: "Ошибка обработки заявки",
+    moderationUsers: "ПОЛЬЗОВАТЕЛИ",
+    moderationReports: "ЖАЛОБЫ",
+    roleSetFriend: "Выдать Friend",
+    roleSetUser: "Понизить до User",
+    roleChanged: "Роль обновлена.",
+    roleChangeError: "Не удалось изменить роль",
+    noUsersToModerate: "Нет доступных профилей.",
+    noReports: "Новых жалоб нет.",
+    reportBtn: "Пожаловаться",
+    reportTitle: "Сообщить о профиле",
+    reportSent: "Жалоба отправлена на модерацию.",
+    reportError: "Не удалось отправить жалобу",
+    reportDuplicate: "На этот профиль уже отправлена ожидающая жалоба.",
+    reportReviewError: "Не удалось обработать жалобу",
+    reportReviewed: "Жалоба рассмотрена.",
+    reportDismiss: "Отклонить",
+    reportResolve: "Рассмотрено",
+    reportTarget: "Профиль",
+    reportBy: "Отправитель",
+    reportReasonHarassment: "Оскорбления / травля",
+    reportReasonSpam: "Спам / реклама",
+    reportReasonInappropriate: "Неподходящий контент",
+    reportReasonImpersonation: "Выдаёт себя за другого",
+    reportReasonOther: "Другое",
   },
   uk: {
     home: "← на головну",
@@ -715,7 +797,31 @@ const I18N = {
     btnApprove: "Прийняти",
     btnReject: "Відхилити",
     reqUpdated: "Рішення застосовано.",
-    reqActionError: "Помилка обробки заявки"
+    reqActionError: "Помилка обробки заявки",
+    moderationUsers: "КОРИСТУВАЧІ",
+    moderationReports: "СКАРГИ",
+    roleSetFriend: "Надати Friend",
+    roleSetUser: "Понизити до User",
+    roleChanged: "Роль оновлено.",
+    roleChangeError: "Не вдалося змінити роль",
+    noUsersToModerate: "Немає доступних профілів.",
+    noReports: "Нових скарг немає.",
+    reportBtn: "Поскаржитися",
+    reportTitle: "Повідомити про профіль",
+    reportSent: "Скаргу надіслано на модерацію.",
+    reportError: "Не вдалося надіслати скаргу",
+    reportDuplicate: "На цей профіль уже надіслано скаргу, що очікує розгляду.",
+    reportReviewError: "Не вдалося обробити скаргу",
+    reportReviewed: "Скаргу розглянуто.",
+    reportDismiss: "Відхилити",
+    reportResolve: "Розглянуто",
+    reportTarget: "Профіль",
+    reportBy: "Відправник",
+    reportReasonHarassment: "Образи / цькування",
+    reportReasonSpam: "Спам / реклама",
+    reportReasonInappropriate: "Неприйнятний вміст",
+    reportReasonImpersonation: "Видає себе за іншого",
+    reportReasonOther: "Інше",
   },
   en: {
     home: "← home",
@@ -791,7 +897,31 @@ const I18N = {
     btnApprove: "Approve",
     btnReject: "Reject",
     reqUpdated: "Request updated.",
-    reqActionError: "Could not update request"
+    reqActionError: "Could not update request",
+    moderationUsers: "USERS",
+    moderationReports: "REPORTS",
+    roleSetFriend: "Grant Friend",
+    roleSetUser: "Demote to User",
+    roleChanged: "Role updated.",
+    roleChangeError: "Could not change role",
+    noUsersToModerate: "No profiles available.",
+    noReports: "No new reports.",
+    reportBtn: "Report",
+    reportTitle: "Report profile",
+    reportSent: "Report sent for moderation.",
+    reportError: "Could not submit report",
+    reportDuplicate: "A pending report for this profile already exists.",
+    reportReviewError: "Could not process report",
+    reportReviewed: "Report reviewed.",
+    reportDismiss: "Dismiss",
+    reportResolve: "Mark reviewed",
+    reportTarget: "Profile",
+    reportBy: "Reporter",
+    reportReasonHarassment: "Harassment",
+    reportReasonSpam: "Spam / advertising",
+    reportReasonInappropriate: "Inappropriate content",
+    reportReasonImpersonation: "Impersonation",
+    reportReasonOther: "Other",
   }
 };
 
@@ -816,6 +946,19 @@ const adminRequestsMsg = document.getElementById("adminRequestsMsg");
 const refreshRequestsBtn = document.getElementById("refreshRequestsBtn");
 
 const openAuthBtn = document.getElementById("openAuthBtn");
+
+const moderationPanel = document.getElementById("moderationPanel");
+const moderationStatus = document.getElementById("moderationStatus");
+const moderationUsersList = document.getElementById("moderationUsersList");
+const moderationReportsList = document.getElementById("moderationReportsList");
+const moderationMessage = document.getElementById("moderationMessage");
+const moderationReportCount = document.getElementById("moderationReportCount");
+const reportProfileModal = document.getElementById("reportProfileModal");
+const reportProfileForm = document.getElementById("reportProfileForm");
+const reportProfileMessage = document.getElementById("reportProfileMessage");
+let reportTargetProfile = null;
+let moderationReports = [];
+
 
 
 const closeAuthBtn = document.getElementById("closeAuthBtn");
@@ -1054,6 +1197,15 @@ function buildFriendCard(p) {
     foot.appendChild(editBtn);
   }
 
+  if (currentUser && currentUser.id !== p.id) {
+    const reportBtn = document.createElement("button");
+    reportBtn.type = "button";
+    reportBtn.className = "report-profile-btn";
+    reportBtn.textContent = t("reportBtn");
+    reportBtn.onclick = () => openReportProfile(p, reportBtn);
+    foot.appendChild(reportBtn);
+  }
+
   card.appendChild(foot);
   return card;
 }
@@ -1209,6 +1361,121 @@ async function reviewRequest(requestId, decision) {
   } catch (err) {
     adminRequestsMsg.textContent = `${t("reqActionError")}: ${err?.message || err}`;
   }
+}
+
+
+function setModerationTab(tab) {
+  const users = tab === "users";
+  document.getElementById("moderationUsersView").hidden = !users;
+  document.getElementById("moderationReportsView").hidden = users;
+  document.getElementById("moderationUsersTab").setAttribute("aria-pressed", String(users));
+  document.getElementById("moderationReportsTab").setAttribute("aria-pressed", String(!users));
+}
+
+function renderModerationUsers() {
+  moderationUsersList.replaceChildren();
+  if (!profiles.length) {
+    const empty=document.createElement("div");empty.className="moderation-empty";empty.textContent=t("noUsersToModerate");moderationUsersList.appendChild(empty);return;
+  }
+  profiles.filter(p => classifyProfileRole(p) !== "owner" && !["admin"].includes(String(p.role||"").toLowerCase())).forEach(p => {
+    const row=document.createElement("div");row.className="moderation-item";
+    const meta=document.createElement("div");meta.className="moderation-meta";
+    const name=document.createElement("div");name.className="moderation-name";name.textContent=cleanText(p.nickname)||p.id;
+    const sub=document.createElement("div");sub.className="moderation-sub";sub.textContent=`${classifyProfileRole(p).toUpperCase()} · ${p.id}`;
+    meta.append(name,sub);
+    const actions=document.createElement("div");actions.className="moderation-actions";
+    const change=document.createElement("button");change.type="button";change.className="moderation-action";change.textContent=classifyProfileRole(p)==="friend"?t("roleSetUser"):t("roleSetFriend");
+    change.onclick=()=>changeMemberRole(p, classifyProfileRole(p)==="friend"?"user":"friend", change);
+    actions.appendChild(change);row.append(meta,actions);moderationUsersList.appendChild(row);
+  });
+  if (!moderationUsersList.children.length) {const empty=document.createElement("div");empty.className="moderation-empty";empty.textContent=t("noUsersToModerate");moderationUsersList.appendChild(empty);}
+}
+
+async function changeMemberRole(profile, role, button) {
+  if (!sb || !isAdmin || !profile?.id) return;
+  if (!confirm(role==="friend" ? `Выдать роль Friend пользователю «${profile.nickname||profile.id}»?` : `Понизить «${profile.nickname||profile.id}» до User?`)) return;
+  button.disabled=true;moderationMessage.textContent="";
+  try {
+    const {error}=await sb.rpc("admin_set_profile_role",{p_user_id:profile.id,p_role:role});
+    if(error) throw error;
+    moderationMessage.textContent=t("roleChanged");moderationMessage.className="modal-msg ok";
+    await loadProfiles();renderModerationUsers();
+  } catch(err) {
+    moderationMessage.textContent=`${t("roleChangeError")}: ${err?.message||err}`;
+    moderationMessage.className="modal-msg";
+  } finally {button.disabled=false;}
+}
+
+function reportReasonLabel(reason) {
+  const key={harassment:"reportReasonHarassment",spam:"reportReasonSpam",inappropriate:"reportReasonInappropriate",impersonation:"reportReasonImpersonation",other:"reportReasonOther"}[reason]||"reportReasonOther";
+  return t(key);
+}
+
+async function loadModerationReports() {
+  if(!sb||!isAdmin)return;
+  moderationReportsList.replaceChildren();
+  const {data,error}=await sb.from("profile_reports").select("id,reporter_user_id,target_user_id,reason,details,status,created_at").eq("status","pending").order("created_at",{ascending:true});
+  if(error){moderationMessage.textContent=`${t("reportReviewError")}: ${error.message}`;return;}
+  moderationReports=Array.isArray(data)?data:[];
+  moderationReportCount.textContent=moderationReports.length?String(moderationReports.length):"";
+  if(!moderationReports.length){const empty=document.createElement("div");empty.className="moderation-empty";empty.textContent=t("noReports");moderationReportsList.appendChild(empty);return;}
+  const byId=new Map(profiles.map(p=>[p.id,p]));
+  moderationReports.forEach(report=>{
+    const row=document.createElement("article");row.className="moderation-item";
+    const meta=document.createElement("div");meta.className="moderation-meta";
+    const target=byId.get(report.target_user_id);
+    const reporter=byId.get(report.reporter_user_id);
+    const name=document.createElement("div");name.className="moderation-name";name.textContent=`${t("reportTarget")}: ${target?.nickname||report.target_user_id}`;
+    const sub=document.createElement("div");sub.className="moderation-sub";sub.textContent=`${reportReasonLabel(report.reason)} · ${t("reportBy")}: ${reporter?.nickname||report.reporter_user_id}`;
+    const details=document.createElement("div");details.className="admin-req-msg";details.textContent=report.details||"—";
+    meta.append(name,sub,details);
+    const actions=document.createElement("div");actions.className="moderation-actions";
+    [["reviewed",t("reportResolve"),"moderation-action"],["dismissed",t("reportDismiss"),"moderation-action danger"]].forEach(([status,label,cls])=>{
+      const btn=document.createElement("button");btn.type="button";btn.className=cls;btn.textContent=label;
+      btn.onclick=()=>reviewProfileReport(report, status, btn);actions.appendChild(btn);
+    });
+    row.append(meta,actions);moderationReportsList.appendChild(row);
+  });
+}
+
+async function reviewProfileReport(report,status,button) {
+  if(!sb||!isAdmin)return;
+  button.disabled=true;
+  const {error}=await sb.from("profile_reports").update({status,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",report.id).eq("status","pending");
+  if(error){moderationMessage.textContent=`${t("reportReviewError")}: ${error.message}`;button.disabled=false;return;}
+  moderationMessage.textContent=t("reportReviewed");moderationMessage.className="modal-msg ok";
+  await loadModerationReports();
+}
+
+function openReportProfile(profile,trigger) {
+  if(!currentUser){window.RetoyesAuth?.openAuth("login");return;}
+  reportTargetProfile=profile;reportProfileMessage.textContent="";
+  document.getElementById("reportProfileHeading").textContent=`${t("reportTitle")}: ${profile.nickname||"User"}`;
+  document.getElementById("reportDetails").value="";
+  reportProfileModal.hidden=false;
+  document.getElementById("reportReason").focus();
+}
+
+document.getElementById("closeReportProfile").onclick=()=>{reportProfileModal.hidden=true;reportTargetProfile=null;};
+reportProfileModal.addEventListener("click",e=>{if(e.target===reportProfileModal){reportProfileModal.hidden=true;reportTargetProfile=null;}});
+reportProfileForm.addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!sb||!currentUser||!reportTargetProfile)return;
+  const submit=document.getElementById("submitProfileReport");submit.disabled=true;reportProfileMessage.textContent="";
+  const {error}=await sb.from("profile_reports").insert({reporter_user_id:currentUser.id,target_user_id:reportTargetProfile.id,reason:document.getElementById("reportReason").value,details:cleanText(document.getElementById("reportDetails").value).slice(0,1000)});
+  if(error){reportProfileMessage.textContent=`${t("reportError")}: ${error.message}`;submit.disabled=false;return;}
+  reportProfileMessage.textContent=t("reportSent");reportProfileMessage.className="modal-msg ok";
+  setTimeout(()=>{reportProfileModal.hidden=true;reportTargetProfile=null;submit.disabled=false;},900);
+});
+
+document.getElementById("moderationUsersTab").onclick=()=>setModerationTab("users");
+document.getElementById("moderationReportsTab").onclick=async()=>{setModerationTab("reports");await loadModerationReports();};
+async function refreshModerationPanel() {
+  moderationPanel.hidden=!isAdmin;
+  if(!isAdmin)return;
+  moderationStatus.textContent=currentProfile?.nickname||"OWNER";
+  renderModerationUsers();
+  await loadModerationReports();
 }
 
 function renderAdminRequests() {
@@ -1423,14 +1690,15 @@ async function applySharedAuthState(st) {
   pendingRequests = [];
 
   if (!sb || !currentUser) {
+    moderationPanel.hidden = true;
     adminRequestsPanel.hidden = true;
     renderFriendsGrid();
     return;
   }
 
   try {
-    if (isAdmin) await loadAdminRequests();
-    else adminRequestsPanel.hidden = true;
+    if (isAdmin) { await loadAdminRequests(); await refreshModerationPanel(); }
+    else { adminRequestsPanel.hidden = true; moderationPanel.hidden = true; }
   } catch (err) {
     console.warn("Friends admin requests error:", err);
   }
@@ -1519,7 +1787,7 @@ function applyTranslations() {
     btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
   });
   renderFriendsGrid();
-  if (isAdmin) renderAdminRequests();
+  if (isAdmin) { renderAdminRequests(); renderModerationUsers(); }
 }
 
 function setLang(l) {
