@@ -399,9 +399,11 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
       <stop offset="1" stop-color="#f2c38a" stop-opacity="0" />
     </linearGradient>
 
-    <filter id="floorBeamFeather" x="-55%" y="-45%" width="210%" height="190%">
-      <feGaussianBlur stdDeviation="4" />
-    </filter>
+    <radialGradient id="floorScatterGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe0b1" stop-opacity=".32" />
+      <stop offset=".48" stop-color="#f4c58b" stop-opacity=".16" />
+      <stop offset="1" stop-color="#eab477" stop-opacity="0" />
+    </radialGradient>
 
 </defs>
 
@@ -421,10 +423,12 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
   <path d="M158 123L230 123L228 132L213 134L207 135L165 130Z" fill="url(#doorVoidGlow)" opacity=".72" filter="url(#homeDoorGlow)" />
   <path d="M160 124L228 124V126L213 130L207 133L165 128Z" fill="url(#doorVoidGlow)" opacity=".96" />
 
-  <!-- A restrained feather around the beam, with the original trapezoid kept crisp. -->
-  <path d="M207.2 280L228 285L276 333L187 324Z" fill="#f3c58b" opacity=".22" filter="url(#floorBeamFeather)" />
+  <!-- Crisp beam silhouette; the light beyond it disperses in low-contrast patches, not blur. -->
   <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBeamGrad)" />
   <path d="M207.2 280L219.5 282.9L248 313L204 310Z" fill="url(#floorBeamCore)" opacity=".82" />
+  <ellipse cx="269" cy="329" rx="17" ry="8" fill="url(#floorScatterGrad)" opacity=".72" />
+  <ellipse cx="282" cy="337" rx="13" ry="6" fill="url(#floorScatterGrad)" opacity=".52" />
+  <ellipse cx="254" cy="324" rx="12" ry="5" fill="url(#floorScatterGrad)" opacity=".38" />
 
   <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1" />
   <path d="M207 133L207.7 132.7V280.1L207 280Z" fill="#292a38" stroke="#9a97ad" stroke-opacity=".1" stroke-width=".3" />
