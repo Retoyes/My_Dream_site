@@ -363,16 +363,20 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <stop offset="1" stop-color="#e8c9a8" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="doorVoidGlow" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#e8b985" stop-opacity=".34"/>
-    <stop offset=".34" stop-color="#ffe2b5" stop-opacity=".98"/>
-    <stop offset=".7" stop-color="#ffd39a" stop-opacity=".84"/>
-    <stop offset="1" stop-color="#dba978" stop-opacity=".3"/>
+    <stop offset="0" stop-color="#e4aa70" stop-opacity=".38"/>
+    <stop offset=".34" stop-color="#ffdda9" stop-opacity=".99"/>
+    <stop offset=".7" stop-color="#ffcc88" stop-opacity=".86"/>
+    <stop offset="1" stop-color="#d99a61" stop-opacity=".34"/>
   </linearGradient>
   <radialGradient id="doorVoidCore" cx="50%" cy="48%" r="62%">
-    <stop offset="0" stop-color="#fff0cf" stop-opacity=".98"/>
-    <stop offset=".42" stop-color="#ffdca8" stop-opacity=".72"/>
-    <stop offset="1" stop-color="#efbd82" stop-opacity="0"/>
+    <stop offset="0" stop-color="#ffe7b9" stop-opacity="1"/>
+    <stop offset=".42" stop-color="#ffd18f" stop-opacity=".78"/>
+    <stop offset="1" stop-color="#e9a96d" stop-opacity="0"/>
   </radialGradient>
+  <linearGradient id="doorTopVoidGlow" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffdca8" stop-opacity=".7"/>
+    <stop offset="1" stop-color="#e8ad73" stop-opacity=".12"/>
+  </linearGradient>
   <linearGradient id="doorVoidDepth" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#fff0d9" stop-opacity=".48"/>
     <stop offset=".18" stop-color="#f4dfc5" stop-opacity=".3"/>
@@ -392,8 +396,11 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <path d="M213 130L225 125V285L213 282Z" fill="url(#doorVoidDepth)" opacity="1"/>
 <ellipse cx="220" cy="205" rx="15" ry="76" fill="url(#doorVoidCore)" filter="url(#homeDoorSoftGlow)" opacity=".95"/>
 <path d="M214 132L224 128V280L214 278Z" fill="#ffe7bf" opacity=".52"/>
-<path d="M213 130L225 125" fill="none" stroke="#ffdfae" stroke-width="10" stroke-opacity=".48" filter="url(#homeDoorSoftGlow)"/>
-<path d="M213 130L225 125" fill="none" stroke="#ffe8c4" stroke-width="2" stroke-opacity=".62"/>
+<path d="M213 130L225 125" fill="none" stroke="#ffd49a" stroke-width="11" stroke-opacity=".54" filter="url(#homeDoorSoftGlow)"/>
+<path d="M213 130L225 125" fill="none" stroke="#ffe2b8" stroke-width="2" stroke-opacity=".66"/>
+<!-- A narrow illuminated pocket remains visible above the angled top edge of the door. -->
+<path d="M160 124H228L225 125L213 130L207 133L165 128Z" fill="url(#doorTopVoidGlow)" opacity=".78" filter="url(#homeDoorSoftGlow)"/>
+<path d="M165 125L207 130L213 127" fill="none" stroke="#ffd49a" stroke-width="3" stroke-opacity=".3" filter="url(#homeDoorSoftGlow)"/>
 <!-- Door leaf turned toward the viewer; its angled top and bottom edges establish the perspective. -->
 <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
 <path d="M207 133L213 130V282L207 280Z" fill="#25263a" opacity=".92"/>
