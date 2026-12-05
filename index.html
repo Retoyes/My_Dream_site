@@ -385,6 +385,12 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <stop offset=".7" stop-color="#f4bd80" stop-opacity=".24"/>
     <stop offset="1" stop-color="#e4aa70" stop-opacity="0"/>
   </radialGradient>
+  <radialGradient id="doorFloorGlow" cx="226" cy="291" r="72" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ffe0ad" stop-opacity=".42"/>
+    <stop offset=".28" stop-color="#ffd39a" stop-opacity=".25"/>
+    <stop offset=".62" stop-color="#eebd8b" stop-opacity=".09"/>
+    <stop offset="1" stop-color="#eebd8b" stop-opacity="0"/>
+  </radialGradient>
   <linearGradient id="doorVoidDepth" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#fff0d9" stop-opacity=".48"/>
     <stop offset=".18" stop-color="#f4dfc5" stop-opacity=".3"/>
@@ -411,6 +417,9 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <path d="M158 123L230 123L225 132L213 134L207 135L165 130Z" fill="url(#doorVoidGlow)" opacity=".72" filter="url(#homeDoorGlow)"/>
 <path d="M160 124L228 124L225 125L213 130L207 133L165 128Z" fill="url(#doorVoidGlow)" opacity=".96"/>
 <!-- The shared gradient now carries the same colour continuously around the upper-right corner. -->
+<!-- A soft pool of light settles on the floor; the door leaf naturally occludes its source. -->
+<path d="M216 282C226 284 239 290 251 300" fill="none" stroke="#ffd6a0" stroke-width="16" stroke-opacity=".18" filter="url(#homeDoorSoftGlow)"/>
+<ellipse cx="226" cy="291" rx="66" ry="19" fill="url(#doorFloorGlow)" filter="url(#homeDoorSoftGlow)" opacity=".9"/>
 <!-- Door leaf turned toward the viewer; its angled top and bottom edges establish the perspective. -->
 <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
 <path d="M207 133L213 130V282L207 280Z" fill="#25263a" opacity=".92"/>
@@ -421,9 +430,7 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <circle cx="200" cy="208" r="2.2" fill="#aeb5c8" opacity=".78"/>
 <!-- The main opening glow now carries the right edge without a second strip. -->
 <path d="M177 104H213" stroke="#77809a" stroke-width="3" opacity=".48"/>
-<!-- The light leaves the gap behind the door and fades naturally across the floor. -->
-<path d="M213 282L225 285L276 334H174Z" fill="url(#doorSpill)" opacity=".52" filter="url(#homeDoorGlow)"/>
-<path d="M216 283L225 285L258 325L194 325Z" fill="url(#doorSpill)" opacity=".42"/>
+<!-- The floor glow is rendered behind the door leaf, with no hard-edged spill strip. -->
 <rect x="72" y="256" width="34" height="29" fill="#090D19"/><rect x="112" y="264" width="25" height="21" fill="#090D19"/>
 <path class="smoke" d="M105 250C80 215 130 195 103 158S125 100 108 68S120 30 112 12"/>
 <path d="M20 285h260" stroke="#9A97AD" opacity=".35"/>
