@@ -378,37 +378,14 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
       <stop offset=".78" stop-color="#e8c9a8" stop-opacity=".18" />
       <stop offset="1" stop-color="#e8c9a8" stop-opacity="0" />
     </linearGradient>
-
-    <linearGradient id="floorLightGrad" x1="216" y1="280" x2="238" y2="333" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffebd0" stop-opacity=".92" />
-      <stop offset=".24" stop-color="#ffe0a8" stop-opacity=".76" />
-      <stop offset=".58" stop-color="#f5c78c" stop-opacity=".34" />
-      <stop offset=".82" stop-color="#ebb478" stop-opacity=".10" />
-      <stop offset="1" stop-color="#ebb478" stop-opacity="0" />
-    </linearGradient>
-
-    <radialGradient id="floorAmbientScatter" cx="232" cy="312" r="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffdca3" stop-opacity=".24" />
-      <stop offset=".55" stop-color="#f0ba7a" stop-opacity=".09" />
-      <stop offset="1" stop-color="#e3a268" stop-opacity="0" />
-    </radialGradient>
-
-    <filter id="homeDoorGlow" x="-250%" y="-100%" width="600%" height="350%">
+<filter id="homeDoorGlow" x="-250%" y="-100%" width="600%" height="350%">
       <feGaussianBlur stdDeviation="11" />
     </filter>
 
     <filter id="homeDoorSoftGlow" x="-240%" y="-65%" width="580%" height="230%">
       <feGaussianBlur stdDeviation="8" />
     </filter>
-
-    <filter id="floorLightSoft" x="-70%" y="-60%" width="240%" height="220%">
-      <feGaussianBlur stdDeviation="6" />
-    </filter>
-
-    <filter id="floorLightCoreSoft" x="-55%" y="-45%" width="210%" height="190%">
-      <feGaussianBlur stdDeviation="2.2" />
-    </filter>
-  </defs>
+</defs>
 
   <path d="M160 124H212V287H160Z" fill="#0d1529" opacity=".98" />
 
@@ -426,13 +403,8 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
   <path d="M158 123L230 123L228 132L213 134L207 135L165 130Z" fill="url(#doorVoidGlow)" opacity=".72" filter="url(#homeDoorGlow)" />
   <path d="M160 124L228 124V126L213 130L207 133L165 128Z" fill="url(#doorVoidGlow)" opacity=".96" />
 
-  <!-- A broad, faint spill softens the beam into the floor without hiding its perspective. -->
-  <ellipse cx="234" cy="314" rx="54" ry="30" fill="url(#floorAmbientScatter)" filter="url(#homeDoorSoftGlow)" />
-  <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorLightGrad)" opacity=".42" filter="url(#floorLightSoft)" />
-  <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorLightGrad)" />
-
-  <!-- A restrained bright core anchors the light at the threshold. -->
-  <path d="M207.2 280L219 282.8L249 316L205 312Z" fill="url(#floorLightGrad)" opacity=".48" filter="url(#floorLightCoreSoft)" />
+  <!-- Clean, unblurred floor-light shape. Its geometry stays visible for the next tuning pass. -->
+  <path d="M207.2 280L228 285L276 333L187 324Z" fill="#f4c78f" opacity=".34" />
 
   <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1" />
   <path d="M207 133L207.7 132.7V280.1L207 280Z" fill="#292a38" stroke="#9a97ad" stroke-opacity=".1" stroke-width=".3" />
