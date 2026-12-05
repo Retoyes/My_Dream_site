@@ -418,8 +418,8 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <path d="M174 145L198 148V265L174 268Z" fill="none" stroke="#9a97ad" stroke-opacity=".17" stroke-width="1"/>
 <path d="M178 151L194 153V260L178 262Z" fill="none" stroke="#9a97ad" stroke-opacity=".08" stroke-width="1"/>
 <circle cx="200" cy="208" r="2.2" fill="#aeb5c8" opacity=".78"/>
-<path d="M225 126L228 124V286L225 285Z" fill="#e8c9a8" opacity=".28"/>
-<path d="M214 127L224 126V285L214 283Z" fill="#f4dfc5" opacity=".72"/>
+<!-- Soften the right reveal into the room light instead of leaving a hard, uneven strip. -->
+<path d="M214 127L224 126V285L214 283Z" fill="url(#doorVoidGlow)" opacity=".42" filter="url(#homeDoorSoftGlow)"/>
 <path d="M177 104H213" stroke="#77809a" stroke-width="3" opacity=".48"/>
 <!-- The light leaves the gap behind the door and fades naturally across the floor. -->
 <path d="M213 282L225 285L276 334H174Z" fill="url(#doorSpill)" opacity=".52" filter="url(#homeDoorGlow)"/>
