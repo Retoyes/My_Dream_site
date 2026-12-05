@@ -385,25 +385,25 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <filter id="homeDoorSoftGlow" x="-240%" y="-65%" width="580%" height="230%">
       <feGaussianBlur stdDeviation="8" />
     </filter>
-    <linearGradient id="floorBeamGrad" x1="214" y1="280" x2="236" y2="334" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff0d5" stop-opacity=".76" />
-      <stop offset=".22" stop-color="#ffdfa9" stop-opacity=".58" />
-      <stop offset=".58" stop-color="#f4c58b" stop-opacity=".28" />
-      <stop offset=".86" stop-color="#eab477" stop-opacity=".07" />
-      <stop offset="1" stop-color="#eab477" stop-opacity="0" />
+    <linearGradient id="floorBeamGrad" x1="214" y1="280" x2="232" y2="345" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff0d5" stop-opacity=".78" />
+      <stop offset=".24" stop-color="#ffdfa9" stop-opacity=".64" />
+      <stop offset=".58" stop-color="#f4c58b" stop-opacity=".42" />
+      <stop offset=".86" stop-color="#eab477" stop-opacity=".24" />
+      <stop offset="1" stop-color="#eab477" stop-opacity=".16" />
     </linearGradient>
 
     <linearGradient id="floorBeamCore" x1="214" y1="280" x2="226" y2="316" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff4df" stop-opacity=".64" />
-      <stop offset=".55" stop-color="#ffe0b1" stop-opacity=".26" />
-      <stop offset="1" stop-color="#f2c38a" stop-opacity="0" />
+      <stop offset="0" stop-color="#fff4df" stop-opacity=".62" />
+      <stop offset=".62" stop-color="#ffe0b1" stop-opacity=".30" />
+      <stop offset="1" stop-color="#f2c38a" stop-opacity=".10" />
     </linearGradient>
 
-    <linearGradient id="floorInnerFade" x1="216" y1="281" x2="238" y2="332" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff0d5" stop-opacity=".58" />
-      <stop offset=".34" stop-color="#ffe0b1" stop-opacity=".34" />
-      <stop offset=".72" stop-color="#f4c58b" stop-opacity=".12" />
-      <stop offset="1" stop-color="#eab477" stop-opacity="0" />
+    <linearGradient id="floorInnerFade" x1="216" y1="281" x2="238" y2="345" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff0d5" stop-opacity=".56" />
+      <stop offset=".34" stop-color="#ffe0b1" stop-opacity=".38" />
+      <stop offset=".72" stop-color="#f4c58b" stop-opacity=".22" />
+      <stop offset="1" stop-color="#eab477" stop-opacity=".10" />
     </linearGradient>
 
 </defs>
@@ -426,8 +426,8 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 
   <!-- Nested perspective trapezoids; the inner light fades softly but stays inside the beam. -->
   <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBeamGrad)" />
-  <path d="M210.5 281.4L224.8 284.4L265 327.8L195 320.8Z" fill="url(#floorInnerFade)" opacity=".9" />
-  <path d="M211.5 281.7L222.8 284.2L251.5 313.8L202.5 310.2Z" fill="url(#floorBeamCore)" opacity=".72" />
+  <path d="M211.5 281.2L223.2 283.9L254 318L203.5 313.2Z" fill="url(#floorInnerFade)" opacity=".88" />
+  <path d="M212.4 281.6L221.4 283.7L240 306.5L207 304Z" fill="url(#floorBeamCore)" opacity=".68" />
 
   <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1" />
   <path d="M207 133L207.7 132.7V280.1L207 280Z" fill="#292a38" stroke="#9a97ad" stroke-opacity=".1" stroke-width=".3" />
