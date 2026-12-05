@@ -374,11 +374,16 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <stop offset="1" stop-color="#e9a96d" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="doorTopVoidGlow" x1="225" y1="127" x2="160" y2="124" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#ffcc88" stop-opacity=".82"/>
-    <stop offset=".28" stop-color="#ffdda9" stop-opacity=".62"/>
+    <stop offset="0" stop-color="#ffcc88" stop-opacity=".5"/>
+    <stop offset=".28" stop-color="#ffdda9" stop-opacity=".58"/>
     <stop offset=".68" stop-color="#e4aa70" stop-opacity=".24"/>
     <stop offset="1" stop-color="#d99a61" stop-opacity="0"/>
   </linearGradient>
+  <radialGradient id="doorCornerBlend" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#ffcf91" stop-opacity=".68"/>
+    <stop offset=".48" stop-color="#f4bd80" stop-opacity=".38"/>
+    <stop offset="1" stop-color="#e4aa70" stop-opacity="0"/>
+  </radialGradient>
   <linearGradient id="doorVoidDepth" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#fff0d9" stop-opacity=".48"/>
     <stop offset=".18" stop-color="#f4dfc5" stop-opacity=".3"/>
@@ -400,9 +405,11 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <path d="M214 132L224 128V280L214 278Z" fill="#ffe7bf" opacity=".52"/>
 <path d="M213 130L225 125" fill="none" stroke="#ffd49a" stroke-width="11" stroke-opacity=".54" filter="url(#homeDoorSoftGlow)"/>
 <path d="M213 130L225 125" fill="none" stroke="#ffe2b8" stroke-width="2" stroke-opacity=".66"/>
+<!-- A soft pool joins the side opening to the upper spill, so both read as one light source. -->
+<ellipse cx="221" cy="130" rx="19" ry="13" fill="url(#doorCornerBlend)" filter="url(#homeDoorSoftGlow)"/>
 <!-- Light from the right-hand opening slips through the tapered gap and fades left along the door's perspective. -->
-<path d="M160 124L228 124L225 125L213 130L207 133L165 128Z" fill="url(#doorTopVoidGlow)" opacity=".88" filter="url(#homeDoorSoftGlow)"/>
-<path d="M160 124L228 124L225 125L213 130L207 133L165 128Z" fill="url(#doorTopVoidGlow)" opacity=".72"/>
+<path d="M160 124L228 124L225 125L213 130L207 133L165 128Z" fill="url(#doorTopVoidGlow)" opacity=".76" filter="url(#homeDoorSoftGlow)"/>
+<path d="M160 124L228 124L225 125L213 130L207 133L165 128Z" fill="url(#doorTopVoidGlow)" opacity=".66"/>
 <!-- Door leaf turned toward the viewer; its angled top and bottom edges establish the perspective. -->
 <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
 <path d="M207 133L213 130V282L207 280Z" fill="#25263a" opacity=".92"/>
