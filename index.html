@@ -386,16 +386,16 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <stop offset="1" stop-color="#e4aa70" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="doorFloorBeam" x1="0" y1="281" x2="0" y2="344" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#efb879" stop-opacity=".5"/>
-    <stop offset=".18" stop-color="#ffe0ad" stop-opacity=".43"/>
-    <stop offset=".42" stop-color="#ffd79a" stop-opacity=".29"/>
-    <stop offset=".7" stop-color="#f0b978" stop-opacity=".13"/>
+    <stop offset="0" stop-color="#ffe3b5" stop-opacity=".88"/>
+    <stop offset=".12" stop-color="#ffe0ad" stop-opacity=".76"/>
+    <stop offset=".36" stop-color="#ffd79a" stop-opacity=".48"/>
+    <stop offset=".68" stop-color="#f0b978" stop-opacity=".2"/>
     <stop offset="1" stop-color="#f0b978" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="doorFloorCore" x1="0" y1="281" x2="0" y2="320" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#efb879" stop-opacity=".4"/>
-    <stop offset=".2" stop-color="#ffe0ad" stop-opacity=".38"/>
-    <stop offset=".55" stop-color="#ffd79a" stop-opacity=".2"/>
+    <stop offset="0" stop-color="#ffe5bd" stop-opacity=".78"/>
+    <stop offset=".2" stop-color="#ffe0ad" stop-opacity=".62"/>
+    <stop offset=".55" stop-color="#ffd79a" stop-opacity=".3"/>
     <stop offset="1" stop-color="#f0b978" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="doorFloorDiffuse" x1="0" y1="318" x2="0" y2="344" gradientUnits="userSpaceOnUse">
@@ -439,9 +439,10 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <!-- The shared gradient now carries the same colour continuously around the upper-right corner. -->
 <!-- A tapered floor beam begins at the threshold and widens with perspective; the door leaf occludes its left side. -->
 <!-- The floor beam continues directly from the right-hand opening: its near edge follows the light at the threshold, then fans leftward and downward across the floor. -->
-<path d="M207 280L219.5 281.8L286 344L176 344Z" fill="url(#doorFloorBeam)" filter="url(#doorFloorEdgeSoft)" opacity=".98"/>
-<path d="M207 280L222.5 282.5L258 326L190 326Z" fill="url(#doorFloorCore)" filter="url(#doorFloorCoreSoft)" opacity=".78"/>
-<path d="M207 280L219.5 281.8L286 344L176 344Z" fill="url(#doorFloorDiffuse)" filter="url(#homeDoorSoftGlow)" opacity=".72"/>
+<!-- Soft spill sits underneath the defined beam; the beam itself keeps its perspective edges. -->
+<path d="M207 280L219.5 281.8L286 344L176 344Z" fill="url(#doorFloorDiffuse)" filter="url(#homeDoorSoftGlow)" opacity=".9"/>
+<path d="M207 280L219.5 281.8L286 344L176 344Z" fill="url(#doorFloorBeam)" opacity=".98"/>
+<path d="M207 280L222.5 282.5L258 326L190 326Z" fill="url(#doorFloorCore)" opacity=".88"/>
 <!-- Door leaf turned toward the viewer; its narrow side face follows the same perspective. -->
 <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
 <path d="M207 133L207.7 132.7V280.1L207 280Z" fill="#292a38" stroke="#9a97ad" stroke-opacity=".1" stroke-width=".3"/>
@@ -456,7 +457,7 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <!-- The floor glow is rendered behind the door leaf, with no hard-edged spill strip. -->
 <rect x="72" y="256" width="34" height="29" fill="#090D19"/><rect x="112" y="264" width="25" height="21" fill="#090D19"/>
 <path class="smoke" d="M105 250C80 215 130 195 103 158S125 100 108 68S120 30 112 12"/>
-<path d="M20 285h260" stroke="#9A97AD" opacity=".35"/>
+<path d="M20 285H205 M230 285H280" fill="none" stroke="#9A97AD" opacity=".35"/>
 </svg>
 <button class="home-rhombus" id="homeRhombus" type="button"
   aria-label="Незаметная фигура" title=" "><span class="home-rhombus__digit" aria-live="polite"></span></button>
