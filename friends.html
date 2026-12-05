@@ -478,13 +478,15 @@ footer a:hover{color:var(--rose)}
   <section id="moderationPanel" class="moderation-panel" hidden aria-label="RETOYES moderation">
     <div class="moderation-head"><span>RETOYES // MODERATION</span><span id="moderationStatus"></span></div>
     <div class="moderation-tabs" role="tablist" aria-label="Moderation sections">
-      <button type="button" id="moderationUsersTab" aria-pressed="true">ПОЛЬЗОВАТЕЛИ</button>
-      <button type="button" id="moderationReportsTab" aria-pressed="false">ЖАЛОБЫ <span id="moderationReportCount"></span></button>
+      <button type="button" id="moderationUsersTab" aria-pressed="true" data-t="moderationUsers"></button>
+      <button type="button" id="moderationReportsTab" aria-pressed="false"><span data-t="moderationReports"></span> <span id="moderationReportCount"></span></button>
     </div>
     <section id="moderationUsersView" class="moderation-view">
+      <div class="moderation-sub" data-t="moderationUsersHeading"></div>
       <div id="moderationUsersList" class="moderation-list"></div>
     </section>
     <section id="moderationReportsView" class="moderation-view" hidden>
+      <div class="moderation-sub" data-t="moderationReportsHeading"></div>
       <div id="moderationReportsList" class="moderation-list"></div>
     </section>
     <div id="moderationMessage" class="modal-msg" role="status" aria-live="polite"></div>
@@ -597,7 +599,7 @@ footer a:hover{color:var(--rose)}
 
 <div id="reportProfileModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="reportProfileHeading">
   <div class="modal-card report-modal-card">
-    <h3 id="reportProfileHeading">Сообщить о профиле</h3>
+    <h3 id="reportProfileHeading" data-t="reportTitle"></h3>
     <form id="reportProfileForm" class="form-grid">
       <div class="field"><label for="reportReason">Причина</label>
         <select id="reportReason" class="report-reason" required>
@@ -699,6 +701,8 @@ const I18N = {
     reqUpdated: "Решение применено.",
     reqActionError: "Ошибка обработки заявки",
     moderationUsers: "ПОЛЬЗОВАТЕЛИ",
+    moderationUsersHeading: "УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ",
+    moderationReportsHeading: "ОЧЕРЕДЬ ЖАЛОБ",
     moderationReports: "ЖАЛОБЫ",
     roleSetFriend: "Выдать Friend",
     roleSetUser: "Понизить до User",
@@ -708,6 +712,9 @@ const I18N = {
     noReports: "Новых жалоб нет.",
     reportBtn: "Пожаловаться",
     reportTitle: "Сообщить о профиле",
+    reportReasonLabel: "Причина",
+    reportDetailsLabel: "Подробности (необязательно)",
+    reportSubmit: "Отправить жалобу",
     reportSent: "Жалоба отправлена на модерацию.",
     reportError: "Не удалось отправить жалобу",
     reportDuplicate: "На этот профиль уже отправлена ожидающая жалоба.",
@@ -799,6 +806,8 @@ const I18N = {
     reqUpdated: "Рішення застосовано.",
     reqActionError: "Помилка обробки заявки",
     moderationUsers: "КОРИСТУВАЧІ",
+    moderationUsersHeading: "КЕРУВАННЯ КОРИСТУВАЧАМИ",
+    moderationReportsHeading: "ЧЕРГА СКАРГ",
     moderationReports: "СКАРГИ",
     roleSetFriend: "Надати Friend",
     roleSetUser: "Понизити до User",
@@ -808,6 +817,9 @@ const I18N = {
     noReports: "Нових скарг немає.",
     reportBtn: "Поскаржитися",
     reportTitle: "Повідомити про профіль",
+    reportReasonLabel: "Причина",
+    reportDetailsLabel: "Деталі (необов’язково)",
+    reportSubmit: "Надіслати скаргу",
     reportSent: "Скаргу надіслано на модерацію.",
     reportError: "Не вдалося надіслати скаргу",
     reportDuplicate: "На цей профіль уже надіслано скаргу, що очікує розгляду.",
@@ -899,6 +911,8 @@ const I18N = {
     reqUpdated: "Request updated.",
     reqActionError: "Could not update request",
     moderationUsers: "USERS",
+    moderationUsersHeading: "USER MANAGEMENT",
+    moderationReportsHeading: "REPORT QUEUE",
     moderationReports: "REPORTS",
     roleSetFriend: "Grant Friend",
     roleSetUser: "Demote to User",
@@ -908,6 +922,9 @@ const I18N = {
     noReports: "No new reports.",
     reportBtn: "Report",
     reportTitle: "Report profile",
+    reportReasonLabel: "Reason",
+    reportDetailsLabel: "Details (optional)",
+    reportSubmit: "Submit report",
     reportSent: "Report sent for moderation.",
     reportError: "Could not submit report",
     reportDuplicate: "A pending report for this profile already exists.",
@@ -1783,6 +1800,11 @@ function applyTranslations() {
     if (key) el.textContent = t(key);
   });
   friendSearch.placeholder = t("searchPlaceholder");
+  const reportReasonLabelEl=document.querySelector('label[for="reportReason"]'); if(reportReasonLabelEl) reportReasonLabelEl.textContent=lang==="en"?"Reason":(lang==="uk"?"Причина":"Причина");
+  const reportDetailsLabelEl=document.querySelector('label[for="reportDetails"]'); if(reportDetailsLabelEl) reportDetailsLabelEl.textContent=lang==="en"?"Details (optional)":(lang==="uk"?"Деталі (необов’язково)":"Подробности (необязательно)");
+  document.getElementById("submitProfileReport").textContent=lang==="en"?"Submit report":(lang==="uk"?"Надіслати скаргу":"Отправить жалобу");
+  document.getElementById("closeReportProfile").textContent=t("close");
+  const reasonOptions=document.querySelectorAll("#reportReason option"); const reasonKeys=["reportReasonHarassment","reportReasonSpam","reportReasonInappropriate","reportReasonImpersonation","reportReasonOther"]; reasonOptions.forEach((option,i)=>option.textContent=t(reasonKeys[i]));
   document.querySelectorAll("[data-l]").forEach(btn => {
     btn.setAttribute("aria-pressed", String(btn.dataset.l === lang));
   });
