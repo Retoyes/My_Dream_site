@@ -385,19 +385,21 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <stop offset=".7" stop-color="#f4bd80" stop-opacity=".24"/>
     <stop offset="1" stop-color="#e4aa70" stop-opacity="0"/>
   </radialGradient>
-  <linearGradient id="doorFloorCore" x1="0" y1="280" x2="0" y2="304" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#ffe8c2" stop-opacity=".62"/>
-    <stop offset=".55" stop-color="#ffdda9" stop-opacity=".48"/>
-    <stop offset="1" stop-color="#ffd39a" stop-opacity=".18"/>
+  <linearGradient id="doorFloorBeam" x1="0" y1="280" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ffe8c2" stop-opacity=".48"/>
+    <stop offset=".22" stop-color="#ffdda9" stop-opacity=".34"/>
+    <stop offset=".52" stop-color="#f3c18e" stop-opacity=".19"/>
+    <stop offset=".82" stop-color="#eebd8b" stop-opacity=".075"/>
+    <stop offset="1" stop-color="#e8b88c" stop-opacity="0"/>
   </linearGradient>
-  <linearGradient id="doorFloorTransition" x1="0" y1="302" x2="0" y2="328" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#ffdba8" stop-opacity=".24"/>
-    <stop offset=".55" stop-color="#f3c18e" stop-opacity=".16"/>
-    <stop offset="1" stop-color="#eebd8b" stop-opacity=".055"/>
+  <linearGradient id="doorFloorCore" x1="0" y1="280" x2="0" y2="316" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#fff0d6" stop-opacity=".62"/>
+    <stop offset=".38" stop-color="#ffe0b2" stop-opacity=".34"/>
+    <stop offset="1" stop-color="#ffd39a" stop-opacity="0"/>
   </linearGradient>
-  <linearGradient id="doorFloorDiffuse" x1="0" y1="326" x2="0" y2="342" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#eebd8b" stop-opacity=".09"/>
-    <stop offset=".6" stop-color="#e8b88c" stop-opacity=".045"/>
+  <linearGradient id="doorFloorDiffuse" x1="0" y1="314" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#f4c995" stop-opacity=".13"/>
+    <stop offset=".55" stop-color="#eebd8b" stop-opacity=".07"/>
     <stop offset="1" stop-color="#e8b88c" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="doorVoidDepth" x1="0" y1="0" x2="0" y2="1">
@@ -429,10 +431,10 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 <path d="M160 124L228 124L225 125L213 130L207 133L165 128Z" fill="url(#doorVoidGlow)" opacity=".96"/>
 <!-- The shared gradient now carries the same colour continuously around the upper-right corner. -->
 <!-- A tapered floor beam begins at the threshold and widens with perspective; the door leaf occludes its left side. -->
-<!-- Three continuous floor-light zones: a defined core, a softened transition, and a broad diffuse falloff. -->
-<path d="M212 280L225 280L247 304L207 304Z" fill="url(#doorFloorCore)" opacity=".98"/>
-<path d="M207 303L247 303L280 328L190 328Z" fill="url(#doorFloorTransition)" filter="url(#homeDoorSoftGlow)" opacity=".98"/>
-<path d="M189 327L280 327L300 340L178 340Z" fill="url(#doorFloorDiffuse)" filter="url(#homeDoorGlow)" opacity=".96"/>
+<!-- One continuous asymmetric beam: the warm base fills the whole floor footprint, with a crisp near-door core and a soft falloff layered over it. -->
+<path d="M212 280L225 280L300 340L190 340Z" fill="url(#doorFloorBeam)" opacity=".98"/>
+<path d="M212 280L225 280L270 326L198 326Z" fill="url(#doorFloorCore)" opacity=".92"/>
+<path d="M212 280L225 280L300 340L190 340Z" fill="url(#doorFloorDiffuse)" filter="url(#homeDoorSoftGlow)" opacity=".9"/>
 <!-- Door leaf turned toward the viewer; its narrow side face follows the same perspective. -->
 <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1"/>
 <path d="M207 133L207.7 132.7V280.1L207 280Z" fill="#292a38" stroke="#9a97ad" stroke-opacity=".1" stroke-width=".3"/>
