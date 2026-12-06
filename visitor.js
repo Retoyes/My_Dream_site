@@ -82,12 +82,12 @@
     "#retoyesVisitor.is-cursor-annoyed .wing{animation:visitor-cursor-annoyed .42s ease-in-out 2}",
     "#retoyesVisitor.is-petted #retoyesVisitor__toggle{animation:visitor-petted .72s ease-in-out}",
     "#retoyesVisitor.is-petted .visitor-eye{animation:visitor-petted-eye .72s ease-in-out}",
-    "#retoyesVisitor .visitor-blush{opacity:0;transform-box:fill-box;transform-origin:center}",
-    "#retoyesVisitor.is-embarrassed .visitor-blush{animation:visitor-blush-in 1.65s ease-in-out both}",
-    "#retoyesVisitor.is-embarrassed.embarrassed-1 #retoyesVisitor__toggle{animation:visitor-embarrassed-bow 1.65s ease-in-out}",
-    "#retoyesVisitor.is-embarrassed.embarrassed-2 #retoyesVisitor__toggle{animation:visitor-embarrassed-turn 1.65s ease-in-out}",
-    "#retoyesVisitor.is-embarrassed.embarrassed-3 .wing.right{animation:visitor-embarrassed-wing 1.65s ease-in-out}",
-    "@keyframes visitor-blush-in{0%,100%{opacity:0}24%,72%{opacity:.9}}",
+    "#retoyesVisitor .visitor-blush{opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}",
+    "#retoyesVisitor.is-embarrassed .visitor-blush{animation:visitor-blush-in 2s ease-in-out both}",
+    "#retoyesVisitor.is-embarrassed.embarrassed-1 #retoyesVisitor__toggle{animation:visitor-embarrassed-bow 2s ease-in-out}",
+    "#retoyesVisitor.is-embarrassed.embarrassed-2 #retoyesVisitor__toggle{animation:visitor-embarrassed-turn 2s ease-in-out}",
+    "#retoyesVisitor.is-embarrassed.embarrassed-3 .wing.right{animation:visitor-embarrassed-wing 2s ease-in-out}",
+    "@keyframes visitor-blush-in{0%,10%,90%,100%{opacity:0}22%,78%{opacity:1}}",
     "@keyframes visitor-embarrassed-bow{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(5px) rotate(-8deg)}48%{transform:translateY(3px) rotate(-5deg)}72%{transform:translateY(-2px) rotate(2deg)}}",
     "@keyframes visitor-embarrassed-turn{0%,100%{transform:translateX(0) rotate(0)}30%{transform:translateX(7px) rotate(9deg)}58%{transform:translateX(5px) rotate(6deg)}78%{transform:translateX(-1px) rotate(-2deg)}}",
     "@keyframes visitor-embarrassed-wing{0%,100%{transform:rotate(0)}25%,65%{transform:rotate(-34deg) translate(-3px,-2px)}82%{transform:rotate(-8deg)}}",
@@ -854,15 +854,15 @@
     petStartX=cursorX;petStartY=cursorY;
     if(!root.classList.contains("is-open")&&!document.hidden&&currentContext!=="door"){
       cursorPetTimer=window.setTimeout(()=>{
-        if(!root.classList.contains("is-open")&&!document.hidden&&root.matches(":hover")){
+        if(!root.classList.contains("is-open")&&!document.hidden&&toggle.matches(":hover")){
           root.classList.add("is-petted");
           const blushVariant=1+Math.floor(Math.random()*3);
           root.classList.remove("embarrassed-1","embarrassed-2","embarrassed-3");
           root.classList.add("is-embarrassed","embarrassed-"+blushVariant);
           window.setTimeout(()=>root.classList.remove("is-petted"),780);
-          window.setTimeout(()=>root.classList.remove("is-embarrassed","embarrassed-1","embarrassed-2","embarrassed-3"),1750);
+          window.setTimeout(()=>root.classList.remove("is-embarrassed","embarrassed-1","embarrassed-2","embarrassed-3"),2050);
         }
-      },720);
+      },420);
     }
     if(root.classList.contains("is-startled")||root.classList.contains("is-open"))return;
     const scene=root.dataset.scene;
@@ -872,7 +872,7 @@
       window.setTimeout(()=>root.classList.remove("is-startled"),560);
     }
     cursorHoverTimer=window.setTimeout(()=>{
-      if(cursorHoverTriggered||root.classList.contains("is-open")||document.hidden||currentContext==="door")return;
+      if(cursorHoverTriggered||root.classList.contains("is-open")||root.classList.contains("is-embarrassed")||root.classList.contains("is-petted")||document.hidden||currentContext==="door")return;
       cursorHoverTriggered=true;
       const rect=root.getBoundingClientRect(),width=root.offsetWidth||94,height=root.offsetHeight||114;
       const moveRight=cursorX<(rect.left+rect.right)/2;
