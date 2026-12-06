@@ -253,6 +253,7 @@
           const remainingNotes = readNotes();
           delete remainingNotes[pageName];
           try { localStorage.setItem(noteKey, JSON.stringify(remainingNotes)); } catch (error) {}
+          window.RETOYES_VISITOR_LIFE?.remember("note:"+pageName);
           paper.style.pointerEvents = "none";
           paper.style.transition = "opacity 1.25s ease,transform 1.25s ease,filter 1.25s ease";
           paper.style.opacity = "0";
@@ -394,6 +395,7 @@
       whisper.textContent=thanks[lang()][Math.floor(Math.random()*thanks[lang()].length)];
       whisper.style.cssText="position:absolute;left:"+pageX+"px;top:"+(pageY-22)+"px;z-index:9;pointer-events:none;white-space:nowrap;color:rgba(216,202,226,.78);font:italic 11px Georgia,serif;letter-spacing:.4px;text-shadow:0 0 10px rgba(163,132,190,.45);animation:retoyes-trace-whisper 2.2s ease-out forwards";
       document.body.appendChild(whisper);
+      if(life&&typeof life.remember==="function")life.remember("trace:"+roomTrace.id);
       trace.style.pointerEvents="none";
       trace.style.animation="retoyes-trace-vanish .72s cubic-bezier(.3,.7,.2,1) forwards";
       if(life&&typeof life.clearTrace==="function")life.clearTrace();
@@ -905,6 +907,23 @@
       ink:["I think I left a drop of ink. It looked almost like a tiny door.","I lost a little ink. Funny to miss such a small thing."]
     }
   };
+  const memoryThoughts={
+    ru:{
+      2:["Странно. Я начинаю узнавать эти маленькие следы. Будто комнаты что-то оставляют друг для друга.","Кажется, некоторые вещи не теряются окончательно. Они просто ждут, пока их заметят."],
+      4:["Я уже собрал несколько обрывков. Но почему мне кажется, что они принадлежат одной истории?","Чем больше я нахожу, тем сильнее ощущение, что когда-то всё это было рядом."],
+      6:["Теперь я почти уверен: это не случайные вещи. Кто-то очень старался оставить мне дорогу назад.","Я начинаю вспоминать не предметы, а места. И это почему-то немного страшнее."]
+    },
+    uk:{
+      2:["Дивно. Я починаю впізнавати ці маленькі сліди. Ніби кімнати щось залишають одна для одної.","Здається, деякі речі не губляться остаточно. Вони просто чекають, поки їх помітять."],
+      4:["Я вже зібрав кілька уривків. Але чому мені здається, що вони належать одній історії?","Що більше я знаходжу, то сильніше відчуття, ніби колись усе це було поруч."],
+      6:["Тепер я майже впевнений: це не випадкові речі. Хтось дуже старався залишити мені дорогу назад.","Я починаю згадувати не предмети, а місця. І це чомусь трохи страшніше."]
+    },
+    en:{
+      2:["Strange. I’m beginning to recognize these little traces. As if the rooms leave things for one another.","Perhaps some things are never quite lost. They only wait to be noticed."],
+      4:["I’ve gathered a few fragments now. Why do I feel they belong to the same story?","The more I find, the more it feels as though all of this once belonged together."],
+      6:["I’m almost certain now: these aren’t random things. Someone tried very hard to leave me a way back.","I’m beginning to remember places, not objects. Somehow, that is more frightening."]
+    }
+  };
   function scheduleSelfTalk(){
     window.clearTimeout(selfTalkTimer);
     selfTalkTimer=window.setTimeout(()=>{
@@ -913,7 +932,11 @@
       const scene=root.dataset.scene||"floating";
       const ordinary=selfTalkLines[lang()][scene]||selfTalkLines[lang()].floating;
       const traceThoughts=roomTrace&&lostTraceThoughts[lang()][roomTrace.id];
-      const options=traceThoughts&&Math.random()<.34?traceThoughts:ordinary;
+      const foundMemories=life&&typeof life.getMemories==="function"?life.getMemories().length:0;
+      const milestone=foundMemories>=6?6:foundMemories>=4?4:foundMemories>=2?2:0;
+      const rememberedThoughts=milestone?memoryThoughts[lang()][milestone]:null;
+      const roll=Math.random();
+      const options=rememberedThoughts&&roll<.22?rememberedThoughts:traceThoughts&&roll<.56?traceThoughts:ordinary;
       name.textContent=lines[lang()].name;
       line.textContent=options[Math.floor(Math.random()*options.length)];
       choices.replaceChildren();
