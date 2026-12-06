@@ -1,9 +1,9 @@
 (() => {
   if (document.getElementById("retoyesVisitor")) return;
   const lines = {
-    ru: { name:"НЕЗНАКОМЕЦ", hello:"О. Ты меня заметил. Обычно бывает наоборот.", idle:["Я здесь не живу. Просто давно не уходил.","Не смотри так. Я тоже не знаю, почему у меня крылья.","Сегодня дверь светит чуть иначе. Или это я?","Ты пришёл куда-то или просто проверяешь, существует ли это место?"], questions:[["Ты кто?","Хороший вопрос. Я бы ответил, если бы помнил, кем был до этого места."],["Что ты здесь делаешь?","Слежу, чтобы тишина не чувствовала себя одиноко. Иногда она следит за мной."],["Что за дверь?","Та, которую замечают не сразу. И правильно делают."]], aria:"Поговорить с незнакомцем" },
-    uk: { name:"НЕЗНАЙОМЕЦЬ", hello:"О. Ти мене помітив. Зазвичай буває навпаки.", idle:["Я тут не живу. Просто давно не йшов.","Не дивись так. Я теж не знаю, чому в мене крила.","Сьогодні двері світяться трохи інакше. Чи це я?","Ти прийшов кудись чи просто перевіряєш, чи існує це місце?"], questions:[["Хто ти?","Гарне питання. Я б відповів, якби пам’ятав, ким був до цього місця."],["Що ти тут робиш?","Стежу, щоб тиша не почувалася самотньою. Іноді вона стежить за мною."],["Що це за двері?","Ті, які помічають не одразу. І правильно роблять."]], aria:"Поговорити з незнайомцем" },
-    en: { name:"THE STRANGER", hello:"Oh. You noticed me. It is usually the other way around.", idle:["I don’t live here. I simply haven’t left in a while.","Don’t look at me like that. I don’t know why I have wings either.","The door seems a little brighter today. Or is that me?","Did you come here for a reason, or just to see if this place exists?"], questions:[["Who are you?","Good question. I would answer if I remembered who I was before this place."],["What are you doing here?","Making sure the silence doesn’t feel lonely. Sometimes it watches me instead."],["What is that door?","The one people don’t notice right away. That’s probably for the best."]], aria:"Talk to the stranger" }
+    ru: { name:"НЕЗНАКОМЕЦ", hello:"О. Ты меня заметил. Обычно бывает наоборот.", idle:["Я здесь не живу. Просто давно не уходил.","Не смотри так. Я тоже не знаю, почему у меня крылья.","Сегодня дверь светит чуть иначе. Или это я?","Ты пришёл куда-то или просто проверяешь, существует ли это место?"], questions:[["Ты кто?","Хороший вопрос. Я бы ответил, если бы помнил, кем был до этого места."],["Что ты здесь делаешь?","Слежу, чтобы тишина не чувствовала себя одиноко. Иногда она следит за мной."],["Что за дверь?","Та, которую замечают не сразу. И правильно делают."]], aria:"Поговорить с незнакомцем", other:"Может, о другом?", topics:[["О тебе","Иногда мне кажется, что я здесь дольше, чем помню.","Ты всегда такой загадочный?","Нет. Иногда я просто забываю, что хотел сказать.","Ты что-нибудь помнишь о себе?","Обрывки. Запах дождя, чужой голос и лестницу, которой здесь нет."],["О месте","У этого места есть привычка притворяться обычным. Получается не очень.","Ты знаешь это место?","Достаточно, чтобы не заблудиться. Недостаточно, чтобы найти выход.","Здесь есть что-то ещё?","Есть. Но некоторые вещи появляются только тогда, когда перестаёшь их искать."],["Просто так","Скажи, ты когда-нибудь заходил в комнату и забывал зачем? Здесь это случается постоянно.","И что ты тогда делаешь?","Стою и делаю вид, что так и было задумано.","Тебе не скучно?","Скука — это когда ничего не происходит. А здесь слишком многое происходит тихо."]]},
+    uk: { name:"НЕЗНАЙОМЕЦЬ", hello:"О. Ти мене помітив. Зазвичай буває навпаки.", idle:["Я тут не живу. Просто давно не йшов.","Не дивись так. Я теж не знаю, чому в мене крила.","Сьогодні двері світяться трохи інакше. Чи це я?","Ти прийшов кудись чи просто перевіряєш, чи існує це місце?"], questions:[["Хто ти?","Гарне питання. Я б відповів, якби пам’ятав, ким був до цього місця."],["Що ти тут робиш?","Стежу, щоб тиша не почувалася самотньою. Іноді вона стежить за мною."],["Що це за двері?","Ті, які помічають не одразу. І правильно роблять."]], aria:"Поговорити з незнайомцем", other:"Може, про інше?", topics:[["Про тебе","Іноді мені здається, що я тут довше, ніж пам’ятаю.","Ти завжди такий загадковий?","Ні. Іноді я просто забуваю, що хотів сказати.","Ти щось пам’ятаєш про себе?","Уривки. Запах дощу, чужий голос і сходи, яких тут немає."],["Про це місце","Це місце має звичку вдавати звичайне. Не дуже добре виходить.","Ти знаєш це місце?","Достатньо, щоб не заблукати. Недостатньо, щоб знайти вихід.","Тут є ще щось?","Є. Але деякі речі з’являються лише тоді, коли перестаєш їх шукати."],["Просто так","Скажи, ти колись заходив до кімнати й забував навіщо? Тут таке постійно.","І що ти тоді робиш?","Стою й удаю, що так і було задумано.","Тобі не нудно?","Нудьга — це коли нічого не відбувається. А тут надто багато всього відбувається тихо."]]},
+    en: { name:"THE STRANGER", hello:"Oh. You noticed me. It is usually the other way around.", idle:["I don’t live here. I simply haven’t left in a while.","Don’t look at me like that. I don’t know why I have wings either.","The door seems a little brighter today. Or is that me?","Did you come here for a reason, or just to see if this place exists?"], questions:[["Who are you?","Good question. I would answer if I remembered who I was before this place."],["What are you doing here?","Making sure the silence doesn’t feel lonely. Sometimes it watches me instead."],["What is that door?","The one people don’t notice right away. That’s probably for the best."]], aria:"Talk to the stranger", other:"Something else?", topics:[["About you","Sometimes I think I have been here longer than I can remember.","Are you always this mysterious?","No. Sometimes I just forget what I was going to say.","Do you remember anything about yourself?","Fragments. The smell of rain, someone’s voice, and a staircase that isn’t here."],["About this place","This place has a habit of pretending to be ordinary. It isn’t very good at it.","Do you know this place?","Well enough not to get lost. Not well enough to find the way out.","Is there more here?","There is. But some things only appear when you stop looking for them."],["Just chatting","Tell me, have you ever walked into a room and forgotten why? It happens here all the time.","What do you do then?","I stand there and pretend that was the plan.","Don’t you get bored?","Boredom is when nothing happens. Too much happens here, very quietly."]]}
   };
   const css = [
     "#retoyesVisitor{position:fixed;right:clamp(14px,3vw,34px);bottom:18px;z-index:35;width:112px;color:#e8e1e6;font-family:Georgia,serif}",
@@ -60,6 +60,39 @@
     const t=lines[lang()];
     line.textContent=t.hello;
     showChoices(t.questions,()=>showBaseTopics());
+    addOtherTopicButton(t);
+  }
+  function addOtherTopicButton(t){
+    const b=document.createElement("button");
+    b.type="button";
+    b.textContent=t.other;
+    b.addEventListener("click",()=>showAlternativeTopics());
+    choices.appendChild(b);
+  }
+  function showAlternativeTopics(){
+    const t=lines[lang()];
+    line.textContent=lang()==="en"?"All right. What shall we talk about?":lang()==="uk"?"Гаразд. Про що поговоримо?":"Ладно. О чём поговорим?";
+    choices.replaceChildren();
+    t.topics.forEach(topic=>{
+      const b=document.createElement("button");
+      b.type="button";
+      b.textContent=topic[0];
+      b.addEventListener("click",()=>{
+        line.textContent=topic[1];
+        showChoices([[topic[2],topic[3]],[topic[4],topic[5]]],()=>showAlternativeTopics());
+        const back=document.createElement("button");
+        back.type="button";
+        back.textContent=t.other;
+        back.addEventListener("click",()=>showAlternativeTopics());
+        choices.appendChild(back);
+      });
+      choices.appendChild(b);
+    });
+    const back=document.createElement("button");
+    back.type="button";
+    back.textContent=lang()==="en"?"Back":lang()==="uk"?"Назад":"Назад";
+    back.addEventListener("click",()=>showBaseTopics());
+    choices.appendChild(back);
   }
   function showSecretTopic(id){
     const dialogueId=secretDialogueIds[id];
@@ -84,6 +117,7 @@
     if(secret && showSecretTopic(secret))return;
     line.textContent=greeted?t.idle[idleIndex++%t.idle.length]:t.hello;
     showChoices(t.questions,()=>showBaseTopics());
+    addOtherTopicButton(t);
     greeted=true;
   }
   window.addEventListener("retoyes:visitor-context",event=>{
