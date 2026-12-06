@@ -933,7 +933,37 @@
     showChoices(replies[t],()=>showBaseTopics());
     refreshBubblePosition();
   }
-  function setMood(){
+  function setMood(restoreSaved=false){
+    const outfitKey="retoyes_visitor_outfit_v1";
+    const outfitClasses=["mood-happy","mood-sleepy","mood-irritated","mood-eerie","mood-shy","has-halo","has-flower","flower-two","flower-three","halo-blue","halo-rose","halo-violet","halo-gold","halo-broken","halo-side","halo-tilted","halo-low","has-fast-flap","has-slow-flap"];
+    const restore=()=>{
+      try{
+        const saved=JSON.parse(localStorage.getItem(outfitKey)||"null");
+        if(!saved||!Array.isArray(saved.classes)||!Array.isArray(saved.pins))return false;
+        root.classList.remove(...outfitClasses);
+        saved.classes.filter(value=>outfitClasses.includes(value)).forEach(value=>root.classList.add(value));
+        root.dataset.flowerCount=["0","1","2","3"].includes(String(saved.flowerCount))?String(saved.flowerCount):"0";
+        const pins=[...root.querySelectorAll(".flower-pin")];
+        saved.pins.forEach((value,index)=>{if(pins[index]&&typeof value==="string"&&/^translate\\([-\\d.]+ [-\\d.]+\\) rotate\\([-\\d.]+\\) scale\\([\\d.]+\\)$/.test(value))pins[index].setAttribute("transform",value);});
+        return true;
+      }catch(error){return false;}
+    };
+    const save=()=>{
+      try{
+        localStorage.setItem(outfitKey,JSON.stringify({
+          classes:outfitClasses.filter(value=>root.classList.contains(value)),
+          flowerCount:root.dataset.flowerCount||"0",
+          pins:[...root.querySelectorAll(".flower-pin")].map(pin=>pin.getAttribute("transform")||"")
+        }));
+      }catch(error){}
+    };
+    if(restoreSaved&&restore()){
+      const signature=outfitClasses.filter(cls=>root.classList.contains(cls)&&!cls.startsWith("mood-")&&!cls.startsWith("has-fast")&&!cls.startsWith("has-slow")).join("|")||"plain";
+      lastOutfitSignature=signature;
+      window.clearTimeout(moodTimer);
+      moodTimer=window.setTimeout(setMood,55000+Math.random()*35000);
+      return;
+    }
     root.classList.remove("mood-happy","mood-sleepy","mood-irritated","mood-eerie","mood-shy");
     const roll=Math.random();
     const mood=roll<.22?"happy":roll<.43?"sleepy":roll<.60?"irritated":roll<.78?"eerie":"shy";
@@ -952,8 +982,8 @@
       else if(placement<.72)root.classList.add("halo-low");
     }else if(accessory<.58){
       root.classList.add("has-flower");
-      const roll=Math.random();
-      const flowerCount=roll<.38?2:roll<.62?3:1;
+      const flowerRoll=Math.random();
+      const flowerCount=flowerRoll<.38?2:flowerRoll<.62?3:1;
       root.dataset.flowerCount=String(flowerCount);
       if(flowerCount===2)root.classList.add("flower-two");
       else if(flowerCount===3)root.classList.add("flower-three");
@@ -980,6 +1010,7 @@
     const outfitSignature=["has-halo","has-flower","flower-two","flower-three","halo-blue","halo-rose","halo-violet","halo-gold","halo-broken","halo-side","halo-tilted","halo-low"].filter(cls=>root.classList.contains(cls)).join("|")||"plain";
     const outfitChanged=lastOutfitSignature!==null&&outfitSignature!==lastOutfitSignature;
     lastOutfitSignature=outfitSignature;
+    save();
     window.clearTimeout(moodTimer);
     moodTimer=window.setTimeout(setMood,55000+Math.random()*35000);
     if(outfitChanged&&outfitSignature!=="plain"){
@@ -988,7 +1019,7 @@
     }
   }
   let moodTimer=null;
-  setMood();
+  setMood(true);
   let cursorHoverTimer=null,cursorPetTimer=null,cursorHoverTriggered=false,cursorX=0,cursorY=0,lastPointerActivity=Date.now(),lastOutsidePointerActivity=Date.now(),petStartX=0,petStartY=0;
   let visitorClickTimes=[];
   document.addEventListener("pointermove",event=>{
