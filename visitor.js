@@ -16,6 +16,7 @@
     "#retoyesVisitor.scene-observing #retoyesVisitor__toggle{animation:visitor-peek 5.5s ease-in-out infinite}",
     "#retoyesVisitor.scene-wandering #retoyesVisitor__toggle{animation:visitor-drift 7s ease-in-out infinite}",
     "#retoyesVisitor.place-left{left:clamp(10px,3vw,34px);right:auto}",
+    "#retoyesVisitor.place-right{right:clamp(10px,3vw,34px);left:auto}",
     "#retoyesVisitor.place-left-low{left:clamp(10px,3vw,34px);right:auto;bottom:clamp(70px,15vh,150px)}",
     "#retoyesVisitor.place-right-high{right:clamp(10px,3vw,34px);left:auto;top:clamp(80px,17vh,180px);bottom:auto}",
     "#retoyesVisitor.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.2s ease,visibility 1.2s}",
@@ -157,17 +158,16 @@
     addOtherTopicButton(t);
     greeted=true;
   }
-  const sceneLibrary=window.RETOYES_VISITOR_SCENES||{};
   const homeScenes=["floating","resting","observing","wandering"];
   let sceneTimer=null;
   function placeScene(scene){
-    root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","place-left","place-left-low","place-right-high","is-hidden");
+    root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","place-left","place-right","place-left-low","place-right-high","is-hidden");
     root.dataset.scene=scene;
     root.classList.add("scene-"+scene);
     if(scene==="resting")root.classList.add(Math.random()<.5?"place-left":"place-right");
     else if(scene==="observing")root.classList.add(Math.random()<.5?"place-left-low":"place-right-high");
     else if(scene==="wandering")root.classList.add("place-left");
-    else root.classList.add(Math.random()<.5?"place-left":"");
+    else if(Math.random()<.5)root.classList.add("place-left");
     if(memory)memory.setLastScene(scene);
   }
   function chooseScene(){
@@ -196,7 +196,7 @@
     root.classList.toggle("is-door-context",currentContext==="door");
     if(currentContext==="door"){
       window.clearTimeout(sceneTimer);
-      root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","place-left","place-left-low","place-right-high","is-hidden");
+      root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","place-left","place-right","place-left-low","place-right-high","is-hidden");
       root.dataset.scene="door";
     }else{
       placeScene(chooseScene());
