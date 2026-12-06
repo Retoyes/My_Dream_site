@@ -720,6 +720,7 @@ window.addEventListener("languagechange",applyFloorDoorState);
 function closeFloorModal(){
   if(floorIsOpening)return;
   floorModal.hidden=true;
+  window.dispatchEvent(new CustomEvent("retoyes:visitor-location",{detail:{context:"home"}}));
   floorModalMessage.textContent="";
   floorDoorOpened=false;
   floorModalCard.classList.remove("is-wrong","is-opening","is-opened");
@@ -730,6 +731,7 @@ function closeFloorModal(){
 floorDoorBtn.addEventListener("click",()=>{
   floorPreviousFocus=document.activeElement;
   floorModal.hidden=false;
+  window.dispatchEvent(new CustomEvent("retoyes:visitor-location",{detail:{context:"door"}}));
   floorIsOpening=false;
   floorDoorOpened=false;
   floorModalCard.classList.remove("is-wrong","is-opening","is-opened");
