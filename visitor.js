@@ -834,6 +834,14 @@
   if(!life||life.isHere()){
     const saved=life&&life.getState();
     placeScene(saved&&saved.scene?saved.scene:chooseScene());
+    try{
+      const arrival=sessionStorage.getItem("retoyes_visitor_arrival");
+      if(arrival===location.pathname.split("/").pop().toLowerCase()){
+        sessionStorage.removeItem("retoyes_visitor_arrival");
+        root.classList.add("is-portal-in");
+        window.setTimeout(()=>root.classList.remove("is-portal-in"),950);
+      }
+    }catch(error){}
     scheduleScene();
     scheduleIndependentMove();
     scheduleSelfTalk();
