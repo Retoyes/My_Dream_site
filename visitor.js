@@ -83,7 +83,7 @@
     "#retoyesVisitor.is-petted #retoyesVisitor__toggle{animation:visitor-petted .72s ease-in-out}",
     "#retoyesVisitor.is-petted .visitor-eye{animation:visitor-petted-eye .72s ease-in-out}",
     "@keyframes visitor-petted{0%,100%{transform:translateY(0) rotate(0) scale(1)}28%{transform:translateY(-8px) rotate(-5deg) scale(1.04)}58%{transform:translateY(-3px) rotate(4deg) scale(1.02)}}",
-    "@keyframes visitor-petted-eye{0%,100%{transform:scaleY(1)}35%{transform:scaleY(.12)}55%{transform:scaleY(1.08)}70%{transform:scaleY(.9)}}"
+    "@keyframes visitor-petted-eye{0%,100%{transform:scaleY(1)}35%{transform:scaleY(.12)}55%{transform:scaleY(1.08)}70%{transform:scaleY(.9)}}",
     "#retoyesVisitor.is-cursor-noticed #retoyesVisitor__toggle{animation:visitor-cursor-noticed .7s ease-out}",
     "@keyframes visitor-cursor-annoyed{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) translateX(-3px)}75%{transform:rotate(10deg) translateX(3px)}}",
     "@keyframes visitor-cursor-noticed{0%,100%{transform:translateY(0)}35%{transform:translateY(-10px) rotate(5deg)}70%{transform:translateY(2px) rotate(-3deg)}}",
