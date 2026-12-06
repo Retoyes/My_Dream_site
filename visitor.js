@@ -79,6 +79,10 @@
     "#retoyesVisitor.mood-eerie .visitor-eye{animation:visitor-eerie 4s ease-in-out infinite}",
     "#retoyesVisitor.mood-shy .wing{animation:visitor-shy 3s ease-in-out infinite}",
     "#retoyesVisitor.is-startled #retoyesVisitor__toggle{animation:visitor-startle .48s ease-out}",
+    "#retoyesVisitor.is-cursor-annoyed .wing{animation:visitor-cursor-annoyed .42s ease-in-out 2}",
+    "#retoyesVisitor.is-cursor-noticed #retoyesVisitor__toggle{animation:visitor-cursor-noticed .7s ease-out}",
+    "@keyframes visitor-cursor-annoyed{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) translateX(-3px)}75%{transform:rotate(10deg) translateX(3px)}}",
+    "@keyframes visitor-cursor-noticed{0%,100%{transform:translateY(0)}35%{transform:translateY(-10px) rotate(5deg)}70%{transform:translateY(2px) rotate(-3deg)}}",
     "#retoyesVisitor.is-startled .wing{animation:visitor-startle-wing .48s ease-out}",
     "@keyframes visitor-happy{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(3deg)}}",
     "@keyframes visitor-sleepy{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(4px) rotate(-2deg)}}",
@@ -362,6 +366,12 @@
           window.setTimeout(()=>{root.classList.remove("is-portal-in");movementBusy=false;},900);
         });
       },650);
+    }else if(mode==="dodge"){
+      movementBusy=true;
+      root.classList.remove("is-portal-out","is-portal-in","is-flying");
+      root.style.transition="left .82s cubic-bezier(.2,.8,.25,1),top .82s cubic-bezier(.2,.8,.25,1)";
+      root.style.left=Math.round(x)+"px";root.style.top=Math.round(y)+"px";
+      window.setTimeout(()=>{root.style.transition="";movementBusy=false;},900);
     }else{
       movementBusy=true;
       root.classList.remove("is-portal-out","is-portal-in");
@@ -410,14 +420,32 @@
   scheduleIndependentMove();
   const moods=["happy","sleepy","irritated","eerie","shy"];
   let lastOutfitSignature=null, outfitQuestionPending=false;
+  function describeOutfit(language){
+    const hasHalo=root.classList.contains("has-halo");
+    const hasFlower=root.classList.contains("has-flower");
+    const colors={ru:{"halo-gold":"золотистый обруч","halo-blue":"голубой обруч","halo-rose":"розовый обруч","halo-violet":"фиолетовый обруч"},uk:{"halo-gold":"золотавий обруч","halo-blue":"блакитний обруч","halo-rose":"рожевий обруч","halo-violet":"фіолетовий обруч"},en:{"halo-gold":"golden halo","halo-blue":"blue halo","halo-rose":"rose-colored halo","halo-violet":"violet halo"}};
+    const positions={ru:{"halo-broken":"с трещинами","halo-side":"сдвинутый набок","halo-tilted":"наклонённый","halo-low":"опущенный ниже обычного"},uk:{"halo-broken":"із тріщинами","halo-side":"зсунутим убік","halo-tilted":"нахиленим","halo-low":"опущеним трохи нижче"},en:{"halo-broken":"with its little cracks","halo-side":"tilted to one side","halo-tilted":"slightly crooked","halo-low":"sitting unusually low"}};
+    const flowers={ru:["один цветок","два цветка","три цветка"],uk:["одна квітка","дві квітки","три квітки"],en:["one flower","two flowers","three flowers"]};
+    if(hasHalo){
+      const color=Object.keys(colors[language]).find(cls=>root.classList.contains(cls))||"halo-gold";
+      const position=Object.keys(positions[language]).find(cls=>root.classList.contains(cls));
+      return colors[language][color]+(position?" "+positions[language][position]:"");
+    }
+    if(hasFlower){
+      const count=root.classList.contains("flower-three")?2:root.classList.contains("flower-two")?1:0;
+      return flowers[language][count];
+    }
+    return language==="en"?"plain, without an accessory":language==="uk"?"просте вбрання без прикрас":"простой наряд без украшений";
+  }
   function askOutfit(){
     if(currentContext==="door"||document.hidden||root.classList.contains("is-open")||!greeted)return;
     outfitQuestionPending=false;
     const t=lang();
+    const detail=describeOutfit(t);
     const copy={
-      ru:{line:"Кстати… как тебе мой сегодняшний наряд? Я долго выбирал. Ну, относительно долго.",options:[["Тебе идёт.",["Правда? Тогда, пожалуй, оставлю.","Я знал, что тебе понравится. Почти знал.","Хорошо. Мне самому он немного нравится."]],["Необычно выглядит.",["Это комплимент? Я решил считать, что да.","Необычно — уже лучше, чем незаметно.","Я хотел, чтобы он немного выбивался из этого места."]],["Предыдущий был лучше.",["Хм. Ладно, учту. Наверное.","Жаль. А мне этот казался подходящим.","В следующий раз спрошу у кого-нибудь с менее строгим вкусом."]]]},
-      uk:{line:"До речі… як тобі моє сьогоднішнє вбрання? Я довго обирав. Ну, відносно довго.",options:[["Тобі пасує.",["Справді? Тоді, мабуть, залишу.","Я знав, що тобі сподобається. Майже знав.","Добре. Мені воно теж трохи подобається."]],["Виглядає незвично.",["Це комплімент? Вирішу, що так.","Незвично — вже краще, ніж непомітно.","Я хотів, щоб воно трохи вирізнялося серед цього місця."]],["Попереднє було краще.",["Хм. Гаразд, врахую. Напевно.","Шкода. А мені здавалося, це пасує.","Наступного разу спитаю когось із менш суворим смаком."]]]},
-      en:{line:"By the way… what do you think of today’s outfit? I spent a while choosing it. Relatively speaking.",options:[["It suits you.",["Really? Then I might keep it.","I knew you would like it. Almost knew.","Good. I rather like it myself."]],["It looks unusual.",["Is that a compliment? I’ll take it as one.","Unusual is better than unnoticed.","I wanted it to look a little out of place here."]],["The previous one was better.",["Hm. All right, I’ll consider that. Probably.","A shame. I thought this one worked.","Next time I’ll ask someone with less demanding taste."]]]}
+      ru:{line:`Кстати… как тебе мой ${detail}? Я сегодня решил остановиться именно на нём.`,options:[["Тебе идёт.",[`Мне тоже нравится, как этот ${detail} смотрится.`,`Он немного странный, но в этом и был смысл.`,`Тогда оставлю его ещё ненадолго.`]],["Необычно выглядит.",[`Особенно ${detail}, да? Я хотел попробовать что-то не совсем привычное.`,`Мне нравится, что ${detail} немного выбивается из общего вида.`,`Главное, что ты заметил именно его.`]],["Предыдущий был лучше.",[`Значит, прошлый вариант с ${detail} тебе нравился больше?`,`Хм. Может, в следующий раз вернусь к прежнему виду.`,`Жаль. Я думал, этот вариант тебе запомнится.`]]]},
+      uk:{line:`До речі… як тобі мій ${detail}? Сьогодні я вирішив зупинитися саме на ньому.`,options:[["Тобі пасує.",[`Мені теж подобається, як виглядає цей ${detail}.`,`Він трохи дивний, але в цьому й був задум.`,`Тоді залишу його ще ненадовго.`]],["Виглядає незвично.",[`Особливо ${detail}, так? Хотілося спробувати щось незвичне.`,`Мені подобається, що ${detail} трохи вирізняється.`,`Головне, що ти помітив саме його.`]],["Попереднє було краще.",[`Тобто минулий варіант із ${detail} тобі подобався більше?`,`Хм. Можливо, наступного разу повернуся до попереднього вигляду.`,`Шкода. Я думав, цей варіант тобі запам’ятається.`]]]},
+      en:{line:`By the way… what do you think of my ${detail}? I decided to go with this one today.`,options:[["It suits you.",[`I like how this ${detail} looks too.`,`It’s a little strange, but that was the idea.`,`Then I might keep it a little longer.`]],["It looks unusual.",[`Especially the ${detail}, right? I wanted to try something less familiar.`,`I like that the ${detail} stands out a little.`,`At least you noticed that part.`]],["The previous one was better.",[`So you liked the previous look better than this ${detail}?`,`Hm. Perhaps I’ll return to the old look next time.`,`A shame. I thought this one would stay in your mind.`]]]}
     }[t];
     root.classList.add("is-open");
     name.textContent=lines[t].name;
@@ -462,7 +490,18 @@
   }
   let moodTimer=null;
   setMood();
+  let cursorHoverTimer=null,cursorHoverTriggered=false,cursorX=0,cursorY=0,lastPointerActivity=Date.now();
+  let visitorClickTimes=[];
+  document.addEventListener("pointermove",event=>{
+    cursorX=event.clientX;cursorY=event.clientY;lastPointerActivity=Date.now();
+  },{passive:true});
   toggle.addEventListener("pointerenter",()=>{
+    if(Date.now()-lastPointerActivity>45000){
+      root.classList.add("is-cursor-noticed");
+      window.setTimeout(()=>root.classList.remove("is-cursor-noticed"),800);
+    }
+    cursorHoverTriggered=false;
+    window.clearTimeout(cursorHoverTimer);
     if(root.classList.contains("is-startled")||root.classList.contains("is-open"))return;
     const scene=root.dataset.scene;
     const chance=scene==="observing"?.72:scene==="inspecting"?.78:scene==="reading"?.36:scene==="listening"?.32:scene==="wandering"?.34:scene==="floating"?.2:0;
@@ -470,6 +509,21 @@
       root.classList.add("is-startled");
       window.setTimeout(()=>root.classList.remove("is-startled"),560);
     }
+    cursorHoverTimer=window.setTimeout(()=>{
+      if(cursorHoverTriggered||root.classList.contains("is-open")||document.hidden||currentContext==="door")return;
+      cursorHoverTriggered=true;
+      const rect=root.getBoundingClientRect(),width=root.offsetWidth||94,height=root.offsetHeight||114;
+      const moveRight=cursorX<(rect.left+rect.right)/2;
+      const x=window.scrollX+(moveRight?rect.right+85:rect.left-width-85);
+      const y=window.scrollY+rect.top+(cursorY<(rect.top+rect.bottom)/2?48:-48);
+      root.classList.add("is-avoiding-cursor");
+      moveToPoint(x,y,"dodge");
+      window.setTimeout(()=>root.classList.remove("is-avoiding-cursor"),1000);
+    },1750);
+  });
+  toggle.addEventListener("pointerleave",()=>{
+    window.clearTimeout(cursorHoverTimer);
+    cursorHoverTriggered=false;
   });
 
   window.addEventListener("retoyes:visitor-location",event=>{
@@ -496,6 +550,14 @@
     }
   });
   toggle.setAttribute("aria-label",lines[lang()].aria); toggle.addEventListener("click",()=>{
+    const now=Date.now();
+    visitorClickTimes=visitorClickTimes.filter(time=>now-time<5000);
+    visitorClickTimes.push(now);
+    if(visitorClickTimes.length>=3){
+      root.classList.add("is-cursor-annoyed");
+      window.setTimeout(()=>root.classList.remove("is-cursor-annoyed"),1100);
+      visitorClickTimes=[];
+    }
     if(root.classList.contains("is-open")){root.classList.remove("is-open");return;}
     if(outfitQuestionPending&&currentContext!=="door"&&greeted){askOutfit();return;}
     const hasNewSecret=Boolean(nextSecretTopic());
