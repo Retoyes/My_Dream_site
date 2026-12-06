@@ -8,6 +8,21 @@
   const css = [
     "#retoyesVisitor{position:fixed;right:clamp(14px,3vw,34px);bottom:18px;z-index:35;width:112px;color:#e8e1e6;font-family:Georgia,serif}",
     "#retoyesVisitor.is-door-context{z-index:110}",
+    "#retoyesVisitor.scene-resting{width:184px;height:166px}",
+    "#retoyesVisitor__couch{display:none;position:absolute;left:0;bottom:0;width:184px;height:88px;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42))}",
+    "#retoyesVisitor.scene-resting #retoyesVisitor__couch{display:block}",
+    "#retoyesVisitor.scene-resting #retoyesVisitor__toggle{position:absolute;left:31px;bottom:24px;width:112px;height:120px}",
+    "#retoyesVisitor.scene-floating #retoyesVisitor__toggle{animation:visitor-hover 4.8s ease-in-out infinite}",
+    "#retoyesVisitor.scene-observing #retoyesVisitor__toggle{animation:visitor-peek 5.5s ease-in-out infinite}",
+    "#retoyesVisitor.scene-wandering #retoyesVisitor__toggle{animation:visitor-drift 7s ease-in-out infinite}",
+    "#retoyesVisitor.place-left{left:clamp(10px,3vw,34px);right:auto}",
+    "#retoyesVisitor.place-left-low{left:clamp(10px,3vw,34px);right:auto;bottom:clamp(70px,15vh,150px)}",
+    "#retoyesVisitor.place-right-high{right:clamp(10px,3vw,34px);left:auto;top:clamp(80px,17vh,180px);bottom:auto}",
+    "#retoyesVisitor.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.2s ease,visibility 1.2s}",
+    "#retoyesVisitor{transition:opacity 1.2s ease}",
+    "@keyframes visitor-hover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(2deg)}}",
+    "@keyframes visitor-peek{0%,100%{transform:translateX(0) rotate(0)}45%{transform:translateX(7px) rotate(3deg)}65%{transform:translateX(-2px) rotate(-1deg)}}",
+    "@keyframes visitor-drift{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(7px,-8px) rotate(4deg)}70%{transform:translate(-5px,-3px) rotate(-3deg)}}",
     "#retoyesVisitor *{box-sizing:border-box}",
     "#retoyesVisitor__toggle{display:block;width:132px;height:142px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 9px 20px rgba(0,0,0,.62));transition:transform .3s ease,filter .3s ease}",
     "#retoyesVisitor__toggle:hover{transform:translateY(-4px);filter:drop-shadow(0 10px 22px rgba(112,48,72,.24))}",
@@ -27,12 +42,13 @@
     "#retoyesVisitor__dismiss{position:absolute;right:8px;top:7px;padding:2px 5px;border:0;background:transparent;color:#777f99;font-size:15px;cursor:pointer}",
     "@keyframes visitor-wing{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}",
     "@keyframes visitor-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}",
-    "@media(max-width:620px){#retoyesVisitor{right:10px;bottom:10px;width:88px}#retoyesVisitor__toggle{width:104px;height:112px}#retoyesVisitor__bubble{bottom:119px;right:0}}",
+    "@media(max-width:620px){#retoyesVisitor{right:10px;bottom:10px;width:88px}#retoyesVisitor__toggle{width:104px;height:112px}#retoyesVisitor__bubble{bottom:119px;right:0}#retoyesVisitor.place-left,#retoyesVisitor.place-left-low{left:8px;right:auto;bottom:10px;top:auto}#retoyesVisitor.place-right-high{right:8px;top:auto;bottom:10px}#retoyesVisitor.scene-resting{width:150px;height:138px}#retoyesVisitor__couch{width:150px;height:72px}#retoyesVisitor.scene-resting #retoyesVisitor__toggle{left:25px;bottom:18px;width:94px;height:100px}}",
     "@media(prefers-reduced-motion:reduce){#retoyesVisitor__toggle,#retoyesVisitor__bubble{transition:none}#retoyesVisitor .wing,#retoyesVisitor .visitor-eye{animation:none}}"
   ].join("");
   const style=document.createElement("style"); style.textContent=css; document.head.appendChild(style);
   const root=document.createElement("aside"); root.id="retoyesVisitor";
  root.innerHTML = '<div id="retoyesVisitor__bubble" role="dialog" aria-live="polite"><button id="retoyesVisitor__dismiss" type="button" aria-label="Close">×</button><span id="retoyesVisitor__name"></span><p id="retoyesVisitor__line"></p><div id="retoyesVisitor__choices"></div></div><button id="retoyesVisitor__toggle" type="button"><svg id="retoyesVisitor__art" viewBox="0 0 140 150" aria-hidden="true"><defs> <radialGradient id="visitorVoid"><stop stop-color="#353142"/><stop offset=".62" stop-color="#171725"/><stop offset="1" stop-color="#080b15"/></radialGradient> <linearGradient id="visitorFeather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#777183"/><stop offset=".55" stop-color="#343343"/><stop offset="1" stop-color="#111521"/></linearGradient> <linearGradient id="visitorRagged" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#656174"/><stop offset="1" stop-color="#171a29"/></linearGradient> <radialGradient id="visitorIris"><stop stop-color="#d0a7b6"/><stop offset=".42" stop-color="#8d526d"/><stop offset="1" stop-color="#321e35"/></radialGradient> <filter id="visitorGlow"><feGaussianBlur stdDeviation="5"/></filter> </defs> <ellipse cx="70" cy="139" rx="34" ry="4" fill="#050812" opacity=".48"/> <g class="wing left" fill="url(#visitorFeather)" stroke="#6c687a" stroke-width="1"> <path d="M61 67C43 46 28 14 14 13C11 29 24 43 31 52C14 41 5 43 4 54C15 65 28 66 40 67C20 70 13 81 19 89C34 91 48 80 59 75Z"/> <path d="M56 70C38 56 21 33 14 17M47 70C28 63 14 56 6 54M48 75C32 83 25 87 20 88" fill="none" opacity=".65"/> <path d="M53 65C41 39 39 19 46 5C57 17 60 39 61 61Z" opacity=".75"/> </g> <g class="wing right" fill="url(#visitorRagged)" stroke="#858093" stroke-width=".9"> <path d="M82 66C99 43 112 37 130 42C126 56 115 63 106 68C123 65 135 72 132 82C118 89 103 82 92 77C108 91 108 103 98 107C85 102 80 88 78 77Z"/> <path d="M87 69C104 57 118 47 128 44M93 75C111 75 123 78 131 82M88 80C98 92 101 101 98 106" fill="none" opacity=".7"/> </g> <g class="tendril"><path d="M61 83C49 102 54 116 42 129" fill="none" stroke="#4d495d" stroke-width="2"/><path d="M83 84C97 102 91 117 104 128" fill="none" stroke="#4d495d" stroke-width="2"/><circle cx="41" cy="131" r="2" fill="#9b8291"/><circle cx="105" cy="130" r="2" fill="#9b8291"/></g> <circle cx="71" cy="69" r="34" fill="#a66d88" opacity=".13" filter="url(#visitorGlow)"/> <path d="M70 34C91 35 105 49 102 71C100 91 84 105 67 101C48 97 37 82 39 64C41 46 53 34 70 34Z" fill="url(#visitorVoid)" stroke="#706b80" stroke-width="1.4"/> <path d="M49 66C59 51 83 48 94 66C84 83 59 86 49 66Z" fill="#9b8796" stroke="#56495b" stroke-width="1.2"/> <g class="visitor-eye"><ellipse cx="72" cy="67" rx="14" ry="15" fill="url(#visitorIris)"/><ellipse cx="74" cy="67" rx="4.3" ry="12" fill="#080911"/><circle cx="78" cy="60" r="2.2" fill="#f0dce3" opacity=".7"/></g> <path d="M62 43Q73 37 85 43" fill="none" stroke="#c2a7b7" stroke-opacity=".25"/> <path d="M38 106l-7 8 11-2M103 111l8 6-2-10" fill="none" stroke="#746c81" stroke-width="1.2"/> </svg></button>';
+  root.insertAdjacentHTML("afterbegin", '<svg id="retoyesVisitor__couch" viewBox="0 0 190 92" aria-hidden="true"><path d="M18 45Q18 31 32 31H158Q173 31 173 45V72H18Z" fill="#171a2b" stroke="#777184" stroke-width="2"/><path d="M27 39H163V65H27Z" fill="#28283a" stroke="#514d62" stroke-width="1.2"/><path d="M13 49H25V78H13ZM166 49H178V78H166Z" fill="#111522" stroke="#6b6578" stroke-width="2"/><path d="M24 72H168L176 88H17Z" fill="#101321" stroke="#5b5669" stroke-width="1.5"/><path d="M38 41Q48 35 59 41M132 41Q143 35 153 41" fill="none" stroke="#8d8190" stroke-opacity=".45"/></svg>');
   document.body.appendChild(root);
   const toggle=root.querySelector("#retoyesVisitor__toggle"), name=root.querySelector("#retoyesVisitor__name"), line=root.querySelector("#retoyesVisitor__line"), choices=root.querySelector("#retoyesVisitor__choices");
   const memory = window.RETOYES_VISITOR_MEMORY;
@@ -123,6 +139,11 @@
     if(!memory)return null;
     return Object.keys(secretDialogueIds).find(id=>memory.hasSecret(id)&&!memory.hasConversation(id)) || null;
   }
+  const sceneOpenings = {
+    ru:{floating:"Я просто проверял, насколько высоко здесь можно подняться.",resting:"Не обращай внимания. Я занял это место всего на минуту.",observing:"Я смотрел на тебя. Нет, это не так странно, как звучит.",wandering:"Пытался найти комнату, которой здесь, кажется, никогда не было."},
+    uk:{floating:"Я просто перевіряв, наскільки високо тут можна піднятися.",resting:"Не зважай. Я зайняв це місце лише на хвилину.",observing:"Я дивився на тебе. Ні, це не так дивно, як звучить.",wandering:"Намагався знайти кімнату, якої тут, здається, ніколи не було."},
+    en:{floating:"I was only checking how high one can go around here.",resting:"Don't mind me. I borrowed this place for a minute.",observing:"I was watching you. No, it isn't as strange as it sounds.",wandering:"I was looking for a room that, I suspect, has never been here."}
+  };
   function open(){
     const t=lines[lang()];
     root.classList.add("is-open"); name.textContent=t.name;
@@ -130,14 +151,57 @@
     const secret=nextSecretTopic();
     if(secret && showSecretTopic(secret))return;
     const idle=currentIdle(t);
-    line.textContent=greeted?idle[idleIndex++%idle.length]:(currentContext==="door"?t.idle[2]:t.hello);
+    const caught=sceneOpenings[lang()][root.dataset.scene];
+    line.textContent=currentContext==="door"?(greeted?idle[idleIndex++%idle.length]:t.idle[2]):(caught|| (greeted?idle[idleIndex++%idle.length]:t.hello));
     showChoices(currentQuestions(t),()=>showBaseTopics());
     addOtherTopicButton(t);
     greeted=true;
   }
+  const sceneLibrary=window.RETOYES_VISITOR_SCENES||{};
+  const homeScenes=["floating","resting","observing","wandering"];
+  let sceneTimer=null;
+  function placeScene(scene){
+    root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","place-left","place-left-low","place-right-high","is-hidden");
+    root.dataset.scene=scene;
+    root.classList.add("scene-"+scene);
+    if(scene==="resting")root.classList.add(Math.random()<.5?"place-left":"place-right");
+    else if(scene==="observing")root.classList.add(Math.random()<.5?"place-left-low":"place-right-high");
+    else if(scene==="wandering")root.classList.add("place-left");
+    else root.classList.add(Math.random()<.5?"place-left":"");
+    if(memory)memory.setLastScene(scene);
+  }
+  function chooseScene(){
+    const previous=memory&&memory.getLastScene();
+    const choices=homeScenes.filter(scene=>scene!==previous);
+    return choices[Math.floor(Math.random()*choices.length)]||"floating";
+  }
+  function scheduleScene(){
+    window.clearTimeout(sceneTimer);
+    sceneTimer=window.setTimeout(()=>{
+      if(currentContext==="door"||document.hidden){scheduleScene();return;}
+      if(Math.random()<.13){
+        root.classList.add("is-hidden");
+        sceneTimer=window.setTimeout(()=>{placeScene(chooseScene());scheduleScene();},18000+Math.random()*16000);
+      }else{
+        placeScene(chooseScene());
+        scheduleScene();
+      }
+    },42000+Math.random()*38000);
+  }
+  placeScene(chooseScene());
+  scheduleScene();
+
   window.addEventListener("retoyes:visitor-location",event=>{
     currentContext=event.detail && event.detail.context==="door"?"door":"home";
     root.classList.toggle("is-door-context",currentContext==="door");
+    if(currentContext==="door"){
+      window.clearTimeout(sceneTimer);
+      root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","place-left","place-left-low","place-right-high","is-hidden");
+      root.dataset.scene="door";
+    }else{
+      placeScene(chooseScene());
+      scheduleScene();
+    }
     if(root.classList.contains("is-open"))showBaseTopics();
   });
   window.addEventListener("retoyes:visitor-context",event=>{
