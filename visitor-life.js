@@ -82,7 +82,7 @@
         page: targetPage, scene: pick(targetScenes), since: now, updatedAt: now,
         nextTravelAt: now + randomTravelDelay(), journeys: (Number(current.journeys) || 0) + 1
       };
-      write(state); emit("navigation");
+      write(state);
       return { ...state };
     },
     refresh() {
