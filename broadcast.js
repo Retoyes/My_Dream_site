@@ -118,7 +118,12 @@
     node.querySelector(".rb-close").setAttribute("aria-label", t("close"));
     renderSoundButton();
     node.classList.add("is-visible");
-    if (isNew) playSignal();
+    if (isNew) {
+      playSignal();
+      window.dispatchEvent(new CustomEvent("retoyes:broadcast", {
+        detail: { isNew: true, message, sender: String(row.sender_label || "RETOYES").slice(0, 40) }
+      }));
+    }
   }
 
   async function loadCurrent() {
