@@ -25,6 +25,8 @@
     "#retoyesVisitor.scene-collecting .mote-spark{animation:visitor-mote-settle 5.2s cubic-bezier(.3,.7,.2,1) forwards}",
     "#retoyesVisitor.scene-collecting .prop-jar{animation:visitor-jar-sway 4.2s ease-in-out infinite}",
     "#retoyesVisitor.scene-decoding .visitor-eye-look{animation:visitor-code-gaze 5.6s ease-in-out infinite}",
+    "#retoyesVisitor.scene-decoding.look-right .visitor-eye-look{animation:visitor-look-right 3.8s ease-in-out infinite}",
+    "#retoyesVisitor.scene-decoding.look-left .visitor-eye-look{animation:visitor-look-left 3.8s ease-in-out infinite}",
     "#retoyesVisitor.scene-collecting .visitor-eye-look{animation:visitor-mote-gaze 3.8s ease-in-out infinite}",
     "#retoyesVisitor.scene-decoding .wing.left{animation:visitor-wing-code 5.8s ease-in-out infinite}",
     "#retoyesVisitor.scene-decoding .wing.right{animation:visitor-wing-code 6.3s ease-in-out -2.1s infinite}",
@@ -39,6 +41,8 @@
     "@keyframes visitor-code-scan{0%,100%{transform:translateY(-12px);opacity:.35}50%{transform:translateY(0);opacity:1}}",
     "@keyframes visitor-jar-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}",
     "@keyframes visitor-code-gaze{0%,12%{transform:translate(1px,0)}28%,42%{transform:translate(4px,-1px)}58%,72%{transform:translate(-1px,1px)}88%,100%{transform:translate(2px,0)}}",
+    "@keyframes visitor-look-right{0%,100%{transform:translate(1px,0)}45%,70%{transform:translate(4px,-1px)}}",
+    "@keyframes visitor-look-left{0%,100%{transform:translate(1px,0)}45%,70%{transform:translate(-3px,-1px)}}",
     "@keyframes visitor-mote-gaze{0%,100%{transform:translate(1px,-1px)}35%{transform:translate(3px,-4px)}72%{transform:translate(2px,1px)}}",
     "@keyframes visitor-eye-drift{0%,100%{transform:translate(0,0)}32%{transform:translate(1px,-.5px)}68%{transform:translate(-.8px,.4px)}}",
     "@keyframes visitor-wing-life{0%,100%{transform:rotate(0) scaleY(1)}24%{transform:rotate(-2.5deg) scaleY(.97)}52%{transform:rotate(1.8deg) scaleY(1.035)}78%{transform:rotate(-1deg) scaleY(.985)}}",
@@ -513,9 +517,9 @@
     return Object.keys(secretDialogueIds).find(id=>memory.hasSecret(id)&&!memory.hasConversation(id)) || null;
   }
   const sceneOpenings = {
-    ru:{floating:"Я просто проверял, насколько высоко здесь можно подняться.",resting:"Не обращай внимания. Я занял это место всего на минуту.",sleeping:"Я не сплю. Просто… закрыл глаз, чтобы подумать.",observing:"Я смотрел на тебя. Нет, это не так странно, как звучит.",wandering:"Пытался найти комнату, которой здесь, кажется, никогда не было.",reading:"Я не прячусь. Просто дочитаю страницу.",listening:"Эта мелодия звучит здесь уже давно. Хотя я не помню, когда впервые её услышал.",inspecting:"Тут что-то было. Клянусь, только что было."},
-    uk:{floating:"Я просто перевіряв, наскільки високо тут можна піднятися.",resting:"Не зважай. Я зайняв це місце лише на хвилину.",sleeping:"Я не сплю. Просто… заплющив око, щоб подумати.",observing:"Я дивився на тебе. Ні, це не так дивно, як звучить.",wandering:"Намагався знайти кімнату, якої тут, здається, ніколи не було.",reading:"Я не ховаюся. Просто дочитаю сторінку.",listening:"Ця мелодія звучить тут уже давно. Хоча я не пам’ятаю, коли почув її вперше.",inspecting:"Тут щось було. Присягаюся, щойно було."},
-    en:{floating:"I was only checking how high one can go around here.",resting:"Don't mind me. I borrowed this place for a minute.",sleeping:"I’m not asleep. Just… thinking with my eye closed.",observing:"I was watching you. No, it isn't as strange as it sounds.",wandering:"I was looking for a room that, I suspect, has never been here.",reading:"I’m not hiding. I’m just finishing this page.",listening:"This melody has been here for a long time. Though I can’t remember when I first heard it.",inspecting:"There was something here. I swear there was."}
+    ru:{decoding:"Я пытаюсь понять, как устроено это место. Пока оно не очень разговорчивое.",collecting:"Нашёл маленькую искру. Не знаю, откуда она взялась.",floating:"Я просто проверял, насколько высоко здесь можно подняться.",resting:"Не обращай внимания. Я занял это место всего на минуту.",sleeping:"Я не сплю. Просто… закрыл глаз, чтобы подумать.",observing:"Я смотрел на тебя. Нет, это не так странно, как звучит.",wandering:"Пытался найти комнату, которой здесь, кажется, никогда не было.",reading:"Я не прячусь. Просто дочитаю страницу.",listening:"Эта мелодия звучит здесь уже давно. Хотя я не помню, когда впервые её услышал.",inspecting:"Тут что-то было. Клянусь, только что было."},
+    uk:{decoding:"Я намагаюся зрозуміти, як влаштоване це місце. Поки воно не дуже балакуче.",collecting:"Знайшов маленьку іскру. Не знаю, звідки вона взялася.",floating:"Я просто перевіряв, наскільки високо тут можна піднятися.",resting:"Не зважай. Я зайняв це місце лише на хвилину.",sleeping:"Я не сплю. Просто… заплющив око, щоб подумати.",observing:"Я дивився на тебе. Ні, це не так дивно, як звучить.",wandering:"Намагався знайти кімнату, якої тут, здається, ніколи не було.",reading:"Я не ховаюся. Просто дочитаю сторінку.",listening:"Ця мелодія звучить тут уже давно. Хоча я не пам’ятаю, коли почув її вперше.",inspecting:"Тут щось було. Присягаюся, щойно було."},
+    en:{decoding:"I’m trying to understand how this place is put together. It isn’t very talkative.",collecting:"I found a tiny spark. I don’t know where it came from.",floating:"I was only checking how high one can go around here.",resting:"Don't mind me. I borrowed this place for a minute.",sleeping:"I’m not asleep. Just… thinking with my eye closed.",observing:"I was watching you. No, it isn't as strange as it sounds.",wandering:"I was looking for a room that, I suspect, has never been here.",reading:"I’m not hiding. I’m just finishing this page.",listening:"This melody has been here for a long time. Though I can’t remember when I first heard it.",inspecting:"There was something here. I swear there was."}
   };
   function open(){
     const t=lines[lang()];
@@ -575,7 +579,7 @@
     window.clearTimeout(movementTimer);
     movementBusy=false;
     root.classList.remove("is-portal-out","is-portal-in","is-flying");
-    root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left");
+    root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-decoding","scene-collecting","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left","look-left","look-right");
     root.dataset.scene=scene;
     root.classList.add("scene-"+scene);
     let side=Math.random()<.5?"left":"right";
@@ -619,6 +623,8 @@
   }
   const selfTalkLines={
     ru:{
+      decoding:["Здесь всё держится на маленьких знаках. Я пытаюсь понять, кто их расставил.","Странно. Я смотрю на строки, а они будто смотрят в ответ."],
+      collecting:["Он почти не светится. Наверное, поэтому я его заметил.","Тише. Кажется, эта маленькая искра решила остаться."],
       floating:["Иногда мне кажется, что если подняться достаточно высоко, можно увидеть край этой страницы.","Я сегодня уже дважды пытался долететь до потолка. Потолок пока побеждает."],
       resting:["Я ненадолго прилёг. Не спрашивай, сколько прошло времени.","Здесь удивительно удобно ничего не делать."],
       sleeping:["Я не сплю. Просто слушаю, как тишина меняется, когда никто не говорит.","Кажется, мне что-то снилось. Но сон забыл оставить записку."],
@@ -629,6 +635,8 @@
       inspecting:["Тут была маленькая царапина. Теперь её нет. Мне это не нравится.","Я проверяю одну странность. Пока она проверяет меня."]
     },
     uk:{
+      decoding:["Тут усе тримається на маленьких знаках. Я намагаюся зрозуміти, хто їх розставив.","Дивно. Я дивлюся на рядки, а вони ніби дивляться у відповідь."],
+      collecting:["Вона майже не світиться. Мабуть, тому я її й помітив.","Тихіше. Здається, ця маленька іскра вирішила залишитися."],
       floating:["Іноді мені здається, що якщо піднятися достатньо високо, можна побачити край цієї сторінки.","Сьогодні я вже двічі намагався долетіти до стелі. Поки що перемагає стеля."],
       resting:["Я ненадовго приліг. Не питай, скільки часу минуло.","Тут дивовижно зручно нічого не робити."],
       sleeping:["Я не сплю. Просто слухаю, як змінюється тиша, коли ніхто не говорить.","Здається, мені щось снилося. Але сон забув залишити записку."],
@@ -639,6 +647,8 @@
       inspecting:["Тут була маленька подряпина. Тепер її немає. Мені це не подобається.","Я перевіряю одну дивину. Поки що вона перевіряє мене."]
     },
     en:{
+      decoding:["Everything here seems to depend on tiny marks. I wonder who placed them.","Strange. I look at the lines, and they almost seem to look back."],
+      collecting:["It barely glows. Perhaps that is why I noticed it.","Quietly. I think this little spark has decided to stay."],
       floating:["Sometimes I think that if I fly high enough, I might find the edge of this page.","I tried reaching the ceiling twice today. The ceiling is still winning."],
       resting:["I only lay down for a moment. Don’t ask how long it has been.","It is surprisingly comfortable doing absolutely nothing here."],
       sleeping:["I’m not asleep. I’m listening to how silence changes when nobody speaks.","I think I was dreaming. The dream forgot to leave a note."],
@@ -756,7 +766,7 @@
   function scheduleIndependentMove(){
     window.clearTimeout(movementTimer);
     movementTimer=window.setTimeout(()=>{
-      if(currentContext==="door"||document.hidden||root.dataset.scene==="sleeping"||root.classList.contains("is-open")||movementBusy||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      if(currentContext==="door"||document.hidden||root.dataset.scene==="sleeping"||root.dataset.scene==="collecting"||root.classList.contains("is-open")||movementBusy||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
         scheduleIndependentMove();return;
       }
       const roll=Math.random();
