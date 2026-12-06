@@ -91,7 +91,7 @@
     "@keyframes visitor-shy{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}",
     "@keyframes visitor-startle{0%{transform:translate(0,0) scale(1)}35%{transform:translate(-9px,-12px) scale(1.08)}65%{transform:translate(5px,-4px) scale(.98)}100%{transform:translate(0,0) scale(1)}}",
     "@keyframes visitor-startle-wing{0%,100%{transform:rotate(0)}35%{transform:rotate(18deg)}70%{transform:rotate(-8deg)}}",
-    "#retoyesVisitor__bubble{position:fixed;left:12px;top:12px;right:auto;bottom:auto;width:min(286px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:min(70vh,560px);overflow-y:auto;padding:15px 16px 13px;border:1px solid rgba(154,151,173,.22);background:linear-gradient(145deg,rgba(16,27,56,.96),rgba(8,12,25,.96));box-shadow:0 15px 50px rgba(0,0,0,.34),inset 0 1px rgba(232,225,230,.04);backdrop-filter:blur(9px);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}",
+    "#retoyesVisitor__bubble{position:fixed;left:12px;top:12px;right:auto;bottom:auto;width:min(340px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:min(78vh,680px);overflow-y:auto;padding:15px 16px 13px;border:1px solid rgba(154,151,173,.22);background:linear-gradient(145deg,rgba(16,27,56,.96),rgba(8,12,25,.96));box-shadow:0 15px 50px rgba(0,0,0,.34),inset 0 1px rgba(232,225,230,.04);backdrop-filter:blur(9px);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}",
 
     "#retoyesVisitor.is-open #retoyesVisitor__bubble{opacity:1;visibility:visible;transform:translateY(0)}",
     "#retoyesVisitor__bubble::after{content:none}",
@@ -141,6 +141,56 @@
     bubble.style.maxHeight=Math.max(120,Math.min(560,vh-edge*2))+"px";
   }
   function refreshBubblePosition(){window.requestAnimationFrame(updateBubblePosition);}
+  function showOutfitFollowup(language,outfit){
+    const copy={
+      ru:{
+        choices:["Мне нравится этот образ.","Почему ты выбрал именно его?","А что было до этого?"],
+        replies:[
+          ["Тогда хорошо. Я иногда сомневаюсь, замечают ли здесь такие мелочи.","Забавно, что ты обратил внимание. Обычно люди смотрят совсем не туда.","Значит, сегодня я угадал."],
+          ["Не знаю. Увидел его и почему-то решил, что он должен быть со мной.","Наверное, он просто оказался рядом. Здесь вещи иногда сами находят владельцев.","Мне показалось, что "+outfit.detail+" напоминает о чём-то. О чём — пока не вспомнил."],
+          ["Кажется, что-то более простое. Или это было вчера?","Не уверен. Время здесь не очень помогает вести учёт.","Был другой вариант. Но этот почему-то захотелось оставить."]
+        ],
+        next:["Расскажешь ещё что-нибудь?","Давай о другом."]
+      },
+      uk:{
+        choices:["Мені подобається цей образ.","Чому ти обрав саме його?","А що було до цього?"],
+        replies:[
+          ["Тоді добре. Я іноді сумніваюся, чи помічає тут хтось такі дрібниці.","Цікаво, що ти звернув увагу. Зазвичай дивляться зовсім не туди.","Отже, сьогодні я вгадав."],
+          ["Не знаю. Побачив його й чомусь вирішив, що він має бути зі мною.","Мабуть, він просто опинився поруч. Тут речі іноді самі знаходять власників.","Мені здалося, що "+outfit.detail+" щось нагадує. Що саме — поки не згадав."],
+          ["Здається, щось простіше. Чи це було вчора?","Не впевнений. Час тут не дуже допомагає вести рахунок.","Був інший варіант. Але цей чомусь захотілося залишити."]
+        ],
+        next:["Розкажеш ще щось?","Поговорімо про інше."]
+      },
+      en:{
+        choices:["I like this look.","Why did you choose it?","What did you wear before?"],
+        replies:[
+          ["Good. I sometimes wonder whether anyone here notices little things.","Funny that you noticed. People usually look somewhere else.","Then I got it right today."],
+          ["I don’t know. I saw it and somehow decided it belonged with me.","Perhaps it was simply nearby. Things sometimes find their owners here.","The "+outfit.detail+" reminded me of something. I just can’t remember what."],
+          ["Something simpler, I think. Or was that yesterday?","I’m not sure. Time isn’t very helpful with keeping track here.","There was another look. But for some reason I wanted to keep this one."]
+        ],
+        next:["Tell me something else.","Let’s talk about something else."]
+      }
+    }[language];
+    choices.replaceChildren();
+    copy.choices.forEach((label,index)=>{
+      const b=document.createElement("button");b.type="button";b.textContent=label;
+      b.addEventListener("click",()=>{
+        line.textContent=pickOutfitLine(copy.replies[index]);
+        choices.replaceChildren();
+        const continueButton=document.createElement("button");continueButton.type="button";continueButton.textContent=copy.next[0];
+        continueButton.addEventListener("click",()=>{
+          line.textContent=language==="ru"?"Иногда мне кажется, что у этого места есть собственная память. Жаль, что она не всегда делится ею со мной.":language==="uk"?"Іноді мені здається, що це місце має власну пам’ять. Шкода, що воно не завжди ділиться нею зі мною.":"Sometimes I think this place has a memory of its own. I wish it would share a little more of it with me.";
+          choices.replaceChildren();
+          const back=document.createElement("button");back.type="button";back.textContent=askLabel();back.addEventListener("click",()=>showBaseTopics());choices.appendChild(back);
+        });
+        const other=document.createElement("button");other.type="button";other.textContent=copy.next[1];other.addEventListener("click",()=>showBaseTopics());
+        choices.append(continueButton,other);refreshBubblePosition();
+      });
+      choices.appendChild(b);
+    });
+    const back=document.createElement("button");back.type="button";back.textContent=askLabel();back.addEventListener("click",()=>showBaseTopics());choices.appendChild(back);
+    refreshBubblePosition();
+  }
   function showChoices(items, onBack){
     choices.replaceChildren();
     items.forEach((item)=>{
@@ -155,23 +205,45 @@
         const language=lang();
         const scene=root.dataset.scene||"floating";
         const outfitQuestion=lines[language].questions[2][0];
+        let outfit=null;
         if(item[0]===outfitQuestion){
-          reply=getOutfitDialogue(language).line;
+          outfit=getOutfitDialogue(language);
+          reply=outfit.line;
         }
+        const whoQuestion=lines[language].questions[0][0];
+        const doorQuestion=lines[language].questions[3][0];
+        const extraReplies={
+          ru:{
+            who:["Я называю себя Незнакомцем. Удобно: никто не спрашивает, откуда я взял это имя.","Кажется, раньше у меня было другое имя. Но оно не хочет вспоминаться.","Я не совсем уверен, что когда-то был кем-то определённым. Но сейчас я здесь."],
+            door:["Она ведёт туда, куда ты уже однажды смотрел. Хотя, возможно, это была другая дверь.","Я бы рассказал, что за ней, но не хочу портить ей репутацию.","Иногда мне кажется, что дверь ждёт не того, кто сможет её открыть, а того, кто вспомнит зачем."]
+          },
+          uk:{
+            who:["Я називаю себе Незнайомцем. Зручно: ніхто не питає, звідки взялося це ім’я.","Здається, раніше в мене було інше ім’я. Але воно не хоче згадуватися.","Я не зовсім певен, що колись був кимось конкретним. Але зараз я тут."],
+            door:["Вона веде туди, куди ти вже колись дивився. Хоча, можливо, то були інші двері.","Я б розповів, що за ними, але не хочу псувати їм репутацію.","Іноді мені здається, що двері чекають не того, хто зможе їх відчинити, а того, хто згадає навіщо." ]
+          },
+          en:{
+            who:["I call myself the Stranger. Convenient. Nobody asks where I got the name.","I think I had another name once. It doesn’t seem interested in coming back.","I’m not sure I was ever anyone in particular. But I’m here now."],
+            door:["It leads somewhere you have looked before. Though perhaps that was another door.","I could tell you what’s behind it, but I wouldn’t want to ruin its reputation.","Sometimes I think the door is waiting not for someone who can open it, but for someone who remembers why."]
+          }
+        };
+        if(item[0]===whoQuestion)reply=pickOutfitLine(extraReplies[language].who);
+        if(item[0]===doorQuestion)reply=pickOutfitLine(extraReplies[language].door);
         const doingQuestion=language==="en"?"What are you doing here?":language==="uk"?"Що ти тут робиш?":"Что ты здесь делаешь?";
         if(item[0]===doingQuestion){
           const contextualReplies={
-            ru:{floating:"Просто проверяю, насколько далеко отсюда можно улететь.",resting:"Немного отдыхаю. Даже здесь иногда нужно остановиться.",sleeping:"Я не сплю. Просто на минуту перестал следить за происходящим.",observing:"Смотрю, что изменилось с тех пор, как ты отвёл взгляд.",wandering:"Ищу место, которого на этой странице вроде бы нет.",reading:"Пытаюсь дочитать. Но страницы здесь иногда ведут себя странно.",listening:"Слушаю. Здесь иногда можно поймать очень тихую мелодию.",inspecting:"Проверяю, не спрятано ли здесь что-нибудь интересное."},
-            uk:{floating:"Просто перевіряю, як далеко звідси можна злетіти.",resting:"Трохи відпочиваю. Навіть тут іноді треба зупинитися.",sleeping:"Я не сплю. Просто на хвилину перестав стежити за всім.",observing:"Дивлюся, що змінилося, відколи ти відвів погляд.",wandering:"Шукаю місце, якого на цій сторінці начебто немає.",reading:"Намагаюся дочитати. Але сторінки тут іноді поводяться дивно.",listening:"Слухаю. Тут часом можна вловити дуже тиху мелодію.",inspecting:"Перевіряю, чи не сховано тут чогось цікавого."},
-            en:{floating:"Just seeing how far I can fly from here.",resting:"Taking a little rest. Even here, one has to stop sometimes.",sleeping:"I’m not asleep. I just stopped keeping watch for a moment.",observing:"Watching what changes when you look away.",wandering:"Looking for a place that doesn’t seem to exist on this page.",reading:"Trying to finish this. The pages behave strangely here.",listening:"Listening. Sometimes there’s a very quiet melody here.",inspecting:"Checking whether something interesting is hidden here."}
+            ru:{floating:["Просто проверяю, насколько далеко отсюда можно улететь.","Смотрю, не изменилось ли расстояние до потолка."],resting:["Немного отдыхаю. Даже здесь иногда нужно остановиться.","Пытаюсь вспомнить, когда в последний раз никуда не спешил."],sleeping:["Я не сплю. Просто на минуту перестал следить за происходящим.","Закрыл глаз, чтобы лучше услышать тишину."],observing:["Смотрю, что изменилось с тех пор, как ты отвёл взгляд.","Наблюдаю. У этого места есть привычка меняться, когда на него не смотрят."],wandering:["Ищу место, которого на этой странице вроде бы нет.","Проверяю, не появилась ли здесь новая тропинка."],reading:["Пытаюсь дочитать. Но страницы здесь иногда ведут себя странно.","Ищу конец главы. Кажется, его кто-то переставил."],listening:["Слушаю. Здесь иногда можно поймать очень тихую мелодию.","Пытаюсь понять, откуда доносится этот звук."],inspecting:["Проверяю, не спрятано ли здесь что-нибудь интересное.","Кажется, я что-то заметил. Теперь пытаюсь вспомнить где."]},
+            uk:{floating:["Просто перевіряю, як далеко звідси можна злетіти.","Дивлюся, чи не змінилася відстань до стелі."],resting:["Трохи відпочиваю. Навіть тут іноді треба зупинитися.","Намагаюся згадати, коли востаннє нікуди не поспішав."],sleeping:["Я не сплю. Просто на хвилину перестав стежити за всім.","Заплющив око, щоб краще почути тишу."],observing:["Дивлюся, що змінилося, відколи ти відвів погляд.","Спостерігаю. Це місце любить змінюватися, коли на нього не дивляться."],wandering:["Шукаю місце, якого на цій сторінці начебто немає.","Перевіряю, чи не з’явилася тут нова стежка."],reading:["Намагаюся дочитати. Але сторінки тут іноді поводяться дивно.","Шукаю кінець розділу. Здається, хтось його переставив."],listening:["Слухаю. Тут часом можна вловити дуже тиху мелодію.","Намагаюся зрозуміти, звідки долинає цей звук."],inspecting:["Перевіряю, чи не сховано тут чогось цікавого.","Здається, я щось помітив. Тепер намагаюся згадати де."]},
+            en:{floating:["Just seeing how far I can fly from here.","Checking whether the ceiling has moved."],resting:["Taking a little rest. Even here, one has to stop sometimes.","Trying to remember the last time I wasn’t in a hurry."],sleeping:["I’m not asleep. I just stopped keeping watch for a moment.","Closed my eye to listen to the silence better."],observing:["Watching what changes when you look away.","Observing. This place likes to change when nobody is watching."],wandering:["Looking for a place that doesn’t seem to exist on this page.","Checking whether a new path has appeared."],reading:["Trying to finish this. The pages behave strangely here.","Looking for the end of the chapter. Someone seems to have moved it."],listening:["Listening. Sometimes there’s a very quiet melody here.","Trying to work out where that sound is coming from."],inspecting:["Checking whether something interesting is hidden here.","I think I noticed something. Now I’m trying to remember where."]}
           };
-          reply=contextualReplies[language][scene]||contextualReplies[language].floating;
+          const variants=contextualReplies[language][scene]||contextualReplies[language].floating;
+          reply=pickOutfitLine(variants);
         }
         const irritation=lines[lang()].irritation;
         if(interactionCount>=12 && Math.random()<.9) reply=irritation[2][Math.floor(Math.random()*irritation[2].length)];
         else if(interactionCount>=8 && Math.random()<.7) reply=irritation[1][Math.floor(Math.random()*irritation[1].length)];
         else if(interactionCount>=5 && Math.random()<.45) reply=irritation[0][Math.floor(Math.random()*irritation[0].length)];
         line.textContent=reply; choices.replaceChildren();
+        if(outfit){showOutfitFollowup(language,outfit);return;}
         const back=document.createElement("button"); back.type="button"; back.textContent=askLabel();
         back.addEventListener("click",()=>onBack()); choices.appendChild(back);
       });
