@@ -409,9 +409,10 @@
   scheduleScene();
   scheduleIndependentMove();
   const moods=["happy","sleepy","irritated","eerie","shy"];
-  let lastOutfitSignature=null;
+  let lastOutfitSignature=null, outfitQuestionPending=false;
   function askOutfit(){
     if(currentContext==="door"||document.hidden||root.classList.contains("is-open")||!greeted)return;
+    outfitQuestionPending=false;
     const t=lang();
     const copy={
       ru:{line:"Кстати… как тебе мой сегодняшний наряд? Я долго выбирал. Ну, относительно долго.",options:[["Тебе идёт.",["Правда? Тогда, пожалуй, оставлю.","Я знал, что тебе понравится. Почти знал.","Хорошо. Мне самому он немного нравится."]],["Необычно выглядит.",["Это комплимент? Я решил считать, что да.","Необычно — уже лучше, чем незаметно.","Я хотел, чтобы он немного выбивался из этого места."]],["Предыдущий был лучше.",["Хм. Ладно, учту. Наверное.","Жаль. А мне этот казался подходящим.","В следующий раз спрошу у кого-нибудь с менее строгим вкусом."]]]},
@@ -454,8 +455,9 @@
     lastOutfitSignature=outfitSignature;
     window.clearTimeout(moodTimer);
     moodTimer=window.setTimeout(setMood,55000+Math.random()*35000);
-    if(outfitChanged&&outfitSignature!=="plain"&&Math.random()<.48){
-      window.setTimeout(askOutfit,1400+Math.random()*1800);
+    if(outfitChanged&&outfitSignature!=="plain"){
+      outfitQuestionPending=true;
+      if(Math.random()<.48)window.setTimeout(askOutfit,1400+Math.random()*1800);
     }
   }
   let moodTimer=null;
@@ -495,6 +497,7 @@
   });
   toggle.setAttribute("aria-label",lines[lang()].aria); toggle.addEventListener("click",()=>{
     if(root.classList.contains("is-open")){root.classList.remove("is-open");return;}
+    if(outfitQuestionPending&&currentContext!=="door"&&greeted){askOutfit();return;}
     const hasNewSecret=Boolean(nextSecretTopic());
     const reluctance=root.dataset.scene==="resting"?.58:root.dataset.scene==="reading"?.52:root.dataset.scene==="listening"?.48:root.classList.contains("mood-eerie")?.48:root.classList.contains("mood-shy")?.44:root.classList.contains("mood-irritated")?.42:.34;
     if(!hasNewSecret && Math.random()<reluctance){
