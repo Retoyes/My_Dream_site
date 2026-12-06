@@ -190,7 +190,7 @@
     root.classList.toggle("bubble-to-left",!leftSide);
   }
   function placeScene(scene){
-    root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left");
+    root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left");
     root.dataset.scene=scene;
     root.classList.add("scene-"+scene);
     if(scene==="resting")root.classList.add(Math.random()<.5?"place-left":"place-right");
