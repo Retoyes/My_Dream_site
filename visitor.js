@@ -148,6 +148,17 @@
         interactionCount++;
         const answers=Array.isArray(item[1])?item[1]:[item[1]];
         let reply=answers[Math.floor(Math.random()*answers.length)];
+        const language=lang();
+        const scene=root.dataset.scene||"floating";
+        const doingQuestion=language==="en"?"What are you doing here?":language==="uk"?"Що ти тут робиш?":"Что ты здесь делаешь?";
+        if(item[0]===doingQuestion){
+          const contextualReplies={
+            ru:{floating:"Просто проверяю, насколько далеко отсюда можно улететь.",resting:"Немного отдыхаю. Даже здесь иногда нужно остановиться.",sleeping:"Я не сплю. Просто на минуту перестал следить за происходящим.",observing:"Смотрю, что изменилось с тех пор, как ты отвёл взгляд.",wandering:"Ищу место, которого на этой странице вроде бы нет.",reading:"Пытаюсь дочитать. Но страницы здесь иногда ведут себя странно.",listening:"Слушаю. Здесь иногда можно поймать очень тихую мелодию.",inspecting:"Проверяю, не спрятано ли здесь что-нибудь интересное."},
+            uk:{floating:"Просто перевіряю, як далеко звідси можна злетіти.",resting:"Трохи відпочиваю. Навіть тут іноді треба зупинитися.",sleeping:"Я не сплю. Просто на хвилину перестав стежити за всім.",observing:"Дивлюся, що змінилося, відколи ти відвів погляд.",wandering:"Шукаю місце, якого на цій сторінці начебто немає.",reading:"Намагаюся дочитати. Але сторінки тут іноді поводяться дивно.",listening:"Слухаю. Тут часом можна вловити дуже тиху мелодію.",inspecting:"Перевіряю, чи не сховано тут чогось цікавого."},
+            en:{floating:"Just seeing how far I can fly from here.",resting:"Taking a little rest. Even here, one has to stop sometimes.",sleeping:"I’m not asleep. I just stopped keeping watch for a moment.",observing:"Watching what changes when you look away.",wandering:"Looking for a place that doesn’t seem to exist on this page.",reading:"Trying to finish this. The pages behave strangely here.",listening:"Listening. Sometimes there’s a very quiet melody here.",inspecting:"Checking whether something interesting is hidden here."}
+          };
+          reply=contextualReplies[language][scene]||contextualReplies[language].floating;
+        }
         const irritation=lines[lang()].irritation;
         if(interactionCount>=12 && Math.random()<.9) reply=irritation[2][Math.floor(Math.random()*irritation[2].length)];
         else if(interactionCount>=8 && Math.random()<.7) reply=irritation[1][Math.floor(Math.random()*irritation[1].length)];
