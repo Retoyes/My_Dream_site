@@ -407,6 +407,10 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
       <stop offset="1" stop-color="#ffd08a" stop-opacity=".07" />
     </linearGradient>
 
+    <filter id="floorBeamEdgeSoft" x="-18%" y="-18%" width="136%" height="136%">
+      <feGaussianBlur stdDeviation="2.2" />
+    </filter>
+
     <linearGradient id="floorBeamGrad" x1="214" y1="280" x2="232" y2="345" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#fff0d0" stop-opacity=".80" />
       <stop offset=".24" stop-color="#ffd69a" stop-opacity=".66" />
@@ -455,8 +459,8 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
   <path d="M160 124L228 124V126L213 130L207 133L165 128Z" fill="url(#doorVoidGlow)" opacity=".96" />
 
   <!-- Nested perspective trapezoids; the inner light fades softly but stays inside the beam. -->
-  <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBeamGrad)" />
-  <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBounceSheen)" opacity=".9" />
+  <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBeamGrad)" opacity=".78" filter="url(#floorBeamEdgeSoft)" />
+  <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBounceSheen)" opacity=".72" filter="url(#floorBeamEdgeSoft)" />
   <path d="M211.5 281.2L223.2 283.9L254 318L203.5 313.2Z" fill="url(#floorInnerFade)" opacity=".88" />
   <path d="M213.2 281.9L220.8 283.5L239 306.2L208 303.8Z" fill="url(#floorBeamCore)" opacity=".66" />
 
