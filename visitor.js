@@ -294,7 +294,7 @@
     window.addEventListener("retoyes:visitor-life-change", event => {
       if (!event.detail || event.detail.here || !notes[pageName] || readNotes()[pageName]) return;
       // Notes are occasional and independent from room traces.
-      if (Math.random() > 0.38) return;
+      if (Math.random() > 0.14) return;
       const choices = notes[pageName];
       const text = choices[Math.floor(Math.random() * choices.length)][languageIndex()];
       const entry = {
@@ -326,7 +326,7 @@
         feather.addEventListener("animationend",()=>feather.remove(),{once:true});
       }
       scheduleFallingFeather();
-    },18000+Math.random()*18000);
+    },75000+Math.random()*75000);
   }
   scheduleFallingFeather();
 
@@ -344,12 +344,12 @@
   const roomTrace = life && life.getTrace();
   if (roomTrace) {
     const traceCopy = {
-      feather: ["Похоже, он оставил здесь перо.", "Здається, він залишив тут перо.", "It seems he left a feather here."],
-      "music-note": ["На полу осталась маленькая музыкальная метка.", "На підлозі залишилася маленька музична мітка.", "A faint musical mark was left behind."],
-      paper: ["Кто-то оставил здесь сложенный листок.", "Хтось залишив тут складений аркуш.", "Someone left a folded note here."],
-      flower: ["Здесь кто-то оставил засушенный цветок.", "Тут хтось залишив засушену квітку.", "Someone left a pressed flower here."],
-      thread: ["На краю комнаты зацепилась тонкая нить.", "На краю кімнати зачепилася тонка нитка.", "A thin thread caught on the edge of the room."],
-      ink: ["На странице осталась крошечная капля чернил.", "На сторінці залишилася крихітна крапля чорнила.", "A tiny drop of ink remains on the page."]
+      feather: ["Здесь лежит одно из его перьев — оставлено удивительно бережно.", "Тут лежить одне з його пір’їн — залишене напрочуд дбайливо.", "One of his feathers rests here, left with surprising care."],
+      "music-note": ["Небольшой знак, похожий на часть знакомой мелодии.", "Невеликий знак, схожий на частину знайомої мелодії.", "A small mark, like a fragment of a familiar melody."],
+      paper: ["Аккуратно сложенный листок. Бумага выглядит необычно знакомой.", "Охайно складений аркуш. Папір здається незвично знайомим.", "A neatly folded note. The paper feels strangely familiar."],
+      flower: ["Засушенный цветок, сохранённый очень бережно.", "Засушена квітка, збережена дуже дбайливо.", "A pressed flower, carefully preserved."],
+      thread: ["Тонкая нить с маленьким аккуратным узелком.", "Тонка нитка з маленьким охайним вузликом.", "A thin thread with a small, careful knot."],
+      ink: ["Чернильный знак, слишком ровный для случайной кляксы.", "Чорнильний знак, надто рівний для випадкової плями.", "An ink mark, too deliberate to be an accidental blot."]
     };
     const glyphs = { feather: "✧", "music-note": "♫", paper: "▱", flower: "✿", thread: "⌁", ink: "·" };
     const trace = document.createElement("span");
@@ -877,47 +877,47 @@
       inspecting:["There was a tiny scratch here. Now it’s gone. I don’t like that.","I’m investigating something strange. So far, it seems to be investigating me."]
     }
   };
-  const lostTraceThoughts={
+  const keepsakeThoughts={
     ru:{
-      feather:["Кажется, я где-то оставил перо. Или оно само решило остаться?","Я потерял одно маленькое перо. Странно, но мне его не хватает."],
-      "music-note":["Я будто оставил где-то кусочек мелодии. Надеюсь, он не скучает.","Потерял одну ноту. Хотя, может, она просто ушла искать свою песню."],
-      paper:["Я куда-то задевал маленькую записку. Там было что-то важное… наверное.","Кажется, я оставил листок в одной из комнат. Не помню, в какой."],
-      flower:["Я потерял маленький цветок. Он был хрупким, но почему-то запомнился.","Интересно, засушенный цветок ещё там, где я его оставил?"],
-      thread:["Где-то зацепилась тонкая нить. Надеюсь, никто не потянет за неё.","Я потерял одну ниточку. Иногда кажется, что за ней тянется что-то ещё."],
-      ink:["Кажется, я оставил каплю чернил. Она выглядела почти как маленькая дверь.","Я потерял немного чернил. Забавно скучать по такой мелочи."]
+      feather:["Это перо… Я помню, почему оно мне дорого. Странно видеть его здесь.","Кто-то заметил мою маленькую вещь. Надеюсь, она не показалась ему случайной."],
+      "music-note":["Этот знак напоминает мне мелодию, которую я давно не слышал.","Я оставил здесь часть одной мелодии. Не всякую вещь нужно забирать с собой."],
+      paper:["Сложенный листок. Я всегда складываю их именно так.","На этой бумаге мой почерк. Значит, я бывал здесь раньше."],
+      flower:["Засушенный цветок. Я храню такие вещи бережно.","Он не завял. Я просто решил оставить его здесь на время."],
+      thread:["Эта нить с моей вещи. Хорошо, что она нашлась.","Я завязал на ней узел не просто так. Надо будет вспомнить зачем."],
+      ink:["Чернила легли знакомым узором. Кажется, я уже видел его.","Это не случайная клякса. По крайней мере, мне так кажется."]
     },
     uk:{
-      feather:["Здається, я десь залишив перо. Чи воно саме вирішило залишитися?","Я загубив одне маленьке перо. Дивно, але мені його бракує."],
-      "music-note":["Ніби я десь залишив шматочок мелодії. Сподіваюся, йому там не самотньо.","Загубив одну ноту. Може, вона просто пішла шукати свою пісню."],
-      paper:["Я десь подів маленьку записку. Там було щось важливе… мабуть.","Здається, я залишив аркуш в одній із кімнат. Не пам’ятаю, в якій."],
-      flower:["Я загубив маленьку квітку. Вона була крихкою, але чомусь запам’яталася.","Цікаво, засушена квітка досі там, де я її залишив?"],
-      thread:["Десь зачепилася тонка нитка. Сподіваюся, ніхто не потягне за неї.","Я загубив одну ниточку. Іноді здається, що за нею тягнеться щось іще."],
-      ink:["Здається, я залишив краплю чорнила. Вона була схожа на маленькі двері.","Я загубив трохи чорнила. Кумедно сумувати за такою дрібницею."]
+      feather:["Це перо… Я пам’ятаю, чому воно мені дороге. Дивно бачити його тут.","Хтось помітив мою маленьку річ. Сподіваюся, вона не здалася йому випадковою."],
+      "music-note":["Цей знак нагадує мелодію, якої я давно не чув.","Я залишив тут частину однієї мелодії. Не кожну річ треба забирати із собою."],
+      paper:["Складений аркуш. Я завжди складаю їх саме так.","На цьому папері мій почерк. Отже, я вже бував тут."],
+      flower:["Засушена квітка. Я дбайливо зберігаю такі речі.","Вона не зів’яла. Я просто вирішив ненадовго залишити її тут."],
+      thread:["Ця нитка з моєї речі. Добре, що вона знайшлася.","Я зав’язав на ній вузлик не просто так. Треба згадати навіщо."],
+      ink:["Чорнило лягло знайомим візерунком. Здається, я вже бачив його.","Це не випадкова пляма. Принаймні, мені так здається."]
     },
     en:{
-      feather:["I think I left a feather somewhere. Or perhaps it decided to stay behind.","I lost one little feather. Strange how much I miss it."],
-      "music-note":["I may have left a fragment of a melody somewhere. I hope it isn't lonely.","I lost a note. Perhaps it went looking for its own song."],
-      paper:["I seem to have misplaced a little note. It said something important… probably.","I left a sheet of paper in one of these rooms. I can't remember which."],
-      flower:["I lost a little flower. It was fragile, but somehow I remember it.","I wonder if that pressed flower is still where I left it."],
-      thread:["A thin thread caught somewhere. I hope nobody pulls on it.","I lost a little thread. Sometimes I think something follows it."],
-      ink:["I think I left a drop of ink. It looked almost like a tiny door.","I lost a little ink. Funny to miss such a small thing."]
+      feather:["This feather… I remember why it matters to me. Strange to see it here.","Someone noticed one of my little things. I hope it didn’t seem accidental."],
+      "music-note":["This mark reminds me of a melody I haven’t heard in a long time.","I left a piece of a melody here. Not everything needs to be carried away."],
+      paper:["A folded note. I always fold them this way.","That is my handwriting. So I have been here before."],
+      flower:["A pressed flower. I tend to keep such things carefully.","It hasn’t withered. I simply chose to leave it here for a while."],
+      thread:["This thread came from something of mine. I’m glad it turned up.","I tied that little knot for a reason. I should remember why."],
+      ink:["The ink settled into a familiar pattern. I think I have seen it before.","That isn’t a random blot. At least, I don’t think so."]
     }
   };
   const memoryThoughts={
     ru:{
-      2:["Странно. Я начинаю узнавать эти маленькие следы. Будто комнаты что-то оставляют друг для друга.","Кажется, некоторые вещи не теряются окончательно. Они просто ждут, пока их заметят."],
-      4:["Я уже собрал несколько обрывков. Но почему мне кажется, что они принадлежат одной истории?","Чем больше я нахожу, тем сильнее ощущение, что когда-то всё это было рядом."],
-      6:["Теперь я почти уверен: это не случайные вещи. Кто-то очень старался оставить мне дорогу назад.","Я начинаю вспоминать не предметы, а места. И это почему-то немного страшнее."]
+      2:["Я начинаю узнавать эти вещи. У каждой будто есть своё место.","Некоторые мелочи я храню дольше, чем помню почему."],
+      4:["Теперь я узнаю не только сами вещи, но и то, где они должны быть.","Забавно. Кажется, у моих маленьких привычек есть собственная карта."],
+      6:["Я вспомнил, почему оставил некоторые вещи именно там. Но не уверен, что хочу объяснять.","Похоже, эти комнаты помнят мои привычки лучше меня."]
     },
     uk:{
-      2:["Дивно. Я починаю впізнавати ці маленькі сліди. Ніби кімнати щось залишають одна для одної.","Здається, деякі речі не губляться остаточно. Вони просто чекають, поки їх помітять."],
-      4:["Я вже зібрав кілька уривків. Але чому мені здається, що вони належать одній історії?","Що більше я знаходжу, то сильніше відчуття, ніби колись усе це було поруч."],
-      6:["Тепер я майже впевнений: це не випадкові речі. Хтось дуже старався залишити мені дорогу назад.","Я починаю згадувати не предмети, а місця. І це чомусь трохи страшніше."]
+      2:["Я починаю впізнавати ці речі. У кожної ніби є своє місце.","Деякі дрібниці я зберігаю довше, ніж пам’ятаю чому."],
+      4:["Тепер я впізнаю не лише самі речі, а й місця, де вони мають бути.","Кумедно. Здається, мої маленькі звички мають власну мапу."],
+      6:["Я згадав, чому залишив деякі речі саме там. Але не певен, що хочу пояснювати.","Схоже, ці кімнати пам’ятають мої звички краще за мене."]
     },
     en:{
-      2:["Strange. I’m beginning to recognize these little traces. As if the rooms leave things for one another.","Perhaps some things are never quite lost. They only wait to be noticed."],
-      4:["I’ve gathered a few fragments now. Why do I feel they belong to the same story?","The more I find, the more it feels as though all of this once belonged together."],
-      6:["I’m almost certain now: these aren’t random things. Someone tried very hard to leave me a way back.","I’m beginning to remember places, not objects. Somehow, that is more frightening."]
+      2:["I’m beginning to recognize these things. Each seems to have its own place.","Some little things stay with me longer than I remember why."],
+      4:["Now I recognize not only the objects, but the places where they belong.","Funny. My little habits seem to have a map of their own."],
+      6:["I remember why I left certain things there. I’m not sure I want to explain.","It seems these rooms remember my habits better than I do."]
     }
   };
   function scheduleSelfTalk(){
@@ -927,12 +927,12 @@
       if(unavailable){scheduleSelfTalk();return;}
       const scene=root.dataset.scene||"floating";
       const ordinary=selfTalkLines[lang()][scene]||selfTalkLines[lang()].floating;
-      const traceThoughts=roomTrace&&lostTraceThoughts[lang()][roomTrace.id];
+      const traceThoughts=roomTrace&&keepsakeThoughts[lang()][roomTrace.id];
       const foundMemories=life&&typeof life.getMemories==="function"?life.getMemories().length:0;
       const milestone=foundMemories>=6?6:foundMemories>=4?4:foundMemories>=2?2:0;
       const rememberedThoughts=milestone?memoryThoughts[lang()][milestone]:null;
       const roll=Math.random();
-      const options=rememberedThoughts&&roll<.22?rememberedThoughts:traceThoughts&&roll<.56?traceThoughts:ordinary;
+      const options=rememberedThoughts&&roll<.12?rememberedThoughts:traceThoughts&&roll<.22?traceThoughts:ordinary;
       name.textContent=lines[lang()].name;
       line.textContent=options[Math.floor(Math.random()*options.length)];
       choices.replaceChildren();
