@@ -415,12 +415,21 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     </filter>
     <linearGradient id="floorBeamDiffusionMask" x1="0" y1="280" x2="0" y2="334" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="white" stop-opacity="0" />
-      <stop offset=".22" stop-color="white" stop-opacity=".035" />
-      <stop offset=".58" stop-color="white" stop-opacity=".24" />
-      <stop offset="1" stop-color="white" stop-opacity=".58" />
+      <stop offset=".22" stop-color="white" stop-opacity=".06" />
+      <stop offset=".58" stop-color="white" stop-opacity=".32" />
+      <stop offset="1" stop-color="white" stop-opacity=".76" />
+    </linearGradient>
+    <linearGradient id="floorBeamSharpMask" x1="0" y1="280" x2="0" y2="334" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="white" stop-opacity="1" />
+      <stop offset=".22" stop-color="white" stop-opacity=".98" />
+      <stop offset=".58" stop-color="white" stop-opacity=".78" />
+      <stop offset="1" stop-color="white" stop-opacity=".38" />
     </linearGradient>
     <mask id="floorBeamFarMask" maskUnits="userSpaceOnUse" x="178" y="276" width="106" height="64">
       <rect x="178" y="276" width="106" height="64" fill="url(#floorBeamDiffusionMask)" />
+    </mask>
+    <mask id="floorBeamSharpMasking" maskUnits="userSpaceOnUse" x="178" y="276" width="106" height="64">
+      <rect x="178" y="276" width="106" height="64" fill="url(#floorBeamSharpMask)" />
     </mask>
 
     <linearGradient id="floorBeamGrad" x1="214" y1="280" x2="232" y2="345" gradientUnits="userSpaceOnUse">
@@ -470,14 +479,21 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
   <path d="M158 123L230 123L228 132L213 134L207 135L165 130Z" fill="url(#doorVoidGlow)" opacity=".72" filter="url(#homeDoorGlow)" />
   <path d="M160 124L228 124V126L213 130L207 133L165 128Z" fill="url(#doorVoidGlow)" opacity=".96" />
 
-  <!-- Nested perspective trapezoids; the inner light fades softly but stays inside the beam. -->
-  <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBeamGrad)" opacity=".78" />
-  <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBeamGrad)" opacity=".62" filter="url(#floorBeamFarDiffusion)" mask="url(#floorBeamFarMask)" />
-  <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBounceSheen)" opacity=".72" />
-  <path d="M211.5 281.2L223.2 283.9L254 318L203.5 313.2Z" fill="url(#floorInnerFade)" opacity=".88" />
-  <!-- A restrained warm core: broad soft halo first, then a narrower concentrated center. -->
-  <path d="M212.4 281.7L221.4 283.8L243 309L205 305Z" fill="url(#floorBeamCore)" opacity=".38" filter="url(#floorBeamEdgeSoft)" />
-  <path d="M213.2 281.9L220.8 283.5L239 306.2L208 303.8Z" fill="url(#floorBeamCore)" opacity=".76" />
+  <!-- The beam stays defined near the threshold and progressively diffuses with distance. -->
+  <g mask="url(#floorBeamSharpMasking)">
+    <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBeamGrad)" opacity=".78" />
+    <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBounceSheen)" opacity=".72" />
+    <path d="M211.5 281.2L223.2 283.9L254 318L203.5 313.2Z" fill="url(#floorInnerFade)" opacity=".88" />
+    <path d="M212.4 281.7L221.4 283.8L243 309L205 305Z" fill="url(#floorBeamCore)" opacity=".38" />
+    <path d="M213.2 281.9L220.8 283.5L239 306.2L208 303.8Z" fill="url(#floorBeamCore)" opacity=".76" />
+  </g>
+  <g filter="url(#floorBeamFarDiffusion)" mask="url(#floorBeamFarMask)">
+    <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBeamGrad)" opacity=".78" />
+    <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBounceSheen)" opacity=".72" />
+    <path d="M211.5 281.2L223.2 283.9L254 318L203.5 313.2Z" fill="url(#floorInnerFade)" opacity=".88" />
+    <path d="M212.4 281.7L221.4 283.8L243 309L205 305Z" fill="url(#floorBeamCore)" opacity=".38" />
+    <path d="M213.2 281.9L220.8 283.5L239 306.2L208 303.8Z" fill="url(#floorBeamCore)" opacity=".76" />
+  </g>
 
   <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1" />
   <path d="M207 133L207.7 132.7V280.1L207 280Z" fill="#292a38" stroke="#9a97ad" stroke-opacity=".1" stroke-width=".3" />
