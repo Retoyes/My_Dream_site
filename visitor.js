@@ -8,10 +8,10 @@
   const css = [
     "#retoyesVisitor{position:fixed;right:clamp(14px,3vw,34px);bottom:18px;z-index:35;width:112px;color:#e8e1e6;font-family:Georgia,serif}",
     "#retoyesVisitor.is-door-context{z-index:110}",
-    "#retoyesVisitor.scene-resting{width:184px;height:166px}",
-    "#retoyesVisitor__couch{display:none;position:absolute;left:0;bottom:0;width:184px;height:88px;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42))}",
+    "#retoyesVisitor.scene-resting{width:156px;height:142px}",
+    "#retoyesVisitor__couch{display:none;position:absolute;left:0;bottom:0;width:156px;height:76px;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42))}",
     "#retoyesVisitor.scene-resting #retoyesVisitor__couch{display:block}",
-    "#retoyesVisitor.scene-resting #retoyesVisitor__toggle{position:absolute;left:31px;bottom:24px;width:112px;height:120px}",
+    "#retoyesVisitor.scene-resting #retoyesVisitor__toggle{position:absolute;left:27px;bottom:20px;width:96px;height:103px}",
     "#retoyesVisitor.scene-floating #retoyesVisitor__toggle{animation:visitor-hover 4.8s ease-in-out infinite}",
     "#retoyesVisitor.scene-observing #retoyesVisitor__toggle{animation:visitor-peek 5.5s ease-in-out infinite}",
     "#retoyesVisitor.scene-wandering #retoyesVisitor__toggle{animation:visitor-drift 7s ease-in-out infinite}",
@@ -25,16 +25,20 @@
     "@keyframes visitor-peek{0%,100%{transform:translateX(0) rotate(0)}45%{transform:translateX(7px) rotate(3deg)}65%{transform:translateX(-2px) rotate(-1deg)}}",
     "@keyframes visitor-drift{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(7px,-8px) rotate(4deg)}70%{transform:translate(-5px,-3px) rotate(-3deg)}}",
     "#retoyesVisitor *{box-sizing:border-box}",
-    "#retoyesVisitor__toggle{display:block;width:132px;height:142px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 9px 20px rgba(0,0,0,.62));transition:transform .3s ease,filter .3s ease}",
+    "#retoyesVisitor__toggle{display:block;width:108px;height:116px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 9px 20px rgba(0,0,0,.62));transition:transform .3s ease,filter .3s ease}",
     "#retoyesVisitor__toggle:hover{transform:translateY(-4px);filter:drop-shadow(0 10px 22px rgba(112,48,72,.24))}",
     "#retoyesVisitor__toggle:focus-visible{outline:2px solid #c58a9e;outline-offset:4px;border-radius:50%}",
     "#retoyesVisitor__art{width:100%;height:100%;overflow:visible}",
     "#retoyesVisitor .wing{transform-box:fill-box;transform-origin:center;animation:visitor-wing 6s ease-in-out infinite}",
     "#retoyesVisitor .wing.right{animation-delay:-2.5s}",
     "#retoyesVisitor .visitor-eye{transform-box:fill-box;transform-origin:center;animation:visitor-blink 7s infinite}",
-    "#retoyesVisitor__bubble{position:absolute;right:0;bottom:148px;width:min(286px,calc(100vw - 34px));padding:15px 16px 13px;border:1px solid rgba(154,151,173,.22);background:linear-gradient(145deg,rgba(16,27,56,.96),rgba(8,12,25,.96));box-shadow:0 15px 50px rgba(0,0,0,.34),inset 0 1px rgba(232,225,230,.04);backdrop-filter:blur(9px);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}",
+    "#retoyesVisitor__bubble{position:absolute;right:0;bottom:124px;width:min(286px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:min(70vh,560px);overflow-y:auto;padding:15px 16px 13px;border:1px solid rgba(154,151,173,.22);background:linear-gradient(145deg,rgba(16,27,56,.96),rgba(8,12,25,.96));box-shadow:0 15px 50px rgba(0,0,0,.34),inset 0 1px rgba(232,225,230,.04);backdrop-filter:blur(9px);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}",
+    "#retoyesVisitor.bubble-to-right #retoyesVisitor__bubble{left:0;right:auto}",
+    "#retoyesVisitor.bubble-to-left #retoyesVisitor__bubble{right:0;left:auto}",
     "#retoyesVisitor.is-open #retoyesVisitor__bubble{opacity:1;visibility:visible;transform:translateY(0)}",
     "#retoyesVisitor__bubble::after{content:\"\";position:absolute;right:38px;bottom:-6px;width:10px;height:10px;background:#0d1429;border-right:1px solid rgba(154,151,173,.22);border-bottom:1px solid rgba(154,151,173,.22);transform:rotate(45deg)}",
+    "#retoyesVisitor.bubble-to-right #retoyesVisitor__bubble::after{left:38px;right:auto}",
+    "#retoyesVisitor.bubble-to-left #retoyesVisitor__bubble::after{right:38px;left:auto}",
     "#retoyesVisitor__name{display:block;margin-bottom:8px;color:#9a97ad;font:9px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.2em}",
     "#retoyesVisitor__line{min-height:54px;color:#e8e1e6;font:italic 15px/1.5 Georgia,serif}",
     "#retoyesVisitor__choices{display:grid;gap:5px;margin-top:12px}",
@@ -43,7 +47,7 @@
     "#retoyesVisitor__dismiss{position:absolute;right:8px;top:7px;padding:2px 5px;border:0;background:transparent;color:#777f99;font-size:15px;cursor:pointer}",
     "@keyframes visitor-wing{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}",
     "@keyframes visitor-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}",
-    "@media(max-width:620px){#retoyesVisitor{right:10px;bottom:10px;width:88px}#retoyesVisitor__toggle{width:104px;height:112px}#retoyesVisitor__bubble{bottom:119px;right:0}#retoyesVisitor.place-left,#retoyesVisitor.place-left-low{left:8px;right:auto;bottom:10px;top:auto}#retoyesVisitor.place-right-high{right:8px;top:auto;bottom:10px}#retoyesVisitor.scene-resting{width:150px;height:138px}#retoyesVisitor__couch{width:150px;height:72px}#retoyesVisitor.scene-resting #retoyesVisitor__toggle{left:25px;bottom:18px;width:94px;height:100px}}",
+    "@media(max-width:620px){#retoyesVisitor{right:10px;bottom:10px;width:88px}#retoyesVisitor__toggle{width:88px;height:96px}#retoyesVisitor__bubble{bottom:104px;width:min(270px,calc(100vw - 24px));max-width:calc(100vw - 24px)}#retoyesVisitor.place-left,#retoyesVisitor.place-left-low{left:8px;right:auto;bottom:10px;top:auto}#retoyesVisitor.place-right-high{right:8px;top:auto;bottom:10px}#retoyesVisitor.scene-resting{width:138px;height:126px}#retoyesVisitor__couch{width:138px;height:66px}#retoyesVisitor.scene-resting #retoyesVisitor__toggle{left:24px;bottom:17px;width:86px;height:92px}}",
     "@media(prefers-reduced-motion:reduce){#retoyesVisitor__toggle,#retoyesVisitor__bubble{transition:none}#retoyesVisitor .wing,#retoyesVisitor .visitor-eye{animation:none}}"
   ].join("");
   const style=document.createElement("style"); style.textContent=css; document.head.appendChild(style);
@@ -160,14 +164,20 @@
   }
   const homeScenes=["floating","resting","observing","wandering"];
   let sceneTimer=null;
+  function updateBubbleSide(){
+    const leftSide=root.classList.contains("place-left")||root.classList.contains("place-left-low");
+    root.classList.toggle("bubble-to-right",leftSide);
+    root.classList.toggle("bubble-to-left",!leftSide);
+  }
   function placeScene(scene){
-    root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","place-left","place-right","place-left-low","place-right-high","is-hidden");
+    root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left");
     root.dataset.scene=scene;
     root.classList.add("scene-"+scene);
     if(scene==="resting")root.classList.add(Math.random()<.5?"place-left":"place-right");
     else if(scene==="observing")root.classList.add(Math.random()<.5?"place-left-low":"place-right-high");
     else if(scene==="wandering")root.classList.add("place-left");
     else if(Math.random()<.5)root.classList.add("place-left");
+    updateBubbleSide();
     if(memory)memory.setLastScene(scene);
   }
   function chooseScene(){
@@ -198,6 +208,7 @@
       window.clearTimeout(sceneTimer);
       root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","place-left","place-right","place-left-low","place-right-high","is-hidden");
       root.dataset.scene="door";
+      root.classList.add("bubble-to-left");
     }else{
       placeScene(chooseScene());
       scheduleScene();
