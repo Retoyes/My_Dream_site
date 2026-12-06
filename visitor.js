@@ -80,6 +80,10 @@
     "#retoyesVisitor.mood-shy .wing{animation:visitor-shy 3s ease-in-out infinite}",
     "#retoyesVisitor.is-startled #retoyesVisitor__toggle{animation:visitor-startle .48s ease-out}",
     "#retoyesVisitor.is-cursor-annoyed .wing{animation:visitor-cursor-annoyed .42s ease-in-out 2}",
+    "#retoyesVisitor.is-petted #retoyesVisitor__toggle{animation:visitor-petted .72s ease-in-out}",
+    "#retoyesVisitor.is-petted .visitor-eye{animation:visitor-petted-eye .72s ease-in-out}",
+    "@keyframes visitor-petted{0%,100%{transform:translateY(0) rotate(0) scale(1)}28%{transform:translateY(-8px) rotate(-5deg) scale(1.04)}58%{transform:translateY(-3px) rotate(4deg) scale(1.02)}",
+    "@keyframes visitor-petted-eye{0%,100%{transform:scaleY(1)}35%{transform:scaleY(.12)}55%{transform:scaleY(1.08)}70%{transform:scaleY(.9)}}"
     "#retoyesVisitor.is-cursor-noticed #retoyesVisitor__toggle{animation:visitor-cursor-noticed .7s ease-out}",
     "@keyframes visitor-cursor-annoyed{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) translateX(-3px)}75%{transform:rotate(10deg) translateX(3px)}}",
     "@keyframes visitor-cursor-noticed{0%,100%{transform:translateY(0)}35%{transform:translateY(-10px) rotate(5deg)}70%{transform:translateY(2px) rotate(-3deg)}}",
@@ -823,18 +827,30 @@
   }
   let moodTimer=null;
   setMood();
-  let cursorHoverTimer=null,cursorHoverTriggered=false,cursorX=0,cursorY=0,lastPointerActivity=Date.now();
+  let cursorHoverTimer=null,cursorPetTimer=null,cursorHoverTriggered=false,cursorX=0,cursorY=0,lastPointerActivity=Date.now(),lastOutsidePointerActivity=Date.now(),petStartX=0,petStartY=0;
   let visitorClickTimes=[];
   document.addEventListener("pointermove",event=>{
     cursorX=event.clientX;cursorY=event.clientY;lastPointerActivity=Date.now();
+    if(!root.contains(event.target))lastOutsidePointerActivity=Date.now();
+    if(root.contains(event.target)&&Math.hypot(cursorX-petStartX,cursorY-petStartY)>34)window.clearTimeout(cursorPetTimer);
   },{passive:true});
   toggle.addEventListener("pointerenter",()=>{
-    if(Date.now()-lastPointerActivity>45000){
+    if(Date.now()-lastOutsidePointerActivity>45000){
       root.classList.add("is-cursor-noticed");
       window.setTimeout(()=>root.classList.remove("is-cursor-noticed"),800);
     }
     cursorHoverTriggered=false;
     window.clearTimeout(cursorHoverTimer);
+    window.clearTimeout(cursorPetTimer);
+    petStartX=cursorX;petStartY=cursorY;
+    if(!root.classList.contains("is-open")&&!document.hidden&&currentContext!=="door"){
+      cursorPetTimer=window.setTimeout(()=>{
+        if(!root.classList.contains("is-open")&&!document.hidden&&root.matches(":hover")){
+          root.classList.add("is-petted");
+          window.setTimeout(()=>root.classList.remove("is-petted"),780);
+        }
+      },720);
+    }
     if(root.classList.contains("is-startled")||root.classList.contains("is-open"))return;
     const scene=root.dataset.scene;
     const chance=scene==="observing"?.72:scene==="inspecting"?.78:scene==="reading"?.36:scene==="listening"?.32:scene==="wandering"?.34:scene==="floating"?.2:0;
@@ -856,6 +872,7 @@
   });
   toggle.addEventListener("pointerleave",()=>{
     window.clearTimeout(cursorHoverTimer);
+    window.clearTimeout(cursorPetTimer);
     cursorHoverTriggered=false;
   });
 
