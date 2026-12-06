@@ -94,7 +94,7 @@
   }
   function build(container){
     root=container;
-    root.innerHTML = \`
+    root.innerHTML = `
       <section class="dl-editor">
         <div class="dl-intro"><span class="dl-kicker">RETOYES / LIGHT LAB</span><h3>Свет из двери</h3><p>Настраивай свет в реальном времени. Главная страница не меняется, пока ты не экспортируешь результат.</p></div>
         <div class="dl-preview-shell"><div class="dl-preview-head"><span>ПРЕДПРОСМОТР</span><span class="dl-live"><i></i> LIVE</span></div><div id="dlPreview" class="dl-preview"><div class="dl-loading">Загружаю сцену...</div></div></div>
@@ -118,7 +118,7 @@
         .dl-preview{display:grid;place-items:center;min-height:300px;padding:10px;overflow:hidden}.dl-preview .night{display:block;width:min(100%,290px);max-height:390px;filter:drop-shadow(0 10px 26px #0008)}.dl-loading{padding:45px 10px;color:#9a97ad;font:12px ui-monospace,monospace}
         .dl-controls{display:grid;gap:13px;padding:14px;border:1px solid #9a97ad25;background:#090d19a8}.dl-section-title{display:flex;gap:9px;align-items:center;margin-top:2px;color:#e8e1e6;font:10px ui-monospace,monospace;letter-spacing:.12em}.dl-section-title span{color:#c58a9e}.dl-control{display:grid;gap:7px}.dl-control>span{display:flex;justify-content:space-between;gap:12px;color:#c8c4d0;font:11px system-ui,sans-serif}.dl-control output{color:#c58a9e;font:10px ui-monospace,monospace}.dl-control input{width:100%;accent-color:#c58a9e;cursor:pointer}
         .dl-actions{display:grid;gap:9px}.dl-history,.dl-export{display:flex;gap:7px;flex-wrap:wrap}.ra-drawer .dl-editor button{padding:8px 10px;border:1px solid #9a97ad35;background:#090d19;color:#d9d3df;font:10px ui-monospace,monospace}.ra-drawer .dl-editor button:disabled{opacity:.35;cursor:not-allowed}.ra-drawer .dl-editor .dl-primary{border-color:#c9718f88;background:linear-gradient(110deg,#501c3266,#101b38);color:#f0e6eb}.dl-status{min-height:17px;margin:0;color:#c58a9e;font:10px/1.5 system-ui,sans-serif}@media(max-width:420px){.dl-history,.dl-export{display:grid;grid-template-columns:1fr 1fr}.dl-preview{min-height:250px}}
-      </style>\`;
+      </style>`;
     status=root.querySelector("#dlStatus");controls={};
     Object.keys(BASE).forEach(key=>{
       controls[key]=root.querySelector('[data-control="'+key+'"]');
