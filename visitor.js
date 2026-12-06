@@ -20,7 +20,11 @@
     "#retoyesVisitor.scene-collecting #retoyesVisitor__toggle{animation:visitor-collect-hover 3.6s ease-in-out infinite}",
     "#retoyesVisitor.scene-prop.prop-code,#retoyesVisitor .scene-prop.prop-jar{display:none}",
     "#retoyesVisitor.scene-decoding .prop-code,#retoyesVisitor.scene-collecting .prop-jar{display:block}",
-    "#retoyesVisitor.scene-decoding .prop-code{animation:visitor-code-panel 5.2s ease-in-out infinite}",
+    "#retoyesVisitor.scene-decoding .prop-code{transform-box:fill-box;transform-origin:center;animation:visitor-code-panel 5.2s ease-in-out infinite}",
+    "#retoyesVisitor.scene-collecting .prop-jar{transform-box:fill-box;transform-origin:center;animation:visitor-jar-sway 4.2s ease-in-out infinite}",
+    "#retoyesVisitor.scene-collecting .mote-spark{animation:visitor-mote-curious 3.6s ease-in-out infinite}",
+    "#retoyesVisitor.scene-decoding.gaze-right.gaze-down .visitor-eye-look{animation:visitor-code-focus 4.4s ease-in-out infinite}",
+    "#retoyesVisitor.scene-collecting.gaze-right.gaze-down .visitor-eye-look{animation:visitor-mote-focus 3.8s ease-in-out infinite}",
     "#retoyesVisitor .code-scan{transform-box:fill-box;transform-origin:left center;animation:visitor-code-scan 2.4s ease-in-out infinite}",
     "#retoyesVisitor.scene-collecting .mote-spark{animation:visitor-mote-settle 5.2s cubic-bezier(.3,.7,.2,1) forwards}",
     "#retoyesVisitor.scene-collecting .prop-jar{animation:visitor-jar-sway 4.2s ease-in-out infinite}",
@@ -46,7 +50,10 @@
     "@keyframes visitor-prop-bob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -4px;rotate:2deg}}",
     "@keyframes visitor-code-hover{0%,100%{transform:translateY(0) rotate(-1deg)}45%{transform:translateY(-4px) rotate(1deg)}70%{transform:translateY(-2px) rotate(0)}}",
     "@keyframes visitor-collect-hover{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-5px) rotate(-3deg)}68%{transform:translateY(-1px) rotate(2deg)}}",
-    "@keyframes visitor-code-panel{0%,100%{opacity:.82;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}",
+    "@keyframes visitor-code-panel{0%,100%{opacity:.84;transform:translate(0,0) rotate(0)}32%{opacity:1;transform:translate(-1px,-2px) rotate(-1.2deg)}68%{opacity:.92;transform:translate(1px,1px) rotate(.8deg)}}",
+    "@keyframes visitor-code-focus{0%,100%{transform:translate(4px,3px)}38%,62%{transform:translate(5px,4px)}78%{transform:translate(3px,2px)}}",
+    "@keyframes visitor-mote-focus{0%,100%{transform:translate(4px,4px)}35%{transform:translate(5px,3px)}68%{transform:translate(3px,5px)}}",
+    "@keyframes visitor-mote-curious{0%,100%{transform:translate(0,0) scale(1);opacity:.9}28%{transform:translate(1px,-3px) scale(1.08);opacity:1}62%{transform:translate(-1px,-1px) scale(.94);opacity:.78}82%{transform:translate(1px,1px) scale(1.03);opacity:.96}}",
     "@keyframes visitor-code-scan{0%,100%{transform:translateY(-12px);opacity:.35}50%{transform:translateY(0);opacity:1}}",
     "@keyframes visitor-jar-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}",
     "@keyframes visitor-code-gaze{0%,12%{transform:translate(1px,0)}28%,42%{transform:translate(4px,-1px)}58%,72%{transform:translate(-1px,1px)}88%,100%{transform:translate(2px,0)}}",
@@ -783,7 +790,7 @@
     const x=window.scrollX+(side>0?r.right+10:r.left-w-10);
     const y=window.scrollY+r.top+Math.max(0,(r.height-h)*.35);
     moveToPoint(x,y,"flight");
-    setGazeAt(window.scrollX+r.left+r.width/2,window.scrollY+r.top+r.height/2,x,y);
+    setGazeAt(x+112,y+108,x,y);
     window.setTimeout(()=>root.classList.remove("gaze-left","gaze-right","gaze-up","gaze-down"),8500);
     scheduleScene();
     return true;
@@ -791,6 +798,9 @@
   function startCollecting(){
     placeScene("collecting");
     root.classList.remove("look-left","look-right");
+    const visitorX=parseFloat(root.style.left)||0;
+    const visitorY=parseFloat(root.style.top)||0;
+    setGazeAt(visitorX+101,visitorY+101,visitorX,visitorY);
     scheduleScene();
     return true;
   }
