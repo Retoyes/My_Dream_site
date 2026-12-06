@@ -3,6 +3,7 @@
   if (window.RETOYES_VISITOR_LIFE) return;
   const KEY = "retoyes_visitor_life_v1";
   const PAGES = ["index.html","music.html","works.html","memories.html","friends.html","guestbook.html"];
+  const TRACES = { "index.html":"feather", "music.html":"music-note", "works.html":"paper", "memories.html":"flower", "friends.html":"thread", "guestbook.html":"ink" };
   const SCENES = {
     "index.html": ["floating","resting","sleeping","observing","wandering","reading","listening","inspecting","decoding","collecting"],
     "music.html": ["listening","resting","observing","wandering","sleeping","collecting"],
@@ -30,14 +31,16 @@
   };
   const createState = () => ({
     page, scene: pick(SCENES[page]), since: Date.now(), updatedAt: Date.now(),
-    nextTravelAt: Date.now() + randomTravelDelay(), journeys: 0
+    nextTravelAt: Date.now() + randomTravelDelay(), journeys: 0, traces: {}
   });
   let state = read() || createState();
   function travelState(previous, now) {
     const nextPage = pick(PAGES.filter(item => item !== previous.page));
+    const traces = { ...(previous.traces || {}) };
+    traces[previous.page] = { id: TRACES[previous.page], at: now };
     return {
       page: nextPage, scene: pick(SCENES[nextPage]), since: now, updatedAt: now,
-      nextTravelAt: now + randomTravelDelay(), journeys: (Number(previous.journeys) || 0) + 1
+      nextTravelAt: now + randomTravelDelay(), journeys: (Number(previous.journeys) || 0) + 1, traces
     };
   }
   function emit(source) {
@@ -63,6 +66,7 @@
     getState() { return { ...state }; },
     isHere() { return state.page === page; },
     getScenes() { return SCENES[page].slice(); },
+    getTrace(targetPage = page) { const trace = (read() || state).traces?.[targetPage]; return trace ? { ...trace } : null; },
     setScene(scene) {
       if (!SCENES[page].includes(scene) || state.page !== page || state.scene === scene) return false;
       state = { ...state, scene, updatedAt: Date.now() };
