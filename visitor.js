@@ -28,6 +28,15 @@
     "#retoyesVisitor.scene-decoding.look-right .visitor-eye-look{animation:visitor-look-right 3.8s ease-in-out infinite}",
     "#retoyesVisitor.scene-decoding.look-left .visitor-eye-look{animation:visitor-look-left 3.8s ease-in-out infinite}",
     "#retoyesVisitor.scene-collecting .visitor-eye-look{animation:visitor-mote-gaze 3.8s ease-in-out infinite}",
+    "#retoyesVisitor.scene-reading .visitor-eye-look,#retoyesVisitor.scene-listening .visitor-eye-look{animation:visitor-gaze-down 3.2s ease-in-out infinite}",
+    "#retoyesVisitor.gaze-left .visitor-eye-look{animation:visitor-gaze-left 2.8s ease-in-out infinite}",
+    "#retoyesVisitor.gaze-right .visitor-eye-look{animation:visitor-gaze-right 2.8s ease-in-out infinite}",
+    "#retoyesVisitor.gaze-up .visitor-eye-look{animation:visitor-gaze-up 3.1s ease-in-out infinite}",
+    "#retoyesVisitor.gaze-down .visitor-eye-look{animation:visitor-gaze-down 3.1s ease-in-out infinite}",
+    "@keyframes visitor-gaze-left{0%,100%{transform:translate(0,0)}38%,68%{transform:translate(-4px,0)}}",
+    "@keyframes visitor-gaze-right{0%,100%{transform:translate(0,0)}38%,68%{transform:translate(4px,0)}}",
+    "@keyframes visitor-gaze-up{0%,100%{transform:translate(0,0)}38%,68%{transform:translate(0,-3px)}}",
+    "@keyframes visitor-gaze-down{0%,100%{transform:translate(0,0)}38%,68%{transform:translate(0,3px)}}",
     "#retoyesVisitor.scene-decoding .wing.left{animation:visitor-wing-code 5.8s ease-in-out infinite}",
     "#retoyesVisitor.scene-decoding .wing.right{animation:visitor-wing-code 6.3s ease-in-out -2.1s infinite}",
     "#retoyesVisitor.scene-collecting .wing{animation:visitor-wing-catch .82s ease-in-out 2}",
@@ -594,7 +603,7 @@
     window.clearTimeout(movementTimer);
     movementBusy=false;
     root.classList.remove("is-portal-out","is-portal-in","is-flying");
-    root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-decoding","scene-collecting","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left","look-left","look-right");
+    root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-decoding","scene-collecting","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left","look-left","look-right","gaze-left","gaze-right","gaze-up","gaze-down");
     root.dataset.scene=scene;
     root.classList.add("scene-"+scene);
     let side=Math.random()<.5?"left":"right";
@@ -693,6 +702,13 @@
       },6500);
     },90000+Math.random()*90000);
   }
+  function setGazeAt(targetX,targetY,visitorX,visitorY){
+    root.classList.remove("gaze-left","gaze-right","gaze-up","gaze-down");
+    const dx=targetX-(visitorX+(root.offsetWidth||94)*.52);
+    const dy=targetY-(visitorY+(root.offsetHeight||114)*.48);
+    if(Math.abs(dx)>24)root.classList.add(dx<0?"gaze-left":"gaze-right");
+    if(Math.abs(dy)>34)root.classList.add(dy<0?"gaze-up":"gaze-down");
+  }
   function visibleInteractiveElements(){
     return Array.from(document.querySelectorAll("button,a,[role='button'],input[type='button'],input[type='submit']"))
       .filter(el=>{
@@ -749,6 +765,7 @@
     const x=window.scrollX+(side<0?r.left-w*.72-12:r.right-w*.28+12);
     const y=window.scrollY+r.top+(Math.random()-.5)*Math.min(34,r.height*.45)-h*.35;
     moveToPoint(x,y,"flight");
+    setGazeAt(window.scrollX+r.left+r.width/2,window.scrollY+r.top+r.height/2,x,y);
     root.classList.add("scene-inspecting");
     window.setTimeout(()=>root.classList.remove("scene-inspecting"),5200);
     return true;
@@ -766,9 +783,8 @@
     const x=window.scrollX+(side>0?r.right+10:r.left-w-10);
     const y=window.scrollY+r.top+Math.max(0,(r.height-h)*.35);
     moveToPoint(x,y,"flight");
-    root.classList.toggle("look-right",side>0);
-    root.classList.toggle("look-left",side<0);
-    window.setTimeout(()=>root.classList.remove("look-right","look-left"),8500);
+    setGazeAt(window.scrollX+r.left+r.width/2,window.scrollY+r.top+r.height/2,x,y);
+    window.setTimeout(()=>root.classList.remove("gaze-left","gaze-right","gaze-up","gaze-down"),8500);
     scheduleScene();
     return true;
   }
@@ -965,22 +981,30 @@
       window.clearTimeout(cursorHoverTimer);
       window.clearTimeout(cursorPetTimer);
       cursorHoverTriggered=false;
-      root.classList.remove("is-sleep-glance");
-      void root.offsetWidth;
-      root.classList.add("is-sleep-glance");
-      window.setTimeout(()=>root.classList.remove("is-sleep-glance"),1900);
-      if(Math.random()<.28){
-        window.setTimeout(()=>{
-          if(root.dataset.scene!=="sleeping"||document.hidden||root.classList.contains("is-open"))return;
-          const rect=root.getBoundingClientRect();
-          const away=event.clientX<(rect.left+rect.right)/2?1:-1;
-          const x=window.scrollX+rect.left+away*34;
-          const y=window.scrollY+rect.top+5;
-          root.classList.add("is-sleep-shifting");
-          moveToPoint(x,y,"dodge");
-          window.setTimeout(()=>root.classList.remove("is-sleep-shifting"),1800);
-        },1050);
-      }
+      const glanceDelay=520+Math.random()*680;
+      window.setTimeout(()=>{
+        if(root.dataset.scene!=="sleeping"||document.hidden||root.classList.contains("is-open"))return;
+        const rect=root.getBoundingClientRect();
+        const near=cursorX>=rect.left-26&&cursorX<=rect.right+26&&cursorY>=rect.top-26&&cursorY<=rect.bottom+26;
+        if(!near||Math.random()>.68)return;
+        root.classList.remove("is-sleep-glance","gaze-left","gaze-right");
+        root.classList.add(cursorX<(rect.left+rect.right)/2?"gaze-left":"gaze-right");
+        void root.offsetWidth;
+        root.classList.add("is-sleep-glance");
+        window.setTimeout(()=>root.classList.remove("is-sleep-glance","gaze-left","gaze-right"),1900);
+        if(Math.random()<.28){
+          window.setTimeout(()=>{
+            if(root.dataset.scene!=="sleeping"||document.hidden||root.classList.contains("is-open"))return;
+            const currentRect=root.getBoundingClientRect();
+            const away=cursorX<(currentRect.left+currentRect.right)/2?1:-1;
+            const x=window.scrollX+currentRect.left+away*34;
+            const y=window.scrollY+currentRect.top+5;
+            root.classList.add("is-sleep-shifting");
+            moveToPoint(x,y,"dodge");
+            window.setTimeout(()=>root.classList.remove("is-sleep-shifting"),1800);
+          },1050);
+        }
+      },glanceDelay);
       return;
     }
     if(Date.now()-lastOutsidePointerActivity>45000){
