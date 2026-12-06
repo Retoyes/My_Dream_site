@@ -37,7 +37,14 @@
   function travelState(previous, now) {
     const nextPage = pick(PAGES.filter(item => item !== previous.page));
     const traces = { ...(previous.traces || {}) };
-    traces[previous.page] = { id: TRACES[previous.page], at: now };
+    // A trace is not left on every visit. Keep an undiscovered one until it is found.
+    if (!traces[previous.page] && Math.random() < 0.46) {
+      traces[previous.page] = {
+        id: TRACES[previous.page], at: now,
+        x: 10 + Math.random() * 78,
+        y: 12 + Math.random() * 72
+      };
+    }
     return {
       page: nextPage, scene: pick(SCENES[nextPage]), since: now, updatedAt: now,
       nextTravelAt: now + randomTravelDelay(), journeys: (Number(previous.journeys) || 0) + 1, traces, memories: Array.isArray(previous.memories) ? previous.memories : []
