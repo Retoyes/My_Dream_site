@@ -8,7 +8,7 @@
   const css = [
     "#retoyesVisitor{position:fixed;right:clamp(14px,3vw,34px);bottom:18px;z-index:35;width:94px;color:#e8e1e6;font-family:Georgia,serif}",
     "#retoyesVisitor.is-door-context{z-index:110}",
-    "#retoyesVisitor.scene-resting{width:166px;height:150px}",
+    "#retoyesVisitor.scene-resting,#retoyesVisitor.scene-sleeping{width:166px;height:150px}",
     "#retoyesVisitor.scene-reading #retoyesVisitor__toggle,#retoyesVisitor.scene-listening #retoyesVisitor__toggle,#retoyesVisitor.scene-inspecting #retoyesVisitor__toggle{animation:visitor-activity-float 3.8s ease-in-out infinite}",
     "#retoyesVisitor .scene-prop{display:none;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}",
     "#retoyesVisitor.scene-reading .prop-book,#retoyesVisitor.scene-listening .prop-cassette,#retoyesVisitor.scene-inspecting .prop-magnifier{display:block}",
@@ -22,8 +22,10 @@
     "@keyframes visitor-prop-bob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -4px;rotate:2deg}}",
     "#retoyesVisitor.scene-small:not(.scene-resting) #retoyesVisitor__toggle{width:78px;height:84px}",
     "#retoyesVisitor__couch{display:none;position:absolute;left:0;bottom:0;width:184px;height:88px;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42))}",
-    "#retoyesVisitor.scene-resting #retoyesVisitor__couch{display:block}",
-    "#retoyesVisitor.scene-resting #retoyesVisitor__toggle{position:absolute;left:28px;bottom:22px;width:96px;height:103px}",
+    "#retoyesVisitor.scene-resting #retoyesVisitor__couch,#retoyesVisitor.scene-sleeping #retoyesVisitor__couch{display:block}",
+    "#retoyesVisitor.scene-resting #retoyesVisitor__toggle,#retoyesVisitor.scene-sleeping #retoyesVisitor__toggle{position:absolute;left:28px;bottom:22px;width:96px;height:103px}",
+    "#retoyesVisitor.scene-sleeping .visitor-eye{animation:visitor-sleep-eye 3.8s ease-in-out infinite}",
+    "@keyframes visitor-sleep-eye{0%,70%,100%{transform:scaleY(.12)}82%{transform:scaleY(.2)}}"
     "#retoyesVisitor.scene-floating #retoyesVisitor__toggle{animation:visitor-hover 4.8s ease-in-out infinite}",
     "#retoyesVisitor.scene-observing #retoyesVisitor__toggle{animation:visitor-peek 5.5s ease-in-out infinite}",
     "#retoyesVisitor.scene-wandering #retoyesVisitor__toggle{animation:visitor-drift 7s ease-in-out infinite}",
@@ -32,7 +34,7 @@
     "#retoyesVisitor.place-left-low{left:clamp(10px,3vw,34px);right:auto;bottom:clamp(70px,15vh,150px)}",
     "#retoyesVisitor.place-right-high{right:clamp(10px,3vw,34px);left:auto;top:clamp(80px,17vh,180px);bottom:auto}",
     "#retoyesVisitor.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.2s ease,visibility 1.2s}",
-    "#retoyesVisitor{transition:opacity 1.2s ease}",
+    "#retoyesVisitor{will-change:left,top;transition:opacity 1.2s ease,left 3.2s cubic-bezier(.22,.72,.2,1),top 3.2s cubic-bezier(.22,.72,.2,1)}",
     "@keyframes visitor-hover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(2deg)}}",
     "@keyframes visitor-peek{0%,100%{transform:translateX(0) rotate(0)}45%{transform:translateX(7px) rotate(3deg)}65%{transform:translateX(-2px) rotate(-1deg)}}",
     "@keyframes visitor-drift{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(7px,-8px) rotate(4deg)}70%{transform:translate(-5px,-3px) rotate(-3deg)}}",
@@ -89,7 +91,7 @@
     "#retoyesVisitor__dismiss{position:absolute;right:8px;top:7px;padding:2px 5px;border:0;background:transparent;color:#777f99;font-size:15px;cursor:pointer}",
     "@keyframes visitor-wing{0%,100%{transform:rotate(0) scaleY(1)}22%{transform:rotate(-5deg) scaleY(.88)}48%{transform:rotate(4deg) scaleY(1.08)}72%{transform:rotate(-2deg) scaleY(.94)}}",
     "@keyframes visitor-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}",
-    "@media(max-width:620px){#retoyesVisitor{right:10px;bottom:10px;width:78px}#retoyesVisitor__toggle{width:88px;height:95px}#retoyesVisitor__bubble{width:min(270px,calc(100vw - 24px));max-width:calc(100vw - 24px)}#retoyesVisitor.place-left,#retoyesVisitor.place-left-low{left:8px;right:auto;bottom:10px;top:auto}#retoyesVisitor.place-right-high{right:8px;top:auto;bottom:10px}#retoyesVisitor.scene-resting{width:142px;height:130px}#retoyesVisitor__couch{width:150px;height:72px}#retoyesVisitor.scene-resting #retoyesVisitor__toggle{left:25px;bottom:18px;width:84px;height:90px}}",
+    "@media(max-width:620px){#retoyesVisitor{right:10px;bottom:10px;width:78px}#retoyesVisitor__toggle{width:88px;height:95px}#retoyesVisitor__bubble{width:min(270px,calc(100vw - 24px));max-width:calc(100vw - 24px)}#retoyesVisitor.place-left,#retoyesVisitor.place-left-low{left:8px;right:auto;bottom:10px;top:auto}#retoyesVisitor.place-right-high{right:8px;top:auto;bottom:10px}#retoyesVisitor.scene-resting,#retoyesVisitor.scene-sleeping{width:142px;height:130px}#retoyesVisitor__couch{width:150px;height:72px}#retoyesVisitor.scene-resting #retoyesVisitor__toggle,#retoyesVisitor.scene-sleeping #retoyesVisitor__toggle{left:25px;bottom:18px;width:84px;height:90px}}",
     "@media(prefers-reduced-motion:reduce){#retoyesVisitor__toggle,#retoyesVisitor__bubble{transition:none}#retoyesVisitor .wing,#retoyesVisitor .visitor-eye{animation:none}}"
   ].join("");
   const style=document.createElement("style"); style.textContent=css; document.head.appendChild(style);
@@ -208,9 +210,9 @@
     return Object.keys(secretDialogueIds).find(id=>memory.hasSecret(id)&&!memory.hasConversation(id)) || null;
   }
   const sceneOpenings = {
-    ru:{floating:"Я просто проверял, насколько высоко здесь можно подняться.",resting:"Не обращай внимания. Я занял это место всего на минуту.",observing:"Я смотрел на тебя. Нет, это не так странно, как звучит.",wandering:"Пытался найти комнату, которой здесь, кажется, никогда не было.",reading:"Я не прячусь. Просто дочитаю страницу.",listening:"Это не музыка. То есть… неважно.",inspecting:"Тут что-то было. Клянусь, только что было."},
-    uk:{floating:"Я просто перевіряв, наскільки високо тут можна піднятися.",resting:"Не зважай. Я зайняв це місце лише на хвилину.",observing:"Я дивився на тебе. Ні, це не так дивно, як звучить.",wandering:"Намагався знайти кімнату, якої тут, здається, ніколи не було.",reading:"Я не ховаюся. Просто дочитаю сторінку.",listening:"Це не музика. Тобто… неважливо.",inspecting:"Тут щось було. Присягаюся, щойно було."},
-    en:{floating:"I was only checking how high one can go around here.",resting:"Don't mind me. I borrowed this place for a minute.",observing:"I was watching you. No, it isn't as strange as it sounds.",wandering:"I was looking for a room that, I suspect, has never been here.",reading:"I’m not hiding. I’m just finishing this page.",listening:"It isn’t music. Well… never mind.",inspecting:"There was something here. I swear there was."}
+    ru:{floating:"Я просто проверял, насколько высоко здесь можно подняться.",resting:"Не обращай внимания. Я занял это место всего на минуту.",sleeping:"Я не сплю. Просто… закрыл глаз, чтобы подумать.",observing:"Я смотрел на тебя. Нет, это не так странно, как звучит.",wandering:"Пытался найти комнату, которой здесь, кажется, никогда не было.",reading:"Я не прячусь. Просто дочитаю страницу.",listening:"Это не музыка. То есть… неважно.",inspecting:"Тут что-то было. Клянусь, только что было."},
+    uk:{floating:"Я просто перевіряв, наскільки високо тут можна піднятися.",resting:"Не зважай. Я зайняв це місце лише на хвилину.",sleeping:"Я не сплю. Просто… заплющив око, щоб подумати.",observing:"Я дивився на тебе. Ні, це не так дивно, як звучить.",wandering:"Намагався знайти кімнату, якої тут, здається, ніколи не було.",reading:"Я не ховаюся. Просто дочитаю сторінку.",listening:"Це не музика. Тобто… неважливо.",inspecting:"Тут щось було. Присягаюся, щойно було."},
+    en:{floating:"I was only checking how high one can go around here.",resting:"Don't mind me. I borrowed this place for a minute.",sleeping:"I’m not asleep. Just… thinking with my eye closed.",observing:"I was watching you. No, it isn't as strange as it sounds.",wandering:"I was looking for a room that, I suspect, has never been here.",reading:"I’m not hiding. I’m just finishing this page.",listening:"It isn’t music. Well… never mind.",inspecting:"There was something here. I swear there was."}
   };
   function open(){
     const t=lines[lang()];
@@ -226,23 +228,67 @@
     greeted=true;
     refreshBubblePosition();
   }
-  const homeScenes=["floating","resting","observing","wandering","reading","listening","inspecting"];
+  const homeScenes=["floating","resting","sleeping","observing","wandering","reading","listening","inspecting"];
   let sceneTimer=null;
   function updateBubbleSide(){
     const leftSide=root.classList.contains("place-left")||root.classList.contains("place-left-low");
     root.classList.toggle("bubble-to-right",leftSide);
     root.classList.toggle("bubble-to-left",!leftSide);
   }
+  let hasPlacedPosition=false;
+  let lastAnchor={side:"right",level:"low"};
+  function moveToAnchor(side,level,animate=true){
+    const vw=document.documentElement.clientWidth;
+    const vh=document.documentElement.clientHeight;
+    const width=root.offsetWidth||94;
+    const height=root.offsetHeight||114;
+    const marginX=Math.max(10,Math.min(34,vw*.03));
+    let x=side==="left"?marginX:vw-width-marginX;
+    let y=level==="high"?vh*.16:level==="mid"?vh*.40:vh-height-Math.max(18,vh*.055);
+    if(vw<620)y=vh-height-14;
+    x+=Math.random()*12-6;
+    y+=Math.random()*16-8;
+    x=Math.max(8,Math.min(x,vw-width-8));
+    y=Math.max(8,Math.min(y,vh-height-8));
+    root.style.right="auto";
+    root.style.bottom="auto";
+    if(!hasPlacedPosition){
+      root.style.transition="none";
+      root.style.left=Math.round(x)+"px";
+      root.style.top=Math.round(y)+"px";
+      hasPlacedPosition=true;
+      window.requestAnimationFrame(()=>{root.style.transition="";});
+    }else{
+      root.style.transition=animate?"":"none";
+      root.style.left=Math.round(x)+"px";
+      root.style.top=Math.round(y)+"px";
+      if(!animate)window.requestAnimationFrame(()=>{root.style.transition="";});
+    }
+    lastAnchor={side,level};
+    if(root.classList.contains("is-open"))refreshBubblePosition();
+  }
   function placeScene(scene){
-    root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left");
+    root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left");
     root.dataset.scene=scene;
     root.classList.add("scene-"+scene);
-    if(scene==="resting"||scene==="reading"||scene==="listening")root.classList.add(Math.random()<.5?"place-left":"place-right");
-    else if(scene==="observing"||scene==="inspecting")root.classList.add(Math.random()<.5?"place-left-low":"place-right-high");
-    else if(scene==="wandering")root.classList.add("place-left");
-    else if(Math.random()<.5)root.classList.add("place-left");
+    let side=Math.random()<.5?"left":"right";
+    let level="low";
+    if(scene==="resting"||scene==="sleeping"||scene==="reading"||scene==="listening"){
+      root.classList.add(side==="left"?"place-left":"place-right");
+    }else if(scene==="observing"||scene==="inspecting"){
+      level=side==="left"?"mid":"high";
+      root.classList.add(side==="left"?"place-left-low":"place-right-high");
+    }else if(scene==="wandering"){
+      side="left";
+      level="mid";
+      root.classList.add("place-left");
+    }else{
+      level=Math.random()<.5?"mid":"high";
+      root.classList.add(side==="left"?"place-left":"place-right");
+    }
     updateBubbleSide();
-    if(scene!=="resting" && Math.random()<.28)root.classList.add("scene-small");
+    if(scene!=="resting"&&scene!=="sleeping"&&Math.random()<.28)root.classList.add("scene-small");
+    moveToAnchor(side,level,hasPlacedPosition);
     if(memory)memory.setLastScene(scene);
   }
   function chooseScene(){
@@ -253,7 +299,7 @@
   function scheduleScene(){
     window.clearTimeout(sceneTimer);
     sceneTimer=window.setTimeout(()=>{
-      if(currentContext==="door"||document.hidden){scheduleScene();return;}
+      if(currentContext==="door"||document.hidden||root.classList.contains("is-open")){scheduleScene();return;}
       if(Math.random()<.13){
         root.classList.add("is-hidden");
         sceneTimer=window.setTimeout(()=>{placeScene(chooseScene());scheduleScene();},18000+Math.random()*16000);
@@ -261,7 +307,7 @@
         placeScene(chooseScene());
         scheduleScene();
       }
-    },26000+Math.random()*26000);
+    },18000+Math.random()*16000);
   }
   placeScene(chooseScene());
   scheduleScene();
@@ -336,7 +382,13 @@
     }
     open();refreshBubblePosition();
   });
-  window.addEventListener("resize",refreshBubblePosition);
+  window.addEventListener("resize",()=>{
+    if(hasPlacedPosition)moveToAnchor(lastAnchor.side,lastAnchor.level,false);
+    refreshBubblePosition();
+  });
+  root.addEventListener("transitionend",event=>{
+    if(event.propertyName==="left"||event.propertyName==="top")refreshBubblePosition();
+  });
   root.querySelector("#retoyesVisitor__dismiss").addEventListener("click",()=>root.classList.remove("is-open"));
   window.addEventListener("languagechange",()=>{const t=lines[lang()];toggle.setAttribute("aria-label",t.aria);if(root.classList.contains("is-open")){name.textContent=t.name;line.textContent=t.hello;showChoices(currentQuestions(t),()=>showBaseTopics());}});
 })();
