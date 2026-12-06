@@ -879,13 +879,41 @@
       inspecting:["There was a tiny scratch here. Now it’s gone. I don’t like that.","I’m investigating something strange. So far, it seems to be investigating me."]
     }
   };
+  const lostTraceThoughts={
+    ru:{
+      feather:["Кажется, я где-то оставил перо. Или оно само решило остаться?","Я потерял одно маленькое перо. Странно, но мне его не хватает."],
+      "music-note":["Я будто оставил где-то кусочек мелодии. Надеюсь, он не скучает.","Потерял одну ноту. Хотя, может, она просто ушла искать свою песню."],
+      paper:["Я куда-то задевал маленькую записку. Там было что-то важное… наверное.","Кажется, я оставил листок в одной из комнат. Не помню, в какой."],
+      flower:["Я потерял маленький цветок. Он был хрупким, но почему-то запомнился.","Интересно, засушенный цветок ещё там, где я его оставил?"],
+      thread:["Где-то зацепилась тонкая нить. Надеюсь, никто не потянет за неё.","Я потерял одну ниточку. Иногда кажется, что за ней тянется что-то ещё."],
+      ink:["Кажется, я оставил каплю чернил. Она выглядела почти как маленькая дверь.","Я потерял немного чернил. Забавно скучать по такой мелочи."]
+    },
+    uk:{
+      feather:["Здається, я десь залишив перо. Чи воно саме вирішило залишитися?","Я загубив одне маленьке перо. Дивно, але мені його бракує."],
+      "music-note":["Ніби я десь залишив шматочок мелодії. Сподіваюся, йому там не самотньо.","Загубив одну ноту. Може, вона просто пішла шукати свою пісню."],
+      paper:["Я десь подів маленьку записку. Там було щось важливе… мабуть.","Здається, я залишив аркуш в одній із кімнат. Не пам’ятаю, в якій."],
+      flower:["Я загубив маленьку квітку. Вона була крихкою, але чомусь запам’яталася.","Цікаво, засушена квітка досі там, де я її залишив?"],
+      thread:["Десь зачепилася тонка нитка. Сподіваюся, ніхто не потягне за неї.","Я загубив одну ниточку. Іноді здається, що за нею тягнеться щось іще."],
+      ink:["Здається, я залишив краплю чорнила. Вона була схожа на маленькі двері.","Я загубив трохи чорнила. Кумедно сумувати за такою дрібницею."]
+    },
+    en:{
+      feather:["I think I left a feather somewhere. Or perhaps it decided to stay behind.","I lost one little feather. Strange how much I miss it."],
+      "music-note":["I may have left a fragment of a melody somewhere. I hope it isn't lonely.","I lost a note. Perhaps it went looking for its own song."],
+      paper:["I seem to have misplaced a little note. It said something important… probably.","I left a sheet of paper in one of these rooms. I can't remember which."],
+      flower:["I lost a little flower. It was fragile, but somehow I remember it.","I wonder if that pressed flower is still where I left it."],
+      thread:["A thin thread caught somewhere. I hope nobody pulls on it.","I lost a little thread. Sometimes I think something follows it."],
+      ink:["I think I left a drop of ink. It looked almost like a tiny door.","I lost a little ink. Funny to miss such a small thing."]
+    }
+  };
   function scheduleSelfTalk(){
     window.clearTimeout(selfTalkTimer);
     selfTalkTimer=window.setTimeout(()=>{
       const unavailable=currentContext==="door"||document.hidden||!greeted||root.dataset.scene==="sleeping"||root.classList.contains("is-open")||Date.now()-lastVisitorInteraction<65000;
       if(unavailable){scheduleSelfTalk();return;}
       const scene=root.dataset.scene||"floating";
-      const options=selfTalkLines[lang()][scene]||selfTalkLines[lang()].floating;
+      const ordinary=selfTalkLines[lang()][scene]||selfTalkLines[lang()].floating;
+      const traceThoughts=roomTrace&&lostTraceThoughts[lang()][roomTrace.id];
+      const options=traceThoughts&&Math.random()<.34?traceThoughts:ordinary;
       name.textContent=lines[lang()].name;
       line.textContent=options[Math.floor(Math.random()*options.length)];
       choices.replaceChildren();
