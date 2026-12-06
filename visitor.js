@@ -6,7 +6,7 @@
     en: { name:"THE STRANGER", hello:"Oh. You noticed me. It is usually the other way around.", idle:["I don’t live here. I simply haven’t left in a while.","Don’t look at me like that. I don’t know why I have wings either.","The door seems a little brighter today. Or is that me?","Did you come here for a reason, or just to see if this place exists?"], questions:[["Who are you?","Good question. I would answer if I remembered who I was before this place."],["What are you doing here?","Making sure the silence doesn’t feel lonely. Sometimes it watches me instead."],["What is that door?","The one people don’t notice right away. That’s probably for the best."]], aria:"Talk to the stranger", other:"Something else?",irritation:[["You’re quite talkative today.","I think we have covered this already.","Are you checking whether I’m broken?"],["You’re getting on my nerves.","Perhaps we could let the silence speak?","Did you know you’re remarkably good at ruining the atmosphere?"],["...I’m beginning to regret learning how to answer.","One more click and I start charging per word.","I’m just going to stare at you now. There. Happy?"]], topics:[["About you","Sometimes I think I have been here longer than I can remember.","Are you always this mysterious?","No. Sometimes I just forget what I was going to say.","Do you remember anything about yourself?","Fragments. The smell of rain, someone’s voice, and a staircase that isn’t here."],["About this place","This place has a habit of pretending to be ordinary. It isn’t very good at it.","Do you know this place?","Well enough not to get lost. Not well enough to find the way out.","Is there more here?","There is. But some things only appear when you stop looking for them."],["Just chatting","Tell me, have you ever walked into a room and forgotten why? It happens here all the time.","What do you do then?","I stand there and pretend that was the plan.","Don’t you get bored?","Boredom is when nothing happens. Too much happens here, very quietly."]]}
   };
   const css = [
-    "#retoyesVisitor{position:fixed;right:clamp(14px,3vw,34px);bottom:18px;z-index:35;width:94px;color:#e8e1e6;font-family:Georgia,serif}",
+    "#retoyesVisitor{position:absolute;left:0;top:0;right:auto;bottom:auto;z-index:35;width:94px;color:#e8e1e6;font-family:Georgia,serif}",
     "#retoyesVisitor.is-door-context{z-index:110}",
     "#retoyesVisitor.scene-resting,#retoyesVisitor.scene-sleeping{width:166px;height:150px}",
     "#retoyesVisitor.scene-reading #retoyesVisitor__toggle,#retoyesVisitor.scene-listening #retoyesVisitor__toggle,#retoyesVisitor.scene-inspecting #retoyesVisitor__toggle{animation:visitor-activity-float 3.8s ease-in-out infinite}",
@@ -248,16 +248,17 @@
   function moveToAnchor(side,level,animate=true){
     const vw=document.documentElement.clientWidth;
     const vh=document.documentElement.clientHeight;
+    const pageWidth=Math.max(document.documentElement.scrollWidth,document.body.scrollWidth,vw);
+    const pageHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,vh);
     const width=root.offsetWidth||94;
     const height=root.offsetHeight||114;
     const marginX=Math.max(10,Math.min(34,vw*.03));
-    let x=side==="left"?marginX:vw-width-marginX;
-    let y=level==="high"?vh*.16:level==="mid"?vh*.40:vh-height-Math.max(18,vh*.055);
-    if(vw<620)y=vh-height-14;
+    let x=side==="left"?marginX:pageWidth-width-marginX;
+    let y=(level==="high"?vh*.16:level==="mid"?vh*.40:vh-height-Math.max(18,vh*.055))+window.scrollY;
     x+=Math.random()*12-6;
     y+=Math.random()*16-8;
-    x=Math.max(8,Math.min(x,vw-width-8));
-    y=Math.max(8,Math.min(y,vh-height-8));
+    x=Math.max(8,Math.min(x,pageWidth-width-8));
+    y=Math.max(8,Math.min(y,pageHeight-height-8));
     root.style.right="auto";
     root.style.bottom="auto";
     if(!hasPlacedPosition){
@@ -325,13 +326,15 @@
       .filter(el=>{
         if(root.contains(el)||el.disabled||el.getAttribute("aria-hidden")==="true")return false;
         const r=el.getBoundingClientRect(),s=getComputedStyle(el);
-        return r.width>34&&r.height>22&&r.bottom>20&&r.top<innerHeight-20&&r.right>10&&r.left<innerWidth-10&&s.display!=="none"&&s.visibility!=="hidden"&&Number(s.opacity)>.15;
+        return r.width>34&&r.height>22&&s.display!=="none"&&s.visibility!=="hidden"&&Number(s.opacity)>.15;
       });
   }
   function moveToPoint(x,y,mode="flight"){
     const width=root.offsetWidth||94,height=root.offsetHeight||114;
-    x=Math.max(8,Math.min(x,innerWidth-width-8));
-    y=Math.max(8,Math.min(y,innerHeight-height-8));
+    const pageWidth=Math.max(document.documentElement.scrollWidth,document.body.scrollWidth,innerWidth);
+    const pageHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,innerHeight);
+    x=Math.max(8,Math.min(x,pageWidth-width-8));
+    y=Math.max(8,Math.min(y,pageHeight-height-8));
     root.classList.remove("place-left","place-right","place-left-low","place-right-high","is-hidden");
     root.style.right="auto";root.style.bottom="auto";
     if(mode==="portal"){
@@ -365,8 +368,8 @@
     const el=elements[Math.floor(Math.random()*elements.length)];
     const r=el.getBoundingClientRect(),w=root.offsetWidth||94,h=root.offsetHeight||114;
     const side=Math.random()<.5?-1:1;
-    const x=side<0?r.left-w*.72-12:r.right-w*.28+12;
-    const y=r.top+(Math.random()-.5)*Math.min(34,r.height*.45)-h*.35;
+    const x=window.scrollX+(side<0?r.left-w*.72-12:r.right-w*.28+12);
+    const y=window.scrollY+r.top+(Math.random()-.5)*Math.min(34,r.height*.45)-h*.35;
     moveToPoint(x,y,"flight");
     root.classList.add("scene-inspecting");
     window.setTimeout(()=>root.classList.remove("scene-inspecting"),5200);
@@ -382,8 +385,10 @@
       if(roll<.34){
         inspectInterface();
       }else{
-        const x=12+Math.random()*(innerWidth-(root.offsetWidth||94)-24);
-        const y=Math.max(12,Math.min(innerHeight-(root.offsetHeight||114)-20,Math.random()*innerHeight*.72));
+        const pageWidth=Math.max(document.documentElement.scrollWidth,document.body.scrollWidth,innerWidth);
+        const pageHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,innerHeight);
+        const x=12+Math.random()*(pageWidth-(root.offsetWidth||94)-24);
+        const y=12+Math.random()*(pageHeight-(root.offsetHeight||114)-24);
         moveToPoint(x,y,roll>.91?"portal":"flight");
       }
       scheduleIndependentMove();
@@ -489,7 +494,6 @@
     open();refreshBubblePosition();
   });
   window.addEventListener("resize",()=>{
-    if(hasPlacedPosition)moveToAnchor(lastAnchor.side,lastAnchor.level,false);
     refreshBubblePosition();
   });
   root.addEventListener("transitionend",event=>{
