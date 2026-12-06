@@ -9,43 +9,6 @@
     { href: "music.html", icon: "♫", labels: { ru: "Музыка", uk: "Музика", en: "Music" } }
   ];
 
-  function bindStrangerTransitions() {
-    if (document.documentElement.dataset.strangerTransitions === "ready") return;
-    document.documentElement.dataset.strangerTransitions = "ready";
-    const validPages = new Set(["index.html", ...pages.map(page => page.href)]);
-    const visitor = document.getElementById("retoyesVisitor");
-    const life = window.RETOYES_VISITOR_LIFE;
-    if (!visitor || !life) return;
-
-    const destinationFrom = link => {
-      try {
-        const url = new URL(link.href, location.href);
-        if (url.origin !== location.origin) return null;
-        const target = url.pathname.split("/").pop().toLowerCase() || "index.html";
-        return validPages.has(target) && target !== life.page ? target : null;
-      } catch (error) { return null; }
-    };
-
-    document.addEventListener("click", event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = event.target.closest("a[href]");
-      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
-      const target = destinationFrom(link);
-      if (!target) return;
-      event.preventDefault();
-      try { sessionStorage.setItem("retoyes_visitor_arrival", target); } catch (error) {}
-      if (visitor.classList.contains("is-away") || visitor.classList.contains("is-open") ||
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        life.travelTo(target);
-        location.href = link.href;
-        return;
-      }
-      visitor.classList.remove("is-portal-in");
-      visitor.classList.add("is-portal-out");
-      life.travelTo(target);
-      window.setTimeout(() => { location.href = link.href; }, 720);
-    });
-  }
 
   function renderNavigation() {
     const headerRight = document.querySelector("header .header-right");
@@ -122,7 +85,6 @@
 
   function init() {
     renderNavigation();
-    bindStrangerTransitions();
     loadRandomWhispers();
     window.setTimeout(renderNavigation, 0);
     window.setTimeout(renderNavigation, 250);
