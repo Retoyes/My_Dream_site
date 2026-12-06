@@ -38,7 +38,7 @@
     const nextPage = pick(PAGES.filter(item => item !== previous.page));
     const traces = { ...(previous.traces || {}) };
     // A trace is not left on every visit. Keep an undiscovered one until it is found.
-    if (!traces[previous.page] && Math.random() < 0.46) {
+    if (!traces[previous.page] && Math.random() < 0.16) {
       traces[previous.page] = {
         id: TRACES[previous.page], at: now,
         x: 10 + Math.random() * 78,
