@@ -318,7 +318,7 @@
         placeScene(chooseScene());
         scheduleScene();
       }
-    },18000+Math.random()*16000);
+    },35000+Math.random()*25000);
   }
   function visibleInteractiveElements(){
     return Array.from(document.querySelectorAll("button,a,[role='button'],input[type='button'],input[type='submit']"))
@@ -387,12 +387,27 @@
         moveToPoint(x,y,roll>.91?"portal":"flight");
       }
       scheduleIndependentMove();
-    },13500+Math.random()*15500);
+    },16000+Math.random()*15000);
   }
   placeScene(chooseScene());
   scheduleScene();
   scheduleIndependentMove();
   const moods=["happy","sleepy","irritated","eerie","shy"];
+  let lastOutfitSignature=null;
+  function askOutfit(){
+    if(currentContext==="door"||document.hidden||root.classList.contains("is-open")||!greeted)return;
+    const t=lang();
+    const copy={
+      ru:{line:"Кстати… как тебе мой сегодняшний наряд? Я долго выбирал. Ну, относительно долго.",options:[["Тебе идёт.",["Правда? Тогда, пожалуй, оставлю.","Я знал, что тебе понравится. Почти знал.","Хорошо. Мне самому он немного нравится."]],["Необычно выглядит.",["Это комплимент? Я решил считать, что да.","Необычно — уже лучше, чем незаметно.","Я хотел, чтобы он немного выбивался из этого места."]],["Предыдущий был лучше.",["Хм. Ладно, учту. Наверное.","Жаль. А мне этот казался подходящим.","В следующий раз спрошу у кого-нибудь с менее строгим вкусом."]]]},
+      uk:{line:"До речі… як тобі моє сьогоднішнє вбрання? Я довго обирав. Ну, відносно довго.",options:[["Тобі пасує.",["Справді? Тоді, мабуть, залишу.","Я знав, що тобі сподобається. Майже знав.","Добре. Мені воно теж трохи подобається."]],["Виглядає незвично.",["Це комплімент? Вирішу, що так.","Незвично — вже краще, ніж непомітно.","Я хотів, щоб воно трохи вирізнялося серед цього місця."]],["Попереднє було краще.",["Хм. Гаразд, врахую. Напевно.","Шкода. А мені здавалося, це пасує.","Наступного разу спитаю когось із менш суворим смаком."]]]},
+      en:{line:"By the way… what do you think of today’s outfit? I spent a while choosing it. Relatively speaking.",options:[["It suits you.",["Really? Then I might keep it.","I knew you would like it. Almost knew.","Good. I rather like it myself."]],["It looks unusual.",["Is that a compliment? I’ll take it as one.","Unusual is better than unnoticed.","I wanted it to look a little out of place here."]],["The previous one was better.",["Hm. All right, I’ll consider that. Probably.","A shame. I thought this one worked.","Next time I’ll ask someone with less demanding taste."]]]}
+    }[t];
+    root.classList.add("is-open");
+    name.textContent=lines[t].name;
+    line.textContent=copy.line;
+    showChoices(copy.options,()=>showBaseTopics());
+    refreshBubblePosition();
+  }
   function setMood(){
     root.classList.remove("mood-happy","mood-sleepy","mood-irritated","mood-eerie","mood-shy");
     const roll=Math.random();
@@ -418,8 +433,14 @@
     const flap=Math.random();
     if(flap<.22)root.classList.add("has-fast-flap");
     else if(flap>.78)root.classList.add("has-slow-flap");
+    const outfitSignature=["has-halo","has-flower","flower-two","flower-three","halo-blue","halo-rose","halo-violet","halo-gold","halo-broken","halo-side","halo-tilted","halo-low"].filter(cls=>root.classList.contains(cls)).join("|")||"plain";
+    const outfitChanged=lastOutfitSignature!==null&&outfitSignature!==lastOutfitSignature;
+    lastOutfitSignature=outfitSignature;
     window.clearTimeout(moodTimer);
-    moodTimer=window.setTimeout(setMood,22000+Math.random()*26000);
+    moodTimer=window.setTimeout(setMood,55000+Math.random()*35000);
+    if(outfitChanged&&outfitSignature!=="plain"&&Math.random()<.48){
+      window.setTimeout(askOutfit,1400+Math.random()*1800);
+    }
   }
   let moodTimer=null;
   setMood();
