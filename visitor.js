@@ -90,7 +90,7 @@
     "@keyframes visitor-blush-in{0%,100%{opacity:0}24%,72%{opacity:.9}}",
     "@keyframes visitor-embarrassed-bow{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(5px) rotate(-8deg)}48%{transform:translateY(3px) rotate(-5deg)}72%{transform:translateY(-2px) rotate(2deg)}}",
     "@keyframes visitor-embarrassed-turn{0%,100%{transform:translateX(0) rotate(0)}30%{transform:translateX(7px) rotate(9deg)}58%{transform:translateX(5px) rotate(6deg)}78%{transform:translateX(-1px) rotate(-2deg)}}",
-    "@keyframes visitor-embarrassed-wing{0%,100%{transform:rotate(0)}25%,65%{transform:rotate(-34deg) translate(-3px,-2px)}82%{transform:rotate(-8deg)}}"
+    "@keyframes visitor-embarrassed-wing{0%,100%{transform:rotate(0)}25%,65%{transform:rotate(-34deg) translate(-3px,-2px)}82%{transform:rotate(-8deg)}}",
     "@keyframes visitor-petted{0%,100%{transform:translateY(0) rotate(0) scale(1)}28%{transform:translateY(-8px) rotate(-5deg) scale(1.04)}58%{transform:translateY(-3px) rotate(4deg) scale(1.02)}}",
     "@keyframes visitor-petted-eye{0%,100%{transform:scaleY(1)}35%{transform:scaleY(.12)}55%{transform:scaleY(1.08)}70%{transform:scaleY(.9)}}",
     "#retoyesVisitor.is-cursor-noticed #retoyesVisitor__toggle{animation:visitor-cursor-noticed .7s ease-out}",
