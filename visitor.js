@@ -366,8 +366,22 @@
       ]}
     }
   };
+  const activityContinuationDialogue={
+    ru:{
+      decoding:{choices:["Что именно ты пытаешься понять?","Строки правда меняются?","Ты умеешь читать этот код?"],replies:[["Пока только то, что видно. У каждой страницы свои привычки.","Кажется, здесь есть порядок. Просто он не хочет, чтобы его нашли."],["Не сами строки. Скорее, расстояние между ними.","Я моргнул — и одна из них уже стала другой."],["Немного. Но этот язык не любит, когда его торопят.","Узнаю отдельные знаки. Они похожи на чьи-то следы."]]},
+      collecting:{choices:["Что это за искорка?","Можно посмотреть поближе?","Ты собираешь их? Зачем?"],replies:[["Не знаю. Будто выпала из чьей-то мысли.","Может, кусочек света, который забыл, чем должен быть."],["Конечно. Только не дыши на неё слишком сильно.","Смотри, она ярче, когда на неё не смотришь прямо."],["Если нахожу одну, стараюсь не оставлять её одну.","Может, однажды они сложатся во что-то целое."]]}
+    },
+    uk:{
+      decoding:{choices:["Що саме ти намагаєшся зрозуміти?","Рядки справді змінюються?","Ти вмієш читати цей код?"],replies:[["Поки лише те, що видно. Кожна сторінка має свої звички.","Тут ніби є порядок. Просто він не хоче, щоб його знайшли."],["Не самі рядки. Радше відстань між ними.","Я кліпнув — і один із них уже змінився."],["Трохи. Але ця мова не любить поспіху.","Я впізнаю окремі знаки. Вони схожі на чиїсь сліди."]]},
+      collecting:{choices:["Що це за іскорка?","Можна роздивитися ближче?","Ти збираєш їх? Навіщо?"],replies:[["Не знаю. Ніби випала з чиєїсь думки.","Можливо, шматочок світла, який забув, чим мав бути."],["Звісно. Тільки не дихай на неї надто сильно.","Дивись, вона яскравішає, коли не дивишся прямо."],["Якщо знаходжу одну, намагаюся не залишати її саму.","Можливо, колись вони складуться в щось ціле."]]}
+    },
+    en:{
+      decoding:{choices:["What are you trying to understand?","Do the lines really change?","Can you read this code?"],replies:[["Only what I can see. Every page has its own habits.","There’s a pattern here. It simply doesn’t want to be found."],["Not the lines. More the space between them.","I blinked, and one of them had changed."],["A little. This language doesn’t like being rushed.","I recognize a few symbols. They look like traces."]]},
+      collecting:{choices:["What is that little spark?","Can I have a closer look?","Are you collecting them? Why?"],replies:[["I don’t know. It seemed to fall out of someone’s thought.","Maybe a piece of light that forgot what it was meant to be."],["Of course. Just don’t breathe on it too hard.","Look, it gets brighter when you aren’t looking straight at it."],["If I find one, I try not to leave it alone.","Perhaps one day they’ll become something whole."]]}
+    }
+  };
   function showDialogueContinuation(language,kind,onBack){
-    const data=continuationDialogue[language][kind];
+    const data=activityContinuationDialogue[language][kind]||continuationDialogue[language][kind];
     if(!data)return false;
     choices.replaceChildren();
     data.choices.forEach((label,index)=>{
@@ -445,7 +459,7 @@
         else if(interactionCount>=5 && Math.random()<.28) reply=irritation[0][Math.floor(Math.random()*irritation[0].length)];
         line.textContent=reply; choices.replaceChildren();
         if(outfit){showOutfitFollowup(language,outfit);return;}
-        const mainKind=item[0]===whoQuestion?"who":item[0]===doingQuestion?"doing":item[0]===doorQuestion?"door":continuationKind;
+        const mainKind=item[0]===whoQuestion?"who":item[0]===doingQuestion?(continuationKind||"doing"):item[0]===doorQuestion?"door":continuationKind;
         if(mainKind && showDialogueContinuation(language,mainKind,onBack))return;
         const back=document.createElement("button"); back.type="button"; back.textContent=askLabel();
         back.addEventListener("click",()=>onBack()); choices.appendChild(back);
@@ -525,7 +539,7 @@
     const idle=currentIdle(t);
     const caught=sceneOpenings[lang()][root.dataset.scene];
     line.textContent=currentContext==="door"?(greeted?idle[idleIndex++%idle.length]:t.idle[2]):(caught|| (greeted?idle[idleIndex++%idle.length]:t.hello));
-    showChoices(currentQuestions(t),()=>showBaseTopics());
+    showChoices(currentQuestions(t),()=>showBaseTopics(),root.dataset.scene==="decoding"||root.dataset.scene==="collecting"?root.dataset.scene:null);
     addOtherTopicButton(t);
     greeted=true;
     refreshBubblePosition();
