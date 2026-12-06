@@ -31,7 +31,7 @@
   };
   const createState = () => ({
     page, scene: pick(SCENES[page]), since: Date.now(), updatedAt: Date.now(),
-    nextTravelAt: Date.now() + randomTravelDelay(), journeys: 0, traces: {}
+    nextTravelAt: Date.now() + randomTravelDelay(), journeys: 0, traces: {}, memories: []
   });
   let state = read() || createState();
   function travelState(previous, now) {
@@ -40,7 +40,7 @@
     traces[previous.page] = { id: TRACES[previous.page], at: now };
     return {
       page: nextPage, scene: pick(SCENES[nextPage]), since: now, updatedAt: now,
-      nextTravelAt: now + randomTravelDelay(), journeys: (Number(previous.journeys) || 0) + 1, traces
+      nextTravelAt: now + randomTravelDelay(), journeys: (Number(previous.journeys) || 0) + 1, traces, memories: Array.isArray(previous.memories) ? previous.memories : []
     };
   }
   function emit(source) {
@@ -67,6 +67,15 @@
     isHere() { return state.page === page; },
     getScenes() { return SCENES[page].slice(); },
     getTrace(targetPage = page) { const trace = (read() || state).traces?.[targetPage]; return trace ? { ...trace } : null; },
+    getMemories() { return [...((read() || state).memories || [])]; },
+    remember(id) {
+      if (typeof id !== "string" || !id || id.length > 80) return false;
+      const latest = read() || state;
+      const memories = Array.isArray(latest.memories) ? latest.memories : [];
+      if (memories.includes(id)) return false;
+      state = { ...latest, memories: [...memories, id], updatedAt: Date.now() };
+      return write(state);
+    },
     clearTrace(targetPage = page) {
       const latest = read() || state;
       if (!latest.traces || !latest.traces[targetPage]) return false;
@@ -92,7 +101,7 @@
       const targetScenes = SCENES[targetPage];
       state = {
         page: targetPage, scene: pick(targetScenes), since: now, updatedAt: now,
-        nextTravelAt: now + randomTravelDelay(), journeys: (Number(current.journeys) || 0) + 1
+        nextTravelAt: now + randomTravelDelay(), journeys: (Number(current.journeys) || 0) + 1, memories: Array.isArray(current.memories) ? current.memories : []
       };
       write(state);
       return { ...state };
