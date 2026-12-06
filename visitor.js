@@ -30,12 +30,26 @@
     "#retoyesVisitor__toggle:hover{transform:translateY(-4px);filter:drop-shadow(0 10px 22px rgba(112,48,72,.24))}",
     "#retoyesVisitor__toggle:focus-visible{outline:2px solid #c58a9e;outline-offset:4px;border-radius:50%}",
     "#retoyesVisitor__art{width:100%;height:100%;overflow:visible}",
-    "#retoyesVisitor .wing{transform-box:fill-box;transform-origin:center;animation:visitor-wing 6s ease-in-out infinite}",
-    "#retoyesVisitor .wing.right{animation-delay:-2.5s}",
+    "#retoyesVisitor .wing{transform-box:fill-box;transform-origin:center;animation:visitor-wing 3.4s ease-in-out infinite}",
+    "#retoyesVisitor .wing.right{animation-delay:-1.7s}",
+    "#retoyesVisitor.has-fast-flap .wing{animation-duration:1.15s}",
+    "#retoyesVisitor.has-slow-flap .wing{animation-duration:5.8s}",
     "#retoyesVisitor .visitor-eye{transform-box:fill-box;transform-origin:center;animation:visitor-blink 7s infinite}",
     "#retoyesVisitor .visitor-accessory{display:none;pointer-events:none}",
     "#retoyesVisitor.has-halo .accessory-halo{display:block}",
     "#retoyesVisitor.has-flower .accessory-flower{display:block}",
+    "#retoyesVisitor.flower-two .flower-extra-one{display:block}",
+    "#retoyesVisitor.flower-three .flower-extra-one,#retoyesVisitor.flower-three .flower-extra-two{display:block}",
+    "#retoyesVisitor.halo-blue .accessory-halo{color:#9db9d5}",
+    "#retoyesVisitor.halo-rose .accessory-halo{color:#d6a2bd}",
+    "#retoyesVisitor.halo-violet .accessory-halo{color:#b9a6df}",
+    "#retoyesVisitor.halo-gold .accessory-halo{color:#dfc995}",
+    "#retoyesVisitor.halo-broken .halo-ring{stroke-dasharray:20 5 7 8;stroke-dashoffset:4}",
+    "#retoyesVisitor.halo-side .accessory-halo{transform:translate(-31px,39px) rotate(-28deg)}",
+    "#retoyesVisitor.halo-tilted .accessory-halo{transform:translate(8px,5px) rotate(24deg)}",
+    "#retoyesVisitor.halo-low .accessory-halo{transform:translate(0,24px) scale(.86)}",
+    "#retoyesVisitor.is-avoiding #retoyesVisitor__toggle{animation:visitor-avoid .8s ease-in-out}",
+    "@keyframes visitor-avoid{0%,100%{transform:translateX(0) rotate(0)}35%{transform:translateX(8px) rotate(9deg)}70%{transform:translateX(-3px) rotate(-4deg)}}",
     "#retoyesVisitor.mood-happy #retoyesVisitor__toggle{animation:visitor-happy 1.9s ease-in-out infinite}",
     "#retoyesVisitor.mood-sleepy #retoyesVisitor__toggle{animation:visitor-sleepy 6s ease-in-out infinite}",
     "#retoyesVisitor.mood-irritated .wing{animation:visitor-irritated 1.1s ease-in-out infinite}",
@@ -60,14 +74,14 @@
     "#retoyesVisitor__choices button{padding:6px 0;border:0;border-top:1px solid rgba(154,151,173,.12);background:transparent;color:#c58a9e;text-align:left;font:11px/1.4 ui-monospace,Consolas,monospace;cursor:pointer}",
     "#retoyesVisitor__choices button:hover{color:#f0c0cf}",
     "#retoyesVisitor__dismiss{position:absolute;right:8px;top:7px;padding:2px 5px;border:0;background:transparent;color:#777f99;font-size:15px;cursor:pointer}",
-    "@keyframes visitor-wing{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}",
+    "@keyframes visitor-wing{0%,100%{transform:rotate(0) scaleY(1)}22%{transform:rotate(-5deg) scaleY(.88)}48%{transform:rotate(4deg) scaleY(1.08)}72%{transform:rotate(-2deg) scaleY(.94)}}",
     "@keyframes visitor-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}",
     "@media(max-width:620px){#retoyesVisitor{right:10px;bottom:10px;width:78px}#retoyesVisitor__toggle{width:88px;height:95px}#retoyesVisitor__bubble{width:min(270px,calc(100vw - 24px));max-width:calc(100vw - 24px)}#retoyesVisitor.place-left,#retoyesVisitor.place-left-low{left:8px;right:auto;bottom:10px;top:auto}#retoyesVisitor.place-right-high{right:8px;top:auto;bottom:10px}#retoyesVisitor.scene-resting{width:142px;height:130px}#retoyesVisitor__couch{width:150px;height:72px}#retoyesVisitor.scene-resting #retoyesVisitor__toggle{left:25px;bottom:18px;width:84px;height:90px}}",
     "@media(prefers-reduced-motion:reduce){#retoyesVisitor__toggle,#retoyesVisitor__bubble{transition:none}#retoyesVisitor .wing,#retoyesVisitor .visitor-eye{animation:none}}"
   ].join("");
   const style=document.createElement("style"); style.textContent=css; document.head.appendChild(style);
   const root=document.createElement("aside"); root.id="retoyesVisitor";
- root.innerHTML = '<div id="retoyesVisitor__bubble" role="dialog" aria-live="polite"><button id="retoyesVisitor__dismiss" type="button" aria-label="Close">×</button><span id="retoyesVisitor__name"></span><p id="retoyesVisitor__line"></p><div id="retoyesVisitor__choices"></div></div><button id="retoyesVisitor__toggle" type="button"><svg id="retoyesVisitor__art" viewBox="0 0 140 150" aria-hidden="true"><defs> <radialGradient id="visitorVoid"><stop stop-color="#353142"/><stop offset=".62" stop-color="#171725"/><stop offset="1" stop-color="#080b15"/></radialGradient> <linearGradient id="visitorFeather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#777183"/><stop offset=".55" stop-color="#343343"/><stop offset="1" stop-color="#111521"/></linearGradient> <linearGradient id="visitorRagged" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#656174"/><stop offset="1" stop-color="#171a29"/></linearGradient> <radialGradient id="visitorIris"><stop stop-color="#d0a7b6"/><stop offset=".42" stop-color="#8d526d"/><stop offset="1" stop-color="#321e35"/></radialGradient> <filter id="visitorGlow"><feGaussianBlur stdDeviation="5"/></filter> </defs> <ellipse cx="70" cy="139" rx="27" ry="3" fill="#050812" opacity=".38"/>\n <g class="visitor-accessory accessory-halo"><ellipse cx="71" cy="20" rx="18" ry="5.5" fill="none" stroke="#d8c9a8" stroke-width="2" opacity=".9"/><path d="M54 20Q71 12 88 20" fill="none" stroke="#f0dfbd" stroke-width="1" opacity=".6"/></g>\n <g class="visitor-accessory accessory-flower" transform="translate(106 43)"><g fill="#d6a6ba" stroke="#7f5c78" stroke-width=".7"><ellipse cy="-6" rx="4" ry="6"/><ellipse cy="6" rx="4" ry="6"/><ellipse cx="-6" rx="6" ry="4"/><ellipse cx="6" rx="6" ry="4"/></g><circle r="3" fill="#e8d59a"/></g> <g class="wing left" fill="url(#visitorFeather)" stroke="#6c687a" stroke-width="1"> <path d="M61 67C43 46 28 14 14 13C11 29 24 43 31 52C14 41 5 43 4 54C15 65 28 66 40 67C20 70 13 81 19 89C34 91 48 80 59 75Z"/> <path d="M56 70C38 56 21 33 14 17M47 70C28 63 14 56 6 54M48 75C32 83 25 87 20 88" fill="none" opacity=".65"/> <path d="M53 65C41 39 39 19 46 5C57 17 60 39 61 61Z" opacity=".75"/> </g> <g class="wing right" fill="url(#visitorRagged)" stroke="#858093" stroke-width=".9"> <path d="M82 66C99 43 112 37 130 42C126 56 115 63 106 68C123 65 135 72 132 82C118 89 103 82 92 77C108 91 108 103 98 107C85 102 80 88 78 77Z"/> <path d="M87 69C104 57 118 47 128 44M93 75C111 75 123 78 131 82M88 80C98 92 101 101 98 106" fill="none" opacity=".7"/> </g> <g class="tendril"><path d="M61 83C49 102 54 116 42 129" fill="none" stroke="#4d495d" stroke-width="2"/><path d="M83 84C97 102 91 117 104 128" fill="none" stroke="#4d495d" stroke-width="2"/><circle cx="41" cy="131" r="2" fill="#9b8291"/><circle cx="105" cy="130" r="2" fill="#9b8291"/></g> <circle cx="71" cy="69" r="34" fill="#a66d88" opacity=".13" filter="url(#visitorGlow)"/> <path d="M49 66C59 51 83 48 94 66C84 83 59 86 49 66Z" fill="#9b8796" stroke="#56495b" stroke-width="1.2"/> <g class="visitor-eye"><ellipse cx="72" cy="67" rx="14" ry="15" fill="url(#visitorIris)"/><ellipse cx="74" cy="67" rx="4.3" ry="12" fill="#080911"/><circle cx="78" cy="60" r="2.2" fill="#f0dce3" opacity=".7"/></g> <path d="M62 43Q73 37 85 43" fill="none" stroke="#c2a7b7" stroke-opacity=".25"/> <path d="M38 106l-7 8 11-2M103 111l8 6-2-10" fill="none" stroke="#746c81" stroke-width="1.2"/> </svg></button>';
+ root.innerHTML = '<div id="retoyesVisitor__bubble" role="dialog" aria-live="polite"><button id="retoyesVisitor__dismiss" type="button" aria-label="Close">×</button><span id="retoyesVisitor__name"></span><p id="retoyesVisitor__line"></p><div id="retoyesVisitor__choices"></div></div><button id="retoyesVisitor__toggle" type="button"><svg id="retoyesVisitor__art" viewBox="0 0 140 150" aria-hidden="true"><defs> <radialGradient id="visitorVoid"><stop stop-color="#353142"/><stop offset=".62" stop-color="#171725"/><stop offset="1" stop-color="#080b15"/></radialGradient> <linearGradient id="visitorFeather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#777183"/><stop offset=".55" stop-color="#343343"/><stop offset="1" stop-color="#111521"/></linearGradient> <linearGradient id="visitorRagged" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#656174"/><stop offset="1" stop-color="#171a29"/></linearGradient> <radialGradient id="visitorIris"><stop stop-color="#d0a7b6"/><stop offset=".42" stop-color="#8d526d"/><stop offset="1" stop-color="#321e35"/></radialGradient> <filter id="visitorGlow"><feGaussianBlur stdDeviation="5"/></filter> </defs> <ellipse cx="70" cy="139" rx="27" ry="3" fill="#050812" opacity=".38"/>\n <g class="visitor-accessory accessory-halo"><ellipse class="halo-ring" cx="71" cy="20" rx="18" ry="5.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".9"/><path d="M54 20Q71 12 88 20" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/></g>\n <g class="visitor-accessory accessory-flower" transform="translate(106 43)"><g fill="#d6a6ba" stroke="#7f5c78" stroke-width=".7"><ellipse cy="-6" rx="4" ry="6"/><ellipse cy="6" rx="4" ry="6"/><ellipse cx="-6" rx="6" ry="4"/><ellipse cx="6" rx="6" ry="4"/></g><circle r="3" fill="#e8d59a"/><g class="flower-extra-one" transform="translate(-20 -26) scale(.72)"><g fill="#c6b1dc" stroke="#756487" stroke-width=".8"><ellipse cy="-6" rx="4" ry="6"/><ellipse cy="6" rx="4" ry="6"/><ellipse cx="-6" rx="6" ry="4"/><ellipse cx="6" rx="6" ry="4"/></g><circle r="3" fill="#e8d59a"/></g><g class="flower-extra-two" transform="translate(18 28) scale(.58)"><g fill="#d9c18e" stroke="#897653" stroke-width=".8"><ellipse cy="-6" rx="4" ry="6"/><ellipse cy="6" rx="4" ry="6"/><ellipse cx="-6" rx="6" ry="4"/><ellipse cx="6" rx="6" ry="4"/></g><circle r="3" fill="#f1e5bb"/></g></g> <g class="wing left" fill="url(#visitorFeather)" stroke="#6c687a" stroke-width="1"> <path d="M61 67C43 46 28 14 14 13C11 29 24 43 31 52C14 41 5 43 4 54C15 65 28 66 40 67C20 70 13 81 19 89C34 91 48 80 59 75Z"/> <path d="M56 70C38 56 21 33 14 17M47 70C28 63 14 56 6 54M48 75C32 83 25 87 20 88" fill="none" opacity=".65"/> <path d="M53 65C41 39 39 19 46 5C57 17 60 39 61 61Z" opacity=".75"/> </g> <g class="wing right" fill="url(#visitorRagged)" stroke="#858093" stroke-width=".9"> <path d="M82 66C99 43 112 37 130 42C126 56 115 63 106 68C123 65 135 72 132 82C118 89 103 82 92 77C108 91 108 103 98 107C85 102 80 88 78 77Z"/> <path d="M87 69C104 57 118 47 128 44M93 75C111 75 123 78 131 82M88 80C98 92 101 101 98 106" fill="none" opacity=".7"/> </g> <g class="tendril"><path d="M61 83C49 102 54 116 42 129" fill="none" stroke="#4d495d" stroke-width="2"/><path d="M83 84C97 102 91 117 104 128" fill="none" stroke="#4d495d" stroke-width="2"/><circle cx="41" cy="131" r="2" fill="#9b8291"/><circle cx="105" cy="130" r="2" fill="#9b8291"/></g> <circle cx="71" cy="69" r="34" fill="#a66d88" opacity=".13" filter="url(#visitorGlow)"/> <path d="M49 66C59 51 83 48 94 66C84 83 59 86 49 66Z" fill="#9b8796" stroke="#56495b" stroke-width="1.2"/> <g class="visitor-eye"><ellipse cx="72" cy="67" rx="14" ry="15" fill="url(#visitorIris)"/><ellipse cx="74" cy="67" rx="4.3" ry="12" fill="#080911"/><circle cx="78" cy="60" r="2.2" fill="#f0dce3" opacity=".7"/></g> <path d="M62 43Q73 37 85 43" fill="none" stroke="#c2a7b7" stroke-opacity=".25"/> <path d="M38 106l-7 8 11-2M103 111l8 6-2-10" fill="none" stroke="#746c81" stroke-width="1.2"/> </svg></button>';
   root.insertAdjacentHTML("afterbegin", '<svg id="retoyesVisitor__couch" viewBox="0 0 190 92" aria-hidden="true"><path d="M18 45Q18 31 32 31H158Q173 31 173 45V72H18Z" fill="#171a2b" stroke="#777184" stroke-width="2"/><path d="M27 39H163V65H27Z" fill="#28283a" stroke="#514d62" stroke-width="1.2"/><path d="M13 49H25V78H13ZM166 49H178V78H166Z" fill="#111522" stroke="#6b6578" stroke-width="2"/><path d="M24 72H168L176 88H17Z" fill="#101321" stroke="#5b5669" stroke-width="1.5"/><path d="M38 41Q48 35 59 41M132 41Q143 35 153 41" fill="none" stroke="#8d8190" stroke-opacity=".45"/></svg>');
   document.body.appendChild(root);
   const toggle=root.querySelector("#retoyesVisitor__toggle"), bubble=root.querySelector("#retoyesVisitor__bubble"), name=root.querySelector("#retoyesVisitor__name"), line=root.querySelector("#retoyesVisitor__line"), choices=root.querySelector("#retoyesVisitor__choices");
@@ -244,10 +258,26 @@
     const roll=Math.random();
     const mood=roll<.22?"happy":roll<.43?"sleepy":roll<.60?"irritated":roll<.78?"eerie":"shy";
     root.classList.add("mood-"+mood);
-    root.classList.remove("has-halo","has-flower");
+    root.classList.remove("has-halo","has-flower","flower-two","flower-three","halo-blue","halo-rose","halo-violet","halo-gold","halo-broken","halo-side","halo-tilted","halo-low","has-fast-flap","has-slow-flap");
     const accessory=Math.random();
-    if(accessory<.24)root.classList.add("has-halo");
-    else if(accessory<.46)root.classList.add("has-flower");
+    if(accessory<.28){
+      root.classList.add("has-halo");
+      const colors=["halo-gold","halo-blue","halo-rose","halo-violet"];
+      root.classList.add(colors[Math.floor(Math.random()*colors.length)]);
+      const placement=Math.random();
+      if(placement<.18)root.classList.add("halo-broken");
+      else if(placement<.38)root.classList.add("halo-side");
+      else if(placement<.58)root.classList.add("halo-tilted");
+      else if(placement<.72)root.classList.add("halo-low");
+    }else if(accessory<.58){
+      root.classList.add("has-flower");
+      const count=Math.random();
+      if(count<.38)root.classList.add("flower-two");
+      else if(count<.62)root.classList.add("flower-three");
+    }
+    const flap=Math.random();
+    if(flap<.22)root.classList.add("has-fast-flap");
+    else if(flap>.78)root.classList.add("has-slow-flap");
     window.clearTimeout(moodTimer);
     moodTimer=window.setTimeout(setMood,22000+Math.random()*26000);
   }
@@ -282,7 +312,17 @@
       showSecretTopic(event.detail.id);
     }
   });
-  toggle.setAttribute("aria-label",lines[lang()].aria); toggle.addEventListener("click",()=>{if(root.classList.contains("is-open"))root.classList.remove("is-open");else{open();refreshBubblePosition();}});
+  toggle.setAttribute("aria-label",lines[lang()].aria); toggle.addEventListener("click",()=>{
+    if(root.classList.contains("is-open")){root.classList.remove("is-open");return;}
+    const hasNewSecret=Boolean(nextSecretTopic());
+    const reluctance=root.dataset.scene==="resting"?.48:root.classList.contains("mood-eerie")?.38:root.classList.contains("mood-shy")?.34:.22;
+    if(!hasNewSecret && Math.random()<reluctance){
+      root.classList.add("is-avoiding");
+      window.setTimeout(()=>root.classList.remove("is-avoiding"),900);
+      return;
+    }
+    open();refreshBubblePosition();
+  });
   window.addEventListener("resize",refreshBubblePosition);
   root.querySelector("#retoyesVisitor__dismiss").addEventListener("click",()=>root.classList.remove("is-open"));
   window.addEventListener("languagechange",()=>{const t=lines[lang()];toggle.setAttribute("aria-label",t.aria);if(root.classList.contains("is-open")){name.textContent=t.name;line.textContent=t.hello;showChoices(currentQuestions(t),()=>showBaseTopics());}});
