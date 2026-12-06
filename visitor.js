@@ -361,9 +361,60 @@
     trace.title = trace.getAttribute("aria-label");
     const tracePositions = {"index.html":[83,24],"music.html":[9,68],"works.html":[76,73],"memories.html":[17,31],"friends.html":[51,82],"guestbook.html":[88,49]};
     const tracePosition = tracePositions[location.pathname.split("/").pop().toLowerCase()] || [83,24];
-    trace.style.cssText = "position:fixed;left:"+tracePosition[0]+"%;top:"+tracePosition[1]+"%;z-index:8;width:24px;height:24px;display:grid;place-items:center;color:rgba(201,184,205,.28);font:18px Georgia,serif;opacity:.72;cursor:help;transition:color .8s ease,opacity .8s ease,text-shadow .8s ease;user-select:none";
+    const traceX = document.documentElement.clientWidth * tracePosition[0] / 100;
+    const traceY = window.scrollY + window.innerHeight * tracePosition[1] / 100;
+    trace.style.cssText = "position:absolute;left:"+traceX+"px;top:"+traceY+"px;z-index:8;width:24px;height:24px;display:grid;place-items:center;color:rgba(201,184,205,.28);font:18px Georgia,serif;opacity:.72;cursor:pointer;transition:color .8s ease,opacity .8s ease,text-shadow .8s ease;user-select:none";
+    trace.setAttribute("role","button");
+    trace.setAttribute("tabindex","0");
     trace.addEventListener("pointerenter",()=>{trace.style.color="rgba(220,202,222,.78)";trace.style.opacity="1";trace.style.textShadow="0 0 12px rgba(183,150,196,.32)";});
     trace.addEventListener("pointerleave",()=>{trace.style.color="rgba(201,184,205,.28)";trace.style.opacity=".72";trace.style.textShadow="none";});
+    const discoverTrace = () => {
+      if(trace.dataset.discovered==="1")return;
+      trace.dataset.discovered="1";
+      const traceRect=trace.getBoundingClientRect();
+      const pageX=window.scrollX+traceRect.left+traceRect.width/2;
+      const pageY=window.scrollY+traceRect.top+traceRect.height/2;
+      const rift=document.createElement("div");
+      rift.setAttribute("aria-hidden","true");
+      rift.style.cssText="position:absolute;left:"+(pageX-31)+"px;top:"+(pageY+3)+"px;width:62px;height:23px;z-index:7;pointer-events:none;border:1px solid rgba(181,157,207,.78);border-radius:50%;background:radial-gradient(ellipse,rgba(151,116,190,.32),rgba(37,29,56,.12) 48%,transparent 72%);box-shadow:0 0 18px rgba(147,117,185,.42),inset 0 0 12px rgba(181,157,207,.3);transform:scaleX(.08) scaleY(.55);animation:retoyes-trace-rift 1.35s ease-out forwards";
+      document.body.appendChild(rift);
+      if(!document.getElementById("retoyes-trace-rift-style")){
+        const style=document.createElement("style");style.id="retoyes-trace-rift-style";
+        style.textContent="@keyframes retoyes-trace-rift{0%{opacity:0;transform:scaleX(.08) scaleY(.55)}24%{opacity:1;transform:scaleX(1.12) scaleY(1.2)}65%{opacity:.85;transform:scaleX(1) scaleY(.8)}100%{opacity:0;transform:scaleX(.12) scaleY(.3) translateY(8px)}}";
+        document.head.appendChild(style);
+      }
+      const wasAway=root.classList.contains("is-away");
+      const oldX=parseFloat(root.style.left)||0,oldY=parseFloat(root.style.top)||0;
+      root.classList.remove("is-away","is-hidden","is-portal-out");
+      root.dataset.scene="observing";
+      root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-decoding","scene-collecting");
+      root.classList.add("scene-observing");
+      root.classList.remove("place-left","place-right","place-left-low","place-right-high");
+      root.classList.add(pageX<window.scrollX+window.innerWidth/2?"place-left":"place-right");
+      updateBubbleSide();
+      moveToPoint(pageX-48,pageY-116,"portal");
+      window.setTimeout(()=>{
+        name.textContent=lines[lang()].name;
+        line.textContent=lang()==="en"?"You found it. Thank you for noticing. I thought it had been lost.":lang()==="uk"?"Ти знайшов це. Дякую, що помітив. Я думав, воно вже загубилося.":"Ты нашёл это. Спасибо, что заметил. Я думал, оно уже потерялось.";
+        choices.replaceChildren();
+        root.classList.add("is-open","is-whisper");
+        refreshBubblePosition();
+        window.clearTimeout(selfTalkVisibleTimer);
+        selfTalkVisibleTimer=window.setTimeout(()=>{
+          root.classList.remove("is-open","is-whisper");
+          if(wasAway){root.classList.add("is-away");root.dataset.scene="away";}
+          else moveToPoint(oldX,oldY,"flight");
+        },7500);
+      },1150);
+      if(life&&typeof life.clearTrace==="function")life.clearTrace();
+      trace.style.pointerEvents="none";
+      trace.style.transition="opacity .8s ease,transform .8s ease";
+      trace.style.opacity="0";
+      trace.style.transform="scale(.2) rotate(45deg)";
+      window.setTimeout(()=>{trace.remove();rift.remove();},1500);
+    };
+    trace.addEventListener("click",discoverTrace);
+    trace.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();discoverTrace();}});
     document.body.appendChild(trace);
   }
   function langIndex(){return document.documentElement.lang==="uk"?1:document.documentElement.lang==="en"?2:0;}
