@@ -55,6 +55,12 @@
     
     "#retoyesVisitor.scene-resting #retoyesVisitor__toggle,#retoyesVisitor.scene-sleeping #retoyesVisitor__toggle{position:absolute;left:28px;bottom:22px;width:96px;height:103px}",
     "#retoyesVisitor.scene-sleeping .visitor-eye{animation:visitor-sleep-eye 3.8s ease-in-out infinite}",
+    "#retoyesVisitor.scene-sleeping.is-sleep-glance .visitor-eye{animation:visitor-sleep-glance 1.65s ease-in-out both}",
+    "#retoyesVisitor.scene-sleeping.is-sleep-glance .visitor-eye-look{animation:visitor-sleep-look 1.65s ease-in-out both}",
+    "#retoyesVisitor.scene-sleeping.is-sleep-shifting #retoyesVisitor__toggle{animation:visitor-sleep-shift 1.7s ease-in-out}",
+    "@keyframes visitor-sleep-glance{0%,100%{transform:scaleY(.12)}18%,55%{transform:scaleY(.82)}72%{transform:scaleY(.48)}}",
+    "@keyframes visitor-sleep-look{0%,100%{transform:translate(0,0)}24%,58%{transform:translate(5px,-1px)}78%{transform:translate(1px,0)}}",
+    "@keyframes visitor-sleep-shift{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-3px) rotate(-4deg)}70%{transform:translateY(1px) rotate(2deg)}}",
     "@keyframes visitor-sleep-eye{0%,70%,100%{transform:scaleY(.12)}82%{transform:scaleY(.2)}}",
     "#retoyesVisitor.scene-floating #retoyesVisitor__toggle{animation:visitor-hover 4.8s ease-in-out infinite}",
     "#retoyesVisitor.scene-observing #retoyesVisitor__toggle{animation:visitor-peek 5.5s ease-in-out infinite}",
@@ -954,7 +960,29 @@
     if(!root.contains(event.target))lastOutsidePointerActivity=Date.now();
     if(root.contains(event.target)&&Math.hypot(cursorX-petStartX,cursorY-petStartY)>34)window.clearTimeout(cursorPetTimer);
   },{passive:true});
-  toggle.addEventListener("pointerenter",()=>{
+  toggle.addEventListener("pointerenter",(event)=>{
+    if(root.dataset.scene==="sleeping"&&currentContext!=="door"){
+      window.clearTimeout(cursorHoverTimer);
+      window.clearTimeout(cursorPetTimer);
+      cursorHoverTriggered=false;
+      root.classList.remove("is-sleep-glance");
+      void root.offsetWidth;
+      root.classList.add("is-sleep-glance");
+      window.setTimeout(()=>root.classList.remove("is-sleep-glance"),1900);
+      if(Math.random()<.28){
+        window.setTimeout(()=>{
+          if(root.dataset.scene!=="sleeping"||document.hidden||root.classList.contains("is-open"))return;
+          const rect=root.getBoundingClientRect();
+          const away=event.clientX<(rect.left+rect.right)/2?1:-1;
+          const x=window.scrollX+rect.left+away*34;
+          const y=window.scrollY+rect.top+5;
+          root.classList.add("is-sleep-shifting");
+          moveToPoint(x,y,"dodge");
+          window.setTimeout(()=>root.classList.remove("is-sleep-shifting"),1800);
+        },1050);
+      }
+      return;
+    }
     if(Date.now()-lastOutsidePointerActivity>45000){
       root.classList.add("is-cursor-noticed");
       window.setTimeout(()=>root.classList.remove("is-cursor-noticed"),800);
