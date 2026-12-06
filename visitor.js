@@ -191,7 +191,131 @@
     const back=document.createElement("button");back.type="button";back.textContent=askLabel();back.addEventListener("click",()=>showBaseTopics());choices.appendChild(back);
     refreshBubblePosition();
   }
-  function showChoices(items, onBack){
+
+  const continuationDialogue = {
+    ru:{
+      who:{choices:["Ты помнишь, кем был?","Тебе нравится это имя?","Ты хочешь отсюда уйти?"],replies:[
+        ["Иногда. Но воспоминания приходят без начала и заканчиваются раньше, чем я успеваю понять.","Был один голос… кажется, он знал меня лучше, чем я сам.","Помню ощущение, будто однажды очень долго кого-то ждал."],
+        ["Оно ничего не требует от меня. Это уже неплохо.","Не уверен. Оно просто осталось, когда остальные слова исчезли.","Может, настоящее имя звучало бы слишком знакомо."],
+        ["Иногда. А иногда мне кажется, что я уже вышел, просто не заметил.","Не знаю, что находится снаружи. Здесь хотя бы знакомая тишина.","Если найду дорогу, возможно, сначала просто постою у порога."]
+      ]},
+      doing:{choices:["Ты часто так занимаешься?","Тебе не одиноко?","Можно к тебе присоединиться?"],replies:[
+        ["Когда вспоминаю. А вспоминаю я не всегда вовремя.","Достаточно часто, чтобы это стало привычкой.","Здесь время не очень подходит для расписаний."],
+        ["Бывает. Но тишина неплохой собеседник.","Не всегда. Иногда кто-то появляется именно тогда, когда нужно.","Одиночество здесь странное: вокруг никого, но пусто не бывает."],
+        ["Можно. Только не обещаю, что мы будем делать что-то понятное.","Конечно. Но если я внезапно исчезну, не принимай на свой счёт.","Можешь. Только смотри под ноги — некоторые места здесь ненадёжны."]
+      ]},
+      door:{choices:["Ты сам проходил через неё?","Что будет, если открыть её?","Почему ты её опасаешься?"],replies:[
+        ["Однажды. Или мне приснилось, что проходил.","Я помню ручку. А вот что было за ней — нет.","Не уверен, что это был именно этот раз."],
+        ["Зависит от того, кто спрашивает. И от того, что он оставил позади.","Может быть, другая комната. Может, ответ. Может, ничего.","Двери редко обещают то, что действительно находится за ними."],
+        ["Я не боюсь. Просто стараюсь не тревожить то, что умеет ждать.","Она иногда открывается не в ту сторону.","Некоторые двери лучше сначала выслушать."]
+      ]},
+      about:{choices:["Ты давно здесь?","Что тебе здесь нравится?","Чего тебе не хватает?"],replies:[
+        ["Достаточно давно, чтобы перестать считать. Недостаточно, чтобы привыкнуть.","Кажется, я пришёл ещё до того, как здесь стало тихо.","Время здесь оставляет следы, но не даты."],
+        ["Моменты, когда всё замирает. Даже пыль будто слушает.","Свет из-под двери. Он никогда не стоит на месте.","То, что это место не пытается казаться уютным."],
+        ["Наверное, обычного разговора. Без загадок хотя бы пару минут.","Чьего-нибудь голоса, который я смог бы узнать.","Я бы сказал — памяти. Но не уверен, что это правда."]
+      ]},
+      place:{choices:["Почему место кажется пустым?","Здесь кто-нибудь ещё бывает?","Ты знаешь, что находится дальше?"],replies:[
+        ["Может, оно просто ждёт, пока кто-нибудь вернёт сюда звуки.","Пустота — это не всегда отсутствие. Иногда это ожидание.","Здесь вещи исчезают тише, чем появляются."],
+        ["Иногда мне кажется, что кто-то только что вышел из соседней комнаты.","Бывает. Но мы редко встречаемся одновременно.","Я слышал шаги. Они не всегда принадлежат тем, у кого есть ноги."],
+        ["Есть несколько направлений. Ни одно не хочет называться выходом.","Дальше — понятие относительное.","Я бы показал, но маршрут каждый раз немного другой."]
+      ]},
+      casual:{choices:["О чём ты думаешь?","Ты умеешь шутить?","Что-нибудь необычное сегодня случилось?"],replies:[
+        ["Пытался вспомнить мелодию. Остался только последний звук.","О том, почему люди всегда ищут выключатель в незнакомой комнате.","Сейчас — о том, сколько времени ты уже со мной разговариваешь."],
+        ["Конечно. Просто мои шутки обычно приходят без объяснения.","Однажды я рассмешил стену. Она до сих пор трескается.","Могу, но боюсь, здесь смех слишком хорошо слышно."],
+        ["Один коридор сегодня оказался короче, чем вчера.","Я видел тень, которая опоздала за своим человеком.","Кто-то оставил здесь запах дождя. Хотя дождя не было."]
+      ]}
+    },
+    uk:{
+      who:{choices:["Ти пам’ятаєш, ким був?","Тобі подобається це ім’я?","Ти хочеш звідси піти?"],replies:[
+        ["Іноді. Але спогади приходять без початку й закінчуються раніше, ніж я встигаю щось зрозуміти.","Був один голос… здається, він знав мене краще, ніж я сам.","Пам’ятаю відчуття, ніби колись дуже довго на когось чекав."],
+        ["Воно нічого від мене не вимагає. Це вже непогано.","Не впевнений. Воно просто залишилося, коли інші слова зникли.","Можливо, справжнє ім’я звучало б надто знайомо."],
+        ["Іноді. А іноді мені здається, що я вже вийшов, просто не помітив.","Не знаю, що знаходиться зовні. Тут хоча б знайома тиша.","Якщо знайду дорогу, можливо, спершу просто постою на порозі."]
+      ]},
+      doing:{choices:["Ти часто цим займаєшся?","Тобі не самотньо?","Можна до тебе приєднатися?"],replies:[
+        ["Коли згадую. А згадую я не завжди вчасно.","Досить часто, щоб це стало звичкою.","Тут час не дуже підходить для розкладів."],
+        ["Буває. Але тиша — непоганий співрозмовник.","Не завжди. Іноді хтось з’являється саме тоді, коли потрібно.","Самотність тут дивна: навколо нікого, але порожньо не буває."],
+        ["Можна. Тільки не обіцяю, що ми робитимемо щось зрозуміле.","Звісно. Але якщо я раптом зникну, не сприймай це на свій рахунок.","Можеш. Тільки дивись під ноги — деякі місця тут ненадійні."]
+      ]},
+      door:{choices:["Ти сам проходив крізь неї?","Що буде, якщо її відчинити?","Чому ти її остерігаєшся?"],replies:[
+        ["Одного разу. Або мені наснилося, що проходив.","Я пам’ятаю ручку. А ось що було за нею — ні.","Не впевнений, що це був саме цей раз."],
+        ["Залежить від того, хто питає. І від того, що він залишив позаду.","Можливо, інша кімната. Можливо, відповідь. А може, нічого.","Двері рідко обіцяють те, що насправді за ними знаходиться."],
+        ["Я не боюся. Просто намагаюся не турбувати те, що вміє чекати.","Іноді вона відчиняється не в той бік.","Деякі двері краще спершу вислухати."]
+      ]},
+      about:{choices:["Ти давно тут?","Що тобі тут подобається?","Чого тобі бракує?"],replies:[
+        ["Достатньо давно, щоб перестати рахувати. Недостатньо, щоб звикнути.","Здається, я прийшов ще до того, як тут стало тихо.","Час тут залишає сліди, але не дати."],
+        ["Моменти, коли все завмирає. Навіть пил ніби слухає.","Світло з-під дверей. Воно ніколи не стоїть на місці.","Те, що це місце не намагається здаватися затишним."],
+        ["Мабуть, звичайної розмови. Без загадок хоча б кілька хвилин.","Чийогось голосу, який я зміг би впізнати.","Я б сказав — пам’яті. Але не впевнений, що це правда."]
+      ]},
+      place:{choices:["Чому це місце здається порожнім?","Тут буває ще хтось?","Ти знаєш, що знаходиться далі?"],replies:[
+        ["Можливо, воно просто чекає, поки хтось поверне сюди звуки.","Порожнеча — це не завжди відсутність. Іноді це очікування.","Тут речі зникають тихіше, ніж з’являються."],
+        ["Іноді мені здається, що хтось щойно вийшов із сусідньої кімнати.","Буває. Але ми рідко зустрічаємося одночасно.","Я чув кроки. Вони не завжди належать тим, у кого є ноги."],
+        ["Є кілька напрямків. Жоден не хоче називатися виходом.","Далі — поняття відносне.","Я б показав, але маршрут щоразу трохи інший."]
+      ]},
+      casual:{choices:["Про що ти думаєш?","Ти вмієш жартувати?","Сьогодні сталося щось незвичайне?"],replies:[
+        ["Намагався згадати мелодію. Залишився лише останній звук.","Про те, чому люди завжди шукають вимикач у незнайомій кімнаті.","Зараз — про те, скільки часу ти вже зі мною розмовляєш."],
+        ["Звісно. Просто мої жарти зазвичай приходять без пояснень.","Одного разу я розсмішив стіну. Вона досі тріскається.","Можу, але боюся, тут сміх надто добре чути."],
+        ["Один коридор сьогодні виявився коротшим, ніж учора.","Я бачив тінь, яка запізнилася за своєю людиною.","Хтось залишив тут запах дощу. Хоча дощу не було."]
+      ]}
+    },
+    en:{
+      who:{choices:["Do you remember who you were?","Do you like that name?","Do you want to leave this place?"],replies:[
+        ["Sometimes. But memories arrive without beginnings and end before I can understand them.","There was a voice… I think it knew me better than I knew myself.","I remember feeling as if I had waited for someone for a very long time."],
+        ["It asks nothing of me. That is already something.","I’m not sure. It simply stayed after the other words disappeared.","Perhaps my real name would sound too familiar."],
+        ["Sometimes. Other times I think I already left and simply didn’t notice.","I don’t know what’s outside. At least the silence here is familiar.","If I find the way, perhaps I’ll just stand at the threshold for a while."]
+      ]},
+      doing:{choices:["Do you do this often?","Don’t you get lonely?","Can I join you?"],replies:[
+        ["Whenever I remember. I don’t always remember at the right time.","Often enough for it to become a habit.","Time here isn’t very good for keeping schedules."],
+        ["Sometimes. But silence makes decent company.","Not always. Someone tends to appear just when they’re needed.","Loneliness is strange here: nobody around, yet it never feels empty."],
+        ["You can. I can’t promise we’ll do anything sensible, though.","Of course. Just don’t take it personally if I suddenly disappear.","You may. Watch your step — some places here are unreliable."]
+      ]},
+      door:{choices:["Have you ever gone through it?","What happens if it opens?","Why are you wary of it?"],replies:[
+        ["Once. Or perhaps I dreamed that I did.","I remember the handle. What was beyond it, not so much.","I’m not sure it was this particular time."],
+        ["Depends on who is asking. And what they left behind.","Another room, perhaps. An answer. Or nothing at all.","Doors rarely promise what is actually waiting behind them."],
+        ["I’m not afraid. I simply try not to disturb things that know how to wait.","Sometimes it opens the wrong way.","Some doors are better listened to before they’re opened."]
+      ]},
+      about:{choices:["Have you been here long?","What do you like about this place?","What do you miss?"],replies:[
+        ["Long enough to stop counting. Not long enough to get used to it.","I think I arrived before this place became quiet.","Time leaves traces here, but never dates."],
+        ["The moments when everything goes still. Even the dust seems to listen.","The light beneath the door. It never stays quite the same.","That this place doesn’t try too hard to feel welcoming."],
+        ["An ordinary conversation, perhaps. A few minutes without riddles.","A voice I could recognise.","I would say my memories. But I’m not sure that’s true."]
+      ]},
+      place:{choices:["Why does this place feel empty?","Does anyone else come here?","Do you know what lies further on?"],replies:[
+        ["Perhaps it’s waiting for someone to bring the sounds back.","Empty doesn’t always mean absent. Sometimes it means waiting.","Things disappear here more quietly than they arrive."],
+        ["Sometimes I think someone has just left the room next door.","Occasionally. We rarely seem to arrive at the same time.","I’ve heard footsteps. They don’t always belong to things with feet."],
+        ["There are several directions. None of them wants to be called an exit.","Further is a rather relative idea here.","I would show you, but the route changes a little each time."]
+      ]},
+      casual:{choices:["What are you thinking about?","Can you tell a joke?","Has anything unusual happened today?"],replies:[
+        ["I was trying to remember a melody. Only the last note remains.","Why people always look for a light switch in an unfamiliar room.","Right now? How long you’ve been talking to me."],
+        ["Of course. My jokes simply tend to arrive without explanations.","I once made a wall laugh. It’s still cracking up.","I can, but laughter carries rather well here."],
+        ["One corridor was shorter today than it was yesterday.","I saw a shadow arrive late to meet its person.","Someone left the smell of rain here. It never rained."]
+      ]}
+    }
+  };
+  function showDialogueContinuation(language,kind,onBack){
+    const data=continuationDialogue[language][kind];
+    if(!data)return false;
+    choices.replaceChildren();
+    data.choices.forEach((label,index)=>{
+      const b=document.createElement("button");b.type="button";b.textContent=label;
+      b.addEventListener("click",()=>{
+        line.textContent=pickOutfitLine(data.replies[index]);
+        choices.replaceChildren();
+        const again=document.createElement("button");again.type="button";
+        again.textContent=language==="en"?"Keep talking":language==="uk"?"Ще поговоримо":"Ещё поговорим";
+        again.addEventListener("click",()=>showDialogueContinuation(language,kind,onBack));
+        const back=document.createElement("button");back.type="button";
+        back.textContent=language==="en"?"Back to topics":language==="uk"?"До тем":"К темам";
+        back.addEventListener("click",onBack);
+        choices.append(again,back);refreshBubblePosition();
+      });
+      choices.appendChild(b);
+    });
+    const back=document.createElement("button");back.type="button";
+    back.textContent=language==="en"?"Back":"Назад";
+    back.addEventListener("click",onBack);choices.appendChild(back);
+    refreshBubblePosition();return true;
+  }
+
+  function showChoices(items, onBack, continuationKind){
     choices.replaceChildren();
     items.forEach((item)=>{
       const b=document.createElement("button"); b.type="button"; b.textContent=item[0];
@@ -226,7 +350,7 @@
             door:["It leads somewhere you have looked before. Though perhaps that was another door.","I could tell you what’s behind it, but I wouldn’t want to ruin its reputation.","Sometimes I think the door is waiting not for someone who can open it, but for someone who remembers why."]
           }
         };
-        if(item[0]===whoQuestion)reply=pickOutfitLine(extraReplies[language].who);
+        if(item[0]===whoQuestion){reply=pickOutfitLine(extraReplies[language].who);}
         if(item[0]===doorQuestion)reply=pickOutfitLine(extraReplies[language].door);
         const doingQuestion=language==="en"?"What are you doing here?":language==="uk"?"Що ти тут робиш?":"Что ты здесь делаешь?";
         if(item[0]===doingQuestion){
@@ -244,6 +368,8 @@
         else if(interactionCount>=5 && Math.random()<.45) reply=irritation[0][Math.floor(Math.random()*irritation[0].length)];
         line.textContent=reply; choices.replaceChildren();
         if(outfit){showOutfitFollowup(language,outfit);return;}
+        const mainKind=item[0]===whoQuestion?"who":item[0]===doingQuestion?"doing":item[0]===doorQuestion?"door":continuationKind;
+        if(mainKind && showDialogueContinuation(language,mainKind,onBack))return;
         const back=document.createElement("button"); back.type="button"; back.textContent=askLabel();
         back.addEventListener("click",()=>onBack()); choices.appendChild(back);
       });
@@ -276,7 +402,7 @@
       b.textContent=topic[0];
       b.addEventListener("click",()=>{
         line.textContent=topic[1];
-        showChoices([[topic[2],topic[3]],[topic[4],topic[5]]],()=>showAlternativeTopics());
+        showChoices([[topic[2],topic[3]],[topic[4],topic[5]]],()=>showAlternativeTopics(),["about","place","casual"][t.topics.indexOf(topic)]);
         const back=document.createElement("button");
         back.type="button";
         back.textContent=t.other;
