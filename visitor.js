@@ -371,47 +371,34 @@
     const discoverTrace = () => {
       if(trace.dataset.discovered==="1")return;
       trace.dataset.discovered="1";
-      const traceRect=trace.getBoundingClientRect();
-      const pageX=window.scrollX+traceRect.left+traceRect.width/2;
-      const pageY=window.scrollY+traceRect.top+traceRect.height/2;
+      const rect=trace.getBoundingClientRect();
+      const pageX=window.scrollX+rect.left+rect.width/2;
+      const pageY=window.scrollY+rect.top+rect.height/2;
       const rift=document.createElement("div");
       rift.setAttribute("aria-hidden","true");
-      rift.style.cssText="position:absolute;left:"+(pageX-31)+"px;top:"+(pageY+3)+"px;width:62px;height:23px;z-index:7;pointer-events:none;border:1px solid rgba(181,157,207,.78);border-radius:50%;background:radial-gradient(ellipse,rgba(151,116,190,.32),rgba(37,29,56,.12) 48%,transparent 72%);box-shadow:0 0 18px rgba(147,117,185,.42),inset 0 0 12px rgba(181,157,207,.3);transform:scaleX(.08) scaleY(.55);animation:retoyes-trace-rift 1.35s ease-out forwards";
+      rift.style.cssText="position:absolute;left:"+(pageX-32)+"px;top:"+(pageY+4)+"px;width:64px;height:24px;z-index:7;pointer-events:none;border:1px solid rgba(181,157,207,.82);border-radius:50%;background:radial-gradient(ellipse,rgba(151,116,190,.42),rgba(37,29,56,.18) 52%,transparent 74%);box-shadow:0 0 20px rgba(147,117,185,.5),inset 0 0 14px rgba(181,157,207,.35);transform:scaleX(.08) scaleY(.25);animation:retoyes-trace-rift 2.25s ease-in-out forwards";
       document.body.appendChild(rift);
       if(!document.getElementById("retoyes-trace-rift-style")){
-        const style=document.createElement("style");style.id="retoyes-trace-rift-style";
-        style.textContent="@keyframes retoyes-trace-rift{0%{opacity:0;transform:scaleX(.08) scaleY(.55)}24%{opacity:1;transform:scaleX(1.12) scaleY(1.2)}65%{opacity:.85;transform:scaleX(1) scaleY(.8)}100%{opacity:0;transform:scaleX(.12) scaleY(.3) translateY(8px)}}";
+        const style=document.createElement("style");
+        style.id="retoyes-trace-rift-style";
+        style.textContent="@keyframes retoyes-trace-rift{0%{opacity:0;transform:scaleX(.08) scaleY(.25)}18%{opacity:1;transform:scaleX(1.12) scaleY(1.15)}42%{opacity:.95;transform:scaleX(1) scaleY(.8)}76%{opacity:.8;transform:scaleX(.82) scaleY(.5)}100%{opacity:0;transform:scaleX(.05) scaleY(.12)}}@keyframes retoyes-trace-vanish{0%{opacity:1;transform:translateY(0) scale(1) rotate(0)}45%{opacity:.9;transform:translateY(5px) scale(.55) rotate(18deg)}100%{opacity:0;transform:translateY(12px) scale(.04) rotate(75deg)}}@keyframes retoyes-trace-whisper{0%{opacity:0;transform:translate(-50%,5px);filter:blur(3px)}25%{opacity:.82;transform:translate(-50%,0);filter:blur(0)}75%{opacity:.72}100%{opacity:0;transform:translate(-50%,-8px);filter:blur(2px)}}";
         document.head.appendChild(style);
       }
-      const wasAway=root.classList.contains("is-away");
-      const oldX=parseFloat(root.style.left)||0,oldY=parseFloat(root.style.top)||0;
-      root.classList.remove("is-away","is-hidden","is-portal-out");
-      root.dataset.scene="observing";
-      root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-decoding","scene-collecting");
-      root.classList.add("scene-observing");
-      root.classList.remove("place-left","place-right","place-left-low","place-right-high");
-      root.classList.add(pageX<window.scrollX+window.innerWidth/2?"place-left":"place-right");
-      updateBubbleSide();
-      moveToPoint(pageX-48,pageY-116,"portal");
-      window.setTimeout(()=>{
-        name.textContent=lines[lang()].name;
-        line.textContent=lang()==="en"?"You found it. Thank you for noticing. I thought it had been lost.":lang()==="uk"?"Ти знайшов це. Дякую, що помітив. Я думав, воно вже загубилося.":"Ты нашёл это. Спасибо, что заметил. Я думал, оно уже потерялось.";
-        choices.replaceChildren();
-        root.classList.add("is-open","is-whisper");
-        refreshBubblePosition();
-        window.clearTimeout(selfTalkVisibleTimer);
-        selfTalkVisibleTimer=window.setTimeout(()=>{
-          root.classList.remove("is-open","is-whisper");
-          if(wasAway){root.classList.add("is-away");root.dataset.scene="away";}
-          else moveToPoint(oldX,oldY,"flight");
-        },7500);
-      },1150);
-      if(life&&typeof life.clearTrace==="function")life.clearTrace();
+      const thanks={
+        ru:["Тихое «спасибо»…","Я рад, что ты заметил.","О, ты нашёл. Спасибо.","Я сохраню это. Спасибо тебе.","До следующей встречи… спасибо."],
+        uk:["Тихе «дякую»…","Я радий, що ти помітив.","О, ти знайшов. Дякую.","Я збережу це. Дякую тобі.","До наступної зустрічі… дякую."],
+        en:["A quiet “thank you”…","I’m glad you noticed.","Oh, you found it. Thank you.","I’ll keep this. Thank you.","Until we meet again… thank you."]
+      };
+      const whisper=document.createElement("span");
+      whisper.setAttribute("aria-hidden","true");
+      whisper.textContent=thanks[lang()][Math.floor(Math.random()*thanks[lang()].length)];
+      whisper.style.cssText="position:absolute;left:"+pageX+"px;top:"+(pageY-22)+"px;z-index:9;pointer-events:none;white-space:nowrap;color:rgba(216,202,226,.78);font:italic 11px Georgia,serif;letter-spacing:.4px;text-shadow:0 0 10px rgba(163,132,190,.45);animation:retoyes-trace-whisper 2.2s ease-out forwards";
+      document.body.appendChild(whisper);
       trace.style.pointerEvents="none";
-      trace.style.transition="opacity .8s ease,transform .8s ease";
-      trace.style.opacity="0";
-      trace.style.transform="scale(.2) rotate(45deg)";
-      window.setTimeout(()=>{trace.remove();rift.remove();},1500);
+      trace.style.animation="retoyes-trace-vanish .72s cubic-bezier(.3,.7,.2,1) forwards";
+      if(life&&typeof life.clearTrace==="function")life.clearTrace();
+      window.setTimeout(()=>trace.remove(),760);
+      window.setTimeout(()=>{rift.remove();whisper.remove();},2300);
     };
     trace.addEventListener("click",discoverTrace);
     trace.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();discoverTrace();}});
