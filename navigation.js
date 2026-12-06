@@ -33,6 +33,7 @@
       const target = destinationFrom(link);
       if (!target) return;
       event.preventDefault();
+      try { sessionStorage.setItem("retoyes_visitor_arrival", target); } catch (error) {}
       if (visitor.classList.contains("is-away") || visitor.classList.contains("is-open") ||
           window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         life.travelTo(target);
