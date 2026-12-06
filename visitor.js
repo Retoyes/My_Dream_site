@@ -227,6 +227,12 @@
         ["Я хотел что-то написать. Уже забыл что.", "Я хотів щось написати. Уже забув що.", "I wanted to write something. I've forgotten what."]
       ]
     };
+    if (!document.getElementById("retoyes-note-code-style")) {
+      const style = document.createElement("style");
+      style.id = "retoyes-note-code-style";
+      style.textContent = "@keyframes retoyes-note-code{0%{opacity:0;transform:translateY(5px);clip-path:inset(0 100% 0 0)}35%{opacity:.9;clip-path:inset(0 0 0 0)}100%{opacity:0;transform:translateY(-13px);clip-path:inset(0 0 100% 0)}}";
+      document.head.appendChild(style);
+    }
     const languageIndex = () => document.documentElement.lang === "uk" ? 1 : document.documentElement.lang === "en" ? 2 : 0;
     const readNotes = () => { try { return JSON.parse(localStorage.getItem(noteKey) || "{}"); } catch (error) { return {}; } };
     const drawNote = (entry, animate = false) => {
@@ -237,6 +243,33 @@
       paper.style.cssText = "position:fixed;z-index:24;left:"+Math.max(4,Math.min(82,entry.x ?? 68))+"%;top:"+Math.max(8,Math.min(78,entry.y ?? 28))+"%;width:clamp(126px,15vw,174px);min-height:76px;padding:15px 13px 12px;background:linear-gradient(138deg,#e6ddc7 0%,#d5cbb5 72%,#c9bea8 100%);color:#393342;box-shadow:2px 5px 13px rgba(0,0,0,.34),inset 0 0 17px rgba(94,75,66,.12);border:1px solid rgba(83,70,65,.28);transform:rotate(-2.4deg);font:13px/1.45 'Segoe Print','Comic Sans MS',cursive;opacity:0;transition:opacity .7s ease;pointer-events:auto;overflow-wrap:anywhere";
       paper.innerHTML = '<span aria-hidden="true" style="position:absolute;left:50%;top:-5px;width:35px;height:9px;transform:translateX(-50%) rotate(-3deg);background:rgba(157,139,119,.42);box-shadow:0 1px 2px rgba(0,0,0,.12)"></span><span class="retoyes-note-text"></span>';
       document.body.appendChild(paper);
+      let dissolveTimer = null;
+      let dissolved = false;
+      const startDissolve = () => {
+        if (dissolved || dissolveTimer) return;
+        dissolveTimer = window.setTimeout(() => {
+          if (dissolved || !paper.isConnected) return;
+          dissolved = true;
+          paper.style.pointerEvents = "none";
+          paper.style.transition = "opacity 1.25s ease,transform 1.25s ease,filter 1.25s ease";
+          paper.style.opacity = "0";
+          paper.style.transform = "translateY(-12px) rotate(-5deg) scale(.94)";
+          paper.style.filter = "blur(3px)";
+          const code = document.createElement("span");
+          code.setAttribute("aria-hidden", "true");
+          code.textContent = Array.from({length: 34}, () => "01<>/[]{}*"[Math.floor(Math.random() * 9)]).join(" ");
+          code.style.cssText = "position:absolute;inset:5px;overflow:hidden;color:#5b667b;font:10px/1.7 monospace;letter-spacing:2px;opacity:.85;pointer-events:none;animation:retoyes-note-code 1.25s ease forwards";
+          paper.appendChild(code);
+          window.setTimeout(() => paper.remove(), 1350);
+        }, 3500);
+      };
+      paper.addEventListener("pointerenter", startDissolve);
+      paper.addEventListener("pointerleave", () => {
+        if (!dissolved && dissolveTimer) {
+          window.clearTimeout(dissolveTimer);
+          dissolveTimer = null;
+        }
+      });
       const target = paper.querySelector(".retoyes-note-text");
       const full = entry.text || "";
       if (!animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
