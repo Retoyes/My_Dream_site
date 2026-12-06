@@ -21,8 +21,9 @@
     "@keyframes visitor-activity-float{0%,100%{translate:0 0}50%{translate:0 -7px}}",
     "@keyframes visitor-prop-bob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -4px;rotate:2deg}}",
     "#retoyesVisitor.scene-small:not(.scene-resting) #retoyesVisitor__toggle{width:78px;height:84px}",
-    "#retoyesVisitor__couch{display:none;position:absolute;left:0;bottom:0;width:184px;height:88px;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42))}",
-    "#retoyesVisitor.scene-resting #retoyesVisitor__couch,#retoyesVisitor.scene-sleeping #retoyesVisitor__couch{display:block}",
+    "#retoyesVisitor__couch{display:block;position:absolute;left:0;bottom:0;width:184px;height:88px;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42));opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity 1.1s ease,transform 1.1s ease,visibility 1.1s}",
+    "#retoyesVisitor.scene-resting #retoyesVisitor__couch,#retoyesVisitor.scene-sleeping #retoyesVisitor__couch{opacity:1;visibility:visible;transform:translateY(0)}",
+    
     "#retoyesVisitor.scene-resting #retoyesVisitor__toggle,#retoyesVisitor.scene-sleeping #retoyesVisitor__toggle{position:absolute;left:28px;bottom:22px;width:96px;height:103px}",
     "#retoyesVisitor.scene-sleeping .visitor-eye{animation:visitor-sleep-eye 3.8s ease-in-out infinite}",
     "@keyframes visitor-sleep-eye{0%,70%,100%{transform:scaleY(.12)}82%{transform:scaleY(.2)}}",
@@ -576,6 +577,7 @@
     window.clearTimeout(sceneTimer);
     sceneTimer=window.setTimeout(()=>{
       if(currentContext==="door"||document.hidden||root.classList.contains("is-open")){scheduleScene();return;}
+      if(root.dataset.scene==="sleeping"){placeScene("resting");scheduleScene();return;}
       if(Math.random()<.13){
         root.classList.add("is-hidden");
         sceneTimer=window.setTimeout(()=>{placeScene(chooseScene());scheduleScene();},18000+Math.random()*16000);
@@ -620,7 +622,7 @@
   function scheduleSelfTalk(){
     window.clearTimeout(selfTalkTimer);
     selfTalkTimer=window.setTimeout(()=>{
-      const unavailable=currentContext==="door"||document.hidden||!greeted||root.classList.contains("is-open")||Date.now()-lastVisitorInteraction<65000;
+      const unavailable=currentContext==="door"||document.hidden||!greeted||root.dataset.scene==="sleeping"||root.classList.contains("is-open")||Date.now()-lastVisitorInteraction<65000;
       if(unavailable){scheduleSelfTalk();return;}
       const scene=root.dataset.scene||"floating";
       const options=selfTalkLines[lang()][scene]||selfTalkLines[lang()].floating;
@@ -699,7 +701,7 @@
   function scheduleIndependentMove(){
     window.clearTimeout(movementTimer);
     movementTimer=window.setTimeout(()=>{
-      if(currentContext==="door"||document.hidden||root.classList.contains("is-open")||movementBusy||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      if(currentContext==="door"||document.hidden||root.dataset.scene==="sleeping"||root.classList.contains("is-open")||movementBusy||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
         scheduleIndependentMove();return;
       }
       const roll=Math.random();
