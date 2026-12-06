@@ -16,10 +16,35 @@
     "#retoyesVisitor.scene-listening .prop-cassette{animation:visitor-prop-bob 2.4s ease-in-out infinite}",
     "#retoyesVisitor.scene-inspecting .prop-magnifier{animation:visitor-prop-bob 4s ease-in-out infinite}",
     "#retoyesVisitor.scene-reading #retoyesVisitor__toggle{transform:rotate(-5deg)}",
+    "#retoyesVisitor.scene-decoding #retoyesVisitor__toggle{animation:visitor-code-hover 4.8s ease-in-out infinite}",
+    "#retoyesVisitor.scene-collecting #retoyesVisitor__toggle{animation:visitor-collect-hover 3.6s ease-in-out infinite}",
+    "#retoyesVisitor.scene-prop.prop-code,#retoyesVisitor .scene-prop.prop-jar{display:none}",
+    "#retoyesVisitor.scene-decoding .prop-code,#retoyesVisitor.scene-collecting .prop-jar{display:block}",
+    "#retoyesVisitor.scene-decoding .prop-code{animation:visitor-code-panel 5.2s ease-in-out infinite}",
+    "#retoyesVisitor .code-scan{transform-box:fill-box;transform-origin:left center;animation:visitor-code-scan 2.4s ease-in-out infinite}",
+    "#retoyesVisitor.scene-collecting .mote-spark{animation:visitor-mote-settle 5.2s cubic-bezier(.3,.7,.2,1) forwards}",
+    "#retoyesVisitor.scene-collecting .prop-jar{animation:visitor-jar-sway 4.2s ease-in-out infinite}",
+    "#retoyesVisitor.scene-decoding .visitor-eye-look{animation:visitor-code-gaze 5.6s ease-in-out infinite}",
+    "#retoyesVisitor.scene-collecting .visitor-eye-look{animation:visitor-mote-gaze 3.8s ease-in-out infinite}",
+    "#retoyesVisitor.scene-decoding .wing.left{animation:visitor-wing-code 5.8s ease-in-out infinite}",
+    "#retoyesVisitor.scene-decoding .wing.right{animation:visitor-wing-code 6.3s ease-in-out -2.1s infinite}",
+    "#retoyesVisitor.scene-collecting .wing{animation:visitor-wing-catch .82s ease-in-out 2}",
     "#retoyesVisitor.scene-listening #retoyesVisitor__toggle{transform:rotate(4deg)}",
     "#retoyesVisitor.scene-inspecting #retoyesVisitor__toggle{transform:translateY(5px) scale(.96)}",
     "@keyframes visitor-activity-float{0%,100%{translate:0 0}50%{translate:0 -7px}}",
     "@keyframes visitor-prop-bob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -4px;rotate:2deg}}",
+    "@keyframes visitor-code-hover{0%,100%{transform:translateY(0) rotate(-1deg)}45%{transform:translateY(-4px) rotate(1deg)}70%{transform:translateY(-2px) rotate(0)}}",
+    "@keyframes visitor-collect-hover{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-5px) rotate(-3deg)}68%{transform:translateY(-1px) rotate(2deg)}}",
+    "@keyframes visitor-code-panel{0%,100%{opacity:.82;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}",
+    "@keyframes visitor-code-scan{0%,100%{transform:translateY(-12px);opacity:.35}50%{transform:translateY(0);opacity:1}}",
+    "@keyframes visitor-jar-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}",
+    "@keyframes visitor-code-gaze{0%,12%{transform:translate(1px,0)}28%,42%{transform:translate(4px,-1px)}58%,72%{transform:translate(-1px,1px)}88%,100%{transform:translate(2px,0)}}",
+    "@keyframes visitor-mote-gaze{0%,100%{transform:translate(1px,-1px)}35%{transform:translate(3px,-4px)}72%{transform:translate(2px,1px)}}",
+    "@keyframes visitor-eye-drift{0%,100%{transform:translate(0,0)}32%{transform:translate(1px,-.5px)}68%{transform:translate(-.8px,.4px)}}",
+    "@keyframes visitor-wing-life{0%,100%{transform:rotate(0) scaleY(1)}24%{transform:rotate(-2.5deg) scaleY(.97)}52%{transform:rotate(1.8deg) scaleY(1.035)}78%{transform:rotate(-1deg) scaleY(.985)}}",
+    "@keyframes visitor-wing-code{0%,100%{transform:rotate(0) scaleY(1)}35%{transform:rotate(-3deg) scaleY(.96)}72%{transform:rotate(1.5deg) scaleY(1.02)}}",
+    "@keyframes visitor-wing-catch{0%,100%{transform:rotate(0) scaleY(1)}25%{transform:rotate(-11deg) scaleY(.78)}55%{transform:rotate(8deg) scaleY(1.12)}78%{transform:rotate(-4deg) scaleY(.94)}}",
+    "@keyframes visitor-mote-settle{0%{transform:translateY(-13px) scale(.65);opacity:.55}28%{transform:translateY(-9px) scale(1.05);opacity:1}72%{transform:translateY(3px) scale(.9);opacity:1}100%{transform:translateY(10px) scale(.68);opacity:.62}}",
     "#retoyesVisitor.scene-small:not(.scene-resting) #retoyesVisitor__toggle{width:78px;height:84px}",
     "#retoyesVisitor__couch{display:block;position:absolute;left:0;bottom:0;width:184px;height:88px;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42));opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity 1.1s ease,transform 1.1s ease,visibility 1.1s}",
     "#retoyesVisitor.scene-resting #retoyesVisitor__couch,#retoyesVisitor.scene-sleeping #retoyesVisitor__couch{opacity:1;visibility:visible;transform:translateY(0)}",
@@ -64,6 +89,11 @@
     "#retoyesVisitor.has-fast-flap .wing{animation-duration:1.15s}",
     "#retoyesVisitor.has-slow-flap .wing{animation-duration:5.8s}",
     "#retoyesVisitor .visitor-eye{transform-box:fill-box;transform-origin:center;animation:visitor-blink 7s infinite}",
+    "#retoyesVisitor .visitor-eye-look{transform-box:fill-box;transform-origin:center;animation:visitor-eye-drift 11s ease-in-out infinite}",
+    "#retoyesVisitor .wing{animation:visitor-wing-life 6.4s ease-in-out infinite}",
+    "#retoyesVisitor .wing.right{animation-delay:-2.2s}",
+    "#retoyesVisitor.scene-sleeping .wing{animation:visitor-wing-life 8.5s ease-in-out infinite}",
+    "#retoyesVisitor.scene-resting .wing{animation:visitor-wing-life 7.8s ease-in-out infinite}",
     "#retoyesVisitor .visitor-accessory{display:none;pointer-events:none}",
     "#retoyesVisitor.has-halo .accessory-halo{display:block}",
     "#retoyesVisitor.has-flower .flower-main{display:block}",
@@ -134,7 +164,7 @@
   ].join("");
   const style=document.createElement("style"); style.textContent=css; document.head.appendChild(style);
   const root=document.createElement("aside"); root.id="retoyesVisitor";
- root.innerHTML = '<div id="retoyesVisitor__bubble" role="dialog" aria-live="polite"><button id="retoyesVisitor__dismiss" type="button" aria-label="Close">×</button><span id="retoyesVisitor__name"></span><p id="retoyesVisitor__line"></p><div id="retoyesVisitor__choices"></div></div><button id="retoyesVisitor__toggle" type="button"><svg id="retoyesVisitor__art" viewBox="0 0 140 150" aria-hidden="true"><defs> <radialGradient id="visitorVoid"><stop stop-color="#353142"/><stop offset=".62" stop-color="#171725"/><stop offset="1" stop-color="#080b15"/></radialGradient> <linearGradient id="visitorFeather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#777183"/><stop offset=".55" stop-color="#343343"/><stop offset="1" stop-color="#111521"/></linearGradient> <linearGradient id="visitorRagged" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#656174"/><stop offset="1" stop-color="#171a29"/></linearGradient> <radialGradient id="visitorIris"><stop stop-color="#d0a7b6"/><stop offset=".42" stop-color="#8d526d"/><stop offset="1" stop-color="#321e35"/></radialGradient> <filter id="visitorGlow"><feGaussianBlur stdDeviation="5"/></filter> </defs> <ellipse cx="70" cy="139" rx="27" ry="3" fill="#050812" opacity=".38"/>\n <g class="visitor-accessory accessory-halo"><ellipse class="halo-ring" cx="71" cy="20" rx="18" ry="5.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".9"/><path d="M54 20Q71 12 88 20" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/></g>\n <g class="visitor-accessory flower-pin flower-main"><g fill="#d6a6ba" stroke="#7f5c78" stroke-width=".7"><ellipse cy="-6" rx="4" ry="6"/><ellipse cy="6" rx="4" ry="6"/><ellipse cx="-6" rx="6" ry="4"/><ellipse cx="6" rx="6" ry="4"/></g><circle r="3" fill="#e8d59a"/></g><g class="visitor-accessory flower-pin flower-extra-one"><g fill="#c6b1dc" stroke="#756487" stroke-width=".8"><ellipse cy="-6" rx="4" ry="6"/><ellipse cy="6" rx="4" ry="6"/><ellipse cx="-6" rx="6" ry="4"/><ellipse cx="6" rx="6" ry="4"/></g><circle r="3" fill="#e8d59a"/></g><g class="visitor-accessory flower-pin flower-extra-two"><g fill="#d9c18e" stroke="#897653" stroke-width=".8"><ellipse cy="-6" rx="4" ry="6"/><ellipse cy="6" rx="4" ry="6"/><ellipse cx="-6" rx="6" ry="4"/><ellipse cx="6" rx="6" ry="4"/></g><circle r="3" fill="#f1e5bb"/></g> <g class="wing left" fill="url(#visitorFeather)" stroke="#6c687a" stroke-width="1"> <path d="M61 67C43 46 28 14 14 13C11 29 24 43 31 52C14 41 5 43 4 54C15 65 28 66 40 67C20 70 13 81 19 89C34 91 48 80 59 75Z"/> <path d="M56 70C38 56 21 33 14 17M47 70C28 63 14 56 6 54M48 75C32 83 25 87 20 88" fill="none" opacity=".65"/> <path d="M53 65C41 39 39 19 46 5C57 17 60 39 61 61Z" opacity=".75"/> </g> <g class="wing right" fill="url(#visitorRagged)" stroke="#858093" stroke-width=".9"> <path d="M82 66C99 43 112 37 130 42C126 56 115 63 106 68C123 65 135 72 132 82C118 89 103 82 92 77C108 91 108 103 98 107C85 102 80 88 78 77Z"/> <path d="M87 69C104 57 118 47 128 44M93 75C111 75 123 78 131 82M88 80C98 92 101 101 98 106" fill="none" opacity=".7"/> </g> <g class="tendril"><path d="M61 83C49 102 54 116 42 129" fill="none" stroke="#4d495d" stroke-width="2"/><path d="M83 84C97 102 91 117 104 128" fill="none" stroke="#4d495d" stroke-width="2"/><circle cx="41" cy="131" r="2" fill="#9b8291"/><circle cx="105" cy="130" r="2" fill="#9b8291"/></g> <circle cx="71" cy="69" r="34" fill="#a66d88" opacity=".13" filter="url(#visitorGlow)"/> <path d="M49 66C59 51 83 48 94 66C84 83 59 86 49 66Z" fill="#9b8796" stroke="#56495b" stroke-width="1.2"/> <g class="visitor-blush"><ellipse cx="49" cy="82" rx="8" ry="4.2" fill="#d58da8" opacity=".85"/><ellipse cx="94" cy="82" rx="8" ry="4.2" fill="#d58da8" opacity=".85"/><g class="visitor-blush-lines" fill="none" stroke="#efb0c2" stroke-width="1.8" stroke-linecap="round" opacity=".96"><path d="M42 79l-2 5M47 78l-2 7M53 79l-2 5M87 79l-2 5M93 78l-2 7M99 79l-2 5"/></g></g> <g class="visitor-eye"><ellipse cx="72" cy="67" rx="14" ry="15" fill="url(#visitorIris)"/><ellipse cx="74" cy="67" rx="4.3" ry="12" fill="#080911"/><circle cx="78" cy="60" r="2.2" fill="#f0dce3" opacity=".7"/></g> <path d="M62 43Q73 37 85 43" fill="none" stroke="#c2a7b7" stroke-opacity=".25"/> <path d="M38 106l-7 8 11-2M103 111l8 6-2-10" fill="none" stroke="#746c81" stroke-width="1.2"/> <g class="scene-prop prop-book" transform="translate(48 100)"><path d="M0 0Q11 -5 22 2V20Q11 13 0 19Z" fill="#9b7890" stroke="#d1b5c5" stroke-width="1"/><path d="M22 2Q33 -5 44 0V19Q33 13 22 20Z" fill="#51445e" stroke="#c1a8bd" stroke-width="1"/><path d="M5 5L17 4M5 9L17 8M27 5L39 4M27 9L39 8" stroke="#e6d9df" stroke-width=".8" opacity=".7"/></g><g class="scene-prop prop-cassette" transform="translate(45 105)"><rect width="42" height="25" rx="4" fill="#292a3b" stroke="#b29aaf" stroke-width="1.2"/><rect x="5" y="5" width="32" height="14" rx="2" fill="#151827" stroke="#76677e"/><circle cx="13" cy="12" r="4" fill="none" stroke="#c2a5b8"/><circle cx="29" cy="12" r="4" fill="none" stroke="#c2a5b8"/><path d="M17 12H25" stroke="#c2a5b8"/><path d="M10 22H32" stroke="#8c778d"/></g><g class="scene-prop prop-magnifier" transform="translate(96 102)"><circle cx="0" cy="0" r="9" fill="#a9c0ca" fill-opacity=".12" stroke="#c6b4c4" stroke-width="2"/><path d="M6 7L15 17" stroke="#c6b4c4" stroke-width="3" stroke-linecap="round"/><circle cx="-2" cy="-2" r="2" fill="#e8dce5" opacity=".5"/></g></svg></button>';
+ root.innerHTML = '<div id="retoyesVisitor__bubble" role="dialog" aria-live="polite"><button id="retoyesVisitor__dismiss" type="button" aria-label="Close">×</button><span id="retoyesVisitor__name"></span><p id="retoyesVisitor__line"></p><div id="retoyesVisitor__choices"></div></div><button id="retoyesVisitor__toggle" type="button"><svg id="retoyesVisitor__art" viewBox="0 0 140 150" aria-hidden="true"><defs> <radialGradient id="visitorVoid"><stop stop-color="#353142"/><stop offset=".62" stop-color="#171725"/><stop offset="1" stop-color="#080b15"/></radialGradient> <linearGradient id="visitorFeather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#777183"/><stop offset=".55" stop-color="#343343"/><stop offset="1" stop-color="#111521"/></linearGradient> <linearGradient id="visitorRagged" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#656174"/><stop offset="1" stop-color="#171a29"/></linearGradient> <radialGradient id="visitorIris"><stop stop-color="#d0a7b6"/><stop offset=".42" stop-color="#8d526d"/><stop offset="1" stop-color="#321e35"/></radialGradient> <filter id="visitorGlow"><feGaussianBlur stdDeviation="5"/></filter> </defs> <ellipse cx="70" cy="139" rx="27" ry="3" fill="#050812" opacity=".38"/>\n <g class="visitor-accessory accessory-halo"><ellipse class="halo-ring" cx="71" cy="20" rx="18" ry="5.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".9"/><path d="M54 20Q71 12 88 20" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/></g>\n <g class="visitor-accessory flower-pin flower-main"><g fill="#d6a6ba" stroke="#7f5c78" stroke-width=".7"><ellipse cy="-6" rx="4" ry="6"/><ellipse cy="6" rx="4" ry="6"/><ellipse cx="-6" rx="6" ry="4"/><ellipse cx="6" rx="6" ry="4"/></g><circle r="3" fill="#e8d59a"/></g><g class="visitor-accessory flower-pin flower-extra-one"><g fill="#c6b1dc" stroke="#756487" stroke-width=".8"><ellipse cy="-6" rx="4" ry="6"/><ellipse cy="6" rx="4" ry="6"/><ellipse cx="-6" rx="6" ry="4"/><ellipse cx="6" rx="6" ry="4"/></g><circle r="3" fill="#e8d59a"/></g><g class="visitor-accessory flower-pin flower-extra-two"><g fill="#d9c18e" stroke="#897653" stroke-width=".8"><ellipse cy="-6" rx="4" ry="6"/><ellipse cy="6" rx="4" ry="6"/><ellipse cx="-6" rx="6" ry="4"/><ellipse cx="6" rx="6" ry="4"/></g><circle r="3" fill="#f1e5bb"/></g> <g class="wing left" fill="url(#visitorFeather)" stroke="#6c687a" stroke-width="1"> <path d="M61 67C43 46 28 14 14 13C11 29 24 43 31 52C14 41 5 43 4 54C15 65 28 66 40 67C20 70 13 81 19 89C34 91 48 80 59 75Z"/> <path d="M56 70C38 56 21 33 14 17M47 70C28 63 14 56 6 54M48 75C32 83 25 87 20 88" fill="none" opacity=".65"/> <path d="M53 65C41 39 39 19 46 5C57 17 60 39 61 61Z" opacity=".75"/> </g> <g class="wing right" fill="url(#visitorRagged)" stroke="#858093" stroke-width=".9"> <path d="M82 66C99 43 112 37 130 42C126 56 115 63 106 68C123 65 135 72 132 82C118 89 103 82 92 77C108 91 108 103 98 107C85 102 80 88 78 77Z"/> <path d="M87 69C104 57 118 47 128 44M93 75C111 75 123 78 131 82M88 80C98 92 101 101 98 106" fill="none" opacity=".7"/> </g> <g class="tendril"><path d="M61 83C49 102 54 116 42 129" fill="none" stroke="#4d495d" stroke-width="2"/><path d="M83 84C97 102 91 117 104 128" fill="none" stroke="#4d495d" stroke-width="2"/><circle cx="41" cy="131" r="2" fill="#9b8291"/><circle cx="105" cy="130" r="2" fill="#9b8291"/></g> <circle cx="71" cy="69" r="34" fill="#a66d88" opacity=".13" filter="url(#visitorGlow)"/> <path d="M49 66C59 51 83 48 94 66C84 83 59 86 49 66Z" fill="#9b8796" stroke="#56495b" stroke-width="1.2"/> <g class="visitor-blush"><ellipse cx="49" cy="82" rx="8" ry="4.2" fill="#d58da8" opacity=".85"/><ellipse cx="94" cy="82" rx="8" ry="4.2" fill="#d58da8" opacity=".85"/><g class="visitor-blush-lines" fill="none" stroke="#efb0c2" stroke-width="1.8" stroke-linecap="round" opacity=".96"><path d="M42 79l-2 5M47 78l-2 7M53 79l-2 5M87 79l-2 5M93 78l-2 7M99 79l-2 5"/></g></g> <g class="visitor-eye"><g class="visitor-eye-look"><ellipse cx="72" cy="67" rx="14" ry="15" fill="url(#visitorIris)"/><ellipse cx="74" cy="67" rx="4.3" ry="12" fill="#080911"/><circle cx="78" cy="60" r="2.2" fill="#f0dce3" opacity=".7"/></g></g> <path d="M62 43Q73 37 85 43" fill="none" stroke="#c2a7b7" stroke-opacity=".25"/> <path d="M38 106l-7 8 11-2M103 111l8 6-2-10" fill="none" stroke="#746c81" stroke-width="1.2"/> <g class="scene-prop prop-book" transform="translate(48 100)"><path d="M0 0Q11 -5 22 2V20Q11 13 0 19Z" fill="#9b7890" stroke="#d1b5c5" stroke-width="1"/><path d="M22 2Q33 -5 44 0V19Q33 13 22 20Z" fill="#51445e" stroke="#c1a8bd" stroke-width="1"/><path d="M5 5L17 4M5 9L17 8M27 5L39 4M27 9L39 8" stroke="#e6d9df" stroke-width=".8" opacity=".7"/></g><g class="scene-prop prop-cassette" transform="translate(45 105)"><rect width="42" height="25" rx="4" fill="#292a3b" stroke="#b29aaf" stroke-width="1.2"/><rect x="5" y="5" width="32" height="14" rx="2" fill="#151827" stroke="#76677e"/><circle cx="13" cy="12" r="4" fill="none" stroke="#c2a5b8"/><circle cx="29" cy="12" r="4" fill="none" stroke="#c2a5b8"/><path d="M17 12H25" stroke="#c2a5b8"/><path d="M10 22H32" stroke="#8c778d"/></g><g class="scene-prop prop-magnifier" transform="translate(96 102)"><circle cx="0" cy="0" r="9" fill="#a9c0ca" fill-opacity=".12" stroke="#c6b4c4" stroke-width="2"/><path d="M6 7L15 17" stroke="#c6b4c4" stroke-width="3" stroke-linecap="round"/><circle cx="-2" cy="-2" r="2" fill="#e8dce5" opacity=".5"/></g><g class="scene-prop prop-code" transform="translate(91 94)"><rect x="0" y="0" width="43" height="29" rx="3" fill="#111827" stroke="#9c8ba7" stroke-width="1.1"/><path d="M5 7H13M5 12H25M5 17H18M22 7H37M28 17H38" stroke="#a9a0bd" stroke-width="1.2" stroke-linecap="round" opacity=".78"/><path class="code-scan" d="M4 22H39" stroke="#c6a9d2" stroke-width="1.4" opacity=".9"/><path d="M4 3H39" stroke="#756a83" stroke-width=".8"/></g><g class="scene-prop prop-jar" transform="translate(101 103)"><path d="M-7 -13H7V-9L10 -5V15Q10 19 6 19H-6Q-10 19 -10 15V-5L-7 -9Z" fill="#a8c3d0" fill-opacity=".12" stroke="#b9a9c4" stroke-width="1.5"/><path d="M-7 -13H7M-8 -7H8" stroke="#c9b8ce" stroke-width="1.4" stroke-linecap="round"/><path d="M-7 7Q0 4 7 7V15H-7Z" fill="#9bb8c7" fill-opacity=".13"/><g class="mote-spark"><circle cy="-2" r="4.2" fill="#e5d6a8" opacity=".92"/><circle cy="-2" r="8" fill="#d8c7a2" opacity=".2"/><path d="M0 -12V-8M-10 -2H-6M7 -2H11" stroke="#f0dfbd" stroke-width="1" stroke-linecap="round"/></g></g></svg></button>';
   root.insertAdjacentHTML("afterbegin", '<svg id="retoyesVisitor__couch" viewBox="0 0 190 92" aria-hidden="true"><path d="M18 45Q18 31 32 31H158Q173 31 173 45V72H18Z" fill="#171a2b" stroke="#777184" stroke-width="2"/><path d="M27 39H163V65H27Z" fill="#28283a" stroke="#514d62" stroke-width="1.2"/><path d="M13 49H25V78H13ZM166 49H178V78H166Z" fill="#111522" stroke="#6b6578" stroke-width="2"/><path d="M24 72H168L176 88H17Z" fill="#101321" stroke="#5b5669" stroke-width="1.5"/><path d="M38 41Q48 35 59 41M132 41Q143 35 153 41" fill="none" stroke="#8d8190" stroke-opacity=".45"/></svg>');
   document.body.appendChild(root);
   root.insertAdjacentHTML("beforeend", '<div id="retoyesVisitor__feathers" aria-hidden="true"></div>');
@@ -501,7 +531,7 @@
     greeted=true;
     refreshBubblePosition();
   }
-  const homeScenes=["floating","resting","sleeping","observing","wandering","reading","listening","inspecting"];
+  const homeScenes=["floating","resting","sleeping","observing","wandering","reading","listening","inspecting","decoding","collecting"];
   let sceneTimer=null, movementTimer=null, movementBusy=false;
   function updateBubbleSide(){
     const leftSide=root.classList.contains("place-left")||root.classList.contains("place-left-low");
@@ -550,9 +580,9 @@
     root.classList.add("scene-"+scene);
     let side=Math.random()<.5?"left":"right";
     let level="low";
-    if(scene==="resting"||scene==="sleeping"||scene==="reading"||scene==="listening"){
+    if(scene==="resting"||scene==="sleeping"||scene==="reading"||scene==="listening"||scene==="collecting"){
       root.classList.add(side==="left"?"place-left":"place-right");
-    }else if(scene==="observing"||scene==="inspecting"){
+    }else if(scene==="observing"||scene==="inspecting"||scene==="decoding"){
       level=side==="left"?"mid":"high";
       root.classList.add(side==="left"?"place-left-low":"place-right-high");
     }else if(scene==="wandering"){
@@ -698,6 +728,31 @@
     window.setTimeout(()=>root.classList.remove("scene-inspecting"),5200);
     return true;
   }
+  function inspectPageContent(){
+    const candidates=Array.from(document.querySelectorAll("h1,h2,h3,p,li,pre,code"))
+      .filter(el=>!root.contains(el)&&!el.closest("[hidden]"))
+      .map(el=>({el,r:el.getBoundingClientRect(),style:getComputedStyle(el)}))
+      .filter(item=>item.r.width>48&&item.r.height>12&&item.r.bottom>0&&item.r.top<innerHeight&&item.style.display!=="none"&&item.style.visibility!=="hidden"&&Number(item.style.opacity)>.15);
+    if(!candidates.length)return false;
+    const target=candidates[Math.floor(Math.random()*candidates.length)];
+    const r=target.r,w=root.offsetWidth||94,h=root.offsetHeight||114;
+    const side=r.left+r.width/2<innerWidth/2?1:-1;
+    placeScene("decoding");
+    const x=window.scrollX+(side>0?r.right+10:r.left-w-10);
+    const y=window.scrollY+r.top+Math.max(0,(r.height-h)*.35);
+    moveToPoint(x,y,"flight");
+    root.classList.toggle("look-right",side>0);
+    root.classList.toggle("look-left",side<0);
+    window.setTimeout(()=>root.classList.remove("look-right","look-left"),8500);
+    scheduleScene();
+    return true;
+  }
+  function startCollecting(){
+    placeScene("collecting");
+    root.classList.remove("look-left","look-right");
+    scheduleScene();
+    return true;
+  }
   function scheduleIndependentMove(){
     window.clearTimeout(movementTimer);
     movementTimer=window.setTimeout(()=>{
@@ -705,8 +760,12 @@
         scheduleIndependentMove();return;
       }
       const roll=Math.random();
-      if(roll<.34){
+      if(roll<.22){
+        if(!inspectPageContent())inspectInterface();
+      }else if(roll<.43){
         inspectInterface();
+      }else if(roll<.54){
+        startCollecting();
       }else{
         const pageWidth=Math.max(document.documentElement.scrollWidth,document.body.scrollWidth,innerWidth);
         const pageHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,innerHeight);
