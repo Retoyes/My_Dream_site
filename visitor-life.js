@@ -73,6 +73,18 @@
       write(state); emit("local-travel");
       return { ...state };
     },
+    travelTo(targetPage) {
+      if (!PAGES.includes(targetPage) || targetPage === page) return null;
+      const now = Date.now();
+      const current = read() || state;
+      const targetScenes = SCENES[targetPage];
+      state = {
+        page: targetPage, scene: pick(targetScenes), since: now, updatedAt: now,
+        nextTravelAt: now + randomTravelDelay(), journeys: (Number(current.journeys) || 0) + 1
+      };
+      write(state); emit("navigation");
+      return { ...state };
+    },
     refresh() {
       const latest = read();
       if (!latest) return;
