@@ -349,9 +349,20 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 </div>
 <svg class="night" viewBox="0 -25 310 365" aria-hidden="true">
   <circle cx="205" cy="75" r="95" fill="#501C32" opacity=".22" />
-  <rect x="45" y="55" width="210" height="230" fill="#101B38" />
+  <rect x="45" y="55" width="210" height="230" fill="url(#wallSurface)" />
+  <rect x="47" y="57" width="206" height="226" fill="none" stroke="#74809c" stroke-opacity=".045" stroke-width="1" />
 
   <defs>
+    <linearGradient id="wallSurface" x1="45" y1="150" x2="255" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b1429"/>
+      <stop offset=".52" stop-color="#121d38"/>
+      <stop offset="1" stop-color="#18213a"/>
+    </linearGradient>
+    <radialGradient id="wallDoorBounce" cx="72%" cy="52%" r="62%">
+      <stop offset="0" stop-color="#e8b77f" stop-opacity=".16"/>
+      <stop offset=".42" stop-color="#c99470" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#c99470" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="doorVoidGlow" x1="160" y1="0" x2="230" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#efb879" stop-opacity=".6" />
       <stop offset=".35" stop-color="#ffe0ad" stop-opacity=".99" />
@@ -414,6 +425,7 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 
 </defs>
 
+  <ellipse cx="218" cy="207" rx="66" ry="112" fill="url(#wallDoorBounce)" />
   <path d="M160 124H212V287H160Z" fill="#0d1529" opacity=".98" />
 
   <!-- Soft light just outside the opening, kept behind the crisp opening shape. -->
@@ -445,7 +457,14 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
 
   <path d="M174 145L198 148V265L174 268Z" fill="none" stroke="#9a97ad" stroke-opacity=".17" stroke-width="1" />
   <path d="M178 151L194 153V260L178 262Z" fill="none" stroke="#9a97ad" stroke-opacity=".08" stroke-width="1" />
-  <circle cx="200" cy="208" r="2.2" fill="#aeb5c8" opacity=".78" />
+  <g class="door-handle">
+    <path d="M200.2 198.5V218" fill="none" stroke="#080e1c" stroke-width="5" stroke-linecap="round" opacity=".58"/>
+    <path d="M199.5 198.5V218" fill="none" stroke="#69758e" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M198.9 199.2V217.3" fill="none" stroke="#d0d3df" stroke-width="1.05" stroke-linecap="round" opacity=".88"/>
+    <path d="M199.5 199V217.5" fill="none" stroke="#f0dfc8" stroke-width=".45" stroke-linecap="round" opacity=".72"/>
+    <circle cx="199.5" cy="198.5" r="1.05" fill="#c3c9d8"/>
+    <circle cx="199.5" cy="218" r="1.05" fill="#aab3c7"/>
+  </g>
 
   <path d="M177 104H213" stroke="#77809a" stroke-width="3" opacity=".48" />
 
