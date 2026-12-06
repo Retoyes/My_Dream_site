@@ -34,10 +34,63 @@
   root.innerHTML = '<div id="retoyesVisitor__bubble" role="dialog" aria-live="polite"><button id="retoyesVisitor__dismiss" type="button" aria-label="Close">×</button><span id="retoyesVisitor__name"></span><p id="retoyesVisitor__line"></p><div id="retoyesVisitor__choices"></div></div><button id="retoyesVisitor__toggle" type="button"><svg id="retoyesVisitor__art" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="visitorWing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#555363"/><stop offset="1" stop-color="#171925"/></linearGradient><linearGradient id="visitorSuit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20202d"/><stop offset="1" stop-color="#080a12"/></linearGradient><radialGradient id="visitorHead"><stop stop-color="#393541"/><stop offset="1" stop-color="#11131d"/></radialGradient></defs><g class="wing left" fill="url(#visitorWing)" stroke="#555363" stroke-width=".8"><path d="M43 42C27 18 9 17 7 27c-2 8 9 11 15 16C9 36 2 43 8 51c5 6 17 2 26-2-13 7-15 16-8 19 8 3 17-8 22-17Z"/><path d="M37 46C24 34 14 30 10 28M36 51C23 48 14 48 8 51M40 55C30 61 25 66 26 68" fill="none"/></g><g class="wing right" fill="url(#visitorWing)" stroke="#9299ad" stroke-width=".8"><path d="M77 42c16-24 34-25 36-15 2 8-9 11-15 16 13-7 20 0 14 8-5 6-17 2-26-2 13 7 15 16 8 19-8 3-17-8-22-17Z"/><path d="M83 46c13-12 23-16 27-18M84 51c13-3 22-3 28 0M80 55c10 6 15 11 14 13" fill="none"/></g><g><path d="M39 91Q60 82 81 91L91 139H29Z" fill="url(#visitorSuit)" stroke="#454354" stroke-width="1"/><path d="M51 88L60 103L69 88L65 133H55Z" fill="#777080" opacity=".58"/><path d="M56 103L60 110L64 103L62 124H58Z" fill="#54283d"/><path d="M43 95L31 119M77 95L89 119" stroke="#454354" stroke-width="4" stroke-linecap="round"/><path d="M31 119l-3 8M89 119l3 8" stroke="#777080" stroke-width="4" stroke-linecap="round"/><path d="M45 139h-9M75 139h9" stroke="#555363" stroke-width="4" stroke-linecap="round"/></g><path d="M60 21C77 21 86 33 84 51C82 69 72 83 60 84C48 83 38 69 36 51C34 33 43 21 60 21Z" fill="url(#visitorHead)" stroke="#555363" stroke-width="1.2"/><g class="visitor-eye"><path d="M43 52Q60 34 77 52Q60 70 43 52Z" fill="#9b8790" stroke="#574653" stroke-width="1"/><circle cx="61" cy="52" r="8.5" fill="#653c50"/><circle cx="62" cy="52" r="4.2" fill="#080910"/><circle cx="64" cy="49" r="1.7" fill="#e0cbd0" opacity=".48"/></g><path d="M47 30Q60 24 73 30" fill="none" stroke="#a18b98" stroke-opacity=".18" stroke-width="1"/><ellipse cx="60" cy="144" rx="28" ry="3" fill="#050812" opacity=".4"/></svg></button>';
   document.body.appendChild(root);
   const toggle=root.querySelector("#retoyesVisitor__toggle"), name=root.querySelector("#retoyesVisitor__name"), line=root.querySelector("#retoyesVisitor__line"), choices=root.querySelector("#retoyesVisitor__choices");
-  let greeted=false, idleIndex=0;
+  const memory = window.RETOYES_VISITOR_MEMORY;
+  const dialogueLibrary = window.RETOYES_VISITOR_DIALOGUES || {};
+  const secretDialogueIds = {
+    "home-rhombus": "secret-home-rhombus",
+    "second-floor": "secret-second-floor"
+  };
+  let greeted=Boolean(memory && memory.hasMet()), idleIndex=0, activeDialogue=null;
   const lang=()=>lines[document.documentElement.lang]?document.documentElement.lang:"ru";
-  function showChoices(items){ choices.replaceChildren(); items.forEach((item)=>{ const b=document.createElement("button"); b.type="button"; b.textContent=item[0]; b.addEventListener("click",()=>{ line.textContent=item[1]; choices.replaceChildren(); const back=document.createElement("button"); back.type="button"; back.textContent=lang()==="en"?"Ask something else":lang()==="uk"?"Запитати ще":"Спросить ещё"; back.addEventListener("click",()=>{line.textContent=lines[lang()].hello;showChoices(lines[lang()].questions)}); choices.appendChild(back); }); choices.appendChild(b); }); }
-  function open(){const t=lines[lang()];root.classList.add("is-open");name.textContent=t.name;line.textContent=greeted?t.idle[idleIndex++%t.idle.length]:t.hello;showChoices(t.questions);greeted=true;}
+  function askLabel(){return lang()==="en"?"Ask something else":lang()==="uk"?"Запитати ще":"Спросить ещё";}
+  function showChoices(items, onBack){
+    choices.replaceChildren();
+    items.forEach((item)=>{
+      const b=document.createElement("button"); b.type="button"; b.textContent=item[0];
+      b.addEventListener("click",()=>{
+        line.textContent=item[1]; choices.replaceChildren();
+        const back=document.createElement("button"); back.type="button"; back.textContent=askLabel();
+        back.addEventListener("click",()=>onBack()); choices.appendChild(back);
+      });
+      choices.appendChild(b);
+    });
+  }
+  function showBaseTopics(){
+    activeDialogue=null;
+    const t=lines[lang()];
+    line.textContent=t.hello;
+    showChoices(t.questions,()=>showBaseTopics());
+  }
+  function showSecretTopic(id){
+    const dialogueId=secretDialogueIds[id];
+    const dialogue=dialogueLibrary[dialogueId];
+    const localized=dialogue && (dialogue[lang()] || dialogue.ru);
+    if(!localized)return false;
+    activeDialogue=id;
+    if(memory)memory.markConversation(id);
+    line.textContent=localized.line;
+    showChoices(localized.questions,()=>showSecretTopic(id));
+    return true;
+  }
+  function nextSecretTopic(){
+    if(!memory)return null;
+    return Object.keys(secretDialogueIds).find(id=>memory.hasSecret(id)&&!memory.hasConversation(id)) || null;
+  }
+  function open(){
+    const t=lines[lang()];
+    root.classList.add("is-open"); name.textContent=t.name;
+    if(memory)memory.markMet();
+    const secret=nextSecretTopic();
+    if(secret && showSecretTopic(secret))return;
+    line.textContent=greeted?t.idle[idleIndex++%t.idle.length]:t.hello;
+    showChoices(t.questions,()=>showBaseTopics());
+    greeted=true;
+  }
+  window.addEventListener("retoyes:visitor-context",event=>{
+    if(event.detail && event.detail.type==="secret-found" && root.classList.contains("is-open")){
+      showSecretTopic(event.detail.id);
+    }
+  });
   toggle.setAttribute("aria-label",lines[lang()].aria); toggle.addEventListener("click",()=>root.classList.contains("is-open")?root.classList.remove("is-open"):open());
   root.querySelector("#retoyesVisitor__dismiss").addEventListener("click",()=>root.classList.remove("is-open"));
   window.addEventListener("languagechange",()=>{const t=lines[lang()];toggle.setAttribute("aria-label",t.aria);if(root.classList.contains("is-open")){name.textContent=t.name;line.textContent=t.hello;showChoices(t.questions);}});
