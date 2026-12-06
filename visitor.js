@@ -7,6 +7,7 @@
   };
   const css = [
     "#retoyesVisitor{position:fixed;right:clamp(14px,3vw,34px);bottom:18px;z-index:35;width:112px;color:#e8e1e6;font-family:Georgia,serif}",
+    "#retoyesVisitor.is-door-context{z-index:110}",
     "#retoyesVisitor *{box-sizing:border-box}",
     "#retoyesVisitor__toggle{display:block;width:132px;height:142px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 9px 20px rgba(0,0,0,.62));transition:transform .3s ease,filter .3s ease}",
     "#retoyesVisitor__toggle:hover{transform:translateY(-4px);filter:drop-shadow(0 10px 22px rgba(112,48,72,.24))}",
@@ -41,7 +42,10 @@
     "second-floor": "secret-second-floor"
   };
   let greeted=Boolean(memory && memory.hasMet()), idleIndex=0, activeDialogue=null, interactionCount=0, lastInteractionAt=0;
+  let currentContext="home";
   const lang=()=>lines[document.documentElement.lang]?document.documentElement.lang:"ru";
+  const currentQuestions=t=>currentContext==="door"?t.questions:t.questions.slice(0,2);
+  const currentIdle=t=>currentContext==="door"?t.idle:[t.idle[0],t.idle[1],t.idle[3]];
   function askLabel(){return lang()==="en"?"Ask something else":lang()==="uk"?"Запитати ще":"Спросить ещё";}
   function showChoices(items, onBack){
     choices.replaceChildren();
@@ -68,8 +72,8 @@
   function showBaseTopics(){
     activeDialogue=null;
     const t=lines[lang()];
-    line.textContent=t.hello;
-    showChoices(t.questions,()=>showBaseTopics());
+    line.textContent=currentContext==="door"?t.idle[2]:t.hello;
+    showChoices(currentQuestions(t),()=>showBaseTopics());
     addOtherTopicButton(t);
   }
   function addOtherTopicButton(t){
@@ -125,11 +129,17 @@
     if(memory)memory.markMet();
     const secret=nextSecretTopic();
     if(secret && showSecretTopic(secret))return;
-    line.textContent=greeted?t.idle[idleIndex++%t.idle.length]:t.hello;
-    showChoices(t.questions,()=>showBaseTopics());
+    const idle=currentIdle(t);
+    line.textContent=greeted?idle[idleIndex++%idle.length]:(currentContext==="door"?t.idle[2]:t.hello);
+    showChoices(currentQuestions(t),()=>showBaseTopics());
     addOtherTopicButton(t);
     greeted=true;
   }
+  window.addEventListener("retoyes:visitor-location",event=>{
+    currentContext=event.detail && event.detail.context==="door"?"door":"home";
+    root.classList.toggle("is-door-context",currentContext==="door");
+    if(root.classList.contains("is-open"))showBaseTopics();
+  });
   window.addEventListener("retoyes:visitor-context",event=>{
     if(event.detail && event.detail.type==="secret-found" && root.classList.contains("is-open")){
       showSecretTopic(event.detail.id);
@@ -137,5 +147,5 @@
   });
   toggle.setAttribute("aria-label",lines[lang()].aria); toggle.addEventListener("click",()=>root.classList.contains("is-open")?root.classList.remove("is-open"):open());
   root.querySelector("#retoyesVisitor__dismiss").addEventListener("click",()=>root.classList.remove("is-open"));
-  window.addEventListener("languagechange",()=>{const t=lines[lang()];toggle.setAttribute("aria-label",t.aria);if(root.classList.contains("is-open")){name.textContent=t.name;line.textContent=t.hello;showChoices(t.questions);}});
+  window.addEventListener("languagechange",()=>{const t=lines[lang()];toggle.setAttribute("aria-label",t.aria);if(root.classList.contains("is-open")){name.textContent=t.name;line.textContent=t.hello;showChoices(currentQuestions(t),()=>showBaseTopics());}});
 })();
