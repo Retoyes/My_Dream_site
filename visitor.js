@@ -642,9 +642,9 @@
     }else if(mode==="dodge"){
       movementBusy=true;
       root.classList.remove("is-portal-out","is-portal-in","is-flying");
-      root.style.transition="left .82s cubic-bezier(.2,.8,.25,1),top .82s cubic-bezier(.2,.8,.25,1)";
+      root.style.transition="left 1.65s cubic-bezier(.2,.8,.25,1),top 1.65s cubic-bezier(.2,.8,.25,1)";
       root.style.left=Math.round(x)+"px";root.style.top=Math.round(y)+"px";
-      window.setTimeout(()=>{root.style.transition="";movementBusy=false;},900);
+      window.setTimeout(()=>{root.style.transition="";movementBusy=false;},1750);
     }else{
       movementBusy=true;
       root.classList.remove("is-portal-out","is-portal-in");
@@ -870,7 +870,7 @@
     }
     if(root.classList.contains("is-startled")||root.classList.contains("is-open"))return;
     const scene=root.dataset.scene;
-    const chance=scene==="observing"?.72:scene==="inspecting"?.78:scene==="reading"?.36:scene==="listening"?.32:scene==="wandering"?.34:scene==="floating"?.2:0;
+    const chance=scene==="observing"?.38:scene==="inspecting"?.42:scene==="reading"?.18:scene==="listening"?.16:scene==="wandering"?.18:scene==="floating"?.1:0;
     if(Math.random()<chance){
       root.classList.add("is-startled");
       window.setTimeout(()=>root.classList.remove("is-startled"),560);
@@ -880,12 +880,12 @@
       cursorHoverTriggered=true;
       const rect=root.getBoundingClientRect(),width=root.offsetWidth||94,height=root.offsetHeight||114;
       const moveRight=cursorX<(rect.left+rect.right)/2;
-      const x=window.scrollX+(moveRight?rect.right+85:rect.left-width-85);
-      const y=window.scrollY+rect.top+(cursorY<(rect.top+rect.bottom)/2?48:-48);
+      const x=window.scrollX+(moveRight?rect.right+42:rect.left-width-42);
+      const y=window.scrollY+rect.top+(cursorY<(rect.top+rect.bottom)/2?22:-22);
       root.classList.add("is-avoiding-cursor");
       moveToPoint(x,y,"dodge");
       window.setTimeout(()=>root.classList.remove("is-avoiding-cursor"),1000);
-    },1750);
+    },5200);
   });
   toggle.addEventListener("pointerleave",()=>{
     window.clearTimeout(cursorHoverTimer);
