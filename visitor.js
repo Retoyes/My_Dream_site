@@ -8,10 +8,11 @@
   const css = [
     "#retoyesVisitor{position:fixed;right:clamp(14px,3vw,34px);bottom:18px;z-index:35;width:112px;color:#e8e1e6;font-family:Georgia,serif}",
     "#retoyesVisitor.is-door-context{z-index:110}",
-    "#retoyesVisitor.scene-resting{width:156px;height:142px}",
-    "#retoyesVisitor__couch{display:none;position:absolute;left:0;bottom:0;width:156px;height:76px;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42))}",
+    "#retoyesVisitor.scene-resting{width:184px;height:166px}",
+    "#retoyesVisitor.scene-small:not(.scene-resting) #retoyesVisitor__toggle{width:108px;height:116px}",
+    "#retoyesVisitor__couch{display:none;position:absolute;left:0;bottom:0;width:184px;height:88px;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42))}",
     "#retoyesVisitor.scene-resting #retoyesVisitor__couch{display:block}",
-    "#retoyesVisitor.scene-resting #retoyesVisitor__toggle{position:absolute;left:27px;bottom:20px;width:96px;height:103px}",
+    "#retoyesVisitor.scene-resting #retoyesVisitor__toggle{position:absolute;left:31px;bottom:24px;width:112px;height:120px}",
     "#retoyesVisitor.scene-floating #retoyesVisitor__toggle{animation:visitor-hover 4.8s ease-in-out infinite}",
     "#retoyesVisitor.scene-observing #retoyesVisitor__toggle{animation:visitor-peek 5.5s ease-in-out infinite}",
     "#retoyesVisitor.scene-wandering #retoyesVisitor__toggle{animation:visitor-drift 7s ease-in-out infinite}",
@@ -25,20 +26,17 @@
     "@keyframes visitor-peek{0%,100%{transform:translateX(0) rotate(0)}45%{transform:translateX(7px) rotate(3deg)}65%{transform:translateX(-2px) rotate(-1deg)}}",
     "@keyframes visitor-drift{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(7px,-8px) rotate(4deg)}70%{transform:translate(-5px,-3px) rotate(-3deg)}}",
     "#retoyesVisitor *{box-sizing:border-box}",
-    "#retoyesVisitor__toggle{display:block;width:108px;height:116px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 9px 20px rgba(0,0,0,.62));transition:transform .3s ease,filter .3s ease}",
+    "#retoyesVisitor__toggle{display:block;width:132px;height:142px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 9px 20px rgba(0,0,0,.62));transition:transform .3s ease,filter .3s ease}",
     "#retoyesVisitor__toggle:hover{transform:translateY(-4px);filter:drop-shadow(0 10px 22px rgba(112,48,72,.24))}",
     "#retoyesVisitor__toggle:focus-visible{outline:2px solid #c58a9e;outline-offset:4px;border-radius:50%}",
     "#retoyesVisitor__art{width:100%;height:100%;overflow:visible}",
     "#retoyesVisitor .wing{transform-box:fill-box;transform-origin:center;animation:visitor-wing 6s ease-in-out infinite}",
     "#retoyesVisitor .wing.right{animation-delay:-2.5s}",
     "#retoyesVisitor .visitor-eye{transform-box:fill-box;transform-origin:center;animation:visitor-blink 7s infinite}",
-    "#retoyesVisitor__bubble{position:absolute;right:0;bottom:124px;width:min(286px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:min(70vh,560px);overflow-y:auto;padding:15px 16px 13px;border:1px solid rgba(154,151,173,.22);background:linear-gradient(145deg,rgba(16,27,56,.96),rgba(8,12,25,.96));box-shadow:0 15px 50px rgba(0,0,0,.34),inset 0 1px rgba(232,225,230,.04);backdrop-filter:blur(9px);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}",
-    "#retoyesVisitor.bubble-to-right #retoyesVisitor__bubble{left:0;right:auto}",
-    "#retoyesVisitor.bubble-to-left #retoyesVisitor__bubble{right:0;left:auto}",
+    "#retoyesVisitor__bubble{position:fixed;left:12px;top:12px;right:auto;bottom:auto;width:min(286px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:min(70vh,560px);overflow-y:auto;padding:15px 16px 13px;border:1px solid rgba(154,151,173,.22);background:linear-gradient(145deg,rgba(16,27,56,.96),rgba(8,12,25,.96));box-shadow:0 15px 50px rgba(0,0,0,.34),inset 0 1px rgba(232,225,230,.04);backdrop-filter:blur(9px);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}",
+
     "#retoyesVisitor.is-open #retoyesVisitor__bubble{opacity:1;visibility:visible;transform:translateY(0)}",
-    "#retoyesVisitor__bubble::after{content:\"\";position:absolute;right:38px;bottom:-6px;width:10px;height:10px;background:#0d1429;border-right:1px solid rgba(154,151,173,.22);border-bottom:1px solid rgba(154,151,173,.22);transform:rotate(45deg)}",
-    "#retoyesVisitor.bubble-to-right #retoyesVisitor__bubble::after{left:38px;right:auto}",
-    "#retoyesVisitor.bubble-to-left #retoyesVisitor__bubble::after{right:38px;left:auto}",
+    "#retoyesVisitor__bubble::after{content:none}",
     "#retoyesVisitor__name{display:block;margin-bottom:8px;color:#9a97ad;font:9px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.2em}",
     "#retoyesVisitor__line{min-height:54px;color:#e8e1e6;font:italic 15px/1.5 Georgia,serif}",
     "#retoyesVisitor__choices{display:grid;gap:5px;margin-top:12px}",
@@ -47,7 +45,7 @@
     "#retoyesVisitor__dismiss{position:absolute;right:8px;top:7px;padding:2px 5px;border:0;background:transparent;color:#777f99;font-size:15px;cursor:pointer}",
     "@keyframes visitor-wing{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}",
     "@keyframes visitor-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}",
-    "@media(max-width:620px){#retoyesVisitor{right:10px;bottom:10px;width:88px}#retoyesVisitor__toggle{width:88px;height:96px}#retoyesVisitor__bubble{bottom:104px;width:min(270px,calc(100vw - 24px));max-width:calc(100vw - 24px)}#retoyesVisitor.place-left,#retoyesVisitor.place-left-low{left:8px;right:auto;bottom:10px;top:auto}#retoyesVisitor.place-right-high{right:8px;top:auto;bottom:10px}#retoyesVisitor.scene-resting{width:138px;height:126px}#retoyesVisitor__couch{width:138px;height:66px}#retoyesVisitor.scene-resting #retoyesVisitor__toggle{left:24px;bottom:17px;width:86px;height:92px}}",
+    "@media(max-width:620px){#retoyesVisitor{right:10px;bottom:10px;width:88px}#retoyesVisitor__toggle{width:104px;height:112px}#retoyesVisitor__bubble{width:min(270px,calc(100vw - 24px));max-width:calc(100vw - 24px)}#retoyesVisitor.place-left,#retoyesVisitor.place-left-low{left:8px;right:auto;bottom:10px;top:auto}#retoyesVisitor.place-right-high{right:8px;top:auto;bottom:10px}#retoyesVisitor.scene-resting{width:150px;height:138px}#retoyesVisitor__couch{width:150px;height:72px}#retoyesVisitor.scene-resting #retoyesVisitor__toggle{left:25px;bottom:18px;width:94px;height:100px}}",
     "@media(prefers-reduced-motion:reduce){#retoyesVisitor__toggle,#retoyesVisitor__bubble{transition:none}#retoyesVisitor .wing,#retoyesVisitor .visitor-eye{animation:none}}"
   ].join("");
   const style=document.createElement("style"); style.textContent=css; document.head.appendChild(style);
@@ -55,7 +53,7 @@
  root.innerHTML = '<div id="retoyesVisitor__bubble" role="dialog" aria-live="polite"><button id="retoyesVisitor__dismiss" type="button" aria-label="Close">×</button><span id="retoyesVisitor__name"></span><p id="retoyesVisitor__line"></p><div id="retoyesVisitor__choices"></div></div><button id="retoyesVisitor__toggle" type="button"><svg id="retoyesVisitor__art" viewBox="0 0 140 150" aria-hidden="true"><defs> <radialGradient id="visitorVoid"><stop stop-color="#353142"/><stop offset=".62" stop-color="#171725"/><stop offset="1" stop-color="#080b15"/></radialGradient> <linearGradient id="visitorFeather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#777183"/><stop offset=".55" stop-color="#343343"/><stop offset="1" stop-color="#111521"/></linearGradient> <linearGradient id="visitorRagged" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#656174"/><stop offset="1" stop-color="#171a29"/></linearGradient> <radialGradient id="visitorIris"><stop stop-color="#d0a7b6"/><stop offset=".42" stop-color="#8d526d"/><stop offset="1" stop-color="#321e35"/></radialGradient> <filter id="visitorGlow"><feGaussianBlur stdDeviation="5"/></filter> </defs> <ellipse cx="70" cy="139" rx="34" ry="4" fill="#050812" opacity=".48"/> <g class="wing left" fill="url(#visitorFeather)" stroke="#6c687a" stroke-width="1"> <path d="M61 67C43 46 28 14 14 13C11 29 24 43 31 52C14 41 5 43 4 54C15 65 28 66 40 67C20 70 13 81 19 89C34 91 48 80 59 75Z"/> <path d="M56 70C38 56 21 33 14 17M47 70C28 63 14 56 6 54M48 75C32 83 25 87 20 88" fill="none" opacity=".65"/> <path d="M53 65C41 39 39 19 46 5C57 17 60 39 61 61Z" opacity=".75"/> </g> <g class="wing right" fill="url(#visitorRagged)" stroke="#858093" stroke-width=".9"> <path d="M82 66C99 43 112 37 130 42C126 56 115 63 106 68C123 65 135 72 132 82C118 89 103 82 92 77C108 91 108 103 98 107C85 102 80 88 78 77Z"/> <path d="M87 69C104 57 118 47 128 44M93 75C111 75 123 78 131 82M88 80C98 92 101 101 98 106" fill="none" opacity=".7"/> </g> <g class="tendril"><path d="M61 83C49 102 54 116 42 129" fill="none" stroke="#4d495d" stroke-width="2"/><path d="M83 84C97 102 91 117 104 128" fill="none" stroke="#4d495d" stroke-width="2"/><circle cx="41" cy="131" r="2" fill="#9b8291"/><circle cx="105" cy="130" r="2" fill="#9b8291"/></g> <circle cx="71" cy="69" r="34" fill="#a66d88" opacity=".13" filter="url(#visitorGlow)"/> <path d="M70 34C91 35 105 49 102 71C100 91 84 105 67 101C48 97 37 82 39 64C41 46 53 34 70 34Z" fill="url(#visitorVoid)" stroke="#706b80" stroke-width="1.4"/> <path d="M49 66C59 51 83 48 94 66C84 83 59 86 49 66Z" fill="#9b8796" stroke="#56495b" stroke-width="1.2"/> <g class="visitor-eye"><ellipse cx="72" cy="67" rx="14" ry="15" fill="url(#visitorIris)"/><ellipse cx="74" cy="67" rx="4.3" ry="12" fill="#080911"/><circle cx="78" cy="60" r="2.2" fill="#f0dce3" opacity=".7"/></g> <path d="M62 43Q73 37 85 43" fill="none" stroke="#c2a7b7" stroke-opacity=".25"/> <path d="M38 106l-7 8 11-2M103 111l8 6-2-10" fill="none" stroke="#746c81" stroke-width="1.2"/> </svg></button>';
   root.insertAdjacentHTML("afterbegin", '<svg id="retoyesVisitor__couch" viewBox="0 0 190 92" aria-hidden="true"><path d="M18 45Q18 31 32 31H158Q173 31 173 45V72H18Z" fill="#171a2b" stroke="#777184" stroke-width="2"/><path d="M27 39H163V65H27Z" fill="#28283a" stroke="#514d62" stroke-width="1.2"/><path d="M13 49H25V78H13ZM166 49H178V78H166Z" fill="#111522" stroke="#6b6578" stroke-width="2"/><path d="M24 72H168L176 88H17Z" fill="#101321" stroke="#5b5669" stroke-width="1.5"/><path d="M38 41Q48 35 59 41M132 41Q143 35 153 41" fill="none" stroke="#8d8190" stroke-opacity=".45"/></svg>');
   document.body.appendChild(root);
-  const toggle=root.querySelector("#retoyesVisitor__toggle"), name=root.querySelector("#retoyesVisitor__name"), line=root.querySelector("#retoyesVisitor__line"), choices=root.querySelector("#retoyesVisitor__choices");
+  const toggle=root.querySelector("#retoyesVisitor__toggle"), bubble=root.querySelector("#retoyesVisitor__bubble"), name=root.querySelector("#retoyesVisitor__name"), line=root.querySelector("#retoyesVisitor__line"), choices=root.querySelector("#retoyesVisitor__choices");
   const memory = window.RETOYES_VISITOR_MEMORY;
   const dialogueLibrary = window.RETOYES_VISITOR_DIALOGUES || {};
   const secretDialogueIds = {
@@ -68,6 +66,23 @@
   const currentQuestions=t=>currentContext==="door"?t.questions:t.questions.slice(0,2);
   const currentIdle=t=>currentContext==="door"?t.idle:[t.idle[0],t.idle[1],t.idle[3]];
   function askLabel(){return lang()==="en"?"Ask something else":lang()==="uk"?"Запитати ще":"Спросить ещё";}
+  function updateBubblePosition(){
+    if(!root.classList.contains("is-open"))return;
+    const anchor=toggle.getBoundingClientRect();
+    const box=bubble.getBoundingClientRect();
+    const gap=12, edge=12, vw=document.documentElement.clientWidth, vh=document.documentElement.clientHeight;
+    const width=Math.min(box.width,vw-edge*2);
+    let left=root.classList.contains("place-left")||root.classList.contains("place-left-low")?anchor.right+gap:anchor.left-width-gap;
+    left=Math.max(edge,Math.min(left,vw-width-edge));
+    const height=Math.min(box.height,vh-edge*2);
+    const above=anchor.top-gap-height;
+    const below=anchor.bottom+gap;
+    let top=above>=edge?above:(below+height<=vh-edge?below:Math.max(edge,Math.min(above, vh-height-edge)));
+    bubble.style.left=Math.round(left)+"px";
+    bubble.style.top=Math.round(top)+"px";
+    bubble.style.maxHeight=Math.max(120,Math.min(560,vh-edge*2))+"px";
+  }
+  function refreshBubblePosition(){window.requestAnimationFrame(updateBubblePosition);}
   function showChoices(items, onBack){
     choices.replaceChildren();
     items.forEach((item)=>{
@@ -89,6 +104,7 @@
       });
       choices.appendChild(b);
     });
+    refreshBubblePosition();
   }
   function showBaseTopics(){
     activeDialogue=null;
@@ -96,6 +112,7 @@
     line.textContent=currentContext==="door"?t.idle[2]:t.hello;
     showChoices(currentQuestions(t),()=>showBaseTopics());
     addOtherTopicButton(t);
+    refreshBubblePosition();
   }
   function addOtherTopicButton(t){
     const b=document.createElement("button");
@@ -128,6 +145,7 @@
     back.textContent=lang()==="en"?"Back":lang()==="uk"?"Назад":"Назад";
     back.addEventListener("click",()=>showBaseTopics());
     choices.appendChild(back);
+    refreshBubblePosition();
   }
   function showSecretTopic(id){
     const dialogueId=secretDialogueIds[id];
@@ -138,6 +156,7 @@
     if(memory)memory.markConversation(id);
     line.textContent=localized.line;
     showChoices(localized.questions,()=>showSecretTopic(id));
+    refreshBubblePosition();
     return true;
   }
   function nextSecretTopic(){
@@ -161,6 +180,7 @@
     showChoices(currentQuestions(t),()=>showBaseTopics());
     addOtherTopicButton(t);
     greeted=true;
+    refreshBubblePosition();
   }
   const homeScenes=["floating","resting","observing","wandering"];
   let sceneTimer=null;
@@ -178,6 +198,7 @@
     else if(scene==="wandering")root.classList.add("place-left");
     else if(Math.random()<.5)root.classList.add("place-left");
     updateBubbleSide();
+    if(scene!=="resting" && Math.random()<.28)root.classList.add("scene-small");
     if(memory)memory.setLastScene(scene);
   }
   function chooseScene(){
@@ -220,7 +241,8 @@
       showSecretTopic(event.detail.id);
     }
   });
-  toggle.setAttribute("aria-label",lines[lang()].aria); toggle.addEventListener("click",()=>root.classList.contains("is-open")?root.classList.remove("is-open"):open());
+  toggle.setAttribute("aria-label",lines[lang()].aria); toggle.addEventListener("click",()=>{if(root.classList.contains("is-open"))root.classList.remove("is-open");else{open();refreshBubblePosition();}});
+  window.addEventListener("resize",refreshBubblePosition);
   root.querySelector("#retoyesVisitor__dismiss").addEventListener("click",()=>root.classList.remove("is-open"));
   window.addEventListener("languagechange",()=>{const t=lines[lang()];toggle.setAttribute("aria-label",t.aria);if(root.classList.contains("is-open")){name.textContent=t.name;line.textContent=t.hello;showChoices(currentQuestions(t),()=>showBaseTopics());}});
 })();
