@@ -1121,13 +1121,20 @@
     }
     if(root.classList.contains("is-open"))showBaseTopics();
   });
+  let lifeTransitionTimer=null;
   window.addEventListener("retoyes:visitor-life-change",event=>{
     const here=event.detail?event.detail.here:life&&life.isHere();
+    const wasAway=root.classList.contains("is-away");
+    window.clearTimeout(lifeTransitionTimer);
     if(here){
-      root.classList.remove("is-away");
+      root.classList.remove("is-away","is-portal-out");
       const nextScene=event.detail&&event.detail.state&&event.detail.state.scene;
       if(nextScene)placeScene(nextScene);
       else placeScene(chooseScene());
+      if(wasAway){
+        root.classList.add("is-portal-in");
+        lifeTransitionTimer=window.setTimeout(()=>root.classList.remove("is-portal-in"),900);
+      }
       scheduleScene();
       scheduleIndependentMove();
       scheduleSelfTalk();
@@ -1136,8 +1143,16 @@
       window.clearTimeout(movementTimer);
       window.clearTimeout(selfTalkTimer);
       window.clearTimeout(selfTalkVisibleTimer);
-      root.classList.add("is-away");
-      root.classList.remove("is-open","is-whisper");
+      root.classList.remove("is-open","is-whisper","is-portal-in");
+      if(!wasAway){
+        root.classList.add("is-portal-out");
+        lifeTransitionTimer=window.setTimeout(()=>{
+          root.classList.add("is-away");
+          root.classList.remove("is-portal-out");
+        },760);
+      }else{
+        root.classList.add("is-away");
+      }
     }
   });
   window.addEventListener("retoyes:broadcast",event=>{
