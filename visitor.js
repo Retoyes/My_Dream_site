@@ -69,6 +69,7 @@
     "#retoyesVisitor.scene-small:not(.scene-resting) #retoyesVisitor__toggle{width:78px;height:84px}",
     "#retoyesVisitor__couch{display:block;position:absolute;left:0;bottom:0;width:184px;height:88px;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42));opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity 1.1s ease,transform 1.1s ease,visibility 1.1s}",
     "#retoyesVisitor.scene-resting #retoyesVisitor__couch,#retoyesVisitor.scene-sleeping #retoyesVisitor__couch{opacity:1;visibility:visible;transform:translateY(0)}",
+    "#retoyesVisitor.is-couch-detached #retoyesVisitor__couch{opacity:0!important;visibility:hidden!important}",
     
     "#retoyesVisitor.scene-resting #retoyesVisitor__toggle,#retoyesVisitor.scene-sleeping #retoyesVisitor__toggle{position:absolute;left:28px;bottom:22px;width:96px;height:103px}",
     "#retoyesVisitor.scene-sleeping .visitor-eye{animation:visitor-sleep-eye 3.8s ease-in-out infinite}",
@@ -885,10 +886,36 @@
     const side=Math.random()<.5?-1:1;
     const x=window.scrollX+(side<0?r.left-w*.72-12:r.right-w*.28+12);
     const y=window.scrollY+r.top+(Math.random()-.5)*Math.min(34,r.height*.45)-h*.35;
+    const restingOnCouch=root.dataset.scene==="resting";
+    let couchGhost=null,returnPoint=null;
+    if(restingOnCouch){
+      const couch=root.querySelector("#retoyesVisitor__couch");
+      const rootRect=root.getBoundingClientRect();
+      if(couch){
+        couchGhost=couch.cloneNode(true);
+        couchGhost.removeAttribute("id");
+        couchGhost.style.cssText="position:fixed;left:"+rootRect.left+"px;top:"+(rootRect.bottom-88)+"px;width:184px;height:88px;z-index:34;pointer-events:none;opacity:1;visibility:visible;transform:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42))";
+        document.body.appendChild(couchGhost);
+        root.classList.add("is-couch-detached");
+        returnPoint={x:window.scrollX+rootRect.left,y:window.scrollY+rootRect.top};
+      }
+    }
     moveToPoint(x,y,"flight");
     setGazeAt(window.scrollX+r.left+r.width/2,window.scrollY+r.top+r.height/2,x,y);
     root.classList.add("scene-inspecting");
-    window.setTimeout(()=>root.classList.remove("scene-inspecting"),5200);
+    window.setTimeout(()=>{
+      root.classList.remove("scene-inspecting");
+      if(returnPoint&&root.dataset.scene==="resting"&&!root.classList.contains("is-away")){
+        moveToPoint(returnPoint.x,returnPoint.y,"flight");
+        window.setTimeout(()=>{
+          root.classList.remove("is-couch-detached");
+          if(couchGhost)couchGhost.remove();
+        },4900);
+      }else{
+        root.classList.remove("is-couch-detached");
+        if(couchGhost)couchGhost.remove();
+      }
+    },5600);
     return true;
   }
   function inspectPageContent(){
