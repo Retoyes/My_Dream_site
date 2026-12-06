@@ -413,6 +413,9 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <filter id="floorBeamFarDiffusion" x="-35%" y="-30%" width="170%" height="170%">
       <feGaussianBlur stdDeviation="4.2" />
     </filter>
+    <filter id="floorBeamSoftDissolve" x="-55%" y="-45%" width="210%" height="190%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
     <linearGradient id="floorBeamDiffusionMask" x1="0" y1="280" x2="0" y2="334" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="white" stop-opacity="0" />
       <stop offset=".22" stop-color="white" stop-opacity=".06" />
@@ -423,7 +426,7 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
       <stop offset="0" stop-color="white" stop-opacity="1" />
       <stop offset=".22" stop-color="white" stop-opacity=".98" />
       <stop offset=".58" stop-color="white" stop-opacity=".78" />
-      <stop offset="1" stop-color="white" stop-opacity=".38" />
+      <stop offset="1" stop-color="white" stop-opacity=".24" />
     </linearGradient>
     <mask id="floorBeamFarMask" maskUnits="userSpaceOnUse" x="178" y="276" width="106" height="64">
       <rect x="178" y="276" width="106" height="64" fill="url(#floorBeamDiffusionMask)" />
@@ -493,6 +496,10 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
     <path d="M211.5 281.2L223.2 283.9L254 318L203.5 313.2Z" fill="url(#floorInnerFade)" opacity=".88" />
     <path d="M212.4 281.7L221.4 283.8L243 309L205 305Z" fill="url(#floorBeamCore)" opacity=".38" />
     <path d="M213.2 281.9L220.8 283.5L239 306.2L208 303.8Z" fill="url(#floorBeamCore)" opacity=".76" />
+  </g>
+  <g filter="url(#floorBeamSoftDissolve)" mask="url(#floorBeamFarMask)" opacity=".18">
+    <path d="M207.2 280L228 285L276 333L187 324Z" fill="url(#floorBeamGrad)" />
+    <path d="M211.5 281.2L223.2 283.9L254 318L203.5 313.2Z" fill="url(#floorInnerFade)" />
   </g>
 
   <path d="M165 128L207 133L207 280L165 284Z" fill="#111a30" stroke="#77809a" stroke-opacity=".32" stroke-width="1" />
