@@ -94,6 +94,7 @@
     "#retoyesVisitor__bubble{position:fixed;left:12px;top:12px;right:auto;bottom:auto;width:min(340px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:min(78vh,680px);overflow-y:auto;padding:15px 16px 13px;border:1px solid rgba(154,151,173,.22);background:linear-gradient(145deg,rgba(16,27,56,.96),rgba(8,12,25,.96));box-shadow:0 15px 50px rgba(0,0,0,.34),inset 0 1px rgba(232,225,230,.04);backdrop-filter:blur(9px);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}",
 
     "#retoyesVisitor.is-open #retoyesVisitor__bubble{opacity:1;visibility:visible;transform:translateY(0)}",
+    "#retoyesVisitor.is-whisper #retoyesVisitor__choices{display:none}",
     "#retoyesVisitor__bubble::after{content:none}",
     "#retoyesVisitor__name{display:block;margin-bottom:8px;color:#9a97ad;font:9px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.2em}",
     "#retoyesVisitor__line{min-height:54px;color:#e8e1e6;font:italic 15px/1.5 Georgia,serif}",
@@ -119,6 +120,7 @@
     "second-floor": "secret-second-floor"
   };
   let greeted=Boolean(memory && memory.hasMet()), idleIndex=0, activeDialogue=null, interactionCount=0, lastInteractionAt=0;
+  let selfTalkTimer=null,lastVisitorInteraction=Date.now(),selfTalkVisibleTimer=null;
   let currentContext="home";
   const lang=()=>lines[document.documentElement.lang]?document.documentElement.lang:"ru";
   const currentQuestions=t=>currentContext==="door"?t.questions:t.questions.slice(0,3);
@@ -323,6 +325,7 @@
         const now=Date.now();
         if(lastInteractionAt && now-lastInteractionAt>45000) interactionCount=Math.max(0,interactionCount-3);
         lastInteractionAt=now;
+        lastVisitorInteraction=now;
         interactionCount++;
         const answers=Array.isArray(item[1])?item[1]:[item[1]];
         let reply=answers[Math.floor(Math.random()*answers.length)];
@@ -538,6 +541,57 @@
       }
     },35000+Math.random()*25000);
   }
+  const selfTalkLines={
+    ru:{
+      floating:["Иногда мне кажется, что если подняться достаточно высоко, можно увидеть край этой страницы.","Я сегодня уже дважды пытался долететь до потолка. Потолок пока побеждает."],
+      resting:["Я ненадолго прилёг. Не спрашивай, сколько прошло времени.","Здесь удивительно удобно ничего не делать."],
+      sleeping:["Я не сплю. Просто слушаю, как тишина меняется, когда никто не говорит.","Кажется, мне что-то снилось. Но сон забыл оставить записку."],
+      observing:["Ты иногда смотришь на это место так, будто уже бывал здесь.","Я заметил кое-что. Нет, пока не скажу. Хочу убедиться."],
+      wandering:["Я опять забыл, куда направлялся. Впрочем, это уже почти маршрут.","Кажется, я нашёл путь. Он закончился там же, где начался."],
+      reading:["В этой книге страницы иногда повторяются. Или это я читаю одну и ту же страницу?","Я дошёл до интересного места. Жаль, что оно исчезло, когда я моргнул."],
+      listening:["Там снова что-то звучало. Очень тихо. Будто кто-то напевал из соседней комнаты.","Иногда тишина звучит как старая кассета. С шорохом и небольшими провалами."],
+      inspecting:["Тут была маленькая царапина. Теперь её нет. Мне это не нравится.","Я проверяю одну странность. Пока она проверяет меня."]
+    },
+    uk:{
+      floating:["Іноді мені здається, що якщо піднятися достатньо високо, можна побачити край цієї сторінки.","Сьогодні я вже двічі намагався долетіти до стелі. Поки що перемагає стеля."],
+      resting:["Я ненадовго приліг. Не питай, скільки часу минуло.","Тут дивовижно зручно нічого не робити."],
+      sleeping:["Я не сплю. Просто слухаю, як змінюється тиша, коли ніхто не говорить.","Здається, мені щось снилося. Але сон забув залишити записку."],
+      observing:["Ти іноді дивишся на це місце так, ніби вже тут бував.","Я дещо помітив. Ні, поки не скажу. Хочу переконатися."],
+      wandering:["Я знову забув, куди прямував. Утім, це вже майже маршрут.","Здається, я знайшов шлях. Він закінчився там само, де й почався."],
+      reading:["У цій книжці сторінки іноді повторюються. Чи це я читаю ту саму сторінку?","Я дійшов до цікавого місця. Шкода, що воно зникло, коли я кліпнув."],
+      listening:["Там знову щось звучало. Дуже тихо. Ніби хтось наспівував із сусідньої кімнати.","Іноді тиша звучить як стара касета. Із шурхотом і невеликими провалами."],
+      inspecting:["Тут була маленька подряпина. Тепер її немає. Мені це не подобається.","Я перевіряю одну дивину. Поки що вона перевіряє мене."]
+    },
+    en:{
+      floating:["Sometimes I think that if I fly high enough, I might find the edge of this page.","I tried reaching the ceiling twice today. The ceiling is still winning."],
+      resting:["I only lay down for a moment. Don’t ask how long it has been.","It is surprisingly comfortable doing absolutely nothing here."],
+      sleeping:["I’m not asleep. I’m listening to how silence changes when nobody speaks.","I think I was dreaming. The dream forgot to leave a note."],
+      observing:["Sometimes you look at this place as if you have been here before.","I noticed something. No, I won’t say yet. I want to be sure."],
+      wandering:["I forgot where I was going again. At this point, it almost counts as a route.","I think I found a way. It ended exactly where it began."],
+      reading:["The pages in this book sometimes repeat. Or perhaps I keep reading the same one.","I reached an interesting part. It vanished when I blinked."],
+      listening:["There was a sound again. Very quiet, as if someone was humming in the next room.","Sometimes silence sounds like an old cassette. A little hiss, a few missing parts."],
+      inspecting:["There was a tiny scratch here. Now it’s gone. I don’t like that.","I’m investigating something strange. So far, it seems to be investigating me."]
+    }
+  };
+  function scheduleSelfTalk(){
+    window.clearTimeout(selfTalkTimer);
+    selfTalkTimer=window.setTimeout(()=>{
+      const unavailable=currentContext==="door"||document.hidden||!greeted||root.classList.contains("is-open")||Date.now()-lastVisitorInteraction<65000;
+      if(unavailable){scheduleSelfTalk();return;}
+      const scene=root.dataset.scene||"floating";
+      const options=selfTalkLines[lang()][scene]||selfTalkLines[lang()].floating;
+      name.textContent=lines[lang()].name;
+      line.textContent=options[Math.floor(Math.random()*options.length)];
+      choices.replaceChildren();
+      root.classList.add("is-open","is-whisper");
+      refreshBubblePosition();
+      window.clearTimeout(selfTalkVisibleTimer);
+      selfTalkVisibleTimer=window.setTimeout(()=>{
+        root.classList.remove("is-open","is-whisper");
+        scheduleSelfTalk();
+      },6500);
+    },90000+Math.random()*90000);
+  }
   function visibleInteractiveElements(){
     return Array.from(document.querySelectorAll("button,a,[role='button'],input[type='button'],input[type='submit']"))
       .filter(el=>{
@@ -620,6 +674,7 @@
   placeScene(chooseScene());
   scheduleScene();
   scheduleIndependentMove();
+  scheduleSelfTalk();
   const moods=["happy","sleepy","irritated","eerie","shy"];
   let lastOutfitSignature=null, outfitQuestionPending=false;
   function pickOutfitLine(items){return items[Math.floor(Math.random()*items.length)];}
@@ -836,7 +891,8 @@
       window.setTimeout(()=>root.classList.remove("is-cursor-annoyed"),1100);
       visitorClickTimes=[];
     }
-    if(root.classList.contains("is-open")){root.classList.remove("is-open");return;}
+    lastVisitorInteraction=now;
+    if(root.classList.contains("is-open")){root.classList.remove("is-open","is-whisper");window.clearTimeout(selfTalkVisibleTimer);return;}
     if(outfitQuestionPending&&currentContext!=="door"&&greeted){askOutfit();return;}
     const hasNewSecret=Boolean(nextSecretTopic());
     const reluctance=root.dataset.scene==="resting"?.58:root.dataset.scene==="reading"?.52:root.dataset.scene==="listening"?.48:root.classList.contains("mood-eerie")?.48:root.classList.contains("mood-shy")?.44:root.classList.contains("mood-irritated")?.42:.34;
@@ -853,6 +909,6 @@
   root.addEventListener("transitionend",event=>{
     if(event.propertyName==="left"||event.propertyName==="top")refreshBubblePosition();
   });
-  root.querySelector("#retoyesVisitor__dismiss").addEventListener("click",()=>root.classList.remove("is-open"));
+  root.querySelector("#retoyesVisitor__dismiss").addEventListener("click",()=>{lastVisitorInteraction=Date.now();root.classList.remove("is-open","is-whisper");window.clearTimeout(selfTalkVisibleTimer);});
   window.addEventListener("languagechange",()=>{const t=lines[lang()];toggle.setAttribute("aria-label",t.aria);if(root.classList.contains("is-open")){name.textContent=t.name;line.textContent=t.hello;showChoices(currentQuestions(t),()=>showBaseTopics());}});
 })();
