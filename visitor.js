@@ -25,7 +25,7 @@
     "#retoyesVisitor.scene-resting #retoyesVisitor__couch,#retoyesVisitor.scene-sleeping #retoyesVisitor__couch{display:block}",
     "#retoyesVisitor.scene-resting #retoyesVisitor__toggle,#retoyesVisitor.scene-sleeping #retoyesVisitor__toggle{position:absolute;left:28px;bottom:22px;width:96px;height:103px}",
     "#retoyesVisitor.scene-sleeping .visitor-eye{animation:visitor-sleep-eye 3.8s ease-in-out infinite}",
-    "@keyframes visitor-sleep-eye{0%,70%,100%{transform:scaleY(.12)}82%{transform:scaleY(.2)}}"
+    "@keyframes visitor-sleep-eye{0%,70%,100%{transform:scaleY(.12)}82%{transform:scaleY(.2)}}",
     "#retoyesVisitor.scene-floating #retoyesVisitor__toggle{animation:visitor-hover 4.8s ease-in-out infinite}",
     "#retoyesVisitor.scene-observing #retoyesVisitor__toggle{animation:visitor-peek 5.5s ease-in-out infinite}",
     "#retoyesVisitor.scene-wandering #retoyesVisitor__toggle{animation:visitor-drift 7s ease-in-out infinite}",
@@ -35,6 +35,14 @@
     "#retoyesVisitor.place-right-high{right:clamp(10px,3vw,34px);left:auto;top:clamp(80px,17vh,180px);bottom:auto}",
     "#retoyesVisitor.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.2s ease,visibility 1.2s}",
     "#retoyesVisitor{will-change:left,top;transition:opacity 1.2s ease,left 3.2s cubic-bezier(.22,.72,.2,1),top 3.2s cubic-bezier(.22,.72,.2,1)}",
+    "#retoyesVisitor::before{content:\"\";position:absolute;z-index:-1;left:50%;top:48%;width:30px;height:58px;border:1px solid rgba(177,157,201,.8);border-radius:48% 52% 42% 58%;opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(18deg);pointer-events:none;box-shadow:0 0 12px rgba(151,121,184,.28),inset 0 0 12px rgba(151,121,184,.18)}",
+    "#retoyesVisitor.is-portal-out::before,#retoyesVisitor.is-portal-in::before{opacity:1;animation:visitor-rift .72s ease-out both}",
+    "#retoyesVisitor.is-portal-out #retoyesVisitor__toggle{animation:visitor-portal-out .68s ease-in both}",
+    "#retoyesVisitor.is-portal-in #retoyesVisitor__toggle{animation:visitor-portal-in .82s ease-out both}",
+    "#retoyesVisitor.is-flying #retoyesVisitor__toggle{transition:filter .5s ease;filter:drop-shadow(0 12px 22px rgba(125,111,164,.38))}",
+    "@keyframes visitor-rift{0%{opacity:0;transform:translate(-50%,-50%) scale(.2,1.8) rotate(18deg);filter:blur(3px)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.1,1.35) rotate(-8deg);filter:blur(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(.18,1.5) rotate(12deg)}}",
+    "@keyframes visitor-portal-out{0%{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}55%{opacity:.8;transform:scale(.78,.92) rotate(-5deg);filter:blur(1px)}100%{opacity:0;transform:scale(.08,.7) rotate(12deg);filter:blur(5px)}}",
+    "@keyframes visitor-portal-in{0%{opacity:0;transform:scale(.08,.7) rotate(-12deg);filter:blur(5px)}55%{opacity:.85;transform:scale(.82,.94) rotate(5deg);filter:blur(1px)}100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}}",
     "@keyframes visitor-hover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(2deg)}}",
     "@keyframes visitor-peek{0%,100%{transform:translateX(0) rotate(0)}45%{transform:translateX(7px) rotate(3deg)}65%{transform:translateX(-2px) rotate(-1deg)}}",
     "@keyframes visitor-drift{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(7px,-8px) rotate(4deg)}70%{transform:translate(-5px,-3px) rotate(-3deg)}}",
@@ -229,7 +237,7 @@
     refreshBubblePosition();
   }
   const homeScenes=["floating","resting","sleeping","observing","wandering","reading","listening","inspecting"];
-  let sceneTimer=null;
+  let sceneTimer=null, movementTimer=null, movementBusy=false;
   function updateBubbleSide(){
     const leftSide=root.classList.contains("place-left")||root.classList.contains("place-left-low");
     root.classList.toggle("bubble-to-right",leftSide);
@@ -268,6 +276,9 @@
     if(root.classList.contains("is-open"))refreshBubblePosition();
   }
   function placeScene(scene){
+    window.clearTimeout(movementTimer);
+    movementBusy=false;
+    root.classList.remove("is-portal-out","is-portal-in","is-flying");
     root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left");
     root.dataset.scene=scene;
     root.classList.add("scene-"+scene);
@@ -309,8 +320,78 @@
       }
     },18000+Math.random()*16000);
   }
+  function visibleInteractiveElements(){
+    return Array.from(document.querySelectorAll("button,a,[role='button'],input[type='button'],input[type='submit']"))
+      .filter(el=>{
+        if(root.contains(el)||el.disabled||el.getAttribute("aria-hidden")==="true")return false;
+        const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+        return r.width>34&&r.height>22&&r.bottom>20&&r.top<innerHeight-20&&r.right>10&&r.left<innerWidth-10&&s.display!=="none"&&s.visibility!=="hidden"&&Number(s.opacity)>.15;
+      });
+  }
+  function moveToPoint(x,y,mode="flight"){
+    const width=root.offsetWidth||94,height=root.offsetHeight||114;
+    x=Math.max(8,Math.min(x,innerWidth-width-8));
+    y=Math.max(8,Math.min(y,innerHeight-height-8));
+    root.classList.remove("place-left","place-right","place-left-low","place-right-high","is-hidden");
+    root.style.right="auto";root.style.bottom="auto";
+    if(mode==="portal"){
+      movementBusy=true;
+      root.classList.remove("is-flying","is-portal-in");
+      root.classList.add("is-portal-out");
+      window.setTimeout(()=>{
+        root.style.transition="none";
+        root.style.left=Math.round(x)+"px";root.style.top=Math.round(y)+"px";
+        window.requestAnimationFrame(()=>{
+          root.style.transition="";
+          root.classList.remove("is-portal-out");
+          root.classList.add("is-portal-in");
+          window.setTimeout(()=>{root.classList.remove("is-portal-in");movementBusy=false;},900);
+        });
+      },650);
+    }else{
+      movementBusy=true;
+      root.classList.remove("is-portal-out","is-portal-in");
+      root.classList.add("is-flying");
+      root.style.transition="left 4.6s cubic-bezier(.18,.72,.22,1),top 4.6s cubic-bezier(.18,.72,.22,1)";
+      root.style.left=Math.round(x)+"px";root.style.top=Math.round(y)+"px";
+      window.setTimeout(()=>{root.classList.remove("is-flying");root.style.transition="";movementBusy=false;},4800);
+    }
+    lastAnchor={side:x<innerWidth/2?"left":"right",level:y<innerHeight*.32?"high":y<innerHeight*.68?"mid":"low"};
+    if(root.classList.contains("is-open"))refreshBubblePosition();
+  }
+  function inspectInterface(){
+    const elements=visibleInteractiveElements();
+    if(!elements.length)return false;
+    const el=elements[Math.floor(Math.random()*elements.length)];
+    const r=el.getBoundingClientRect(),w=root.offsetWidth||94,h=root.offsetHeight||114;
+    const side=Math.random()<.5?-1:1;
+    const x=side<0?r.left-w*.72-12:r.right-w*.28+12;
+    const y=r.top+(Math.random()-.5)*Math.min(34,r.height*.45)-h*.35;
+    moveToPoint(x,y,"flight");
+    root.classList.add("scene-inspecting");
+    window.setTimeout(()=>root.classList.remove("scene-inspecting"),5200);
+    return true;
+  }
+  function scheduleIndependentMove(){
+    window.clearTimeout(movementTimer);
+    movementTimer=window.setTimeout(()=>{
+      if(currentContext==="door"||document.hidden||root.classList.contains("is-open")||movementBusy||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+        scheduleIndependentMove();return;
+      }
+      const roll=Math.random();
+      if(roll<.34){
+        inspectInterface();
+      }else{
+        const x=12+Math.random()*(innerWidth-(root.offsetWidth||94)-24);
+        const y=Math.max(12,Math.min(innerHeight-(root.offsetHeight||114)-20,Math.random()*innerHeight*.72));
+        moveToPoint(x,y,roll>.91?"portal":"flight");
+      }
+      scheduleIndependentMove();
+    },13500+Math.random()*15500);
+  }
   placeScene(chooseScene());
   scheduleScene();
+  scheduleIndependentMove();
   const moods=["happy","sleepy","irritated","eerie","shy"];
   function setMood(){
     root.classList.remove("mood-happy","mood-sleepy","mood-irritated","mood-eerie","mood-shy");
@@ -357,12 +438,16 @@
     root.classList.toggle("is-door-context",currentContext==="door");
     if(currentContext==="door"){
       window.clearTimeout(sceneTimer);
+      window.clearTimeout(movementTimer);
+      movementBusy=false;
+      root.classList.remove("is-portal-out","is-portal-in","is-flying");
       root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden");
       root.dataset.scene="door";
       root.classList.add("bubble-to-left");
     }else{
       placeScene(chooseScene());
       scheduleScene();
+      scheduleIndependentMove();
     }
     if(root.classList.contains("is-open"))showBaseTopics();
   });
