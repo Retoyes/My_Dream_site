@@ -776,7 +776,8 @@ floorCodeForm.addEventListener("submit",event=>{
   event.preventDefault();
   if(floorIsOpening)return;
   if(floorCodeInput.value==="472916"){
-    try{localStorage.setItem(floorDoorHistoryKey,"1")}catch(e){}
+    try{localStorage.setItem(floorDoorHistoryKey,"1");
+      window.dispatchEvent(new CustomEvent("retoyes:secret-found",{detail:{id:"second-floor"}}))}catch(e){}
     floorIsOpening=true;
     floorDoorOpened=true;
     floorModalMessage.textContent="";
@@ -815,6 +816,7 @@ setLang(T[saved]?saved:"ru");
   rhombus.setAttribute("aria-label", labels[document.documentElement.lang] || labels.ru);
   rhombus.addEventListener("click", () => {
     try { localStorage.setItem(foundKey, "1"); } catch (e) {}
+    window.dispatchEvent(new CustomEvent("retoyes:secret-found", {detail:{id:"home-rhombus"}}));
     digit.textContent = "4";
     rhombus.classList.remove("is-revealing");
     void rhombus.offsetWidth;
@@ -1001,6 +1003,10 @@ if (marginNote && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 <script src="admin/editors/door-light-editor.js"></script>
 <script src="admin/editors/broadcast-editor.js"></script>
 <script src="broadcast.js?v=20261205-4"></script>
+<script src="visitor-memory.js"></script>
+<script src="visitor-scenes.js"></script>
+<script src="visitor-dialogues.js"></script>
+<script src="visitor-secrets.js"></script>
 <script src="visitor.js"></script>
 </body>
 </html>
