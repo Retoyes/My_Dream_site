@@ -31,31 +31,7 @@
   ].join("");
   const style=document.createElement("style"); style.textContent=css; document.head.appendChild(style);
   const root=document.createElement("aside"); root.id="retoyesVisitor";
-  root.innerHTML = '<div id="retoyesVisitor__bubble" role="dialog" aria-live="polite"><button id="retoyesVisitor__dismiss" type="button" aria-label="Close">×</button><span id="retoyesVisitor__name"></span><p id="retoyesVisitor__line"></p><div id="retoyesVisitor__choices"></div></div><button id="retoyesVisitor__toggle" type="button"><svg id="retoyesVisitor__art" viewBox="0 0 140 150" aria-hidden="true"><defs>
-<radialGradient id="visitorVoid"><stop stop-color="#353142"/><stop offset=".62" stop-color="#171725"/><stop offset="1" stop-color="#080b15"/></radialGradient>
-<linearGradient id="visitorFeather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#777183"/><stop offset=".55" stop-color="#343343"/><stop offset="1" stop-color="#111521"/></linearGradient>
-<linearGradient id="visitorRagged" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#656174"/><stop offset="1" stop-color="#171a29"/></linearGradient>
-<radialGradient id="visitorIris"><stop stop-color="#d0a7b6"/><stop offset=".42" stop-color="#8d526d"/><stop offset="1" stop-color="#321e35"/></radialGradient>
-<filter id="visitorGlow"><feGaussianBlur stdDeviation="5"/></filter>
-</defs>
-<ellipse cx="70" cy="139" rx="34" ry="4" fill="#050812" opacity=".48"/>
-<g class="wing left" fill="url(#visitorFeather)" stroke="#6c687a" stroke-width="1">
-<path d="M61 67C43 46 28 14 14 13C11 29 24 43 31 52C14 41 5 43 4 54C15 65 28 66 40 67C20 70 13 81 19 89C34 91 48 80 59 75Z"/>
-<path d="M56 70C38 56 21 33 14 17M47 70C28 63 14 56 6 54M48 75C32 83 25 87 20 88" fill="none" opacity=".65"/>
-<path d="M53 65C41 39 39 19 46 5C57 17 60 39 61 61Z" opacity=".75"/>
-</g>
-<g class="wing right" fill="url(#visitorRagged)" stroke="#858093" stroke-width=".9">
-<path d="M82 66C99 43 112 37 130 42C126 56 115 63 106 68C123 65 135 72 132 82C118 89 103 82 92 77C108 91 108 103 98 107C85 102 80 88 78 77Z"/>
-<path d="M87 69C104 57 118 47 128 44M93 75C111 75 123 78 131 82M88 80C98 92 101 101 98 106" fill="none" opacity=".7"/>
-</g>
-<g class="tendril"><path d="M61 83C49 102 54 116 42 129" fill="none" stroke="#4d495d" stroke-width="2"/><path d="M83 84C97 102 91 117 104 128" fill="none" stroke="#4d495d" stroke-width="2"/><circle cx="41" cy="131" r="2" fill="#9b8291"/><circle cx="105" cy="130" r="2" fill="#9b8291"/></g>
-<circle cx="71" cy="69" r="34" fill="#a66d88" opacity=".13" filter="url(#visitorGlow)"/>
-<path d="M70 34C91 35 105 49 102 71C100 91 84 105 67 101C48 97 37 82 39 64C41 46 53 34 70 34Z" fill="url(#visitorVoid)" stroke="#706b80" stroke-width="1.4"/>
-<path d="M49 66C59 51 83 48 94 66C84 83 59 86 49 66Z" fill="#9b8796" stroke="#56495b" stroke-width="1.2"/>
-<g class="visitor-eye"><ellipse cx="72" cy="67" rx="14" ry="15" fill="url(#visitorIris)"/><ellipse cx="74" cy="67" rx="4.3" ry="12" fill="#080911"/><circle cx="78" cy="60" r="2.2" fill="#f0dce3" opacity=".7"/></g>
-<path d="M62 43Q73 37 85 43" fill="none" stroke="#c2a7b7" stroke-opacity=".25"/>
-<path d="M38 106l-7 8 11-2M103 111l8 6-2-10" fill="none" stroke="#746c81" stroke-width="1.2"/>
-</svg></button>';
+ root.innerHTML = '<div id="retoyesVisitor__bubble" role="dialog" aria-live="polite"><button id="retoyesVisitor__dismiss" type="button" aria-label="Close">×</button><span id="retoyesVisitor__name"></span><p id="retoyesVisitor__line"></p><div id="retoyesVisitor__choices"></div></div><button id="retoyesVisitor__toggle" type="button"><svg id="retoyesVisitor__art" viewBox="0 0 140 150" aria-hidden="true"><defs> <radialGradient id="visitorVoid"><stop stop-color="#353142"/><stop offset=".62" stop-color="#171725"/><stop offset="1" stop-color="#080b15"/></radialGradient> <linearGradient id="visitorFeather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#777183"/><stop offset=".55" stop-color="#343343"/><stop offset="1" stop-color="#111521"/></linearGradient> <linearGradient id="visitorRagged" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#656174"/><stop offset="1" stop-color="#171a29"/></linearGradient> <radialGradient id="visitorIris"><stop stop-color="#d0a7b6"/><stop offset=".42" stop-color="#8d526d"/><stop offset="1" stop-color="#321e35"/></radialGradient> <filter id="visitorGlow"><feGaussianBlur stdDeviation="5"/></filter> </defs> <ellipse cx="70" cy="139" rx="34" ry="4" fill="#050812" opacity=".48"/> <g class="wing left" fill="url(#visitorFeather)" stroke="#6c687a" stroke-width="1"> <path d="M61 67C43 46 28 14 14 13C11 29 24 43 31 52C14 41 5 43 4 54C15 65 28 66 40 67C20 70 13 81 19 89C34 91 48 80 59 75Z"/> <path d="M56 70C38 56 21 33 14 17M47 70C28 63 14 56 6 54M48 75C32 83 25 87 20 88" fill="none" opacity=".65"/> <path d="M53 65C41 39 39 19 46 5C57 17 60 39 61 61Z" opacity=".75"/> </g> <g class="wing right" fill="url(#visitorRagged)" stroke="#858093" stroke-width=".9"> <path d="M82 66C99 43 112 37 130 42C126 56 115 63 106 68C123 65 135 72 132 82C118 89 103 82 92 77C108 91 108 103 98 107C85 102 80 88 78 77Z"/> <path d="M87 69C104 57 118 47 128 44M93 75C111 75 123 78 131 82M88 80C98 92 101 101 98 106" fill="none" opacity=".7"/> </g> <g class="tendril"><path d="M61 83C49 102 54 116 42 129" fill="none" stroke="#4d495d" stroke-width="2"/><path d="M83 84C97 102 91 117 104 128" fill="none" stroke="#4d495d" stroke-width="2"/><circle cx="41" cy="131" r="2" fill="#9b8291"/><circle cx="105" cy="130" r="2" fill="#9b8291"/></g> <circle cx="71" cy="69" r="34" fill="#a66d88" opacity=".13" filter="url(#visitorGlow)"/> <path d="M70 34C91 35 105 49 102 71C100 91 84 105 67 101C48 97 37 82 39 64C41 46 53 34 70 34Z" fill="url(#visitorVoid)" stroke="#706b80" stroke-width="1.4"/> <path d="M49 66C59 51 83 48 94 66C84 83 59 86 49 66Z" fill="#9b8796" stroke="#56495b" stroke-width="1.2"/> <g class="visitor-eye"><ellipse cx="72" cy="67" rx="14" ry="15" fill="url(#visitorIris)"/><ellipse cx="74" cy="67" rx="4.3" ry="12" fill="#080911"/><circle cx="78" cy="60" r="2.2" fill="#f0dce3" opacity=".7"/></g> <path d="M62 43Q73 37 85 43" fill="none" stroke="#c2a7b7" stroke-opacity=".25"/> <path d="M38 106l-7 8 11-2M103 111l8 6-2-10" fill="none" stroke="#746c81" stroke-width="1.2"/> </svg></button>';
   document.body.appendChild(root);
   const toggle=root.querySelector("#retoyesVisitor__toggle"), name=root.querySelector("#retoyesVisitor__name"), line=root.querySelector("#retoyesVisitor__line"), choices=root.querySelector("#retoyesVisitor__choices");
   const memory = window.RETOYES_VISITOR_MEMORY;
