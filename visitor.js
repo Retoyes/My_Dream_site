@@ -293,17 +293,14 @@
     if (saved) drawNote(saved, false);
     window.addEventListener("retoyes:visitor-life-change", event => {
       if (!event.detail || event.detail.here || !notes[pageName] || readNotes()[pageName]) return;
-      const roomPositions = {
-        "index.html": [68, 24], "music.html": [10, 58], "works.html": [73, 68],
-        "memories.html": [18, 30], "friends.html": [48, 76], "guestbook.html": [78, 46]
-      };
-      const position = roomPositions[pageName] || [68, 24];
+      // Notes are occasional and independent from room traces.
+      if (Math.random() > 0.38) return;
       const choices = notes[pageName];
       const text = choices[Math.floor(Math.random() * choices.length)][languageIndex()];
       const entry = {
         text,
-        x: position[0] + (Math.random() * 4 - 2),
-        y: position[1] + (Math.random() * 4 - 2),
+        x: 12 + Math.random() * 72,
+        y: 16 + Math.random() * 58,
         at: Date.now()
       };
       const all = readNotes();
@@ -360,8 +357,7 @@
     trace.textContent = glyphs[roomTrace.id] || "✧";
     trace.setAttribute("aria-label", (traceCopy[roomTrace.id] || traceCopy.feather)[langIndex()]);
     trace.title = trace.getAttribute("aria-label");
-    const tracePositions = {"index.html":[83,24],"music.html":[9,68],"works.html":[76,73],"memories.html":[17,31],"friends.html":[51,82],"guestbook.html":[88,49]};
-    const tracePosition = tracePositions[location.pathname.split("/").pop().toLowerCase()] || [83,24];
+    const tracePosition = [roomTrace.x ?? 50, roomTrace.y ?? 50];
     const traceX = document.documentElement.clientWidth * tracePosition[0] / 100;
     const traceY = window.scrollY + window.innerHeight * tracePosition[1] / 100;
     trace.style.cssText = "position:absolute;left:"+traceX+"px;top:"+traceY+"px;z-index:8;width:24px;height:24px;display:grid;place-items:center;color:rgba(201,184,205,.28);font:18px Georgia,serif;opacity:.72;cursor:pointer;transition:color .8s ease,opacity .8s ease,text-shadow .8s ease;user-select:none";
