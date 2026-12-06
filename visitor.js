@@ -268,7 +268,7 @@
     if(root.classList.contains("is-open"))refreshBubblePosition();
   }
   function placeScene(scene){
-    root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left");
+    root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left");
     root.dataset.scene=scene;
     root.classList.add("scene-"+scene);
     let side=Math.random()<.5?"left":"right";
@@ -357,7 +357,7 @@
     root.classList.toggle("is-door-context",currentContext==="door");
     if(currentContext==="door"){
       window.clearTimeout(sceneTimer);
-      root.classList.remove("scene-floating","scene-resting","scene-observing","scene-wandering","place-left","place-right","place-left-low","place-right-high","is-hidden");
+      root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden");
       root.dataset.scene="door";
       root.classList.add("bubble-to-left");
     }else{
