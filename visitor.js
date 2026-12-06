@@ -7,6 +7,7 @@
   };
   const css = [
     "#retoyesVisitor{position:absolute;left:0;top:0;right:auto;bottom:auto;z-index:35;width:94px;color:#e8e1e6;font-family:Georgia,serif}",
+    "#retoyesVisitor.is-away{display:none!important}",
     "#retoyesVisitor.is-door-context{z-index:110}",
     "#retoyesVisitor.scene-resting,#retoyesVisitor.scene-sleeping{width:166px;height:150px}",
     "#retoyesVisitor.scene-reading #retoyesVisitor__toggle,#retoyesVisitor.scene-listening #retoyesVisitor__toggle,#retoyesVisitor.scene-inspecting #retoyesVisitor__toggle{animation:visitor-activity-float 3.8s ease-in-out infinite}",
@@ -210,6 +211,7 @@
   scheduleFallingFeather();
 
   const memory = window.RETOYES_VISITOR_MEMORY;
+  const life = window.RETOYES_VISITOR_LIFE;
   const dialogueLibrary = window.RETOYES_VISITOR_DIALOGUES || {};
   const secretDialogueIds = {
     "home-rhombus": "secret-home-rhombus",
@@ -632,11 +634,13 @@
     if(scene!=="resting"&&scene!=="sleeping"&&Math.random()<.28)root.classList.add("scene-small");
     moveToAnchor(side,level,hasPlacedPosition);
     if(memory)memory.setLastScene(scene);
+    if(life)life.setScene(scene);
   }
   function chooseScene(){
     const previous=memory&&memory.getLastScene();
-    const choices=homeScenes.filter(scene=>scene!==previous);
-    return choices[Math.floor(Math.random()*choices.length)]||"floating";
+    const available=life?life.getScenes():homeScenes;
+    const choices=available.filter(scene=>scene!==previous);
+    return choices[Math.floor(Math.random()*choices.length)]||available[0]||"floating";
   }
   function scheduleScene(){
     window.clearTimeout(sceneTimer);
@@ -807,7 +811,7 @@
   function scheduleIndependentMove(){
     window.clearTimeout(movementTimer);
     movementTimer=window.setTimeout(()=>{
-      if(currentContext==="door"||document.hidden||root.dataset.scene==="sleeping"||root.dataset.scene==="collecting"||root.classList.contains("is-open")||movementBusy||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      if(currentContext==="door"||document.hidden||root.classList.contains("is-away")||root.dataset.scene==="sleeping"||root.dataset.scene==="collecting"||root.classList.contains("is-open")||movementBusy||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
         scheduleIndependentMove();return;
       }
       const roll=Math.random();
@@ -827,10 +831,16 @@
       scheduleIndependentMove();
     },16000+Math.random()*15000);
   }
-  placeScene(chooseScene());
-  scheduleScene();
-  scheduleIndependentMove();
-  scheduleSelfTalk();
+  if(!life||life.isHere()){
+    const saved=life&&life.getState();
+    placeScene(saved&&saved.scene?saved.scene:chooseScene());
+    scheduleScene();
+    scheduleIndependentMove();
+    scheduleSelfTalk();
+  }else{
+    root.classList.add("is-away");
+    root.dataset.scene="away";
+  }
   const moods=["happy","sleepy","irritated","eerie","shy"];
   let lastOutfitSignature=null, outfitQuestionPending=false;
   function pickOutfitLine(items){return items[Math.floor(Math.random()*items.length)];}
@@ -1079,6 +1089,51 @@
       scheduleIndependentMove();
     }
     if(root.classList.contains("is-open"))showBaseTopics();
+  });
+  window.addEventListener("retoyes:visitor-life-change",event=>{
+    const here=event.detail?event.detail.here:life&&life.isHere();
+    if(here){
+      root.classList.remove("is-away");
+      const nextScene=event.detail&&event.detail.state&&event.detail.state.scene;
+      if(nextScene)placeScene(nextScene);
+      else placeScene(chooseScene());
+      scheduleScene();
+      scheduleIndependentMove();
+      scheduleSelfTalk();
+    }else{
+      window.clearTimeout(sceneTimer);
+      window.clearTimeout(movementTimer);
+      window.clearTimeout(selfTalkTimer);
+      window.clearTimeout(selfTalkVisibleTimer);
+      root.classList.add("is-away");
+      root.classList.remove("is-open","is-whisper");
+    }
+  });
+  window.addEventListener("retoyes:broadcast",event=>{
+    if(!event.detail||!event.detail.isNew||root.classList.contains("is-away")||currentContext==="door"||document.hidden||root.dataset.scene==="sleeping"||root.classList.contains("is-open")||Math.random()>.76)return;
+    const previousScene=root.dataset.scene||"floating";
+    placeScene("listening");
+    const banner=document.getElementById("retoyesBroadcast");
+    if(banner){
+      const rect=banner.getBoundingClientRect();
+      window.setTimeout(()=>moveToPoint(window.scrollX+Math.min(innerWidth-110,Math.max(18,rect.left+rect.width*.72)),window.scrollY+rect.bottom+18,"flight"),420);
+    }
+    if(Math.random()<.58){
+      const thoughts={ru:["Кажется, здесь что-то передали.","Я слышал. Даже отсюда.","Интересно, кто оставил это сообщение."],uk:["Здається, тут щось передали.","Я почув. Навіть звідси.","Цікаво, хто залишив це повідомлення."],en:["Something came through, I think.","I heard that. Even from here.","I wonder who left that message."]};
+      const options=thoughts[lang()]||thoughts.ru;
+      name.textContent=lines[lang()].name;
+      line.textContent=options[Math.floor(Math.random()*options.length)];
+      root.classList.add("is-whisper");
+      refreshBubblePosition();
+      window.clearTimeout(selfTalkVisibleTimer);
+      selfTalkVisibleTimer=window.setTimeout(()=>root.classList.remove("is-whisper"),4800);
+    }
+    window.setTimeout(()=>{
+      if(!root.classList.contains("is-away")&&root.dataset.scene==="listening"&&!root.classList.contains("is-open")){
+        placeScene(previousScene);
+        scheduleScene();
+      }
+    },10500+Math.random()*4500);
   });
   window.addEventListener("retoyes:visitor-context",event=>{
     if(event.detail && event.detail.type==="secret-found" && root.classList.contains("is-open")){
