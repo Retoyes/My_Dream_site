@@ -425,7 +425,7 @@
     const hasFlower=root.classList.contains("has-flower");
     const colors={ru:{"halo-gold":"золотистый обруч","halo-blue":"голубой обруч","halo-rose":"розовый обруч","halo-violet":"фиолетовый обруч"},uk:{"halo-gold":"золотавий обруч","halo-blue":"блакитний обруч","halo-rose":"рожевий обруч","halo-violet":"фіолетовий обруч"},en:{"halo-gold":"golden halo","halo-blue":"blue halo","halo-rose":"rose-colored halo","halo-violet":"violet halo"}};
     const positions={ru:{"halo-broken":"с трещинами","halo-side":"сдвинутый набок","halo-tilted":"наклонённый","halo-low":"опущенный ниже обычного"},uk:{"halo-broken":"із тріщинами","halo-side":"зсунутим убік","halo-tilted":"нахиленим","halo-low":"опущеним трохи нижче"},en:{"halo-broken":"with its little cracks","halo-side":"tilted to one side","halo-tilted":"slightly crooked","halo-low":"sitting unusually low"}};
-    const flowers={ru:["один цветок","два цветка","три цветка"],uk:["одна квітка","дві квітки","три квітки"],en:["one flower","two flowers","three flowers"]};
+    const flowers={ru:["один цветок","два цветка","три цветка"],uk:["одну квітку","дві квітки","три квітки"],en:["one flower","two flowers","three flowers"]};
     if(hasHalo){
       const color=Object.keys(colors[language]).find(cls=>root.classList.contains(cls))||"halo-gold";
       const position=Object.keys(positions[language]).find(cls=>root.classList.contains(cls));
