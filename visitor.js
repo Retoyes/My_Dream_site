@@ -154,6 +154,10 @@
         let reply=answers[Math.floor(Math.random()*answers.length)];
         const language=lang();
         const scene=root.dataset.scene||"floating";
+        const outfitQuestion=lines[language].questions[2][0];
+        if(item[0]===outfitQuestion){
+          reply=getOutfitDialogue(language).line;
+        }
         const doingQuestion=language==="en"?"What are you doing here?":language==="uk"?"Що ти тут робиш?":"Что ты здесь делаешь?";
         if(item[0]===doingQuestion){
           const contextualReplies={
