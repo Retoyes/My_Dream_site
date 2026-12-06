@@ -250,6 +250,9 @@
         dissolveTimer = window.setTimeout(() => {
           if (dissolved || !paper.isConnected) return;
           dissolved = true;
+          const remainingNotes = readNotes();
+          delete remainingNotes[pageName];
+          try { localStorage.setItem(noteKey, JSON.stringify(remainingNotes)); } catch (error) {}
           paper.style.pointerEvents = "none";
           paper.style.transition = "opacity 1.25s ease,transform 1.25s ease,filter 1.25s ease";
           paper.style.opacity = "0";
