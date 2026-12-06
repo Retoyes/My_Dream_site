@@ -4,7 +4,8 @@
   const SCRIPT_URL = document.currentScript?.src || new URL("admin/editors/door-light-editor.js", location.href).href;
   const SOURCE_URL = new URL("../../index.html", SCRIPT_URL).href;
   const BASE = { brightness:100, warmth:50, width:100, length:100, core:100, spill:100 };
-  const GRADIENTS = ["floorBeamGrad","floorBeamCore","floorInnerFade","floorBounceSheen"];
+  const GRADIENTS = ["doorVoidGlow","doorVoidCore","doorCornerBlend","doorVoidDepth","floorBeamGrad","floorBeamCore","floorInnerFade","floorBounceSheen"];
+  const FLOOR_GRADIENTS = new Set(["floorBeamGrad","floorBeamCore","floorInnerFade","floorBounceSheen"]);
   const PATHS = ["floorBeamGrad","floorBounceSheen","floorInnerFade","floorBeamCore"];
   const ANCHOR = {x:217,y:282};
   let root=null, svg=null, history=[], historyIndex=-1, values={...BASE}, controls={}, status=null;
@@ -52,7 +53,7 @@
         }
         const opacity=Number(stop.getAttribute("data-base-opacity"));
         const offset=Number(stop.getAttribute("offset"))||0;
-        const spillFactor=id==="floorBounceSheen"?1:1-offset*.38+offset*values.spill/100*.38;
+        const spillFactor=FLOOR_GRADIENTS.has(id)?(id==="floorBounceSheen"?1:1-offset*.38+offset*values.spill/100*.38):1;
         stop.setAttribute("stop-opacity",String(round(Math.min(1,opacity*values.brightness/100*spillFactor))));
         const base=stop.getAttribute("data-base-color");
         const target=values.warmth>=50?"#ffd08a":"#c9c9f0";
@@ -96,7 +97,7 @@
     root=container;
     root.innerHTML = `
       <section class="dl-editor">
-        <div class="dl-intro"><span class="dl-kicker">RETOYES / LIGHT LAB</span><h3>Свет из двери</h3><p>Настраивай свет в реальном времени. Главная страница не меняется, пока ты не экспортируешь результат.</p></div>
+        <div class="dl-intro"><span class="dl-kicker">RETOYES / LIGHT LAB</span><h3>Свет из двери</h3><p>Настраивай яркость и температуру света двери и напольного пятна отдельно от геометрии. Главная страница не меняется, пока ты не экспортируешь результат.</p></div>
         <div class="dl-preview-shell"><div class="dl-preview-head"><span>ПРЕДПРОСМОТР</span><span class="dl-live"><i></i> LIVE</span></div><div id="dlPreview" class="dl-preview"><div class="dl-loading">Загружаю сцену...</div></div></div>
         <div class="dl-controls">
           <div class="dl-section-title"><span>01</span> СИЛА И ОТТЕНОК</div>
