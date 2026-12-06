@@ -59,8 +59,8 @@
     "#retoyesVisitor .visitor-accessory{display:none;pointer-events:none}",
     "#retoyesVisitor.has-halo .accessory-halo{display:block}",
     "#retoyesVisitor.has-flower .flower-main{display:block}",
-    "#retoyesVisitor.flower-two .flower-extra-one{display:block}",
-    "#retoyesVisitor.flower-three .flower-extra-one,#retoyesVisitor.flower-three .flower-extra-two{display:block}",
+    "#retoyesVisitor[data-flower-count=\"2\"] .flower-extra-one{display:block}",
+    "#retoyesVisitor[data-flower-count=\"3\"] .flower-extra-one,#retoyesVisitor[data-flower-count=\"3\"] .flower-extra-two{display:block}",
     "#retoyesVisitor.halo-blue .accessory-halo{color:#9db9d5}",
     "#retoyesVisitor.halo-rose .accessory-halo{color:#d6a2bd}",
     "#retoyesVisitor.halo-violet .accessory-halo{color:#b9a6df}",
@@ -626,7 +626,7 @@
   function getOutfitDialogue(language){
     const haloColor=root.classList.contains("halo-blue")?"blue":root.classList.contains("halo-rose")?"rose":root.classList.contains("halo-violet")?"violet":"gold";
     const haloPosition=root.classList.contains("halo-broken")?"broken":root.classList.contains("halo-side")?"side":root.classList.contains("halo-tilted")?"tilted":root.classList.contains("halo-low")?"low":"normal";
-    const flowerCount=root.classList.contains("flower-three")?3:root.classList.contains("flower-two")?2:1;
+    const flowerCount=Number(root.dataset.flowerCount)||1;
     const kind=root.classList.contains("has-halo")?"halo":root.classList.contains("has-flower")?"flower":"plain";
     const data={
       ru:{
@@ -718,6 +718,7 @@
     const mood=roll<.22?"happy":roll<.43?"sleepy":roll<.60?"irritated":roll<.78?"eerie":"shy";
     root.classList.add("mood-"+mood);
     root.classList.remove("has-halo","has-flower","flower-two","flower-three","halo-blue","halo-rose","halo-violet","halo-gold","halo-broken","halo-side","halo-tilted","halo-low","has-fast-flap","has-slow-flap");
+    root.dataset.flowerCount="0";
     const accessory=Math.random();
     if(accessory<.28){
       root.classList.add("has-halo");
@@ -730,9 +731,11 @@
       else if(placement<.72)root.classList.add("halo-low");
     }else if(accessory<.58){
       root.classList.add("has-flower");
-      const count=Math.random();
-      if(count<.38)root.classList.add("flower-two");
-      else if(count<.62)root.classList.add("flower-three");
+      const roll=Math.random();
+      const flowerCount=roll<.38?2:roll<.62?3:1;
+      root.dataset.flowerCount=String(flowerCount);
+      if(flowerCount===2)root.classList.add("flower-two");
+      else if(flowerCount===3)root.classList.add("flower-three");
     }
     if(root.classList.contains("has-flower")){
       const flowerPositions=[
