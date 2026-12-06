@@ -67,6 +67,14 @@
     isHere() { return state.page === page; },
     getScenes() { return SCENES[page].slice(); },
     getTrace(targetPage = page) { const trace = (read() || state).traces?.[targetPage]; return trace ? { ...trace } : null; },
+    clearTrace(targetPage = page) {
+      const latest = read() || state;
+      if (!latest.traces || !latest.traces[targetPage]) return false;
+      const traces = { ...latest.traces };
+      delete traces[targetPage];
+      state = { ...latest, traces, updatedAt: Date.now() };
+      return write(state);
+    },
     setScene(scene) {
       if (!SCENES[page].includes(scene) || state.page !== page || state.scene === scene) return false;
       state = { ...state, scene, updatedAt: Date.now() };
