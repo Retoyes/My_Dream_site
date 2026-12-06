@@ -420,37 +420,94 @@
   scheduleIndependentMove();
   const moods=["happy","sleepy","irritated","eerie","shy"];
   let lastOutfitSignature=null, outfitQuestionPending=false;
-  function describeOutfit(language){
-    const hasHalo=root.classList.contains("has-halo");
-    const hasFlower=root.classList.contains("has-flower");
-    const colors={ru:{"halo-gold":"золотистый обруч","halo-blue":"голубой обруч","halo-rose":"розовый обруч","halo-violet":"фиолетовый обруч"},uk:{"halo-gold":"золотавий обруч","halo-blue":"блакитний обруч","halo-rose":"рожевий обруч","halo-violet":"фіолетовий обруч"},en:{"halo-gold":"golden halo","halo-blue":"blue halo","halo-rose":"rose-colored halo","halo-violet":"violet halo"}};
-    const positions={ru:{"halo-broken":"с трещинами","halo-side":"сдвинутый набок","halo-tilted":"наклонённый","halo-low":"опущенный ниже обычного"},uk:{"halo-broken":"із тріщинами","halo-side":"зсунутим убік","halo-tilted":"нахиленим","halo-low":"опущеним трохи нижче"},en:{"halo-broken":"with its little cracks","halo-side":"tilted to one side","halo-tilted":"slightly crooked","halo-low":"sitting unusually low"}};
-    const flowers={ru:["один цветок","два цветка","три цветка"],uk:["одну квітку","дві квітки","три квітки"],en:["one flower","two flowers","three flowers"]};
-    if(hasHalo){
-      const color=Object.keys(colors[language]).find(cls=>root.classList.contains(cls))||"halo-gold";
-      const position=Object.keys(positions[language]).find(cls=>root.classList.contains(cls));
-      return colors[language][color]+(position?" "+positions[language][position]:"");
+  function pickOutfitLine(items){return items[Math.floor(Math.random()*items.length)];}
+  function getOutfitDialogue(language){
+    const haloColor=root.classList.contains("halo-blue")?"blue":root.classList.contains("halo-rose")?"rose":root.classList.contains("halo-violet")?"violet":"gold";
+    const haloPosition=root.classList.contains("halo-broken")?"broken":root.classList.contains("halo-side")?"side":root.classList.contains("halo-tilted")?"tilted":root.classList.contains("halo-low")?"low":"normal";
+    const flowerCount=root.classList.contains("flower-three")?3:root.classList.contains("flower-two")?2:1;
+    const kind=root.classList.contains("has-halo")?"halo":root.classList.contains("has-flower")?"flower":"plain";
+    const data={
+      ru:{
+        halo:{
+          gold:["золотистый нимб","Сегодня выбрал золотистый нимб. Он будто немного светится сам по себе.","Золотистый нимб сегодня показался мне правильным выбором.","Мне нравится, как золотистый нимб выделяется на фоне всего остального."],
+          blue:["голубой нимб","Сегодня решил надеть голубой нимб. Он напоминает свет в далёком окне.","Голубой нимб выглядит холодным, но почему-то с ним уютно.","Я остановился на голубом нимбе. Кажется, он подходит моему настроению."],
+          rose:["розовый нимб","Сегодня у меня розовый нимб. Не уверен, что он вписывается сюда, но мне нравится.","Выбрал розовый нимб — пусть хоть что-то здесь будет немного мягче.","Этот розовый оттенок неожиданно хорошо смотрится в темноте."],
+          violet:["фиолетовый нимб","Сегодня решил попробовать фиолетовый нимб. Он почти как маленькая ошибка в реальности.","Мне нравится этот фиолетовый нимб: немного странный, как и положено.","Фиолетовый нимб сегодня показался мне самым подходящим."]
+        },
+        flower:{
+          1:["один цветок","Сегодня оставил только один цветок. Он выглядит немного потерянным — мне это нравится.","Как тебе мой единственный цветок? Больше сегодня почему-то не захотелось.","Один цветок вместо букета. Иногда одной детали достаточно."],
+          2:["два цветка","Сегодня у меня два цветка. Пытался расположить их симметрично, но они решили иначе.","Добавил второй цветок, чтобы первому было не так одиноко.","Два цветка — компромисс между скромно и слишком нарядно."],
+          3:["три цветка","Сегодня собрал целых три цветка. Кажется, я немного увлёкся.","Три цветка — уже почти маленький сад. Как думаешь, не перебор?","Решил не останавливаться на одном и добавил ещё два."]
+        },
+        plain:["отсутствие украшений","Сегодня без украшений. Иногда мне нравится ничего не добавлять к своему обычному виду.","В этот раз оставил всё как есть — ни нимба, ни цветов. Как тебе?","Сегодняшний наряд совсем простой. Может, в этом и есть его особенность."]
+      },
+      uk:{
+        halo:{
+          gold:["золотавий німб","Сьогодні я обрав золотавий німб. Він ніби трохи світиться сам по собі.","Золотавий німб сьогодні здався мені правильним вибором.","Мені подобається, як золотавий німб виділяється на тлі всього іншого."],
+          blue:["блакитний німб","Сьогодні вирішив одягнути блакитний німб. Він нагадує світло у далекому вікні.","Блакитний німб здається холодним, але з ним чомусь затишно.","Я зупинився на блакитному німбі. Здається, він пасує моєму настрою."],
+          rose:["рожевий німб","Сьогодні в мене рожевий німб. Не знаю, чи пасує він цьому місцю, але мені подобається.","Обрав рожевий німб — нехай хоч щось тут буде трохи м’якшим.","Цей рожевий відтінок несподівано добре виглядає в темряві."],
+          violet:["фіолетовий німб","Сьогодні вирішив спробувати фіолетовий німб. Він майже схожий на маленьку помилку реальності.","Мені подобається цей фіолетовий німб: трохи дивний, як і має бути.","Фіолетовий німб сьогодні здався мені найкращим вибором."]
+        },
+        flower:{
+          1:["одну квітку","Сьогодні залишив лише одну квітку. Вона виглядає трохи самотньою — мені це подобається.","Як тобі моя єдина квітка? Більше сьогодні чомусь не захотілося.","Одна квітка замість букета. Іноді однієї деталі достатньо."],
+          2:["дві квітки","Сьогодні в мене дві квітки. Намагався розташувати їх симетрично, але вони вирішили інакше.","Додав другу квітку, щоб першій було не так самотньо.","Дві квітки — компроміс між скромністю та надмірною прикрашеністю."],
+          3:["три квітки","Сьогодні зібрав цілих три квітки. Здається, я трохи захопився.","Три квітки — це вже майже маленький сад. Як думаєш, не забагато?","Вирішив не зупинятися на одній і додав ще дві."]
+        },
+        plain:["відсутність прикрас","Сьогодні без прикрас. Іноді мені подобається нічого не додавати до свого звичного вигляду.","Цього разу залишив усе як є — ні німба, ні квітів. Як тобі?","Сьогоднішнє вбрання зовсім просте. Можливо, у цьому і є його особливість."]
+      },
+      en:{
+        halo:{
+          gold:["golden halo","I went with the golden halo today. It almost seems to glow on its own.","The golden halo felt like the right choice today.","I like how the golden halo stands out against everything here."],
+          blue:["blue halo","I chose the blue halo today. It reminds me of a light in a distant window.","The blue halo looks cold, but somehow it makes me feel at home.","I settled on the blue halo. It seems to fit my mood."],
+          rose:["rose-colored halo","I’m wearing the rose-colored halo today. I’m not sure it belongs here, but I like it.","I picked the rose-colored halo. Something here could use a softer touch.","That rose shade looks surprisingly good in the dark."],
+          violet:["violet halo","I tried the violet halo today. It looks almost like a tiny mistake in reality.","I like this violet halo. A little strange, as it should be.","The violet halo seemed like the right choice today."]
+        },
+        flower:{
+          1:["one flower","I kept just one flower today. It looks a little lost, which I rather like.","What do you think of my single flower? I didn’t feel like adding more today.","One flower instead of a whole bouquet. Sometimes one detail is enough."],
+          2:["two flowers","I have two flowers today. I tried to place them symmetrically, but they had other ideas.","I added a second flower so the first wouldn’t feel lonely.","Two flowers: somewhere between plain and overdressed."],
+          3:["three flowers","I ended up with three flowers today. I may have got carried away.","Three flowers are practically a tiny garden. Too much?","I decided one wasn’t enough and added two more."]
+        },
+        plain:["no accessories","No accessories today. Sometimes I like leaving my usual look untouched.","I left everything as it was this time — no halo, no flowers. What do you think?","A very simple look today. Perhaps that’s what makes it interesting."]
+      }
+    };
+    const entry=kind==="halo"?data[language].halo[haloColor]:kind==="flower"?data[language].flower[flowerCount]:data[language].plain;
+    let openings=entry.slice(1);
+    if(kind==="halo"&&haloPosition!=="normal"){
+      const suffix={
+        ru:{broken:"Кстати, на нём даже есть трещины.",side:"Я ещё и сдвинул его набок.",tilted:"Он немного наклонён — так интереснее.",low:"Сегодня он сидит ниже обычного."},
+        uk:{broken:"До речі, на ньому навіть є тріщини.",side:"Я ще й зсунув його набік.",tilted:"Він трохи нахилений — так цікавіше.",low:"Сьогодні він сидить нижче, ніж зазвичай."},
+        en:{broken:"It even has a few cracks.",side:"I’ve tilted it to one side, too.",tilted:"It’s slightly crooked — I like it that way.",low:"It’s sitting lower than usual today."}
+      }[language][haloPosition];
+      openings=openings.map(line=>line+" "+suffix);
     }
-    if(hasFlower){
-      const count=root.classList.contains("flower-three")?2:root.classList.contains("flower-two")?1:0;
-      return flowers[language][count];
-    }
-    return language==="en"?"plain, without an accessory":language==="uk"?"просте вбрання без прикрас":"простой наряд без украшений";
+    return {detail:entry[0],line:pickOutfitLine(openings)};
   }
   function askOutfit(){
     if(currentContext==="door"||document.hidden||root.classList.contains("is-open")||!greeted)return;
     outfitQuestionPending=false;
     const t=lang();
-    const detail=describeOutfit(t);
-    const copy={
-      ru:{line:`Кстати… как тебе мой ${detail}? Я сегодня решил остановиться именно на нём.`,options:[["Тебе идёт.",[`Мне тоже нравится, как этот ${detail} смотрится.`,`Он немного странный, но в этом и был смысл.`,`Тогда оставлю его ещё ненадолго.`]],["Необычно выглядит.",[`Особенно ${detail}, да? Я хотел попробовать что-то не совсем привычное.`,`Мне нравится, что ${detail} немного выбивается из общего вида.`,`Главное, что ты заметил именно его.`]],["Предыдущий был лучше.",[`Значит, прошлый вариант с ${detail} тебе нравился больше?`,`Хм. Может, в следующий раз вернусь к прежнему виду.`,`Жаль. Я думал, этот вариант тебе запомнится.`]]]},
-      uk:{line:`До речі… як тобі мій ${detail}? Сьогодні я вирішив зупинитися саме на ньому.`,options:[["Тобі пасує.",[`Мені теж подобається, як виглядає цей ${detail}.`,`Він трохи дивний, але в цьому й був задум.`,`Тоді залишу його ще ненадовго.`]],["Виглядає незвично.",[`Особливо ${detail}, так? Хотілося спробувати щось незвичне.`,`Мені подобається, що ${detail} трохи вирізняється.`,`Головне, що ти помітив саме його.`]],["Попереднє було краще.",[`Тобто минулий варіант із ${detail} тобі подобався більше?`,`Хм. Можливо, наступного разу повернуся до попереднього вигляду.`,`Шкода. Я думав, цей варіант тобі запам’ятається.`]]]},
-      en:{line:`By the way… what do you think of my ${detail}? I decided to go with this one today.`,options:[["It suits you.",[`I like how this ${detail} looks too.`,`It’s a little strange, but that was the idea.`,`Then I might keep it a little longer.`]],["It looks unusual.",[`Especially the ${detail}, right? I wanted to try something less familiar.`,`I like that the ${detail} stands out a little.`,`At least you noticed that part.`]],["The previous one was better.",[`So you liked the previous look better than this ${detail}?`,`Hm. Perhaps I’ll return to the old look next time.`,`A shame. I thought this one would stay in your mind.`]]]}
-    }[t];
+    const outfit=getOutfitDialogue(t);
+    const replies={
+      ru:[
+        ["Тебе идёт.",["Мне нравится, что ты заметил именно "+outfit.detail+".","Тогда, пожалуй, оставлю "+outfit.detail+" ещё на какое-то время.","Хорошо. Значит, мой выбор сегодня не был случайным."]],
+        ["Необычно выглядит.",["Я и хотел, чтобы "+outfit.detail+" немного выделялся.","Да, эта деталь полностью меняет мой вид.","Необычно — это лучше, чем незаметно, верно?"]],
+        ["Предыдущий был лучше.",["Похоже, "+outfit.detail+" тебя не убедил.","Ладно, в следующий раз попробую что-нибудь другое.","Запомню. Хотя мне этот вариант нравился."]]
+      ],
+      uk:[
+        ["Тобі пасує.",["Мені подобається, що ти помітив саме "+outfit.detail+".","Тоді, мабуть, залишу "+outfit.detail+" ще на деякий час.","Добре. Отже, мій сьогоднішній вибір був не випадковим."]],
+        ["Виглядає незвично.",["Я саме й хотів, щоб "+outfit.detail+" трохи вирізнявся.","Так, ця деталь повністю змінила мій вигляд.","Незвично — це краще, ніж непомітно, правда?"]],
+        ["Попереднє було краще.",["Схоже, "+outfit.detail+" тебе не переконав.","Гаразд, наступного разу спробую щось інше.","Запам’ятаю. Хоча мені цей варіант подобався."]]
+      ],
+      en:[
+        ["It suits you.",["I’m glad you noticed the "+outfit.detail+".","Then I might keep the "+outfit.detail+" a little longer.","Good. So today’s choice wasn’t entirely random."]],
+        ["It looks unusual.",["I wanted the "+outfit.detail+" to stand out a little.","Yes, that detail changes the whole look.","Unusual is better than unnoticed, don’t you think?"]],
+        ["The previous one was better.",["I guess the "+outfit.detail+" didn’t convince you.","All right. I’ll try something else next time.","I’ll remember that. I rather liked this look, though."]]
+      ]
+    };
     root.classList.add("is-open");
     name.textContent=lines[t].name;
-    line.textContent=copy.line;
-    showChoices(copy.options,()=>showBaseTopics());
+    line.textContent=outfit.line;
+    showChoices(replies[t],()=>showBaseTopics());
     refreshBubblePosition();
   }
   function setMood(){
