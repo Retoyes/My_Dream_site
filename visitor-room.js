@@ -148,6 +148,45 @@ style.textContent += `
 `;
 
 const entry=document.createElement("button");entry.id="visitorRoomEntry";entry.type="button";entry.textContent="РАЗЛОМ";document.body.appendChild(entry);
+const travelRiftStyle=document.createElement("style");
+travelRiftStyle.textContent=`
+#visitorTravelRift{position:fixed;z-index:9997;width:54px;height:78px;padding:0;border:0;background:radial-gradient(ellipse at center,rgba(198,177,220,.22),rgba(120,105,165,.08) 35%,transparent 72%);cursor:pointer;transform:translate(-50%,-50%);filter:drop-shadow(0 0 13px #c6b1dc88);animation:visitorTravelRift 1.8s ease-in-out infinite}
+#visitorTravelRift:before{content:"";position:absolute;left:50%;top:50%;width:17px;height:57px;transform:translate(-50%,-50%) rotate(13deg);border:1px solid #c6b1dcbb;border-radius:50%;box-shadow:0 0 8px #c6b1dcaa,inset 0 0 9px #c6b1dc77;background:linear-gradient(90deg,transparent,#c6b1dc22,transparent)}
+#visitorTravelRift:after{content:"";position:absolute;left:50%;top:50%;width:3px;height:45px;transform:translate(-50%,-50%) rotate(-9deg);background:linear-gradient(transparent,#f0dfbdcc,transparent);filter:blur(2px)}
+#visitorTravelRift:hover{filter:drop-shadow(0 0 22px #d6b8e6)}
+@keyframes visitorTravelRift{0%,100%{opacity:.65;scale:.92 1}50%{opacity:1;scale:1.12 1.06}}
+@media(prefers-reduced-motion:reduce){#visitorTravelRift{animation:none}}
+`;
+document.head.appendChild(travelRiftStyle);
+let pendingTravelPage=null,travelRiftTimer=0;
+function removeTravelRift(){window.clearTimeout(travelRiftTimer);document.getElementById("visitorTravelRift")?.remove();pendingTravelPage=null}
+function showTravelRift(targetPage){
+  if(!/^(index|music|works|memories|friends|guestbook)\\.html$/.test(targetPage))return;
+  removeTravelRift();
+  pendingTravelPage=targetPage;
+  const node=stranger(),rect=node?.getBoundingClientRect();
+  const rift=document.createElement("button");
+  rift.id="visitorTravelRift";rift.type="button";
+  rift.setAttribute("aria-label","Последовать за Незнакомцем или заглянуть в его комнату");
+  rift.title="Разлом ещё открыт";
+  rift.style.left=(rect&&rect.width?rect.left+rect.width/2:innerWidth/2)+"px";
+  rift.style.top=(rect&&rect.height?rect.top+rect.height/2:innerHeight/2)+"px";
+  rift.addEventListener("click",()=>{
+    if(!pendingTravelPage)return;
+    choice.querySelector("h2").textContent="Ты заметил разлом";
+    choice.querySelector("p").textContent="Незнакомец уже ушёл на другую страницу. Проход ещё держится.";
+    choice.querySelector('[data-route="follow"]').textContent="Последовать за ним";
+    choice.querySelector('[data-route="corner"]').textContent="Пойти в его комнату";
+    hideEntry();choice.hidden=false;
+  });
+  document.body.appendChild(rift);
+  travelRiftTimer=window.setTimeout(removeTravelRift,9000);
+}
+window.addEventListener("retoyes:visitor-life-change",event=>{
+  const detail=event.detail;
+  if(detail&&detail.here===false&&detail.state&&detail.state.page)showTravelRift(detail.state.page);
+});
+
 const choice=document.createElement("section");choice.id="visitorRoomChoice";choice.hidden=true;choice.innerHTML='<h2>Ты заметил разлом</h2><p>Незнакомец уже исчез за ним. Но проход ещё не закрылся.</p><button type="button" data-route="follow">Последовать за ним</button><button type="button" data-route="corner">Заглянуть в его уголок</button>';document.body.appendChild(choice);
 const room=document.createElement("section");room.id="visitorRoom";room.setAttribute("aria-label","Личная комната Незнакомца");
 room.innerHTML = `
@@ -336,7 +375,7 @@ function hideEntry(){entry.style.display="none";window.clearTimeout(offerTimer)}
 function showEntry(){const node=stranger();if(!node||inside||Date.now()<cooldownUntil||document.hidden)return;const r=node.getBoundingClientRect();entry.style.left=Math.max(72,Math.min(innerWidth-72,r.left+r.width/2))+"px";entry.style.top=Math.max(60,r.top-12)+"px";entry.style.display="block";window.clearTimeout(offerTimer);offerTimer=window.setTimeout(hideEntry,3000)}
 function openRoom(route){const node=stranger();if(!node||inside)return;hideEntry();choice.hidden=true;savedParent=node.parentNode;savedNext=node.nextSibling;savedStyle=node.getAttribute("style");savedClass=node.className;inside=true;window.dispatchEvent(new CustomEvent("retoyes:visitor-location",{detail:{context:"door"}}));stage.appendChild(node);node.classList.remove("is-away","is-open","is-whisper","is-hidden");node.style.setProperty("left",route==="follow"?"34%":"66%","important");node.style.setProperty("top",route==="follow"?"55%":"61%","important");node.style.setProperty("right","auto","important");node.style.setProperty("bottom","auto","important");node.style.setProperty("position","absolute","important");node.classList.add("is-portal-in");room.classList.add("is-open");document.body.style.overflow="hidden";startRoomLife();window.setTimeout(()=>node.classList.remove("is-portal-in"),950);cooldownUntil=Date.now()+180000}
 function closeRoom(){if(!inside)return;stopRoomLife();const node=stranger();room.classList.remove("is-open");document.body.style.overflow="";if(node&&savedParent){if(savedNext&&savedNext.parentNode===savedParent)savedParent.insertBefore(node,savedNext);else savedParent.appendChild(node);if(savedStyle===null)node.removeAttribute("style");else node.setAttribute("style",savedStyle);if(savedClass!==null)node.className=savedClass}inside=false;window.dispatchEvent(new CustomEvent("retoyes:visitor-location",{detail:{context:"home"}}))}
-entry.addEventListener("click",()=>{hideEntry();choice.hidden=false});choice.addEventListener("click",e=>{const b=e.target.closest("button[data-route]");if(b)openRoom(b.dataset.route)});closeButton.addEventListener("click",closeRoom);room.addEventListener("click",e=>{if(e.target===room)closeRoom()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(inside)closeRoom();else if(!choice.hidden)choice.hidden=true}});
+entry.addEventListener("click",()=>{hideEntry();choice.querySelector("h2").textContent="Ты заметил разлом";choice.querySelector("p").textContent="Незнакомец уже исчез за ним. Но проход ещё не закрылся.";choice.hidden=false});choice.addEventListener("click",e=>{const b=e.target.closest("button[data-route]");if(!b)return;if(b.dataset.route==="follow"&&pendingTravelPage){const target=pendingTravelPage;removeTravelRift();location.href=target;return}if(b.dataset.route==="corner"){removeTravelRift();openRoom("corner")}});closeButton.addEventListener("click",closeRoom);room.addEventListener("click",e=>{if(e.target===room)closeRoom()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(inside)closeRoom();else if(!choice.hidden)choice.hidden=true}});
 const observer=new MutationObserver(records=>{if(inside)return;const arrived=records.some(r=>r.target.classList?.contains("is-portal-in")&&!r.oldValue?.includes("is-portal-in"));if(arrived&&Math.random()<.34){window.clearTimeout(offerTimer);window.setTimeout(showEntry,520)}});
 function watch(){const n=stranger();if(!n)return false;observer.observe(n,{attributes:true,attributeFilter:["class"],attributeOldValue:true});return true}
 if(!watch()){const wait=new MutationObserver(()=>{if(watch())wait.disconnect()});wait.observe(document.body,{childList:true})}
