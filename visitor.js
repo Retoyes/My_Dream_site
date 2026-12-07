@@ -206,6 +206,43 @@
     document.head.appendChild(eyeStyle);
     root.classList.add("eye-controller-active");
 
+    // Clip the moving iris to the eye opening so it can never slide outside the eyelids.
+    const svg = eye.ownerSVGElement;
+    const ns = "http://www.w3.org/2000/svg";
+    const defs = svg && svg.querySelector("defs");
+    if (!svg || !defs) return;
+    const shellClip = document.createElementNS(ns, "clipPath");
+    shellClip.setAttribute("id", "retoyesEyeShellClip");
+    shellClip.setAttribute("clipPathUnits", "userSpaceOnUse");
+    const shellShape = document.createElementNS(ns, "path");
+    shellShape.setAttribute("d", "M49 66C59 51 83 48 94 66C84 83 59 86 49 66Z");
+    shellClip.appendChild(shellShape);
+    defs.appendChild(shellClip);
+    eye.setAttribute("clip-path", "url(#retoyesEyeShellClip)");
+
+    const apertureClip = document.createElementNS(ns, "clipPath");
+    apertureClip.setAttribute("id", "retoyesEyeApertureClip");
+    apertureClip.setAttribute("clipPathUnits", "userSpaceOnUse");
+    const aperture = document.createElementNS(ns, "rect");
+    aperture.setAttribute("x", "49");
+    aperture.setAttribute("y", "51");
+    aperture.setAttribute("width", "46");
+    aperture.setAttribute("height", "32");
+    apertureClip.appendChild(aperture);
+    defs.appendChild(apertureClip);
+    look.setAttribute("clip-path", "url(#retoyesEyeApertureClip)");
+
+    const upperLid = document.createElementNS(ns, "path");
+    const lowerLid = document.createElementNS(ns, "path");
+    [upperLid, lowerLid].forEach(lid => {
+      lid.setAttribute("fill", "none");
+      lid.setAttribute("stroke", "#56495b");
+      lid.setAttribute("stroke-width", "1.8");
+      lid.setAttribute("stroke-linecap", "round");
+      lid.setAttribute("opacity", "0");
+      eye.appendChild(lid);
+    });
+
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const state = {
       pointerX: -10000, pointerY: -10000, pointerAt: 0,
@@ -296,10 +333,10 @@
       }
       if (state.blinkStart) {
         const progress = (now - state.blinkStart) / state.blinkDuration;
-        // Keep the iris and pupil visible during the stylized blink.
+        // The iris is clipped by a narrowing eyelid aperture, not squashed.
         state.blink = progress < 0.5
-          ? 1 - (progress * 2) * 0.58
-          : 0.42 + ((progress - 0.5) * 2) * 0.58;
+          ? 1 - progress * 2
+          : (progress - 0.5) * 2;
         if (progress >= 1) {
           state.blink = 1;
           state.blinkStart = 0;
@@ -308,9 +345,15 @@
         }
       }
 
-      const gaze = "translate(" + state.x.toFixed(2) + " " + state.y.toFixed(2) + ") " +
-        "translate(72 67) scale(1 " + state.blink.toFixed(3) + ") translate(-72 -67)";
-      look.setAttribute("transform", gaze);
+      const apertureHeight = Math.max(0.8, 32 * state.blink);
+      aperture.setAttribute("y", (67 - apertureHeight / 2).toFixed(2));
+      aperture.setAttribute("height", apertureHeight.toFixed(2));
+      const lidOpacity = (1 - state.blink) * 0.9;
+      upperLid.setAttribute("d", "M50 66 Q72 " + (66 - 15 * state.blink).toFixed(2) + " 93 66");
+      lowerLid.setAttribute("d", "M50 66 Q72 " + (66 + 15 * state.blink).toFixed(2) + " 93 66");
+      upperLid.setAttribute("opacity", lidOpacity.toFixed(2));
+      lowerLid.setAttribute("opacity", lidOpacity.toFixed(2));
+      look.setAttribute("transform", "translate(" + state.x.toFixed(2) + " " + state.y.toFixed(2) + ")");
       eye.setAttribute("transform", "translate(" + state.driftX.toFixed(2) + " " + state.driftY.toFixed(2) + ")");
       state.lastFrame = now;
       requestAnimationFrame(animate);
