@@ -646,6 +646,10 @@ footer a:hover{color:var(--rose)}
 .modal-backdrop.work-modal-drawer{position:fixed;inset:0 0 0 auto;width:min(520px,100vw);display:block;padding:0;background:#05081199;z-index:75}
 #workModal[hidden]{display:none!important}
 .modal-backdrop.work-modal-drawer .modal-card{width:100%;max-width:none;min-height:100%;border:0;border-left:1px solid var(--rose);border-radius:0;padding:24px;background:linear-gradient(180deg,#101c3b,#0a1124);box-shadow:-18px 0 48px #000d}
+ .file-upload-note{display:block;color:var(--dim);font-size:11px;line-height:1.45}
+.file-current{padding:7px 9px;border:1px solid #501c3266;background:#090D19;color:var(--rose);font-size:12px;overflow-wrap:anywhere}
+.file-remove-row{display:flex;align-items:center;gap:7px;color:var(--dim)!important;font-size:12px!important}
+.file-remove-row input{width:auto!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="shared-atmosphere.css">
@@ -762,6 +766,13 @@ footer a:hover{color:var(--rose)}
         <div class="field">
           <label for="workImageInput" data-t="lblWorkImage"></label>
           <input id="workImageInput" type="url" placeholder="https://...">
+        </div>
+        <div class="field">
+          <label for="workFileInput" data-t="lblFileUpload"></label>
+          <input id="workFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.txt,.md,.zip,.doc,.docx,.xls,.xlsx,.ppt,.pptx">
+          <small class="file-upload-note" data-t="fileUploadHint"></small>
+          <div id="workCurrentFile" class="file-current" hidden></div>
+          <label class="file-remove-row"><input id="workRemoveFile" type="checkbox"><span data-t="removeFile"></span></label>
         </div>
         <div class="form-two">
           <div class="field">
@@ -894,7 +905,8 @@ const I18N = {
     lblWorkCategory: "Категория / тег",
     lblWorkStyle: "Декор карточки",
     lblWorkBody: "Описание / заметка",
-    lblWorkImage: "Картинка / скриншот (URL)",
+    lblWorkImage: "
+    lblFileUpload: "Или загрузить файл", fileUploadHint: "Одно вложение до 25 МБ: изображения, PDF, DOCX, XLSX, PPTX, TXT или ZIP. Файлы доступны посетителям сайта.", removeFile: "Удалить текущее вложение", openFile: "Открыть вложение", fileTooLarge: "Файл больше 25 МБ.", fileTypeNotAllowed: "Этот тип файла не поддерживается.",Картинка / скриншот (URL)",
     lblWorkLink: "Ссылка на проект / файл (URL)",
     lblWorkLinkLabel: "Подпись кнопки ссылки",
     lblWorkCode: "Фрагмент кода / текста (опционально)",
@@ -979,7 +991,8 @@ const I18N = {
     lblWorkCategory: "Категорія / тег",
     lblWorkStyle: "Декор картки",
     lblWorkBody: "Опис / нотатка",
-    lblWorkImage: "Картинка / скріншот (URL)",
+    lblWorkImage: "
+    lblFileUpload: "Або завантажити файл", fileUploadHint: "Одне вкладення до 25 МБ: зображення, PDF, DOCX, XLSX, PPTX, TXT або ZIP. Файли доступні відвідувачам сайту.", removeFile: "Видалити поточне вкладення", openFile: "Відкрити вкладення", fileTooLarge: "Файл більший за 25 МБ.", fileTypeNotAllowed: "Цей тип файлу не підтримується.",Картинка / скріншот (URL)",
     lblWorkLink: "Посилання на проєкт / файл (URL)",
     lblWorkLinkLabel: "Підпис кнопки посилання",
     lblWorkCode: "Фрагмент коду / тексту (опційно)",
@@ -1064,7 +1077,8 @@ const I18N = {
     lblWorkCategory: "Category / tag",
     lblWorkStyle: "Card decoration",
     lblWorkBody: "Description / note",
-    lblWorkImage: "Image / screenshot (URL)",
+    lblWorkImage: "
+    lblFileUpload: "Or upload a file", fileUploadHint: "One attachment up to 25 MB: images, PDF, DOCX, XLSX, PPTX, TXT or ZIP. Files are public to site visitors.", removeFile: "Remove current attachment", openFile: "Open attachment", fileTooLarge: "The file is larger than 25 MB.", fileTypeNotAllowed: "This file type is not supported.",Image / screenshot (URL)",
     lblWorkLink: "Project / file link (URL)",
     lblWorkLinkLabel: "Link button label",
     lblWorkCode: "Code / text snippet (optional)",
@@ -1092,6 +1106,33 @@ const hasSupabaseConfig =
   cleanKey.length > 0 &&
   !cleanKey.includes("YOUR_SUPABASE_ANON_KEY");
 const sb = hasSupabaseConfig ? window.supabase.createClient(cleanUrl, cleanKey) : null;
+
+const RETOYES_FILE_BUCKET = "retoyes-files";
+const RETOYES_MAX_FILE_SIZE = 25 * 1024 * 1024;
+const RETOYES_ALLOWED_FILE_TYPES = new Set([
+  "image/jpeg","image/png","image/webp","image/gif","application/pdf","text/plain","text/markdown",
+  "application/zip","application/x-zip-compressed","application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document","application/vnd.ms-excel",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+]);
+function validateRetoyesFile(file) {
+  if (!file) return;
+  if (file.size > RETOYES_MAX_FILE_SIZE) throw new Error(t("fileTooLarge"));
+  if (!RETOYES_ALLOWED_FILE_TYPES.has(file.type) && !/\.(jpe?g|png|webp|gif|pdf|txt|md|zip|docx?|xlsx?|pptx?)$/i.test(file.name)) throw new Error(t("fileTypeNotAllowed"));
+}
+async function uploadRetoyesFile(file, section) {
+  if (!file || !sb || !currentUser) return null;
+  validateRetoyesFile(file);
+  const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"_").replace(/^\.+/,"").slice(-100)||"attachment";
+  const unique=crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
+  const path=`${currentUser.id}/${section}/${Date.now()}-${unique}-${safeName}`;
+  const {error}=await sb.storage.from(RETOYES_FILE_BUCKET).upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});
+  if(error)throw error;
+  const {data}=sb.storage.from(RETOYES_FILE_BUCKET).getPublicUrl(path);
+  return {url:data.publicUrl,name:file.name,type:file.type||"application/octet-stream",size:file.size};
+}
+function isRetoyesImageType(type){return /^image\/(jpeg|png|webp|gif)$/i.test(String(type||""));}
 
 function getVisitorKey() {
   try {
@@ -1516,6 +1557,15 @@ function buildWorkCard(w, idx) {
     card.appendChild(pre);
   }
 
+  if(cleanText(w.file_url)&&isSafeHttpUrl(w.file_url)){
+    const fileRow=document.createElement("div");
+    fileRow.className="work-link-row";
+    const fileLink=document.createElement("a");
+    fileLink.className="work-ext-link";fileLink.href=cleanText(w.file_url);fileLink.target="_blank";fileLink.rel="noopener noreferrer";
+    fileLink.textContent=`${t("openFile")}: ${cleanText(w.file_name)||"attachment"}`;
+    fileRow.appendChild(fileLink);card.appendChild(fileRow);
+  }
+
   if (cleanText(w.link_url) && isSafeHttpUrl(w.link_url)) {
     const lRow = document.createElement("div");
     lRow.className = "work-link-row";
@@ -1905,6 +1955,11 @@ function openWorkModal(workObj = null, triggerEl = null) {
   document.getElementById("workStyleSelect").value = workObj?.card_style || "pin";
   document.getElementById("workBodyInput").value = workObj?.body || "";
   document.getElementById("workImageInput").value = workObj?.image_url || "";
+  document.getElementById("workFileInput").value="";
+  document.getElementById("workRemoveFile").checked=false;
+  const currentFile=document.getElementById("workCurrentFile");
+  currentFile.hidden=!workObj?.file_url;
+  currentFile.textContent=workObj?.file_url ? `${workObj.file_name||"attachment"} · ${workObj.file_type||"file"}` : "";
   document.getElementById("workLinkInput").value = workObj?.link_url || "";
   document.getElementById("workLinkLabelInput").value = workObj?.link_label || "";
   document.getElementById("workCodeInput").value = workObj?.code_snippet || "";
@@ -1938,6 +1993,9 @@ workForm.onsubmit = async e => {
 
   const imgVal = cleanText(document.getElementById("workImageInput").value);
   const linkVal = cleanText(document.getElementById("workLinkInput").value);
+  const selectedFile=document.getElementById("workFileInput").files?.[0]||null;
+  const removeFile=document.getElementById("workRemoveFile").checked;
+  const existingWork=editingWorkId ? works.find(x=>String(x.id)===String(editingWorkId)) : null;
 
   const payload = {
     title,
@@ -1945,6 +2003,10 @@ workForm.onsubmit = async e => {
     card_style: document.getElementById("workStyleSelect").value || "pin",
     body: cleanText(document.getElementById("workBodyInput").value),
     image_url: imgVal || null,
+    file_url: removeFile ? null : (existingWork?.file_url || null),
+    file_name: removeFile ? null : (existingWork?.file_name || null),
+    file_type: removeFile ? null : (existingWork?.file_type || null),
+    file_size: removeFile ? null : (existingWork?.file_size || null),
     link_url: linkVal || null,
     link_label: cleanText(document.getElementById("workLinkLabelInput").value),
     code_snippet: document.getElementById("workCodeInput").value || "",
@@ -1952,6 +2014,11 @@ workForm.onsubmit = async e => {
   };
 
   try {
+    if(selectedFile){
+      const uploaded=await uploadRetoyesFile(selectedFile,"works");
+      payload.file_url=uploaded.url;payload.file_name=uploaded.name;payload.file_type=uploaded.type;payload.file_size=uploaded.size;
+      if(isRetoyesImageType(uploaded.type))payload.image_url=uploaded.url;
+    }
     let err = null;
     if (editingWorkId) {
       const res = await sb.from("works").update(payload).eq("id", editingWorkId);
