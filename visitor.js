@@ -999,7 +999,9 @@
     if(secret && showSecretTopic(secret))return;
     const idle=currentIdle(t);
     const caught=sceneOpenings[lang()][root.dataset.scene];
-    line.textContent=currentContext==="door"?(greeted?idle[idleIndex++%idle.length]:t.idle[2]):(caught|| (greeted?idle[idleIndex++%idle.length]:t.hello));
+    const pageKey=location.pathname.split("/").pop().toLowerCase()||"index.html";
+    const located=dialogueLibrary.encounters?.[pageKey]?.[lang()]?.[root.dataset.scene];
+    line.textContent=currentContext==="door"?(greeted?idle[idleIndex++%idle.length]:t.idle[2]):(located||caught|| (greeted?idle[idleIndex++%idle.length]:t.hello));
     showChoices(currentQuestions(t),()=>showBaseTopics(),root.dataset.scene==="decoding"||root.dataset.scene==="collecting"?root.dataset.scene:null);
     addOtherTopicButton(t);
     greeted=true;
