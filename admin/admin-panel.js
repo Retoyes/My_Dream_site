@@ -4,7 +4,7 @@
   if (window.RetoyesAdmin) return;
 
   const state = { isAdmin: false, user: null, profile: null, editors: new Map(), activeEditor: null };
-  let tab, backdrop, drawer, title, userLabel, content, editorSelect;
+  let tab, backdrop, drawer, title, userLabel, content, editorSelect, roomTest, roomTestButton, roomTestStatus;
 
   function buildShell() {
     if (document.getElementById("retoyesAdminTab")) return;
@@ -32,6 +32,7 @@
         <div><h2 id="retoyesAdminTitle">RETOYES // CMS</h2><span id="retoyesAdminUser" class="ra-user"></span></div>
         <div class="ra-head-actions"><button type="button" id="retoyesAdminLogout">Выйти</button><button type="button" id="retoyesAdminClose" aria-label="Закрыть">✕</button></div>
       </div>
+      <section class="ra-room-test" id="retoyesRoomTest" hidden><div><strong>КОМНАТА НЕЗНАКОМЦА</strong><span>Тестовый вход, доступен только администратору</span></div><button type="button" id="retoyesRoomTestOpen">Открыть комнату</button><span id="retoyesRoomTestStatus" role="status"></span></section>
       <label class="ra-editor-switch">РАЗДЕЛ CMS<select id="retoyesAdminEditorSelect" aria-label="Раздел CMS"></select></label><div id="retoyesAdminContent"></div>`;
 
     document.body.append(tab, backdrop, drawer);
@@ -39,7 +40,27 @@
     userLabel = drawer.querySelector("#retoyesAdminUser");
     content = drawer.querySelector("#retoyesAdminContent");
     editorSelect = drawer.querySelector("#retoyesAdminEditorSelect");
+    roomTest = drawer.querySelector("#retoyesRoomTest");
+    roomTestButton = drawer.querySelector("#retoyesRoomTestOpen");
+    roomTestStatus = drawer.querySelector("#retoyesRoomTestStatus");
     editorSelect.addEventListener("change", () => activate(editorSelect.value));
+    roomTestButton.addEventListener("click", () => {
+      if (!window.RetoyesAuth?.getState?.().isAdmin) {
+        roomTestStatus.textContent = "Доступ закрыт.";
+        return;
+      }
+      const roomApi = window.RETOYES_VISITOR_ROOM;
+      if (!roomApi || typeof roomApi.open !== "function") {
+        roomTestStatus.textContent = "Комната ещё не загружена.";
+        return;
+      }
+      if (!document.getElementById("retoyesVisitor")) {
+        roomTestStatus.textContent = "Незнакомец ещё не появился на странице.";
+        return;
+      }
+      roomApi.open();
+      roomTestStatus.textContent = "Тестовый вход запущен.";
+    });
 
     tab.addEventListener("click", open);
     backdrop.addEventListener("click", close);
@@ -67,6 +88,8 @@
     state.user = next?.user || null;
     state.profile = next?.profile || null;
     if (tab) tab.hidden = !state.isAdmin;
+    if (roomTest) roomTest.hidden = !state.isAdmin;
+    if (roomTestStatus) roomTestStatus.textContent = "";
     if (userLabel) userLabel.textContent = state.profile?.nickname || state.profile?.username || state.user?.email || "";
     if (!state.isAdmin) close();
   }
