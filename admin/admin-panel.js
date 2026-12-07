@@ -49,17 +49,40 @@
         roomTestStatus.textContent = "Доступ закрыт.";
         return;
       }
-      const roomApi = window.RETOYES_VISITOR_ROOM;
-      if (!roomApi || typeof roomApi.open !== "function") {
-        roomTestStatus.textContent = "Комната ещё не загружена.";
-        return;
-      }
-      if (!document.getElementById("retoyesVisitor")) {
-        roomTestStatus.textContent = "Незнакомец ещё не появился на странице.";
-        return;
-      }
-      roomApi.open();
-      roomTestStatus.textContent = "Тестовый вход запущен.";
+      const openWhenReady = () => {
+        const roomApi = window.RETOYES_VISITOR_ROOM;
+        if (roomApi && typeof roomApi.open === "function") {
+          if (!document.getElementById("retoyesVisitor")) {
+            roomTestStatus.textContent = "Незнакомец ещё не появился на странице.";
+            return;
+          }
+          roomApi.open();
+          roomTestStatus.textContent = "Тестовый вход запущен.";
+          return;
+        }
+        roomTestStatus.textContent = "Подгружаю модуль комнаты…";
+        let script = document.getElementById("retoyesRoomRetryScript");
+        if (script) return;
+        const existing = document.querySelector('script[src*="visitor-room.js"]');
+        const src = existing ? existing.src.split("?")[0] : "visitor-room.js";
+        script = document.createElement("script");
+        script.id = "retoyesRoomRetryScript";
+        script.src = src + "?v=20261207-room-retry1";
+        script.onload = () => {
+          const api = window.RETOYES_VISITOR_ROOM;
+          if (api && typeof api.open === "function" && document.getElementById("retoyesVisitor")) {
+            api.open();
+            roomTestStatus.textContent = "Тестовый вход запущен.";
+          } else {
+            roomTestStatus.textContent = "Скрипт комнаты загрузился, но не запустился. Нужна проверка ошибки JavaScript.";
+          }
+        };
+        script.onerror = () => {
+          roomTestStatus.textContent = "Не удалось загрузить visitor-room.js. Проверь путь и публикацию сайта.";
+        };
+        document.body.appendChild(script);
+      };
+      openWhenReady();
     });
 
     tab.addEventListener("click", open);
