@@ -59,7 +59,6 @@ style.textContent += `
 .vr-stage #retoyesVisitor{z-index:12!important}
 .vr-top{z-index:18}.vr-close{z-index:20}
 @media(max-width:700px){.vr-stage{width:min(94vw,calc(64vh * 1.7777778));height:auto;min-height:0;max-height:64vh;aspect-ratio:16/9}.vr-stage #retoyesVisitor{left:48%!important;top:54%!important;width:clamp(105px,19vw,145px)!important}.vr-stage #retoyesVisitor #retoyesVisitor__toggle{width:100%!important;height:auto!important;min-height:135px}}
-`;
 .vr-firefly{transform-box:fill-box;transform-origin:center;opacity:.72;filter:drop-shadow(0 0 3px #f0dfbd88);animation:vrFireflyDrift 7.8s ease-in-out infinite,vrFireflyGlow 4.6s ease-in-out infinite;will-change:transform,opacity}
 .vr-firefly-b{animation-duration:9.4s,5.8s;animation-delay:-3.2s,-1.7s}
 .vr-firefly-c{animation-duration:11.2s,6.4s;animation-delay:-6.1s,-4.2s}
@@ -68,6 +67,7 @@ style.textContent += `
 @keyframes vrFireflyDrift{0%,100%{transform:translate(0,0)}25%{transform:translate(5px,-7px)}55%{transform:translate(-3px,-13px)}78%{transform:translate(-7px,-4px)}}
 @keyframes vrFireflyGlow{0%,100%{opacity:.38;filter:drop-shadow(0 0 2px #f0dfbd55)}38%{opacity:.95;filter:drop-shadow(0 0 7px #ffe6b5cc)}62%{opacity:.58;filter:drop-shadow(0 0 3px #f0dfbd77)}}
 @media(prefers-reduced-motion:reduce){.vr-firefly{animation:none!important;opacity:.72}}
+`;
 document.head.appendChild(style);
 const entry=document.createElement("button");entry.id="visitorRoomEntry";entry.type="button";entry.textContent="РАЗЛОМ";document.body.appendChild(entry);
 const choice=document.createElement("section");choice.id="visitorRoomChoice";choice.hidden=true;choice.innerHTML='<h2>Ты заметил разлом</h2><p>Незнакомец уже исчез за ним. Но проход ещё не закрылся.</p><button type="button" data-route="follow">Последовать за ним</button><button type="button" data-route="corner">Заглянуть в его уголок</button>';document.body.appendChild(choice);
