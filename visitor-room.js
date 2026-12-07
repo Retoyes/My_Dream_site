@@ -94,9 +94,9 @@ style.textContent += `
 `;
 
 style.textContent += `
-/* Rest: settle into the couch instead of floating in place */
+/* Rest: drift quietly in the air, without furniture */
 .vr-stage #retoyesVisitor.scene-resting #retoyesVisitor__art .visitor-body-group,
-.vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__art .visitor-body-group{animation:vrCouchBreathing 5.6s ease-in-out infinite!important;transform-origin:50% 82%}
+.vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__art .visitor-body-group{animation:vrRestDrift 5.6s ease-in-out infinite!important;transform-origin:50% 82%}
 .vr-stage #retoyesVisitor.scene-resting #retoyesVisitor__art .visitor-mantle,
 .vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__art .visitor-mantle{animation:vrCloakRest 7.2s ease-in-out infinite!important;transform-origin:50% 8%}
 .vr-stage #retoyesVisitor.scene-resting #retoyesVisitor__art .wing.left,
@@ -106,14 +106,14 @@ style.textContent += `
 .vr-stage #retoyesVisitor.scene-resting #retoyesVisitor__art .ground-shadow,
 .vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__art .ground-shadow{animation:vrRestShadow 5.6s ease-in-out infinite!important}
 .vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__art .visitor-eye{animation:vrRestEye 5.8s ease-in-out infinite!important;transform-origin:center}
-@keyframes vrCouchBreathing{0%,100%{transform:translateY(1px) scale(1)}28%{transform:translateY(4px) scale(.985)}58%{transform:translateY(5px) scale(.98)}82%{transform:translateY(2px) scale(.995)}}
+@keyframes vrRestDrift{0%,100%{transform:translateY(2px) rotate(-4deg) scale(.99)}28%{transform:translateY(5px) rotate(-6deg) scale(.975)}58%{transform:translateY(6px) rotate(-3deg) scale(.98)}82%{transform:translateY(3px) rotate(-1deg) scale(.995)}}
 @keyframes vrCloakRest{0%,100%{transform:rotate(0) scaleX(1)}30%{transform:rotate(-1.4deg) scaleX(1.015)}65%{transform:rotate(.8deg) scaleX(.99)}}
 @keyframes vrWingRestLeft{0%,100%{transform:rotate(0)}35%{transform:rotate(5deg)}70%{transform:rotate(2deg)}}
 @keyframes vrWingRestRight{0%,100%{transform:rotate(0)}35%{transform:rotate(-5deg)}70%{transform:rotate(-2deg)}}
 @keyframes vrRestShadow{0%,100%{transform:scaleX(1);opacity:.34}50%{transform:scaleX(.88);opacity:.22}}
 
 @keyframes vrRestEye{0%,8%,100%{transform:scaleY(.12)}18%,72%{transform:scaleY(.055)}82%{transform:scaleY(.16)}}
-@media(prefers-reduced-motion:reduce){.vr-stage #retoyesVisitor.scene-resting #retoyesVisitor__art *, .vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__art *,.vr-stage #retoyesVisitor.scene-resting #retoyesVisitor__couch,.vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__couch{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.vr-stage #retoyesVisitor.scene-resting #retoyesVisitor__art *, .vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__art *{animation:none!important}}
 `;
 style.textContent += `
 .vr-action-target.is-activated{background:#f1dfc51c!important;border-color:#f1dfc588!important;box-shadow:0 0 26px #f1dfc555!important}
