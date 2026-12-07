@@ -191,6 +191,133 @@
   root.insertAdjacentHTML("afterbegin", '<svg id="retoyesVisitor__couch" viewBox="0 0 190 92" aria-hidden="true"><path d="M18 45Q18 31 32 31H158Q173 31 173 45V72H18Z" fill="#171a2b" stroke="#777184" stroke-width="2"/><path d="M27 39H163V65H27Z" fill="#28283a" stroke="#514d62" stroke-width="1.2"/><path d="M13 49H25V78H13ZM166 49H178V78H166Z" fill="#111522" stroke="#6b6578" stroke-width="2"/><path d="M24 72H168L176 88H17Z" fill="#101321" stroke="#5b5669" stroke-width="1.5"/><path d="M38 41Q48 35 59 41M132 41Q143 35 153 41" fill="none" stroke="#8d8190" stroke-opacity=".45"/></svg>');
   document.body.appendChild(root);
 
+  // RETOYES_EYE_MIND_V1 — subtle, autonomous gaze controller.
+  // It controls the existing eye only; character movement and scene logic stay untouched.
+  (() => {
+    const eye = root.querySelector(".visitor-eye");
+    const look = root.querySelector(".visitor-eye-look");
+    if (!eye || !look) return;
+
+    const eyeStyle = document.createElement("style");
+    eyeStyle.textContent = [
+      "#retoyesVisitor.eye-controller-active .visitor-eye-look{animation:none!important}",
+      "#retoyesVisitor.eye-controller-active .visitor-eye{animation:none!important}"
+    ].join("");
+    document.head.appendChild(eyeStyle);
+    root.classList.add("eye-controller-active");
+
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const state = {
+      pointerX: -10000, pointerY: -10000, pointerAt: 0,
+      rect: null, rectAt: 0,
+      x: 0, y: 0, targetX: 0, targetY: 0,
+      driftX: 0, driftY: 0, targetDriftX: 0, targetDriftY: 0,
+      blink: 1, blinkAt: 0, blinkStart: 0, blinkDuration: 145,
+      nextGlance: performance.now() + 1100 + Math.random() * 1900,
+      glanceUntil: 0, lastFrame: 0
+    };
+
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const randomGlance = (now) => {
+      state.targetX = (Math.random() - 0.5) * 3.4;
+      state.targetY = (Math.random() - 0.5) * 2.6;
+      state.glanceUntil = now + 500 + Math.random() * 950;
+      state.nextGlance = now + 1900 + Math.random() * 3600;
+    };
+    const scheduleBlink = (now) => {
+      state.blinkAt = now + 3600 + Math.random() * 5200;
+    };
+    scheduleBlink(performance.now());
+
+    window.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      state.pointerX = event.clientX;
+      state.pointerY = event.clientY;
+      state.pointerAt = performance.now();
+    }, { passive: true });
+
+    const refreshEyeRect = (now) => {
+      if (!state.rect || now - state.rectAt > 260) {
+        state.rect = eye.getBoundingClientRect();
+        state.rectAt = now;
+      }
+    };
+    window.addEventListener("resize", () => { state.rect = null; }, { passive: true });
+    window.addEventListener("scroll", () => { state.rect = null; }, { passive: true, capture: true });
+
+    const animate = (now) => {
+      if (document.hidden) {
+        state.lastFrame = now;
+        requestAnimationFrame(animate);
+        return;
+      }
+      if (reducedMotion) {
+        look.setAttribute("transform", "translate(0 0)");
+        eye.setAttribute("transform", "translate(0 0)");
+        return;
+      }
+
+      refreshEyeRect(now);
+      const rect = state.rect;
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = state.pointerX - cx;
+      const dy = state.pointerY - cy;
+      const distance = Math.hypot(dx, dy);
+      const pointerIsNear = now - state.pointerAt < 4200 && distance < 230;
+
+      if (pointerIsNear) {
+        // Notice nearby movement, but don't lock onto the cursor like a tracking camera.
+        const influence = clamp(1 - distance / 280, 0.18, 0.82);
+        state.targetX = clamp((dx / Math.max(1, rect.width)) * 5.2, -2.7, 2.7) * influence;
+        state.targetY = clamp((dy / Math.max(1, rect.height)) * 4.8, -2.3, 2.3) * influence;
+        state.glanceUntil = now + 700;
+      } else if (now >= state.nextGlance && now >= state.glanceUntil) {
+        randomGlance(now);
+      } else if (now >= state.glanceUntil && now - state.pointerAt > 4200) {
+        state.targetX *= 0.96;
+        state.targetY *= 0.96;
+      }
+
+      const smoothing = 1 - Math.exp(-Math.min(48, now - (state.lastFrame || now)) / 175);
+      state.x += (state.targetX - state.x) * smoothing;
+      state.y += (state.targetY - state.y) * smoothing;
+      state.driftX += (state.targetDriftX - state.driftX) * smoothing * 0.35;
+      state.driftY += (state.targetDriftY - state.driftY) * smoothing * 0.35;
+
+      if (now >= state.nextGlance - 500 && Math.random() < 0.006) {
+        state.targetDriftX = (Math.random() - 0.5) * 0.55;
+        state.targetDriftY = (Math.random() - 0.5) * 0.45;
+      }
+
+      if (now >= state.blinkAt && !state.blinkStart) {
+        state.blinkStart = now;
+        state.blinkDuration = 130 + Math.random() * 55;
+      }
+      if (state.blinkStart) {
+        const progress = (now - state.blinkStart) / state.blinkDuration;
+        state.blink = progress < 0.5
+          ? 1 - (progress * 2) * 0.92
+          : 0.08 + ((progress - 0.5) * 2) * 0.92;
+        if (progress >= 1) {
+          state.blink = 1;
+          state.blinkStart = 0;
+          scheduleBlink(now);
+          if (Math.random() < 0.16) state.blinkAt = now + 180;
+        }
+      }
+
+      const gaze = "translate(" + state.x.toFixed(2) + " " + state.y.toFixed(2) + ") " +
+        "translate(72 67) scale(1 " + state.blink.toFixed(3) + ") translate(-72 -67)";
+      look.setAttribute("transform", gaze);
+      eye.setAttribute("transform", "translate(" + state.driftX.toFixed(2) + " " + state.driftY.toFixed(2) + ")");
+      state.lastFrame = now;
+      requestAnimationFrame(animate);
+    };
+    requestAnimationFrame(animate);
+  })();
+
+
   // Small handwritten notes left behind when the Stranger leaves a room.
   (() => {
     const pageName = location.pathname.split("/").pop().toLowerCase() || "index.html";
