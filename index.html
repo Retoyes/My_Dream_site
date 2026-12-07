@@ -671,7 +671,7 @@ const floorSpecialCodeWhispers = {
   }
 };
 function floorSpecialCodeWhisper(rawCode) {
-  const code = String(rawCode).replace(/^0+(?=\\d)/, "");
+  const code = String(rawCode).replace(/^0+(?=\d)/, "");
   let category = null;
   if (["123456","111111","000000","123123","654321","112233","121212","999999"].includes(code)) category = "banal";
   else if (code === "1488") category = "1488";
