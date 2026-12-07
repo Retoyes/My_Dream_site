@@ -770,7 +770,7 @@ footer a:hover{color:var(--rose)}
         <div class="field">
           <label for="workFileInput" data-t="lblFileUpload"></label>
           <input id="workFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.txt,.md,.zip,.doc,.docx,.xls,.xlsx,.ppt,.pptx">
-          <small class="file-upload-note" data-t="fileUploadHint"></small>
+          <small id="workFileHint" class="file-upload-note" data-t="fileUploadHint"></small>
           <div id="workCurrentFile" class="file-current" hidden></div>
           <label class="file-remove-row"><input id="workRemoveFile" type="checkbox"><span data-t="removeFile"></span></label>
         </div>
@@ -906,7 +906,8 @@ const I18N = {
     lblWorkStyle: "Декор карточки",
     lblWorkBody: "Описание / заметка",
     lblWorkImage: "
-    lblFileUpload: "Или загрузить файл", fileUploadHint: "Одно вложение до 25 МБ: изображения, PDF, DOCX, XLSX, PPTX, TXT или ZIP. Файлы доступны посетителям сайта.", removeFile: "Удалить текущее вложение", openFile: "Открыть вложение", fileTooLarge: "Файл больше 25 МБ.", fileTypeNotAllowed: "Этот тип файла не поддерживается.",Картинка / скриншот (URL)",
+    lblFileUpload: 
+    screenshotPasted: "Скриншот вставлен из буфера — можно публиковать.","Или загрузить файл", fileUploadHint: "Одно вложение до 25 МБ: изображения, PDF, DOCX, XLSX, PPTX, TXT или ZIP. Файлы доступны посетителям сайта.", removeFile: "Удалить текущее вложение", openFile: "Открыть вложение", fileTooLarge: "Файл больше 25 МБ.", fileTypeNotAllowed: "Этот тип файла не поддерживается.",Картинка / скриншот (URL)",
     lblWorkLink: "Ссылка на проект / файл (URL)",
     lblWorkLinkLabel: "Подпись кнопки ссылки",
     lblWorkCode: "Фрагмент кода / текста (опционально)",
@@ -992,7 +993,8 @@ const I18N = {
     lblWorkStyle: "Декор картки",
     lblWorkBody: "Опис / нотатка",
     lblWorkImage: "
-    lblFileUpload: "Або завантажити файл", fileUploadHint: "Одне вкладення до 25 МБ: зображення, PDF, DOCX, XLSX, PPTX, TXT або ZIP. Файли доступні відвідувачам сайту.", removeFile: "Видалити поточне вкладення", openFile: "Відкрити вкладення", fileTooLarge: "Файл більший за 25 МБ.", fileTypeNotAllowed: "Цей тип файлу не підтримується.",Картинка / скріншот (URL)",
+    lblFileUpload: 
+    screenshotPasted: "Скріншот вставлено з буфера — можна публікувати.","Або завантажити файл", fileUploadHint: "Одне вкладення до 25 МБ: зображення, PDF, DOCX, XLSX, PPTX, TXT або ZIP. Файли доступні відвідувачам сайту.", removeFile: "Видалити поточне вкладення", openFile: "Відкрити вкладення", fileTooLarge: "Файл більший за 25 МБ.", fileTypeNotAllowed: "Цей тип файлу не підтримується.",Картинка / скріншот (URL)",
     lblWorkLink: "Посилання на проєкт / файл (URL)",
     lblWorkLinkLabel: "Підпис кнопки посилання",
     lblWorkCode: "Фрагмент коду / тексту (опційно)",
@@ -1078,7 +1080,8 @@ const I18N = {
     lblWorkStyle: "Card decoration",
     lblWorkBody: "Description / note",
     lblWorkImage: "
-    lblFileUpload: "Or upload a file", fileUploadHint: "One attachment up to 25 MB: images, PDF, DOCX, XLSX, PPTX, TXT or ZIP. Files are public to site visitors.", removeFile: "Remove current attachment", openFile: "Open attachment", fileTooLarge: "The file is larger than 25 MB.", fileTypeNotAllowed: "This file type is not supported.",Image / screenshot (URL)",
+    lblFileUpload: 
+    screenshotPasted: "Screenshot pasted from clipboard — ready to publish.","Or upload a file", fileUploadHint: "One attachment up to 25 MB: images, PDF, DOCX, XLSX, PPTX, TXT or ZIP. Files are public to site visitors.", removeFile: "Remove current attachment", openFile: "Open attachment", fileTooLarge: "The file is larger than 25 MB.", fileTypeNotAllowed: "This file type is not supported.",Image / screenshot (URL)",
     lblWorkLink: "Project / file link (URL)",
     lblWorkLinkLabel: "Link button label",
     lblWorkCode: "Code / text snippet (optional)",
@@ -1133,6 +1136,29 @@ async function uploadRetoyesFile(file, section) {
   return {url:data.publicUrl,name:file.name,type:file.type||"application/octet-stream",size:file.size};
 }
 function isRetoyesImageType(type){return /^image\/(jpeg|png|webp|gif)$/i.test(String(type||""));}
+
+function bindScreenshotPaste(fileInputId, hintId) {
+  const fileInput=document.getElementById(fileInputId);
+  const hint=document.getElementById(hintId);
+  if(!fileInput || fileInput.dataset.pasteBound==="1")return;
+  fileInput.dataset.pasteBound="1";
+  document.addEventListener("paste",event=>{
+    const dialog=fileInput.closest("form") || fileInput.closest("[role='dialog']") || fileInput.closest(".modal") || fileInput.closest(".drawer");
+    if(fileInput.offsetParent===null)return;
+    const items=Array.from(event.clipboardData?.items||[]);
+    const imageItem=items.find(item=>item.kind==="file" && /^image\//i.test(item.type));
+    if(!imageItem)return;
+    const file=imageItem.getAsFile();
+    if(!file)return;
+    const ext=(file.type.split("/")[1]||"png").replace("jpeg","jpg").replace("svg+xml","svg");
+    const namedFile=new File([file],`screenshot-${new Date().toISOString().replace(/[:.]/g,"-")}.${ext}`,{type:file.type||"image/png"});
+    const transfer=new DataTransfer();
+    transfer.items.add(namedFile);
+    fileInput.files=transfer.files;
+    fileInput.dispatchEvent(new Event("change",{bubbles:true}));
+    if(hint)hint.textContent=t("screenshotPasted");
+  });
+}
 
 function getVisitorKey() {
   try {
@@ -1944,6 +1970,7 @@ function randomBoardTilt() {
 
 function openWorkModal(workObj = null, triggerEl = null) {
   if (!currentUser || !currentProfile) return;
+  bindScreenshotPaste("workFileInput","workFileHint");
   editingWorkId = workObj ? workObj.id : null;
   lastFocusedBeforeModal = triggerEl || document.activeElement;
   workModalMsg.textContent = "";
