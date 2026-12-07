@@ -94,7 +94,7 @@ style.textContent += `
 `;
 
 style.textContent += `
-/* Rest: drift quietly in the air, without furniture */
+/* Rest: a brief curled hover, still suspended in the air */
 .vr-stage #retoyesVisitor.scene-resting #retoyesVisitor__art .visitor-body-group,
 .vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__art .visitor-body-group{animation:vrRestDrift 5.6s ease-in-out infinite!important;transform-origin:50% 82%}
 .vr-stage #retoyesVisitor.scene-resting #retoyesVisitor__art .visitor-mantle,
@@ -106,8 +106,8 @@ style.textContent += `
 .vr-stage #retoyesVisitor.scene-resting #retoyesVisitor__art .ground-shadow,
 .vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__art .ground-shadow{animation:vrRestShadow 5.6s ease-in-out infinite!important}
 .vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__art .visitor-eye{animation:vrRestEye 5.8s ease-in-out infinite!important;transform-origin:center}
-@keyframes vrRestDrift{0%,100%{transform:translateY(2px) rotate(-4deg) scale(.99)}28%{transform:translateY(5px) rotate(-6deg) scale(.975)}58%{transform:translateY(6px) rotate(-3deg) scale(.98)}82%{transform:translateY(3px) rotate(-1deg) scale(.995)}}
-@keyframes vrCloakRest{0%,100%{transform:rotate(0) scaleX(1)}30%{transform:rotate(-1.4deg) scaleX(1.015)}65%{transform:rotate(.8deg) scaleX(.99)}}
+@keyframes vrRestDrift{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}25%{transform:translateY(5px) rotate(-7deg) scale(.97)}52%{transform:translateY(7px) rotate(-3deg) scale(.965)}78%{transform:translateY(2px) rotate(1deg) scale(.99)}}
+@keyframes vrCloakRest{0%,100%{transform:rotate(0) scaleX(1)}30%{transform:rotate(-2deg) scaleX(1.025)}65%{transform:rotate(1.2deg) scaleX(.985)}}
 @keyframes vrWingRestLeft{0%,100%{transform:rotate(0)}35%{transform:rotate(5deg)}70%{transform:rotate(2deg)}}
 @keyframes vrWingRestRight{0%,100%{transform:rotate(0)}35%{transform:rotate(-5deg)}70%{transform:rotate(-2deg)}}
 @keyframes vrRestShadow{0%,100%{transform:scaleX(1);opacity:.34}50%{transform:scaleX(.88);opacity:.22}}
@@ -219,9 +219,9 @@ const roomActions=[
   {id:"bed",label:"Отдохнуть на кровати",scene:"resting",left:"0%",top:"67%",width:"40%",height:"20%",x:"8%",y:"55%",hold:16000},
   {id:"board",label:"Изучить доску воспоминаний",scene:"decoding",left:"60%",top:"37%",width:"30%",height:"20%",x:"57%",y:"29%",hold:7600},
   {id:"book",label:"Почитать книгу",scene:"reading",left:"76%",top:"62%",width:"5%",height:"5%",x:"67%",y:"53%",hold:15000},
-  {id:"cassette",label:"Послушать кассету",scene:"listening",left:"82%",top:"62%",width:"4%",height:"5%",x:"74%",y:"53%",hold:13000},
-  {id:"magnifier",label:"Рассмотреть лупу",scene:"inspecting",left:"86%",top:"62%",width:"4%",height:"5%",x:"79%",y:"53%",hold:6500},
-  {id:"jar",label:"Проверить баночку",scene:"collecting",left:"64%",top:"73%",width:"12%",height:"8%",x:"65%",y:"57%",hold:12000}
+  {id:"cassette",label:"Послушать кассету",scene:"listening",left:"82%",top:"62%",width:"4%",height:"5%",x:"74%",y:"53%",hold:3800},
+  {id:"magnifier",label:"Рассмотреть лупу",scene:"inspecting",left:"86%",top:"62%",width:"4%",height:"5%",x:"79%",y:"53%",hold:4300},
+  {id:"jar",label:"Проверить баночку",scene:"collecting",left:"64%",top:"73%",width:"12%",height:"8%",x:"65%",y:"57%",hold:4700}
 ];
 const actionLayer=document.createElement("div");
 actionLayer.className="vr-action-layer";
@@ -296,14 +296,14 @@ function chooseRoomAction(action,manual=false){
   }
 }
 const roomActivities=[
-  {id:"window",scene:"observing",x:"12%",y:"22%",hold:11000},
-  {id:"bed",scene:"resting",x:"8%",y:"55%",hold:8000},
+  {id:"window",scene:"observing",x:"12%",y:"22%",hold:4800},
+  {id:"bed",scene:"resting",x:"8%",y:"55%",hold:5200},
   {id:"board",scene:"decoding",x:"57%",y:"29%",hold:12000},
   {id:"book",scene:"reading",x:"67%",y:"53%",hold:13000},
   {id:"cassette",scene:"listening",x:"74%",y:"53%",hold:6500},
-  {id:"magnifier",scene:"inspecting",x:"79%",y:"53%",hold:5800},
-  {id:"jar",scene:"collecting",x:"65%",y:"57%",hold:6200},
-  {id:"wander",scene:"wandering",x:"40%",y:"43%",hold:7000},
+  {id:"magnifier",scene:"inspecting",x:"79%",y:"53%",hold:3900},
+  {id:"jar",scene:"collecting",x:"65%",y:"57%",hold:4200},
+  {id:"wander",scene:"wandering",x:"40%",y:"43%",hold:4400},
   {id:"float",scene:"floating",x:"43%",y:"34%",hold:5200}
 ];
 function scheduleRoomLife(delay){
@@ -313,7 +313,7 @@ function scheduleRoomLife(delay){
     if(!inside||lifePaused)return;
     const node=stranger();
     // Easily distracted: sometimes abandons an activity for a tiny detour.
-    if(Math.random()<.32){
+    if(Math.random()<.4){
       if(node){
         node.classList.add("is-curious");
         node.dataset.scene="wandering";
@@ -323,13 +323,13 @@ function scheduleRoomLife(delay){
       const detour=roomActivities.filter(a=>["wander","float","window","magnifier"].includes(a.id));
       const next=detour[Math.floor(Math.random()*detour.length)];
       chooseRoomAction(next,false);
-      scheduleRoomLife(2600+Math.random()*2400);
+      scheduleRoomLife(2200+Math.random()*2200);
       return;
     }
     const pool=roomActivities.filter(a=>a.id!==(activeAction&&activeAction.id));
     const next=pool[Math.floor(Math.random()*pool.length)];
     chooseRoomAction(next,false);
-  },delay??(3200+Math.random()*4800));
+  },delay??(2800+Math.random()*4200));
 }
 function startRoomLife(){
   const node=stranger();if(!node)return;
