@@ -92,6 +92,27 @@ style.textContent += `
 @keyframes vrJarRoom{0%,100%{filter:brightness(1)}50%{filter:brightness(1.06)}}
 @media(prefers-reduced-motion:reduce){.vr-stage.vr-act-cassette .vr-art,.vr-stage.vr-act-book .vr-art,.vr-stage.vr-act-magnifier .vr-art,.vr-stage.vr-act-jar .vr-art{animation:none!important}}
 `;
+
+style.textContent += `
+.vr-action-target.is-activated{background:#f1dfc51c!important;border-color:#f1dfc588!important;box-shadow:0 0 26px #f1dfc555!important}
+.vr-stage.vr-react-window .vr-shard-float{filter:drop-shadow(0 0 10px #d7e5ff);animation-duration:3.8s,8s}
+.vr-stage.vr-react-window .vr-firefly{filter:drop-shadow(0 0 10px #ffe6a8);animation-duration:2.4s,1.8s}
+.vr-stage.vr-react-bed:after{opacity:1;background:radial-gradient(ellipse at 18% 77%,#c6b1dc25,transparent 30%)}
+.vr-stage.vr-react-board:after{opacity:1;background:radial-gradient(ellipse at 76% 46%,#c6b1dc20,transparent 25%)}
+.vr-stage.vr-react-book:after,.vr-stage.vr-react-cassette:after,.vr-stage.vr-react-magnifier:after,.vr-stage.vr-react-jar:after{opacity:1;background:radial-gradient(ellipse at 84% 69%,#f0dfbd20,transparent 22%)}
+#retoyesVisitor.vr-object-noticed{filter:drop-shadow(0 0 12px #d8c8ef66)}
+#retoyesVisitor.vr-object-noticed #retoyesVisitor__toggle{animation:vrNoticeTilt 1.05s ease-in-out}
+#retoyesVisitor.vr-object-curious .wing{animation:vrCuriousWing 1.2s ease-in-out}
+@keyframes vrNoticeTilt{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-5px) rotate(-3deg)}68%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes vrCuriousWing{0%,100%{transform:rotate(0)}35%{transform:rotate(-6deg)}70%{transform:rotate(3deg)}}
+.vr-stage #retoyesVisitor.scene-resting #retoyesVisitor__toggle,.vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__toggle{animation:vrSoftRest 6s ease-in-out infinite!important;transform-origin:50% 85%}
+.vr-stage #retoyesVisitor.scene-resting #retoyesVisitor__couch,.vr-stage #retoyesVisitor.scene-sleeping #retoyesVisitor__couch{transition:opacity 1.8s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)!important}
+.vr-stage #retoyesVisitor.scene-sleeping .visitor-eye{animation:vrRestEye 5.8s ease-in-out infinite!important;transform-origin:center}
+.vr-stage #retoyesVisitor.scene-sleeping .wing{animation:vrRestWing 7s ease-in-out infinite}
+@keyframes vrSoftRest{0%,100%{transform:translateY(0) rotate(0) scale(1)}24%{transform:translateY(2px) rotate(-1.2deg) scale(.99)}52%{transform:translateY(3px) rotate(0) scale(.985)}78%{transform:translateY(1px) rotate(1deg) scale(.995)}}
+@keyframes vrRestEye{0%,12%,100%{transform:scaleY(.12)}20%,75%{transform:scaleY(.08)}84%{transform:scaleY(.16)}}
+@keyframes vrRestWing{0%,100%{transform:rotate(0) scaleY(1)}45%{transform:rotate(1.5deg) scaleY(.97)}}
+`;
 style.textContent += `
 .vr-action-layer{position:absolute;inset:0;z-index:11;pointer-events:none}
 .vr-action-target{position:absolute;display:block;padding:0;border:1px solid transparent;background:transparent;pointer-events:auto;cursor:pointer;border-radius:5px;transition:background .25s,border-color .25s,box-shadow .25s}
@@ -189,11 +210,32 @@ roomActions.forEach(action=>{
   button.setAttribute("aria-label",action.label);button.title=action.label;
   button.style.left=action.left;button.style.top=action.top;
   button.style.width=action.width;button.style.height=action.height;
-  button.addEventListener("click",()=>chooseRoomAction(action,true));
+  button.addEventListener("click",()=>reactToRoomObject(action));
   actionLayer.appendChild(button);
 });
 stage.appendChild(actionLayer);
 let lifeTimer=0,activityTimer=0,activeAction=null,lifePaused=false;
+let reactionTimer=0;
+function reactToRoomObject(action){
+  if(!inside)return;
+  const node=stranger();
+  window.clearTimeout(reactionTimer);
+  stage.classList.remove("vr-react-window","vr-react-bed","vr-react-board","vr-react-book","vr-react-cassette","vr-react-magnifier","vr-react-jar");
+  stage.classList.add("vr-react-"+action.id);
+  const target=actionLayer.querySelector('[data-action="'+action.id+'"]');
+  if(target){target.classList.add("is-activated");window.setTimeout(()=>target.classList.remove("is-activated"),1300)}
+  if(node){
+    node.classList.remove("vr-object-noticed","vr-object-curious");
+    void node.offsetWidth;
+    node.classList.add("vr-object-noticed");
+    if(action.id==="window"||action.id==="board"||action.id==="book"||action.id==="cassette"||action.id==="magnifier"||action.id==="jar")node.classList.add("vr-object-curious");
+  }
+  reactionTimer=window.setTimeout(()=>{
+    stage.classList.remove("vr-react-window","vr-react-bed","vr-react-board","vr-react-book","vr-react-cassette","vr-react-magnifier","vr-react-jar");
+    if(node)node.classList.remove("vr-object-noticed","vr-object-curious");
+  },2400);
+}
+
 function moveStranger(action){
   const node=stranger();if(!node||!inside)return;
   activeAction=action;
@@ -263,7 +305,7 @@ function startRoomLife(){
   scheduleRoomLife(5000+Math.random()*3500);
 }
 function stopRoomLife(){
-  window.clearTimeout(lifeTimer);window.clearTimeout(activityTimer);
+  window.clearTimeout(lifeTimer);window.clearTimeout(activityTimer);window.clearTimeout(reactionTimer);
   lifePaused=true;activeAction=null;delete stage.dataset.activity;
   stage.classList.remove("vr-act-window","vr-act-bed","vr-act-board","vr-act-book","vr-act-cassette","vr-act-magnifier","vr-act-jar","vr-act-wander","vr-act-float");
   const node=stranger();if(node){node.classList.remove("vr-room-moving","is-curious","is-listening","is-settling","scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-decoding","scene-collecting");delete node.dataset.scene}
