@@ -296,9 +296,10 @@
       }
       if (state.blinkStart) {
         const progress = (now - state.blinkStart) / state.blinkDuration;
+        // Keep the iris and pupil visible during the stylized blink.
         state.blink = progress < 0.5
-          ? 1 - (progress * 2) * 0.92
-          : 0.08 + ((progress - 0.5) * 2) * 0.92;
+          ? 1 - (progress * 2) * 0.58
+          : 0.42 + ((progress - 0.5) * 2) * 0.58;
         if (progress >= 1) {
           state.blink = 1;
           state.blinkStart = 0;
