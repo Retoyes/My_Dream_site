@@ -641,6 +641,44 @@ const floorDeniedWhispers = {
   uk: ["Ти впевнений, що вводиш його вперше?", "Архів не впізнає цей код.", "Тут уже одного разу помилилися. Цього вистачило.", "Не стукай. За дверима все одно чують."],
   en: ["Are you sure this is your first attempt?", "The archive does not recognize this code.", "Someone made this mistake before. Once was enough.", "Don't knock. They can hear you anyway."]
 };
+
+/* The door recognizes a few familiar number patterns, but never stores them. */
+const floorSpecialCodeWhispers = {
+  banal: {
+    ru: ["Слишком очевидно. Даже замок не стал делать вид, что задумался.", "Такой код обычно проверяют одним из первых.", "Предсказуемость — тоже выбор. Неудачный, правда."],
+    uk: ["Надто очевидно. Навіть замок не став удавати, що замислився.", "Такий код зазвичай перевіряють одним із перших.", "Передбачуваність — теж вибір. Щоправда, невдалий."],
+    en: ["Too obvious. Even the lock did not pretend to think.", "This is one of the first codes anyone would try.", "Predictability is a choice. Not a very good one."]
+  },
+  "42": {
+    ru: ["Ответ на главный вопрос жизни, Вселенной и всего остального. Но не на этот.", "42? Братуха, от пятёрки пришёл?", "У числа есть своя репутация. У этого ответа — нет."],
+    uk: ["Відповідь на головне питання життя, Всесвіту й усього іншого. Але не на це.", "42? Брате, від п’ятірки прийшов?", "У числа є своя репутація. У цієї відповіді — ні."],
+    en: ["The answer to life, the universe, and everything. Just not to this.", "42? Did you come from the fifth one?", "The number has a reputation. This answer does not."]
+  },
+  "67": {
+    ru: ["Это число уже слишком часто пытаются выдать за остроумие.", "Я понял отсылку. Она не открывает дверь.", "Повторять чужую шутку — не то же самое, что найти пароль."],
+    uk: ["Це число вже надто часто намагаються видати за дотепність.", "Я зрозумів відсилання. Воно не відчиняє двері.", "Повторити чужий жарт — не те саме, що знайти пароль."],
+    en: ["This number has been mistaken for wit far too often.", "I understood the reference. It does not open the door.", "Repeating someone else's joke is not the same as finding a password."]
+  },
+  "52": {
+    ru: ["Похоже, ты рассчитывал на узнаваемость. Двери этого недостаточно.", "Число знакомое. Ответ — нет.", "Отсылка принята. Доступ не предоставлен."],
+    uk: ["Схоже, ти розраховував на впізнаваність. Дверям цього замало.", "Число знайоме. Відповідь — ні.", "Відсилання прийнято. Доступ не надано."],
+    en: ["You seem to be relying on recognition. The door needs more than that.", "The number is familiar. The answer is not.", "Reference acknowledged. Access denied."]
+  },
+  "1488": {
+    ru: ["Я знаю, что означает этот набор цифр. Здесь ему не рады.", "Это не пароль, а символика ненависти. Попробуй думать в другом направлении.", "Архив не станет пропускать подобные знаки."],
+    uk: ["Я знаю, що означає цей набір цифр. Тут йому не раді.", "Це не пароль, а символіка ненависті. Спробуй думати в іншому напрямку.", "Архів не пропускатиме подібні знаки."],
+    en: ["I know what this sequence represents. It is not welcome here.", "That is a symbol of hate, not a password. Try thinking in another direction.", "The archive will not admit symbols like that."]
+  }
+};
+function floorSpecialCodeWhisper(rawCode) {
+  const code = String(rawCode).replace(/^0+(?=\\d)/, "");
+  let category = null;
+  if (["123456","111111","000000","123123","654321","112233","121212","999999"].includes(code)) category = "banal";
+  else if (code === "1488") category = "1488";
+  else if (["42","67","52"].includes(code)) category = code;
+  if (!category) return null;
+  return floorRandomLine(floorSpecialCodeWhispers[category]);
+}
 const floorPassWhispers = {
   ru: ["Ты всё-таки вспомнил дорогу.", "Странно. Я думал, прохода больше нет.", "Дверь была запечатана изнутри."],
   uk: ["Ти все-таки згадав дорогу.", "Дивно. Я думав, проходу більше немає.", "Двері були запечатані зсередини."],
@@ -805,7 +843,7 @@ floorCodeForm.addEventListener("submit",event=>{
   floorModalCard.classList.remove("is-wrong");
   void floorModalCard.offsetWidth;
   floorModalCard.classList.add("is-wrong");
-  floorModalMessage.textContent=floorRandomLine(floorDeniedWhispers);
+  floorModalMessage.textContent=floorSpecialCodeWhisper(floorCodeInput.value)||floorRandomLine(floorDeniedWhispers);
   floorCodeInput.select();
 });
 document.addEventListener("keydown",event=>{
