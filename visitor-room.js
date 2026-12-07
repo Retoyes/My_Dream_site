@@ -4,9 +4,10 @@ if (window.RETOYES_VISITOR_ROOM) return;
 const css = [
 '#visitorRoomEntry{position:fixed;z-index:9998;display:none;padding:9px 14px;border:1px solid #8991a8;background:#101b38;color:#e8e1e6;font:11px ui-monospace,monospace;letter-spacing:.1em;cursor:pointer;transform:translate(-50%,-100%);box-shadow:0 0 25px #8991a855;animation:vrPulse 1.8s infinite}',
 '@keyframes vrPulse{50%{box-shadow:0 0 35px #aeb7ce88}}',
-'#visitorRoomChoice{position:fixed;z-index:9999;left:50%;top:50%;transform:translate(-50%,-50%);width:min(390px,calc(100vw - 30px));padding:24px;background:#111a2c;border:1px solid #8991a866;box-shadow:0 24px 90px #000b;color:#e8e1e6}',
+'#visitorRoomChoice{position:fixed;z-index:9999;left:50%;top:50%;transform:translate(-50%,-50%);width:min(390px,calc(100vw - 30px));padding:40px 24px 24px;background:#111a2c;border:1px solid #8991a866;box-shadow:0 24px 90px #000b;color:#e8e1e6}',
 '#visitorRoomChoice[hidden]{display:none}#visitorRoomChoice h2{font:normal 25px Georgia;margin:0 0 9px}#visitorRoomChoice p{font:13px/1.65 Georgia;color:#9a97ad;margin:0 0 18px}',
 '#visitorRoomChoice button{display:block;width:100%;margin-top:8px;padding:11px;border:1px solid #8991a833;background:#101b38;color:#e8e1e6;text-align:left;font:12px ui-monospace;cursor:pointer}#visitorRoomChoice button:hover{border-color:#8991a8}',
+'#visitorRoomChoice .choice-close{position:absolute;right:10px;top:9px;width:30px;height:30px;margin:0;padding:0;display:grid;place-items:center;border:1px solid #8991a844;background:transparent;color:#a9a5b8;text-align:center;font:19px/1 Georgia;cursor:pointer}#visitorRoomChoice .choice-close:hover{border-color:#c6b1dc99;color:#e8dff0;background:#c6b1dc10}',
 '#visitorRoom{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:#080e1bfa;opacity:0;visibility:hidden;transition:opacity .65s,visibility .65s}',
 '#visitorRoom.is-open{opacity:1;visibility:visible}#visitorRoom *{box-sizing:border-box}',
 '.vr-top{position:absolute;left:28px;top:24px;color:#9a97ad;font:10px ui-monospace;letter-spacing:.16em}.vr-close{position:absolute;right:28px;top:20px;z-index:20;padding:8px 12px;border:1px solid #8991a833;background:#101b38;color:#c1c6d5;font:10px ui-monospace;cursor:pointer}',
@@ -187,7 +188,7 @@ window.addEventListener("retoyes:visitor-life-change",event=>{
   if(detail&&detail.here===false&&detail.state&&detail.state.page)showTravelRift(detail.state.page);
 });
 
-const choice=document.createElement("section");choice.id="visitorRoomChoice";choice.hidden=true;choice.innerHTML='<h2>Ты заметил разлом</h2><p>Незнакомец уже исчез за ним. Но проход ещё не закрылся.</p><button type="button" data-route="follow">Последовать за ним</button><button type="button" data-route="corner">Заглянуть в его уголок</button>';document.body.appendChild(choice);
+const choice=document.createElement("section");choice.id="visitorRoomChoice";choice.hidden=true;choice.innerHTML='<button class="choice-close" type="button" aria-label="Закрыть окно" title="Закрыть">×</button><h2>Ты заметил разлом</h2><p>Незнакомец уже исчез за ним. Но проход ещё не закрылся.</p><button type="button" data-route="follow">Последовать за ним</button><button type="button" data-route="corner">Заглянуть в его уголок</button>';document.body.appendChild(choice);choice.querySelector(".choice-close").addEventListener("click",()=>{choice.hidden=true;});
 const room=document.createElement("section");room.id="visitorRoom";room.setAttribute("aria-label","Личная комната Незнакомца");
 room.innerHTML = `
 <div class="vr-top">A QUIET PLACE // UNKNOWN SPACE</div>
