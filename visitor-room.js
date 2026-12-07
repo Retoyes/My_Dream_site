@@ -70,6 +70,29 @@ style.textContent += `
 `;
 document.head.appendChild(style);
 style.textContent += `
+.vr-stage:after{content:"";position:absolute;inset:0;z-index:10;pointer-events:none;opacity:0;transition:opacity .5s}
+.vr-stage.vr-act-window:after{opacity:1;background:radial-gradient(ellipse at 19% 42%,#a9c7ed1c,transparent 23%)}
+.vr-stage.vr-act-bed:after{opacity:1;background:radial-gradient(ellipse at 18% 76%,#c6b1dc18,transparent 26%)}
+.vr-stage.vr-act-board:after{opacity:1;background:radial-gradient(ellipse at 75% 48%,#c6b1dc12,transparent 23%)}
+.vr-stage.vr-act-book:after,.vr-stage.vr-act-cassette:after,.vr-stage.vr-act-magnifier:after,.vr-stage.vr-act-jar:after{opacity:1;background:radial-gradient(ellipse at 86% 68%,#f0dfbd12,transparent 20%)}
+.vr-stage.vr-act-window .vr-shard-float{filter:drop-shadow(0 0 8px #c8d9f0aa);animation-duration:6s,12s}
+.vr-stage.vr-act-window .vr-firefly{filter:drop-shadow(0 0 8px #ffe6b5);animation-duration:4s,2.8s}
+.vr-stage.vr-act-board .vr-art{filter:brightness(1.035)}
+.vr-stage.vr-act-book .vr-action-target[data-action="book"],.vr-stage.vr-act-cassette .vr-action-target[data-action="cassette"],.vr-stage.vr-act-magnifier .vr-action-target[data-action="magnifier"],.vr-stage.vr-act-jar .vr-action-target[data-action="jar"]{background:#f0dfbd12;border-color:#f0dfbd55;box-shadow:0 0 20px #f0dfbd33}
+.vr-stage.vr-act-bed .vr-action-target[data-action="bed"]{background:#c6b1dc10;border-color:#c6b1dc55;box-shadow:0 0 24px #c6b1dc33}
+.vr-stage.vr-act-board .vr-action-target[data-action="board"]{background:#c6b1dc0d;border-color:#c6b1dc44;box-shadow:0 0 22px #c6b1dc22}
+.vr-stage.vr-act-window .vr-action-target[data-action="window"]{background:#c6d9f012;border-color:#c6d9f055;box-shadow:0 0 22px #c6d9f033}
+.vr-stage.vr-act-cassette .vr-art{animation:vrListenRoom 2.8s ease-in-out infinite}
+.vr-stage.vr-act-book .vr-art{animation:vrReadRoom 4.5s ease-in-out infinite}
+.vr-stage.vr-act-magnifier .vr-art{animation:vrInspectRoom 3.6s ease-in-out infinite}
+.vr-stage.vr-act-jar .vr-art{animation:vrJarRoom 3.9s ease-in-out infinite}
+@keyframes vrListenRoom{0%,100%{filter:brightness(1)}50%{filter:brightness(1.07)}}
+@keyframes vrReadRoom{0%,100%{filter:brightness(1)}50%{filter:brightness(1.025)}}
+@keyframes vrInspectRoom{0%,100%{filter:contrast(1)}50%{filter:contrast(1.06)}}
+@keyframes vrJarRoom{0%,100%{filter:brightness(1)}50%{filter:brightness(1.06)}}
+@media(prefers-reduced-motion:reduce){.vr-stage.vr-act-cassette .vr-art,.vr-stage.vr-act-book .vr-art,.vr-stage.vr-act-magnifier .vr-art,.vr-stage.vr-act-jar .vr-art{animation:none!important}}
+`;
+style.textContent += `
 .vr-action-layer{position:absolute;inset:0;z-index:11;pointer-events:none}
 .vr-action-target{position:absolute;display:block;padding:0;border:1px solid transparent;background:transparent;pointer-events:auto;cursor:pointer;border-radius:5px;transition:background .25s,border-color .25s,box-shadow .25s}
 .vr-action-target:hover,.vr-action-target:focus-visible{background:#d6b8e60d;border-color:#d6b8e655;box-shadow:0 0 18px #d6b8e633;outline:none}
@@ -174,16 +197,27 @@ let lifeTimer=0,activityTimer=0,activeAction=null,lifePaused=false;
 function moveStranger(action){
   const node=stranger();if(!node||!inside)return;
   activeAction=action;
+  stage.dataset.activity=action.id;
+  stage.classList.remove("vr-act-window","vr-act-bed","vr-act-board","vr-act-book","vr-act-cassette","vr-act-magnifier","vr-act-jar","vr-act-wander","vr-act-float");
+  stage.classList.add("vr-act-"+action.id);
   node.classList.add("vr-room-moving");
   node.style.setProperty("left",action.x,"important");
   node.style.setProperty("top",action.y,"important");
   node.dataset.scene=action.scene;
-  node.classList.remove("is-curious","is-listening","is-settling");
+  node.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-decoding","scene-collecting","is-curious","is-listening","is-settling");
+  node.classList.add("scene-"+action.scene);
   if(action.scene==="listening")node.classList.add("is-listening");
   else if(action.scene==="resting")node.classList.add("is-settling");
   else node.classList.add("is-curious");
   window.clearTimeout(activityTimer);
-  activityTimer=window.setTimeout(()=>node.classList.remove("vr-room-moving"),2450);
+  activityTimer=window.setTimeout(()=>{
+    node.classList.remove("vr-room-moving");
+    if(action.id==="bed"&&inside&&activeAction===action){
+      node.dataset.scene="sleeping";
+      node.classList.remove("scene-resting");
+      node.classList.add("scene-sleeping");
+    }
+  },action.id==="bed"?4300:2450);
 }
 function chooseRoomAction(action,manual=false){
   if(!inside)return;
@@ -230,8 +264,9 @@ function startRoomLife(){
 }
 function stopRoomLife(){
   window.clearTimeout(lifeTimer);window.clearTimeout(activityTimer);
-  lifePaused=true;activeAction=null;
-  const node=stranger();if(node){node.classList.remove("vr-room-moving","is-curious","is-listening","is-settling");delete node.dataset.scene}
+  lifePaused=true;activeAction=null;delete stage.dataset.activity;
+  stage.classList.remove("vr-act-window","vr-act-bed","vr-act-board","vr-act-book","vr-act-cassette","vr-act-magnifier","vr-act-jar","vr-act-wander","vr-act-float");
+  const node=stranger();if(node){node.classList.remove("vr-room-moving","is-curious","is-listening","is-settling","scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-decoding","scene-collecting");delete node.dataset.scene}
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&inside&&!lifePaused)scheduleRoomLife(2500)});
 
