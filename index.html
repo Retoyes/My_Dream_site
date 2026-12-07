@@ -774,10 +774,21 @@ floorDoorArt.addEventListener("pointermove",event=>{
 });
 floorDoorArt.addEventListener("pointerleave",()=>floorCursorQuestion.classList.remove("is-visible"));
 floorModal.addEventListener("click",event=>{if(event.target===floorModal)closeFloorModal()});
+async function logFloorAttempt(success){
+  try{
+    const sb=window.retoyesSupabase||window.supabaseClient;
+    if(!sb)return;
+    const {data:{user}}=await sb.auth.getUser();
+    if(!user)return;
+    const {error}=await sb.rpc("log_second_floor_attempt",{p_success:success});
+    if(error)console.warn("Door attempt log:",error.message);
+  }catch(error){console.warn("Door attempt log unavailable:",error?.message||error)}
+}
 floorCodeForm.addEventListener("submit",event=>{
   event.preventDefault();
   if(floorIsOpening)return;
   if(floorCodeInput.value==="472916"){
+    void logFloorAttempt(true);
     try{localStorage.setItem(floorDoorHistoryKey,"1");
       window.dispatchEvent(new CustomEvent("retoyes:secret-found",{detail:{id:"second-floor"}}))}catch(e){}
     floorIsOpening=true;
@@ -790,6 +801,7 @@ floorCodeForm.addEventListener("submit",event=>{
     floorModalCard.classList.add("is-opening","is-opened");
     return;
   }
+  void logFloorAttempt(false);
   floorModalCard.classList.remove("is-wrong");
   void floorModalCard.offsetWidth;
   floorModalCard.classList.add("is-wrong");
@@ -1001,6 +1013,7 @@ if (marginNote && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 <script src="admin/editors/home-editor.js"></script>
 <script src="navigation.js"></script>
 <script src="auth-ui.js"></script>
+<script src="admin/editors/door-attempts-editor.js?v=20261207-doorlog1"></script>
 <script src="admin/editors/floor-door-editor.js"></script>
 <script src="admin/editors/door-light-editor.js"></script>
 <script src="admin/editors/broadcast-editor.js"></script>
