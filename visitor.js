@@ -494,6 +494,9 @@
       const paper = document.createElement("aside");
       paper.id = "retoyesVisitorNote";
       paper.setAttribute("aria-label", "A handwritten note");
+      paper.setAttribute("role", "button");
+      paper.setAttribute("tabindex", "0");
+      paper.setAttribute("title", "Tap or hover to let the note dissolve");
       paper.style.cssText = "position:fixed;z-index:24;left:"+Math.max(4,Math.min(82,entry.x ?? 68))+"%;top:"+Math.max(8,Math.min(78,entry.y ?? 28))+"%;width:clamp(126px,15vw,174px);min-height:76px;padding:15px 13px 12px;background:linear-gradient(138deg,#e6ddc7 0%,#d5cbb5 72%,#c9bea8 100%);color:#393342;box-shadow:2px 5px 13px rgba(0,0,0,.34),inset 0 0 17px rgba(94,75,66,.12);border:1px solid rgba(83,70,65,.28);transform:rotate(-2.4deg);font:13px/1.45 'Segoe Print','Comic Sans MS',cursive;opacity:0;transition:opacity .7s ease;pointer-events:auto;overflow-wrap:anywhere";
       paper.innerHTML = '<span aria-hidden="true" style="position:absolute;left:50%;top:-5px;width:35px;height:9px;transform:translateX(-50%) rotate(-3deg);background:rgba(157,139,119,.42);box-shadow:0 1px 2px rgba(0,0,0,.12)"></span><span class="retoyes-note-text"></span>';
       document.body.appendChild(paper);
@@ -522,6 +525,14 @@
         }, 3500);
       };
       paper.addEventListener("pointerenter", startDissolve);
+      // Touch and click users can activate the note without relying on hover.
+      paper.addEventListener("click", startDissolve);
+      paper.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          startDissolve();
+        }
+      });
       paper.addEventListener("pointerleave", () => {
         if (!dissolved && dissolveTimer) {
           window.clearTimeout(dissolveTimer);
