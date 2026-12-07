@@ -247,7 +247,7 @@
     const state = {
       pointerX: -10000, pointerY: -10000, pointerAt: 0,
       rect: null, rectAt: 0,
-      x: 0, y: 0, targetX: 0, targetY: 0,
+      x: 0, y: 0, targetX: 0, targetY: 0, glanceX: 0, glanceY: 0,
       driftX: 0, driftY: 0, targetDriftX: 0, targetDriftY: 0,
       blink: 1, blinkAt: 0, blinkStart: 0, blinkDuration: 145,
       nextGlance: performance.now() + 1100 + Math.random() * 1900,
@@ -256,10 +256,10 @@
 
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
     const randomGlance = (now) => {
-      state.targetX = (Math.random() - 0.5) * 3.4;
-      state.targetY = (Math.random() - 0.5) * 2.6;
-      state.glanceUntil = now + 500 + Math.random() * 950;
-      state.nextGlance = now + 1900 + Math.random() * 3600;
+      state.glanceX = (Math.random() - 0.5) * 2.2;
+      state.glanceY = (Math.random() - 0.5) * 1.8;
+      state.glanceUntil = now + 550 + Math.random() * 950;
+      state.nextGlance = now + 2200 + Math.random() * 3900;
     };
     const scheduleBlink = (now) => {
       state.blinkAt = now + 3600 + Math.random() * 5200;
@@ -302,18 +302,37 @@
       const dy = state.pointerY - cy;
       const distance = Math.hypot(dx, dy);
       const pointerIsNear = now - state.pointerAt < 4200 && distance < 230;
+      const sceneFocus = {
+        reading: [-1.25, 2.35],       // follows the book
+        listening: [-1.45, 2.15],     // occasionally checks the cassette
+        inspecting: [2.05, 2.25],     // looks toward the magnifying glass
+        decoding: [2.05, 2.05],       // studies the floating code panel
+        collecting: [2.1, 1.85],      // watches the little jar and its contents
+        observing: [0.15, -0.65],
+        wandering: [-0.35, 0.65],
+        floating: [0, 0],
+        resting: [-0.35, 1.5],
+        sleeping: [0, 2.1],
+        door: [0, 0.35]
+      }[root.dataset.scene] || [0, 0];
 
       if (pointerIsNear) {
-        // Notice nearby movement, but don't lock onto the cursor like a tracking camera.
+        // Nearby cursor briefly wins over whatever the Stranger is doing.
         const influence = clamp(1 - distance / 280, 0.18, 0.82);
         state.targetX = clamp((dx / Math.max(1, rect.width)) * 5.2, -2.7, 2.7) * influence;
         state.targetY = clamp((dy / Math.max(1, rect.height)) * 4.8, -2.3, 2.3) * influence;
+        state.glanceX = 0;
+        state.glanceY = 0;
         state.glanceUntil = now + 700;
-      } else if (now >= state.nextGlance && now >= state.glanceUntil) {
-        randomGlance(now);
-      } else if (now >= state.glanceUntil && now - state.pointerAt > 4200) {
-        state.targetX *= 0.96;
-        state.targetY *= 0.96;
+      } else {
+        if (now >= state.nextGlance && now >= state.glanceUntil) randomGlance(now);
+        if (now >= state.glanceUntil) {
+          state.glanceX *= 0.88;
+          state.glanceY *= 0.88;
+        }
+        // Return attention to the current activity after a brief, independent glance.
+        state.targetX = sceneFocus[0] + state.glanceX;
+        state.targetY = sceneFocus[1] + state.glanceY;
       }
 
       const smoothing = 1 - Math.exp(-Math.min(48, now - (state.lastFrame || now)) / 175);
