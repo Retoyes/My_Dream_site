@@ -31,6 +31,27 @@ const css = [
 ].join('\n');
 const style=document.createElement("style");style.id="retoyes-visitor-room-style";style.textContent=css;
 style.textContent += `
+.vr-shard-float{transform-box:fill-box;transform-origin:center;animation:vrShardDrift 11s ease-in-out infinite alternate,vrShardTurn 19s linear infinite;will-change:transform}
+.vr-shard-b{animation-duration:15s,27s;animation-delay:-5s,-8s}
+.vr-shard-c{animation-duration:18s,31s;animation-delay:-9s,-13s}
+.vr-shard-d{animation-duration:13s,23s;animation-delay:-3s,-4s}
+@keyframes vrShardDrift{0%{translate:-3px 4px}50%{translate:5px -7px}100%{translate:-4px -12px}}
+@keyframes vrShardTurn{from{rotate:-5deg}to{rotate:8deg}}
+.vr-rift-hit{position:absolute;left:48.3%;top:31%;width:7.2%;height:14%;z-index:11;cursor:pointer;border:1px solid transparent;border-radius:50%;background:transparent;outline:none;transition:background .25s,box-shadow .25s}
+.vr-rift-hit:hover,.vr-rift-hit:focus-visible{background:#c6b1dc0c;box-shadow:0 0 22px #c6b1dc35,inset 0 0 12px #d97d9c22}
+.vr-rift-hit:focus-visible{outline:1px solid #d6b8e688;outline-offset:3px}
+.vr-rift-wave{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 51% 37%,#c6b1dc35 0,transparent 20%),linear-gradient(100deg,transparent 42%,#c6b1dc12 50%,transparent 58%);mix-blend-mode:screen}
+.vr-stage.vr-rift-active .vr-rift-wave{animation:vrRiftWave 2.25s ease-out}
+.vr-stage.vr-rift-active .vr-rift-mark{animation:vrRiftMark 2.25s ease-out}
+.vr-stage.vr-rift-active .vr-shard-float{animation-duration:1.1s,1.5s;filter:drop-shadow(0 0 8px #d6b8e699)}
+.vr-stage.vr-rift-active .vr-shard-a{translate:-4px 3px}
+.vr-stage.vr-rift-active .vr-shard-b{translate:5px -4px}
+.vr-stage.vr-rift-active .vr-shard-c{translate:-3px -5px}
+@keyframes vrRiftWave{0%{opacity:0;transform:scale(.94)}18%{opacity:1}70%{opacity:.5}100%{opacity:0;transform:scale(1.08)}}
+@keyframes vrRiftMark{0%,100%{opacity:.42;filter:none}18%,48%{opacity:1;filter:drop-shadow(0 0 8px #d6b8e6)}}
+.vr-stage.vr-rift-active #retoyesVisitor{filter:drop-shadow(0 0 12px #c6b1dc66)}
+@media(prefers-reduced-motion:reduce){.vr-shard-float,.vr-stage.vr-rift-active .vr-rift-wave,.vr-stage.vr-rift-active .vr-rift-mark{animation:none!important}.vr-stage.vr-rift-active .vr-rift-wave{opacity:.2}}
+
 .vr-stage{width:min(800px,92vw,calc(64vh * 1.7777778));height:auto;min-height:0;max-height:64vh;aspect-ratio:16/9;background:#182338;border:1px solid #53617a;box-shadow:0 28px 100px #000b,0 0 45px #53648222,inset 0 0 55px #090d1966}
 .vr-art{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
 .vr-art-vignette{position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(90deg,#090d192b,transparent 35%,#090d1928),radial-gradient(ellipse at 52% 48%,transparent 48%,#05081155 100%)}
@@ -62,13 +83,15 @@ room.innerHTML = `
 <path d="M40 103H264L355 387H40Z" fill="#aebbd1" opacity=".12"/>
 <g clip-path="url(#v5window)"><rect x="40" y="103" width="224" height="193" fill="url(#v5void)"/>
 <path d="M86 151Q128 135 188 137T154 217Q108 241 82 211" fill="none" stroke="#c6b1dc" stroke-opacity=".22" stroke-dasharray="2 3"/>
-<g fill="#546a91" stroke="#e2ebf7" stroke-width="1.1"><path d="m64 139 28-12 16 22-24 22-24-12Z"/><path d="m134 199 32-12 16 24-24 24-30-14Z"/><path d="m196 229 28-8 12 24-26 12-20-14Z"/></g>
-<path d="m176 125 26-6 10 18-22 10-18-8Z" fill="#6b7fa3" stroke="#c6b1dc"/><path d="m52 288 76-177h30l-76 177Z" fill="url(#v5glass)"/>
+<g class="vr-shard-float vr-shard-a" fill="#546a91" stroke="#e2ebf7" stroke-width="1.1"><path d="m64 139 28-12 16 22-24 22-24-12Z"/></g>
+<g class="vr-shard-float vr-shard-b" fill="#5c739c" stroke="#e2ebf7" stroke-width="1.1"><path d="m134 199 32-12 16 24-24 24-30-14Z"/></g>
+<g class="vr-shard-float vr-shard-c" fill="#546a91" stroke="#e2ebf7" stroke-width="1.1"><path d="m196 229 28-8 12 24-26 12-20-14Z"/></g>
+<g class="vr-shard-float vr-shard-d"><path d="m176 125 26-6 10 18-22 10-18-8Z" fill="#6b7fa3" stroke="#c6b1dc"/></g><path d="m52 288 76-177h30l-76 177Z" fill="url(#v5glass)"/>
 <g fill="#e2ebf7"><circle cx="124" cy="157" r="1.4"/><circle cx="216" cy="179" r="1.2"/><circle cx="108" cy="259" r="1.5"/></g></g>
 <rect x="40" y="103" width="224" height="193" fill="none" stroke="#101828" stroke-width="8"/><rect x="45" y="108" width="214" height="183" fill="none" stroke="#9fb4d6" stroke-opacity=".28"/>
 <path d="M152 107V292" stroke="#18233a" stroke-width="3.5"/><path d="M154 107V292" stroke="#aebbd1" stroke-opacity=".22"/><rect x="35" y="283" width="234" height="13" fill="#4d5d7a" stroke="#18233a"/>
 <path d="M330 36V72" stroke="#d6b8e6" stroke-dasharray="2 2"/><path d="M330 72a8.5 8.5 0 1 0 7.5 12 6.5 6.5 0 1 1-7.5-12Z" fill="#d6b8e6" fill-opacity=".6"/>
-<g opacity=".34" fill="none" stroke-linecap="round"><path d="m406 154 9 11-7 11 11 11" stroke="#c6b1dc"/><path d="m415 165 9-3" stroke="#d97d9c"/><circle cx="408" cy="176" r="1.3" fill="#e8d59a" stroke="none"/></g>
+<g class="vr-rift-mark" opacity=".42" fill="none" stroke-linecap="round"><path d="m406 154 9 11-7 11 11 11" stroke="#c6b1dc"/><path d="m415 165 9-3" stroke="#d97d9c"/><circle cx="408" cy="176" r="1.3" fill="#e8d59a" stroke="none"/></g>
 <!-- bed -->
 <rect y="294" width="38" height="98" fill="#5a1e38" stroke="#9e5c75" stroke-width="1.5"/><path d="M8 306V382" stroke="#9e5c75" stroke-opacity=".4"/>
 <rect x="26" y="379" width="296" height="8" fill="#25324a" stroke="#536482"/><rect x="28" y="332" width="292" height="47" fill="#929bb0" stroke="#c5c9d6" stroke-width="1.2"/>
@@ -92,11 +115,17 @@ room.innerHTML = `
 <g fill="#f0dfbd"><circle cx="295" cy="175" r="2.5" fill-opacity=".8"/><circle cx="458" cy="142" r="1.9" fill-opacity=".7"/><circle cx="524" cy="212" r="2.4" fill-opacity=".8"/><circle cx="245" cy="255" r="1.9" fill-opacity=".7"/><circle cx="645" cy="148" r="2.1" fill-opacity=".75"/></g>
 <rect width="800" height="450" fill="none" stroke="#53617a"/>
 </svg>
-<div class="vr-art-vignette"></div><div class="vr-caption">СВЕТ НЕ ДОХОДИТ ДО ВСЕХ УГЛОВ</div>
+<div class="vr-rift-hit" role="button" tabindex="0" aria-label="Коснуться разлома" title="Коснуться разлома"></div><div class="vr-rift-wave" aria-hidden="true"></div><div class="vr-art-vignette"></div><div class="vr-caption">СВЕТ НЕ ДОХОДИТ ДО ВСЕХ УГЛОВ</div>
 </div>`;
 document.body.appendChild(room);
 const stage=room.querySelector(".vr-stage"),closeButton=room.querySelector(".vr-close");
 const stranger=()=>document.getElementById("retoyesVisitor");
+let riftBusy=false;
+function touchRift(){if(!inside||riftBusy)return;riftBusy=true;stage.classList.remove("vr-rift-active");void stage.offsetWidth;stage.classList.add("vr-rift-active");const node=stranger();if(node){node.classList.add("vr-rift-noticed");window.setTimeout(()=>node.classList.remove("vr-rift-noticed"),1800)}window.setTimeout(()=>{stage.classList.remove("vr-rift-active");riftBusy=false},2350)}
+const riftHit=stage.querySelector(".vr-rift-hit");
+riftHit.addEventListener("click",touchRift);
+riftHit.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();touchRift()}});
+
 let offerTimer=0,cooldownUntil=0,savedParent=null,savedNext=null,savedStyle=null,savedClass=null,inside=false;
 function hideEntry(){entry.style.display="none";window.clearTimeout(offerTimer)}
 function showEntry(){const node=stranger();if(!node||inside||Date.now()<cooldownUntil||document.hidden)return;const r=node.getBoundingClientRect();entry.style.left=Math.max(72,Math.min(innerWidth-72,r.left+r.width/2))+"px";entry.style.top=Math.max(60,r.top-12)+"px";entry.style.display="block";window.clearTimeout(offerTimer);offerTimer=window.setTimeout(hideEntry,3000)}
