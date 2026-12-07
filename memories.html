@@ -362,7 +362,7 @@ main{padding-top:46px}
         <div class="cms-field full">
           <label for="cmsFileInput" data-t="lblFileUpload"></label>
           <input id="cmsFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.txt,.md,.zip,.doc,.docx,.xls,.xlsx,.ppt,.pptx">
-          <small class="file-upload-note" data-t="fileUploadHint"></small>
+          <small id="cmsFileHint" class="file-upload-note" data-t="fileUploadHint"></small>
           <div id="cmsCurrentFile" class="file-current" hidden></div>
           <label class="file-remove-row"><input id="cmsRemoveFile" type="checkbox"><span data-t="removeFile"></span></label>
         </div>
@@ -521,7 +521,8 @@ const I18N = {
     adminNote: "Режим администратора: доступны публикация/модерация, редактирование и удаление любых записей.",
     lblTitle: "Название",
     lblImageUrl: "
-    lblFileUpload: "Или загрузить файл", fileUploadHint: "Одно вложение до 25 МБ: изображения, PDF, DOCX, XLSX, PPTX, TXT или ZIP. Файлы доступны посетителям сайта.", removeFile: "Удалить текущее вложение", openFile: "Открыть вложение", fileTooLarge: "Файл больше 25 МБ.", fileTypeNotAllowed: "Этот тип файла не поддерживается.",Изображение (URL)",
+    lblFileUpload: 
+    screenshotPasted: "Скриншот вставлен из буфера — можно публиковать.","Или загрузить файл", fileUploadHint: "Одно вложение до 25 МБ: изображения, PDF, DOCX, XLSX, PPTX, TXT или ZIP. Файлы доступны посетителям сайта.", removeFile: "Удалить текущее вложение", openFile: "Открыть вложение", fileTooLarge: "Файл больше 25 МБ.", fileTypeNotAllowed: "Этот тип файла не поддерживается.",Изображение (URL)",
     lblMemoryDate: "Дата воспоминания",
     lblAuthor: "Автор",
     lblParticipants: "Участники",
@@ -613,7 +614,8 @@ const I18N = {
     adminNote: "Режим адміністратора: доступна публікація/модерація, редагування та видалення будь-яких записів.",
     lblTitle: "Назва",
     lblImageUrl: "
-    lblFileUpload: "Або завантажити файл", fileUploadHint: "Одне вкладення до 25 МБ: зображення, PDF, DOCX, XLSX, PPTX, TXT або ZIP. Файли доступні відвідувачам сайту.", removeFile: "Видалити поточне вкладення", openFile: "Відкрити вкладення", fileTooLarge: "Файл більший за 25 МБ.", fileTypeNotAllowed: "Цей тип файлу не підтримується.",Зображення (URL)",
+    lblFileUpload: 
+    screenshotPasted: "Скріншот вставлено з буфера — можна публікувати.","Або завантажити файл", fileUploadHint: "Одне вкладення до 25 МБ: зображення, PDF, DOCX, XLSX, PPTX, TXT або ZIP. Файли доступні відвідувачам сайту.", removeFile: "Видалити поточне вкладення", openFile: "Відкрити вкладення", fileTooLarge: "Файл більший за 25 МБ.", fileTypeNotAllowed: "Цей тип файлу не підтримується.",Зображення (URL)",
     lblMemoryDate: "Дата спогаду",
     lblAuthor: "Автор",
     lblParticipants: "Учасники",
@@ -705,7 +707,8 @@ const I18N = {
     adminNote: "Admin mode: publishing/moderation, editing, and deleting any memory are enabled.",
     lblTitle: "Title",
     lblImageUrl: "
-    lblFileUpload: "Or upload a file", fileUploadHint: "One attachment up to 25 MB: images, PDF, DOCX, XLSX, PPTX, TXT or ZIP. Files are public to site visitors.", removeFile: "Remove current attachment", openFile: "Open attachment", fileTooLarge: "The file is larger than 25 MB.", fileTypeNotAllowed: "This file type is not supported.",Image (URL)",
+    lblFileUpload: 
+    screenshotPasted: "Screenshot pasted from clipboard — ready to publish.","Or upload a file", fileUploadHint: "One attachment up to 25 MB: images, PDF, DOCX, XLSX, PPTX, TXT or ZIP. Files are public to site visitors.", removeFile: "Remove current attachment", openFile: "Open attachment", fileTooLarge: "The file is larger than 25 MB.", fileTypeNotAllowed: "This file type is not supported.",Image (URL)",
     lblMemoryDate: "Memory date",
     lblAuthor: "Author",
     lblParticipants: "Participants",
@@ -841,6 +844,29 @@ async function uploadRetoyesFile(file, section) {
   return {url:data.publicUrl,name:file.name,type:file.type||"application/octet-stream",size:file.size};
 }
 function isRetoyesImageType(type){return /^image\/(jpeg|png|webp|gif)$/i.test(String(type||""));}
+
+function bindScreenshotPaste(fileInputId, hintId) {
+  const fileInput=document.getElementById(fileInputId);
+  const hint=document.getElementById(hintId);
+  if(!fileInput || fileInput.dataset.pasteBound==="1")return;
+  fileInput.dataset.pasteBound="1";
+  document.addEventListener("paste",event=>{
+    const dialog=fileInput.closest("form") || fileInput.closest("[role='dialog']") || fileInput.closest(".modal") || fileInput.closest(".drawer");
+    if(fileInput.offsetParent===null)return;
+    const items=Array.from(event.clipboardData?.items||[]);
+    const imageItem=items.find(item=>item.kind==="file" && /^image\//i.test(item.type));
+    if(!imageItem)return;
+    const file=imageItem.getAsFile();
+    if(!file)return;
+    const ext=(file.type.split("/")[1]||"png").replace("jpeg","jpg").replace("svg+xml","svg");
+    const namedFile=new File([file],`screenshot-${new Date().toISOString().replace(/[:.]/g,"-")}.${ext}`,{type:file.type||"image/png"});
+    const transfer=new DataTransfer();
+    transfer.items.add(namedFile);
+    fileInput.files=transfer.files;
+    fileInput.dispatchEvent(new Event("change",{bubbles:true}));
+    if(hint)hint.textContent=t("screenshotPasted");
+  });
+}
 
 function normalizeProfileRow(row) {
   if (!row || typeof row !== "object") return null;
@@ -1438,7 +1464,7 @@ async function loadMemories() {
 
 function openMemoriesCms(){if(!canManageMemories())return;cmsPanel.hidden=false;memoriesCmsBackdrop.hidden=false;memoriesCmsTab.setAttribute("aria-expanded","true");renderCmsList();}
 function closeMemoriesCms(){cmsPanel.hidden=true;memoriesCmsBackdrop.hidden=true;memoriesCmsTab.setAttribute("aria-expanded","false");closeMemoryEditor();}
-function openMemoryEditor(){if(!canManageMemories())return;memoryEditorDrawer.hidden=false;memoryEditorBackdrop.hidden=false;memoryEditorTitle.textContent=document.getElementById("cmsId").value?t("editMemoryTitle"):t("newMemoryTitle");document.getElementById("cmsTitle").focus();}
+function openMemoryEditor(){if(!canManageMemories())return;memoryEditorDrawer.hidden=false;memoryEditorBackdrop.hidden=false;memoryEditorTitle.textContent=document.getElementById("cmsId").value?t("editMemoryTitle"):t("newMemoryTitle");bindScreenshotPaste("cmsFileInput","cmsFileHint");document.getElementById("cmsTitle").focus();}
 function closeMemoryEditor(){memoryEditorDrawer.hidden=true;memoryEditorBackdrop.hidden=true;}
 function syncCmsRoleUi() {
   if (!canManageMemories()) {
