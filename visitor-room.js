@@ -181,7 +181,7 @@ function showTravelRift(targetPage){
     hideEntry();choice.hidden=false;
   });
   document.body.appendChild(rift);
-  travelRiftTimer=window.setTimeout(removeTravelRift,9000);
+  travelRiftTimer=window.setTimeout(removeTravelRift,2000);
 }
 window.addEventListener("retoyes:visitor-life-change",event=>{
   const detail=event.detail;
