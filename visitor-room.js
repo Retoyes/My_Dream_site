@@ -69,6 +69,18 @@ style.textContent += `
 @media(prefers-reduced-motion:reduce){.vr-firefly{animation:none!important;opacity:.72}}
 `;
 document.head.appendChild(style);
+style.textContent += `
+.vr-action-layer{position:absolute;inset:0;z-index:11;pointer-events:none}
+.vr-action-target{position:absolute;display:block;padding:0;border:1px solid transparent;background:transparent;pointer-events:auto;cursor:pointer;border-radius:5px;transition:background .25s,border-color .25s,box-shadow .25s}
+.vr-action-target:hover,.vr-action-target:focus-visible{background:#d6b8e60d;border-color:#d6b8e655;box-shadow:0 0 18px #d6b8e633;outline:none}
+.vr-stage #retoyesVisitor.vr-room-moving{transition:left 2.35s cubic-bezier(.2,.72,.2,1),top 2.35s cubic-bezier(.2,.72,.2,1),filter 1s!important}
+.vr-stage #retoyesVisitor.is-curious #retoyesVisitor__toggle{animation:visitor-activity-float 3.8s ease-in-out infinite}
+.vr-stage #retoyesVisitor.is-listening .wing{animation:visitor-wing-life 2.7s ease-in-out infinite}
+.vr-stage #retoyesVisitor.is-settling #retoyesVisitor__toggle{transform:translateY(5px) scale(.97)}
+@media(max-width:700px){.vr-action-target{border-radius:3px}}
+@media(prefers-reduced-motion:reduce){.vr-stage #retoyesVisitor.vr-room-moving{transition:none!important}}
+`;
+
 const entry=document.createElement("button");entry.id="visitorRoomEntry";entry.type="button";entry.textContent="РАЗЛОМ";document.body.appendChild(entry);
 const choice=document.createElement("section");choice.id="visitorRoomChoice";choice.hidden=true;choice.innerHTML='<h2>Ты заметил разлом</h2><p>Незнакомец уже исчез за ним. Но проход ещё не закрылся.</p><button type="button" data-route="follow">Последовать за ним</button><button type="button" data-route="corner">Заглянуть в его уголок</button>';document.body.appendChild(choice);
 const room=document.createElement("section");room.id="visitorRoom";room.setAttribute("aria-label","Личная комната Незнакомца");
@@ -136,14 +148,101 @@ riftHit.addEventListener("click",touchRift);
 riftHit.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();touchRift()}});
 
 let offerTimer=0,cooldownUntil=0,savedParent=null,savedNext=null,savedStyle=null,savedClass=null,inside=false;
+const roomActions=[
+  {id:"window",label:"Посмотреть в окно",scene:"observing",left:"5%",top:"23%",width:"28%",height:"43%",x:"12%",y:"22%",hold:12000},
+  {id:"bed",label:"Отдохнуть на кровати",scene:"resting",left:"0%",top:"67%",width:"40%",height:"20%",x:"8%",y:"55%",hold:16000},
+  {id:"board",label:"Изучить доску воспоминаний",scene:"decoding",left:"60%",top:"37%",width:"30%",height:"20%",x:"57%",y:"29%",hold:13000},
+  {id:"book",label:"Почитать книгу",scene:"reading",left:"76%",top:"62%",width:"5%",height:"5%",x:"67%",y:"53%",hold:15000},
+  {id:"cassette",label:"Послушать кассету",scene:"listening",left:"82%",top:"62%",width:"4%",height:"5%",x:"74%",y:"53%",hold:13000},
+  {id:"magnifier",label:"Рассмотреть лупу",scene:"inspecting",left:"86%",top:"62%",width:"4%",height:"5%",x:"79%",y:"53%",hold:11000},
+  {id:"jar",label:"Проверить баночку",scene:"collecting",left:"64%",top:"73%",width:"12%",height:"8%",x:"65%",y:"57%",hold:12000}
+];
+const actionLayer=document.createElement("div");
+actionLayer.className="vr-action-layer";
+actionLayer.setAttribute("aria-label","Предметы комнаты");
+roomActions.forEach(action=>{
+  const button=document.createElement("button");
+  button.type="button";button.className="vr-action-target";button.dataset.action=action.id;
+  button.setAttribute("aria-label",action.label);button.title=action.label;
+  button.style.left=action.left;button.style.top=action.top;
+  button.style.width=action.width;button.style.height=action.height;
+  button.addEventListener("click",()=>chooseRoomAction(action,true));
+  actionLayer.appendChild(button);
+});
+stage.appendChild(actionLayer);
+let lifeTimer=0,activityTimer=0,activeAction=null,lifePaused=false;
+function moveStranger(action){
+  const node=stranger();if(!node||!inside)return;
+  activeAction=action;
+  node.classList.add("vr-room-moving");
+  node.style.setProperty("left",action.x,"important");
+  node.style.setProperty("top",action.y,"important");
+  node.dataset.scene=action.scene;
+  node.classList.remove("is-curious","is-listening","is-settling");
+  if(action.scene==="listening")node.classList.add("is-listening");
+  else if(action.scene==="resting")node.classList.add("is-settling");
+  else node.classList.add("is-curious");
+  window.clearTimeout(activityTimer);
+  activityTimer=window.setTimeout(()=>node.classList.remove("vr-room-moving"),2450);
+}
+function chooseRoomAction(action,manual=false){
+  if(!inside)return;
+  lifePaused=manual;
+  window.clearTimeout(lifeTimer);
+  moveStranger(action);
+  if(manual){
+    window.clearTimeout(activityTimer);
+    activityTimer=window.setTimeout(()=>{lifePaused=false;scheduleRoomLife(1800)},action.hold);
+  }else{
+    scheduleRoomLife(action.hold+2500);
+  }
+}
+const roomActivities=[
+  {id:"window",scene:"observing",x:"12%",y:"22%",hold:11000},
+  {id:"bed",scene:"resting",x:"8%",y:"55%",hold:14500},
+  {id:"board",scene:"decoding",x:"57%",y:"29%",hold:12000},
+  {id:"book",scene:"reading",x:"67%",y:"53%",hold:13000},
+  {id:"cassette",scene:"listening",x:"74%",y:"53%",hold:11500},
+  {id:"magnifier",scene:"inspecting",x:"79%",y:"53%",hold:9500},
+  {id:"jar",scene:"collecting",x:"65%",y:"57%",hold:10500},
+  {id:"wander",scene:"wandering",x:"40%",y:"43%",hold:7000},
+  {id:"float",scene:"floating",x:"43%",y:"34%",hold:8500}
+];
+function scheduleRoomLife(delay){
+  window.clearTimeout(lifeTimer);
+  if(!inside||lifePaused||document.hidden)return;
+  lifeTimer=window.setTimeout(()=>{
+    if(!inside||lifePaused)return;
+    const pool=roomActivities.filter(a=>a.id!==(activeAction&&activeAction.id));
+    const next=pool[Math.floor(Math.random()*pool.length)];
+    if(Math.random()<.16){
+      const node=stranger();if(node){node.classList.add("is-curious");window.setTimeout(()=>node.classList.remove("is-curious"),1800)}
+      scheduleRoomLife(4500+Math.random()*3500);
+      return;
+    }
+    chooseRoomAction(next,false);
+  },delay??(6500+Math.random()*7000));
+}
+function startRoomLife(){
+  const node=stranger();if(!node)return;
+  lifePaused=false;
+  scheduleRoomLife(5000+Math.random()*3500);
+}
+function stopRoomLife(){
+  window.clearTimeout(lifeTimer);window.clearTimeout(activityTimer);
+  lifePaused=true;activeAction=null;
+  const node=stranger();if(node){node.classList.remove("vr-room-moving","is-curious","is-listening","is-settling");delete node.dataset.scene}
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&inside&&!lifePaused)scheduleRoomLife(2500)});
+
 function hideEntry(){entry.style.display="none";window.clearTimeout(offerTimer)}
 function showEntry(){const node=stranger();if(!node||inside||Date.now()<cooldownUntil||document.hidden)return;const r=node.getBoundingClientRect();entry.style.left=Math.max(72,Math.min(innerWidth-72,r.left+r.width/2))+"px";entry.style.top=Math.max(60,r.top-12)+"px";entry.style.display="block";window.clearTimeout(offerTimer);offerTimer=window.setTimeout(hideEntry,3000)}
-function openRoom(route){const node=stranger();if(!node||inside)return;hideEntry();choice.hidden=true;savedParent=node.parentNode;savedNext=node.nextSibling;savedStyle=node.getAttribute("style");savedClass=node.className;inside=true;window.dispatchEvent(new CustomEvent("retoyes:visitor-location",{detail:{context:"door"}}));stage.appendChild(node);node.classList.remove("is-away","is-open","is-whisper","is-hidden");node.style.setProperty("left",route==="follow"?"34%":"66%","important");node.style.setProperty("top",route==="follow"?"55%":"61%","important");node.style.setProperty("right","auto","important");node.style.setProperty("bottom","auto","important");node.style.setProperty("position","absolute","important");node.classList.add("is-portal-in");room.classList.add("is-open");document.body.style.overflow="hidden";window.setTimeout(()=>node.classList.remove("is-portal-in"),950);cooldownUntil=Date.now()+180000}
-function closeRoom(){if(!inside)return;const node=stranger();room.classList.remove("is-open");document.body.style.overflow="";if(node&&savedParent){if(savedNext&&savedNext.parentNode===savedParent)savedParent.insertBefore(node,savedNext);else savedParent.appendChild(node);if(savedStyle===null)node.removeAttribute("style");else node.setAttribute("style",savedStyle);if(savedClass!==null)node.className=savedClass}inside=false;window.dispatchEvent(new CustomEvent("retoyes:visitor-location",{detail:{context:"home"}}))}
+function openRoom(route){const node=stranger();if(!node||inside)return;hideEntry();choice.hidden=true;savedParent=node.parentNode;savedNext=node.nextSibling;savedStyle=node.getAttribute("style");savedClass=node.className;inside=true;window.dispatchEvent(new CustomEvent("retoyes:visitor-location",{detail:{context:"door"}}));stage.appendChild(node);node.classList.remove("is-away","is-open","is-whisper","is-hidden");node.style.setProperty("left",route==="follow"?"34%":"66%","important");node.style.setProperty("top",route==="follow"?"55%":"61%","important");node.style.setProperty("right","auto","important");node.style.setProperty("bottom","auto","important");node.style.setProperty("position","absolute","important");node.classList.add("is-portal-in");room.classList.add("is-open");document.body.style.overflow="hidden";startRoomLife();window.setTimeout(()=>node.classList.remove("is-portal-in"),950);cooldownUntil=Date.now()+180000}
+function closeRoom(){if(!inside)return;stopRoomLife();const node=stranger();room.classList.remove("is-open");document.body.style.overflow="";if(node&&savedParent){if(savedNext&&savedNext.parentNode===savedParent)savedParent.insertBefore(node,savedNext);else savedParent.appendChild(node);if(savedStyle===null)node.removeAttribute("style");else node.setAttribute("style",savedStyle);if(savedClass!==null)node.className=savedClass}inside=false;window.dispatchEvent(new CustomEvent("retoyes:visitor-location",{detail:{context:"home"}}))}
 entry.addEventListener("click",()=>{hideEntry();choice.hidden=false});choice.addEventListener("click",e=>{const b=e.target.closest("button[data-route]");if(b)openRoom(b.dataset.route)});closeButton.addEventListener("click",closeRoom);room.addEventListener("click",e=>{if(e.target===room)closeRoom()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(inside)closeRoom();else if(!choice.hidden)choice.hidden=true}});
 const observer=new MutationObserver(records=>{if(inside)return;const arrived=records.some(r=>r.target.classList?.contains("is-portal-in")&&!r.oldValue?.includes("is-portal-in"));if(arrived&&Math.random()<.34){window.clearTimeout(offerTimer);window.setTimeout(showEntry,520)}});
 function watch(){const n=stranger();if(!n)return false;observer.observe(n,{attributes:true,attributeFilter:["class"],attributeOldValue:true});return true}
 if(!watch()){const wait=new MutationObserver(()=>{if(watch())wait.disconnect()});wait.observe(document.body,{childList:true})}
 window.addEventListener("resize",()=>{if(entry.style.display==="block")showEntry()});window.addEventListener("scroll",hideEntry,{passive:true});
-window.RETOYES_VISITOR_ROOM=Object.freeze({open:()=>openRoom("corner"),close:closeRoom,isOpen:()=>inside});
+window.RETOYES_VISITOR_ROOM=Object.freeze({open:()=>openRoom("corner"),close:closeRoom,isOpen:()=>inside,act:id=>{const action=roomActivities.find(a=>a.id===id)||roomActions.find(a=>a.id===id);if(action)chooseRoomAction(action,true)}});
 })();
