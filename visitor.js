@@ -191,6 +191,55 @@
   root.insertAdjacentHTML("afterbegin", '<svg id="retoyesVisitor__couch" viewBox="0 0 190 92" aria-hidden="true"><path d="M18 45Q18 31 32 31H158Q173 31 173 45V72H18Z" fill="#171a2b" stroke="#777184" stroke-width="2"/><path d="M27 39H163V65H27Z" fill="#28283a" stroke="#514d62" stroke-width="1.2"/><path d="M13 49H25V78H13ZM166 49H178V78H166Z" fill="#111522" stroke="#6b6578" stroke-width="2"/><path d="M24 72H168L176 88H17Z" fill="#101321" stroke="#5b5669" stroke-width="1.5"/><path d="M38 41Q48 35 59 41M132 41Q143 35 153 41" fill="none" stroke="#8d8190" stroke-opacity=".45"/></svg>');
   document.body.appendChild(root);
 
+  // RETOYES_LIVING_IDLE_V1 — rare, small gestures between the larger scene changes.
+  (() => {
+    const motionStyle = document.createElement("style");
+    motionStyle.textContent = `
+      #retoyesVisitor.is-curious .visitor-body-group{animation:strangerCurious 1.55s ease-in-out both!important}
+      #retoyesVisitor.is-curious .visitor-mantle{animation:strangerMantle 1.55s ease-in-out both!important}
+      #retoyesVisitor.is-listening .wing.left{animation:strangerWingLeft 1.35s ease-in-out both!important}
+      #retoyesVisitor.is-listening .wing.right{animation:strangerWingRight 1.35s ease-in-out both!important}
+      #retoyesVisitor.is-settling .visitor-body-group{animation:strangerSettle 1.7s ease-in-out both!important}
+      #retoyesVisitor.is-noticed .wing.right{animation:strangerNoticed 1.1s ease-out both!important}
+      @keyframes strangerCurious{0%,100%{transform:translateY(0) rotate(0)}22%{transform:translateY(-1px) rotate(-2deg)}48%{transform:translateY(-2px) rotate(1.2deg)}72%{transform:translateY(0) rotate(.4deg)}}
+      @keyframes strangerMantle{0%,100%{transform:rotate(0) scaleX(1)}38%{transform:rotate(-2.8deg) scaleX(1.025)}72%{transform:rotate(1.6deg) scaleX(.99)}}
+      @keyframes strangerWingLeft{0%,100%{transform:rotate(0)}35%{transform:rotate(-10deg)}68%{transform:rotate(3deg)}}
+      @keyframes strangerWingRight{0%,100%{transform:rotate(0)}35%{transform:rotate(8deg)}68%{transform:rotate(-2deg)}}
+      @keyframes strangerSettle{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(2px) scale(.985, .99)}72%{transform:translateY(-1px) scale(1.006,1.01)}}
+      @keyframes strangerNoticed{0%,100%{transform:rotate(0)}30%{transform:rotate(9deg)}65%{transform:rotate(-3deg)}}
+      @media(prefers-reduced-motion:reduce){#retoyesVisitor.is-curious .visitor-body-group,#retoyesVisitor.is-curious .visitor-mantle,#retoyesVisitor.is-listening .wing,#retoyesVisitor.is-settling .visitor-body-group,#retoyesVisitor.is-noticed .wing{animation:none!important}}
+    `;
+    document.head.appendChild(motionStyle);
+    const gestures = ["is-curious","is-listening","is-settling"];
+    let gestureTimer = 0, releaseTimer = 0, noticeTimer = 0;
+    function scheduleGesture(){
+      window.clearTimeout(gestureTimer);
+      gestureTimer=window.setTimeout(()=>{
+        if(document.hidden){scheduleGesture();return;}
+        const gesture=gestures[Math.floor(Math.random()*gestures.length)];
+        root.classList.remove(...gestures);
+        root.classList.add(gesture);
+        window.clearTimeout(releaseTimer);
+        releaseTimer=window.setTimeout(()=>{
+          root.classList.remove(gesture);
+          scheduleGesture();
+        },1150+Math.random()*850);
+      },7200+Math.random()*9800);
+    }
+    root.addEventListener("pointerenter",()=>{
+      root.classList.add("is-noticed");
+      window.clearTimeout(noticeTimer);
+      noticeTimer=window.setTimeout(()=>root.classList.remove("is-noticed"),1150);
+    });
+    root.addEventListener("pointerleave",()=>{
+      window.clearTimeout(noticeTimer);
+      noticeTimer=window.setTimeout(()=>root.classList.remove("is-noticed"),500);
+    });
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)scheduleGesture();});
+    scheduleGesture();
+  })();
+
+
   // RETOYES_EYE_MIND_V1 — subtle, autonomous gaze controller.
   // It controls the existing eye only; character movement and scene logic stay untouched.
   (() => {
