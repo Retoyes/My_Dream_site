@@ -161,7 +161,7 @@ document.head.appendChild(travelRiftStyle);
 let pendingTravelPage=null,travelRiftTimer=0;
 function removeTravelRift(){window.clearTimeout(travelRiftTimer);document.getElementById("visitorTravelRift")?.remove();pendingTravelPage=null}
 function showTravelRift(targetPage){
-  if(!/^(index|music|works|memories|friends|guestbook)\\.html$/.test(targetPage))return;
+  if(!/^(index|music|works|memories|friends|guestbook)\.html$/.test(targetPage))return;
   removeTravelRift();
   pendingTravelPage=targetPage;
   const node=stranger(),rect=node?.getBoundingClientRect();
