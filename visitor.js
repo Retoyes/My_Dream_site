@@ -104,11 +104,13 @@
     "#retoyesVisitor.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.2s ease,visibility 1.2s}",
     "#retoyesVisitor{will-change:left,top;transition:opacity 1.2s ease,left 3.2s cubic-bezier(.22,.72,.2,1),top 3.2s cubic-bezier(.22,.72,.2,1)}",
     "#retoyesVisitor::before{content:\"\";position:absolute;z-index:-1;left:50%;top:48%;width:30px;height:58px;border:1px solid rgba(177,157,201,.8);border-radius:48% 52% 42% 58%;opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(18deg);pointer-events:none;box-shadow:0 0 12px rgba(151,121,184,.28),inset 0 0 12px rgba(151,121,184,.18)}",
-    "#retoyesVisitor.is-portal-out::before,#retoyesVisitor.is-portal-in::before{opacity:1;animation:visitor-rift .72s ease-out both}",
+    "#retoyesVisitor.is-portal-out::before{opacity:1;animation:visitor-rift-out 1.38s ease-out both}",
+    "#retoyesVisitor.is-portal-in::before{opacity:1;animation:visitor-rift .72s ease-out both}",
     "#retoyesVisitor.is-portal-out #retoyesVisitor__toggle{animation:visitor-portal-out .68s ease-in both}",
     "#retoyesVisitor.is-portal-in #retoyesVisitor__toggle{animation:visitor-portal-in .82s ease-out both}",
     "#retoyesVisitor.is-flying #retoyesVisitor__toggle{transition:filter .5s ease;filter:drop-shadow(0 12px 22px rgba(125,111,164,.38))}",
     "@keyframes visitor-rift{0%{opacity:0;transform:translate(-50%,-50%) scale(.2,1.8) rotate(18deg);filter:blur(3px)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.1,1.35) rotate(-8deg);filter:blur(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(.18,1.5) rotate(12deg)}}",
+    "@keyframes visitor-rift-out{0%{opacity:0;transform:translate(-50%,-50%) scale(.2,1.8) rotate(18deg);filter:blur(3px)}24%{opacity:1;transform:translate(-50%,-50%) scale(1.08,1.3) rotate(-7deg);filter:blur(0)}72%{opacity:1;transform:translate(-50%,-50%) scale(1,1.08) rotate(2deg);filter:blur(.2px)}100%{opacity:0;transform:translate(-50%,-50%) scale(.22,1.35) rotate(10deg);filter:blur(2px)}}
     "@keyframes visitor-portal-out{0%{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}55%{opacity:.8;transform:scale(.78,.92) rotate(-5deg);filter:blur(1px)}100%{opacity:0;transform:scale(.08,.7) rotate(12deg);filter:blur(5px)}}",
     "@keyframes visitor-portal-in{0%{opacity:0;transform:scale(.08,.7) rotate(-12deg);filter:blur(5px)}55%{opacity:.85;transform:scale(.82,.94) rotate(5deg);filter:blur(1px)}100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}}",
     "@keyframes visitor-hover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(2deg)}}",
@@ -1233,7 +1235,7 @@
           root.classList.add("is-portal-in");
           window.setTimeout(()=>{root.classList.remove("is-portal-in");movementBusy=false;},900);
         });
-      },650);
+      },1400);
     }else if(mode==="dodge"){
       movementBusy=true;
       root.classList.remove("is-portal-out","is-portal-in","is-flying");
@@ -1633,7 +1635,7 @@
         lifeTransitionTimer=window.setTimeout(()=>{
           root.classList.add("is-away");
           root.classList.remove("is-portal-out");
-        },760);
+        },1420);
       }else{
         root.classList.add("is-away");
       }
