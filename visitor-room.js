@@ -59,7 +59,16 @@ style.textContent += `
 .vr-stage #retoyesVisitor{z-index:12!important}
 .vr-top{z-index:18}.vr-close{z-index:20}
 @media(max-width:700px){.vr-stage{width:min(94vw,calc(64vh * 1.7777778));height:auto;min-height:0;max-height:64vh;aspect-ratio:16/9}.vr-stage #retoyesVisitor{left:48%!important;top:54%!important;width:clamp(105px,19vw,145px)!important}.vr-stage #retoyesVisitor #retoyesVisitor__toggle{width:100%!important;height:auto!important;min-height:135px}}
-`;document.head.appendChild(style);
+`;
+.vr-firefly{transform-box:fill-box;transform-origin:center;opacity:.72;filter:drop-shadow(0 0 3px #f0dfbd88);animation:vrFireflyDrift 7.8s ease-in-out infinite,vrFireflyGlow 4.6s ease-in-out infinite;will-change:transform,opacity}
+.vr-firefly-b{animation-duration:9.4s,5.8s;animation-delay:-3.2s,-1.7s}
+.vr-firefly-c{animation-duration:11.2s,6.4s;animation-delay:-6.1s,-4.2s}
+.vr-firefly-d{animation-duration:8.7s,5.1s;animation-delay:-2.4s,-2.8s}
+.vr-firefly-e{animation-duration:10.1s,7.2s;animation-delay:-7.3s,-5.5s}
+@keyframes vrFireflyDrift{0%,100%{transform:translate(0,0)}25%{transform:translate(5px,-7px)}55%{transform:translate(-3px,-13px)}78%{transform:translate(-7px,-4px)}}
+@keyframes vrFireflyGlow{0%,100%{opacity:.38;filter:drop-shadow(0 0 2px #f0dfbd55)}38%{opacity:.95;filter:drop-shadow(0 0 7px #ffe6b5cc)}62%{opacity:.58;filter:drop-shadow(0 0 3px #f0dfbd77)}}
+@media(prefers-reduced-motion:reduce){.vr-firefly{animation:none!important;opacity:.72}}
+document.head.appendChild(style);
 const entry=document.createElement("button");entry.id="visitorRoomEntry";entry.type="button";entry.textContent="РАЗЛОМ";document.body.appendChild(entry);
 const choice=document.createElement("section");choice.id="visitorRoomChoice";choice.hidden=true;choice.innerHTML='<h2>Ты заметил разлом</h2><p>Незнакомец уже исчез за ним. Но проход ещё не закрылся.</p><button type="button" data-route="follow">Последовать за ним</button><button type="button" data-route="corner">Заглянуть в его уголок</button>';document.body.appendChild(choice);
 const room=document.createElement("section");room.id="visitorRoom";room.setAttribute("aria-label","Личная комната Незнакомца");
@@ -112,7 +121,7 @@ room.innerHTML = `
 <circle cx="698" cy="298" r="3" fill="none" stroke="#f0dfbd"/><path d="m703 295 10 2-3 4-6-1Z" fill="#c6b1dc" stroke="#fff0cf"/>
 <rect x="720" y="297" width="18" height="5" rx="1" fill="#6b7894" stroke="#9aa5bd"/><rect x="726" y="264" width="6" height="33" fill="#6b7894"/><path d="M710 260a19 15 0 0 1 38 0v5h-38Z" fill="#cbb99e" stroke="#f6dfb2" stroke-width="1.1"/><ellipse cx="729" cy="302" rx="46" ry="5" fill="#f6dfb2" fill-opacity=".5"/>
 <g transform="translate(506 332)"><rect x="4" y="34" width="88" height="21" rx="4" fill="#32415c" stroke="#697791"/><path d="M0 16q48-8 96 0l-2 21q-46-6-92 0Z" fill="#475978" stroke="#8fa1bf"/><path d="M12 19q36-5 72 0" fill="none" stroke="#c9718f" stroke-opacity=".6" stroke-width="1.4"/></g>
-<g fill="#f0dfbd"><circle cx="295" cy="175" r="2.5" fill-opacity=".8"/><circle cx="458" cy="142" r="1.9" fill-opacity=".7"/><circle cx="524" cy="212" r="2.4" fill-opacity=".8"/><circle cx="245" cy="255" r="1.9" fill-opacity=".7"/><circle cx="645" cy="148" r="2.1" fill-opacity=".75"/></g>
+<g fill="#f0dfbd"><circle class="vr-firefly vr-firefly-a" cx="295" cy="175" r="2.5" fill-opacity=".8"/><circle class="vr-firefly vr-firefly-b" cx="458" cy="142" r="1.9" fill-opacity=".7"/><circle class="vr-firefly vr-firefly-c" cx="524" cy="212" r="2.4" fill-opacity=".8"/><circle class="vr-firefly vr-firefly-d" cx="245" cy="255" r="1.9" fill-opacity=".7"/><circle class="vr-firefly vr-firefly-e" cx="645" cy="148" r="2.1" fill-opacity=".75"/></g>
 <rect width="800" height="450" fill="none" stroke="#53617a"/>
 </svg>
 <div class="vr-rift-hit" role="button" tabindex="0" aria-label="Коснуться разлома" title="Коснуться разлома"></div><div class="vr-rift-wave" aria-hidden="true"></div><div class="vr-art-vignette"></div><div class="vr-caption">СВЕТ НЕ ДОХОДИТ ДО ВСЕХ УГЛОВ</div>
