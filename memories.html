@@ -146,6 +146,10 @@ main{padding-top:46px}
 .cms-actions button{border-color:var(--wine);color:var(--text)}
 .cms-msg{margin-top:12px;font-size:13px;color:var(--rose);min-height:18px;overflow-wrap:anywhere}
 .cms-msg.ok{color:#e7b8c9}
+.file-upload-note{display:block;color:var(--dim);font-size:11px;line-height:1.45}
+.file-current{padding:7px 9px;border:1px solid #501c3266;background:#090D19;color:var(--rose);font-size:12px;overflow-wrap:anywhere}
+.file-remove-row{display:flex;align-items:center;gap:7px;color:var(--dim)!important;font-size:12px!important}
+.file-remove-row input{width:auto!important}
 .cms-list{margin-top:20px;border-top:1px solid #9a97ad26;padding-top:14px;display:grid;gap:8px}
 .cms-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;background:#090D19;border:1px solid #501c3255;font-size:14px}
 .cms-row-title{overflow-wrap:anywhere}
@@ -355,6 +359,13 @@ main{padding-top:46px}
           <label for="cmsImageUrl" data-t="lblImageUrl"></label>
           <input id="cmsImageUrl" type="url" placeholder="https://...">
         </div>
+        <div class="cms-field full">
+          <label for="cmsFileInput" data-t="lblFileUpload"></label>
+          <input id="cmsFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.txt,.md,.zip,.doc,.docx,.xls,.xlsx,.ppt,.pptx">
+          <small class="file-upload-note" data-t="fileUploadHint"></small>
+          <div id="cmsCurrentFile" class="file-current" hidden></div>
+          <label class="file-remove-row"><input id="cmsRemoveFile" type="checkbox"><span data-t="removeFile"></span></label>
+        </div>
 
         <div class="cms-field">
           <label for="cmsMemoryDate" data-t="lblMemoryDate"></label>
@@ -509,7 +520,8 @@ const I18N = {
     friendNote: "Новые и отредактированные воспоминания отправляются на модерацию (статус: pending). Редактировать и удалять можно только свои записи.",
     adminNote: "Режим администратора: доступны публикация/модерация, редактирование и удаление любых записей.",
     lblTitle: "Название",
-    lblImageUrl: "Изображение (URL)",
+    lblImageUrl: "
+    lblFileUpload: "Или загрузить файл", fileUploadHint: "Одно вложение до 25 МБ: изображения, PDF, DOCX, XLSX, PPTX, TXT или ZIP. Файлы доступны посетителям сайта.", removeFile: "Удалить текущее вложение", openFile: "Открыть вложение", fileTooLarge: "Файл больше 25 МБ.", fileTypeNotAllowed: "Этот тип файла не поддерживается.",Изображение (URL)",
     lblMemoryDate: "Дата воспоминания",
     lblAuthor: "Автор",
     lblParticipants: "Участники",
@@ -600,7 +612,8 @@ const I18N = {
     friendNote: "Нові та відредаговані спогади йдуть на модерацію (статус: pending). Редагувати та видаляти можна лише власні записи.",
     adminNote: "Режим адміністратора: доступна публікація/модерація, редагування та видалення будь-яких записів.",
     lblTitle: "Назва",
-    lblImageUrl: "Зображення (URL)",
+    lblImageUrl: "
+    lblFileUpload: "Або завантажити файл", fileUploadHint: "Одне вкладення до 25 МБ: зображення, PDF, DOCX, XLSX, PPTX, TXT або ZIP. Файли доступні відвідувачам сайту.", removeFile: "Видалити поточне вкладення", openFile: "Відкрити вкладення", fileTooLarge: "Файл більший за 25 МБ.", fileTypeNotAllowed: "Цей тип файлу не підтримується.",Зображення (URL)",
     lblMemoryDate: "Дата спогаду",
     lblAuthor: "Автор",
     lblParticipants: "Учасники",
@@ -691,7 +704,8 @@ const I18N = {
     friendNote: "New and edited memories go to moderation (status: pending). Friends can edit and delete only their own memories.",
     adminNote: "Admin mode: publishing/moderation, editing, and deleting any memory are enabled.",
     lblTitle: "Title",
-    lblImageUrl: "Image (URL)",
+    lblImageUrl: "
+    lblFileUpload: "Or upload a file", fileUploadHint: "One attachment up to 25 MB: images, PDF, DOCX, XLSX, PPTX, TXT or ZIP. Files are public to site visitors.", removeFile: "Remove current attachment", openFile: "Open attachment", fileTooLarge: "The file is larger than 25 MB.", fileTypeNotAllowed: "This file type is not supported.",Image (URL)",
     lblMemoryDate: "Memory date",
     lblAuthor: "Author",
     lblParticipants: "Participants",
@@ -800,6 +814,33 @@ const sb = window.retoyesSupabase || window.supabaseClient || (
     ? (window.retoyesSupabase = window.supabaseClient = window.supabase.createClient(cleanUrl, cleanKey))
     : null
 );
+
+const RETOYES_FILE_BUCKET = "retoyes-files";
+const RETOYES_MAX_FILE_SIZE = 25 * 1024 * 1024;
+const RETOYES_ALLOWED_FILE_TYPES = new Set([
+  "image/jpeg","image/png","image/webp","image/gif","application/pdf","text/plain","text/markdown",
+  "application/zip","application/x-zip-compressed","application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document","application/vnd.ms-excel",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+]);
+function validateRetoyesFile(file) {
+  if (!file) return;
+  if (file.size > RETOYES_MAX_FILE_SIZE) throw new Error(t("fileTooLarge"));
+  if (!RETOYES_ALLOWED_FILE_TYPES.has(file.type) && !/\.(jpe?g|png|webp|gif|pdf|txt|md|zip|docx?|xlsx?|pptx?)$/i.test(file.name)) throw new Error(t("fileTypeNotAllowed"));
+}
+async function uploadRetoyesFile(file, section) {
+  if (!file || !sb || !currentUser) return null;
+  validateRetoyesFile(file);
+  const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"_").replace(/^\.+/,"").slice(-100)||"attachment";
+  const unique=crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
+  const path=`${currentUser.id}/${section}/${Date.now()}-${unique}-${safeName}`;
+  const {error}=await sb.storage.from(RETOYES_FILE_BUCKET).upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});
+  if(error)throw error;
+  const {data}=sb.storage.from(RETOYES_FILE_BUCKET).getPublicUrl(path);
+  return {url:data.publicUrl,name:file.name,type:file.type||"application/octet-stream",size:file.size};
+}
+function isRetoyesImageType(type){return /^image\/(jpeg|png|webp|gif)$/i.test(String(type||""));}
 
 function normalizeProfileRow(row) {
   if (!row || typeof row !== "object") return null;
@@ -962,6 +1003,10 @@ function mapRowToMemory(row) {
     id: row.id,
     title: cleanText(row.title),
     image_url: cleanText(row.image_url),
+    file_url: cleanText(row.file_url),
+    file_name: cleanText(row.file_name),
+    file_type: cleanText(row.file_type),
+    file_size: Number(row.file_size || 0),
     memory_date: cleanText(row.memory_date),
     author: cleanText(row.author),
     participants: cleanText(row.participants),
@@ -1088,6 +1133,15 @@ function openMemoryViewer(mem, trigger) {
   viewerDesc.textContent = mem.description || "";
 
   attachImageWithFallback(viewerMedia, mem, true);
+  if(mem.file_url && isSafeHttpUrl(mem.file_url)){
+    const fileLink=document.createElement("a");
+    fileLink.className="memory-file-link";
+    fileLink.href=mem.file_url;
+    fileLink.target="_blank";
+    fileLink.rel="noopener noreferrer";
+    fileLink.textContent=`${t("openFile")}: ${mem.file_name||"attachment"}`;
+    viewerMedia.appendChild(fileLink);
+  }
   memoryViewer.hidden = false;
   syncMemoryCommentIdentity();
   memoryCommentBody.value="";
@@ -1409,6 +1463,10 @@ function resetCmsForm() {
   document.getElementById("cmsId").value = "";
   document.getElementById("cmsTitle").value = "";
   document.getElementById("cmsImageUrl").value = "";
+  document.getElementById("cmsFileInput").value = "";
+  document.getElementById("cmsRemoveFile").checked = false;
+  document.getElementById("cmsCurrentFile").hidden = true;
+  document.getElementById("cmsCurrentFile").textContent = "";
   document.getElementById("cmsMemoryDate").value = "";
   document.getElementById("cmsAuthor").value = isFriend && !isAdmin ? (cleanText(currentProfile?.nickname) || "") : "";
   document.getElementById("cmsParticipants").value = "";
@@ -1426,6 +1484,11 @@ function fillCmsForm(mem) {
   document.getElementById("cmsId").value = mem.id || "";
   document.getElementById("cmsTitle").value = mem.title || "";
   document.getElementById("cmsImageUrl").value = mem.image_url || "";
+  document.getElementById("cmsFileInput").value = "";
+  document.getElementById("cmsRemoveFile").checked = false;
+  const currentFile=document.getElementById("cmsCurrentFile");
+  currentFile.hidden=!mem.file_url;
+  currentFile.textContent=mem.file_url ? `${mem.file_name||"attachment"} · ${mem.file_type||"file"}` : "";
   document.getElementById("cmsMemoryDate").value = formatDateInput(mem.memory_date);
   document.getElementById("cmsAuthor").value = mem.author || "";
   document.getElementById("cmsParticipants").value = mem.participants || "";
@@ -1801,9 +1864,15 @@ cmsForm.addEventListener("submit", async (event) => {
   }
 
   const published = isAdmin && document.getElementById("cmsPublished").checked;
+  const selectedFile=document.getElementById("cmsFileInput").files?.[0]||null;
+  const removeFile=document.getElementById("cmsRemoveFile").checked;
   const payload = {
     title: cleanText(document.getElementById("cmsTitle").value),
     image_url: cleanText(document.getElementById("cmsImageUrl").value) || null,
+    file_url: removeFile ? null : (existingMemory?.file_url || null),
+    file_name: removeFile ? null : (existingMemory?.file_name || null),
+    file_type: removeFile ? null : (existingMemory?.file_type || null),
+    file_size: removeFile ? null : (existingMemory?.file_size || null),
     memory_date: document.getElementById("cmsMemoryDate").value || null,
     author: cleanText(document.getElementById("cmsAuthor").value),
     participants: cleanText(document.getElementById("cmsParticipants").value),
@@ -1821,6 +1890,11 @@ cmsForm.addEventListener("submit", async (event) => {
   cmsMsg.textContent = t("saving");
 
   try {
+    if(selectedFile){
+      const uploaded=await uploadRetoyesFile(selectedFile,"memories");
+      payload.file_url=uploaded.url;payload.file_name=uploaded.name;payload.file_type=uploaded.type;payload.file_size=uploaded.size;
+      if(isRetoyesImageType(uploaded.type))payload.image_url=uploaded.url;
+    }
     const result = memoryId
       ? await sb.from("memories").update(payload).eq("id", memoryId).select("*").single()
       : await sb.from("memories").insert(payload).select("*").single();
