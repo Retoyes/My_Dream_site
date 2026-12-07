@@ -59,3 +59,12 @@
 #rbAdminCurrent{padding:12px;background:#090D19;border-left:2px solid var(--rose,#C9718F);overflow-wrap:anywhere}
 #rbAdminStop{justify-self:start}
 @media(max-width:560px){.ra-actions{align-items:flex-start;flex-direction:column}.ra-status{min-height:18px}}
+
+/* Admin-only test entry for the Stranger room */
+.ra-room-test{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;margin:0 0 18px;padding:12px;border:1px solid #c9718f55;background:#090D19}
+.ra-room-test[hidden]{display:none}
+.ra-room-test>div{display:grid;gap:4px}
+.ra-room-test strong{color:var(--text,#E8E1E6);font:10px ui-monospace,Consolas,monospace;letter-spacing:.07em}
+.ra-room-test span{color:var(--dim,#9A97AD);font:11px/1.45 system-ui,sans-serif}
+.ra-drawer .ra-room-test button{padding:9px 12px;border-color:var(--rose,#C9718F);background:linear-gradient(110deg,#501c3266,#101b38);white-space:nowrap}
+.ra-room-test #retoyesRoomTestStatus{grid-column:1/-1;min-height:0}
