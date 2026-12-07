@@ -32,7 +32,6 @@
     "#retoyesVisitor.scene-decoding.gaze-right.gaze-down .visitor-eye-look{animation:visitor-code-focus 4.4s ease-in-out infinite}",
     "#retoyesVisitor.scene-collecting.gaze-right.gaze-down .visitor-eye-look{animation:visitor-mote-focus 3.8s ease-in-out infinite}",
     "#retoyesVisitor .code-scan{transform-box:fill-box;transform-origin:left center;animation:visitor-code-scan 2.4s ease-in-out infinite}",
-    "#retoyesVisitor.scene-collecting .mote-spark{animation:visitor-mote-glow 5.2s ease-in-out infinite}",
     "#retoyesVisitor.scene-decoding .visitor-eye-look{animation:visitor-code-gaze 5.6s ease-in-out infinite}",
     "#retoyesVisitor.scene-decoding.look-right .visitor-eye-look{animation:visitor-look-right 3.8s ease-in-out infinite}",
     "#retoyesVisitor.scene-decoding.look-left .visitor-eye-look{animation:visitor-look-left 3.8s ease-in-out infinite}",
