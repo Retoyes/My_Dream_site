@@ -1,5 +1,37 @@
 (() => {
   window.RETOYES_VISITOR_DIALOGUES = Object.freeze({
+    encounters:{
+      "index.html":{
+        ru:{floating:"Иногда мне кажется, что эта страница продолжается дальше экрана.",observing:"Здесь легко заметить, когда кто-то возвращается.",reading:"На главной я читаю медленнее. Даже буквы никуда не торопятся."},
+        uk:{floating:"Іноді мені здається, що ця сторінка триває далі за екран.",observing:"Тут легко помітити, коли хтось повертається.",reading:"На головній я читаю повільніше. Навіть літери нікуди не поспішають."},
+        en:{floating:"Sometimes I think this page continues beyond the screen.",observing:"It is easy to notice when someone returns here.",reading:"I read more slowly on the home page. Even the letters seem unhurried."}
+      },
+      "music.html":{
+        ru:{listening:"Музыка здесь не заканчивается вместе с кассетой. Она остаётся между щелчками.",resting:"Здесь даже паузы звучат так, будто их кто-то специально оставил.",observing:"Я смотрю, как ты выбираешь музыку. Один клик может многое рассказать."},
+        uk:{listening:"Музика тут не закінчується разом із касетою. Вона залишається між клацаннями.",resting:"Тут навіть паузи звучать так, ніби їх хтось спеціально залишив.",observing:"Я дивлюся, як ти обираєш музику. Одне натискання може багато розповісти."},
+        en:{listening:"The music here doesn't end with the cassette. It lingers between the clicks.",resting:"Even the pauses here sound deliberately placed.",observing:"I watch you choose music. One click can tell quite a lot."}
+      },
+      "works.html":{
+        ru:{decoding:"Кажется, у каждой вещи здесь есть замысел. Я ищу тот, что спрятан между строк.",inspecting:"Я ищу повторяющуюся деталь. Вряд ли она здесь случайно.",reading:"Некоторые проекты хочется рассматривать молча. Этот из таких."},
+        uk:{decoding:"Здається, кожна річ тут має задум. Я шукаю той, що захований між рядками.",inspecting:"Я шукаю деталь, що повторюється. Навряд чи вона тут випадково.",reading:"Деякі проєкти хочеться розглядати мовчки. Цей саме такий."},
+        en:{decoding:"Everything here seems intentional. I am looking for the meaning hidden between the lines.",inspecting:"I am looking for a detail that repeats. I doubt it is here by accident.",reading:"Some projects are best looked at quietly. This might be one."}
+      },
+      "memories.html":{
+        ru:{reading:"Я стараюсь не листать здесь слишком быстро. Воспоминания не любят спешки.",resting:"На этой странице время ведёт себя осторожнее.",observing:"Люди задерживаются здесь чуть дольше, чем собирались."},
+        uk:{reading:"Я намагаюся не гортати тут надто швидко. Спогади не люблять поспіху.",resting:"На цій сторінці час поводиться обережніше.",observing:"Люди затримуються тут трохи довше, ніж планували."},
+        en:{reading:"I try not to turn the pages too quickly here. Memories dislike being rushed.",resting:"Time behaves more carefully on this page.",observing:"People tend to stay here a little longer than they intended."}
+      },
+      "friends.html":{
+        ru:{observing:"Здесь много следов других людей. Иногда кажется, что я слышу их разговоры.",listening:"У каждого имени здесь будто есть собственная интонация.",wandering:"Я немного заблудился среди чужих историй. Не уверен, что хочу искать выход."},
+        uk:{observing:"Тут багато слідів інших людей. Іноді здається, що я чую їхні розмови.",listening:"У кожного імені тут ніби є власна інтонація.",wandering:"Я трохи заблукав серед чужих історій. Не певен, що хочу шукати вихід."},
+        en:{observing:"There are traces of many people here. Sometimes I think I can hear their conversations.",listening:"Every name here seems to have its own intonation.",wandering:"I got lost among other people's stories. I am not sure I want to find the way out."}
+      },
+      "guestbook.html":{
+        ru:{reading:"Я читаю записи не по порядку. Так иногда узнаёшь о человеке больше.",observing:"Кажется, эта страница хранит больше голосов, чем видно сначала.",sleeping:"Я чуть не уснул над записями. Здесь просто спокойно."},
+        uk:{reading:"Я читаю записи не за порядком. Так іноді дізнаєшся про людину більше.",observing:"Здається, ця сторінка зберігає більше голосів, ніж видно спочатку.",sleeping:"Я ледь не заснув над записами. Тут просто спокійно."},
+        en:{reading:"I read the entries out of order. Sometimes that tells you more about a person.",observing:"This page holds more voices than you might notice at first.",sleeping:"I nearly fell asleep over these entries. It is simply peaceful here."}
+      }
+    },
     "secret-home-rhombus": {
       ru: {
         line: "О. Ты заметил маленькую вещь на стене. Большинство проходит мимо.",
