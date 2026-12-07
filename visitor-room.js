@@ -29,11 +29,71 @@ const css = [
 '@media(max-width:700px){.vr-stage{width:94vw;height:64vh;min-height:320px}.vr-window{left:4%;width:34%;height:36%;top:22%}.vr-bed{left:0;width:46%;height:19%;bottom:12%}.vr-desk{right:5%;width:34%}.vr-lamp{right:6%;bottom:24%}.vr-shelves{right:5%;width:31%;top:25%}.vr-stage #retoyesVisitor{left:48%!important;top:54%!important;width:145px!important}.vr-stage #retoyesVisitor #retoyesVisitor__toggle{width:145px!important;height:165px!important}}}',
 '@media(prefers-reduced-motion:reduce){#visitorRoomEntry,.vr-shard{animation:none!important}}'
 ].join('\n');
-const style=document.createElement("style");style.id="retoyes-visitor-room-style";style.textContent=css;document.head.appendChild(style);
+const style=document.createElement("style");style.id="retoyes-visitor-room-style";style.textContent=css;
+style.textContent += `
+.vr-stage{width:min(800px,92vw,calc(64vh * 1.7777778));height:auto;min-height:0;max-height:64vh;aspect-ratio:16/9;background:#182338;border:1px solid #53617a;box-shadow:0 28px 100px #000b,0 0 45px #53648222,inset 0 0 55px #090d1966}
+.vr-art{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.vr-art-vignette{position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(90deg,#090d192b,transparent 35%,#090d1928),radial-gradient(ellipse at 52% 48%,transparent 48%,#05081155 100%)}
+.vr-caption{left:3.5%;bottom:4%;z-index:10;color:#c1c6d588;text-shadow:0 1px 4px #080d18;font-size:clamp(6px,1.1vw,9px)}
+.vr-stage #retoyesVisitor{z-index:12!important}
+.vr-top{z-index:18}.vr-close{z-index:20}
+@media(max-width:700px){.vr-stage{width:min(94vw,calc(64vh * 1.7777778));height:auto;min-height:0;max-height:64vh;aspect-ratio:16/9}.vr-stage #retoyesVisitor{left:48%!important;top:54%!important;width:clamp(105px,19vw,145px)!important}.vr-stage #retoyesVisitor #retoyesVisitor__toggle{width:100%!important;height:auto!important;min-height:135px}}
+`;document.head.appendChild(style);
 const entry=document.createElement("button");entry.id="visitorRoomEntry";entry.type="button";entry.textContent="РАЗЛОМ";document.body.appendChild(entry);
 const choice=document.createElement("section");choice.id="visitorRoomChoice";choice.hidden=true;choice.innerHTML='<h2>Ты заметил разлом</h2><p>Незнакомец уже исчез за ним. Но проход ещё не закрылся.</p><button type="button" data-route="follow">Последовать за ним</button><button type="button" data-route="corner">Заглянуть в его уголок</button>';document.body.appendChild(choice);
 const room=document.createElement("section");room.id="visitorRoom";room.setAttribute("aria-label","Личная комната Незнакомца");
-room.innerHTML='<div class="vr-top">A QUIET PLACE // UNKNOWN SPACE</div><button class="vr-close" type="button">ЗАКРЫТЬ ×</button><div class="vr-stage"><div class="vr-ceiling"></div><div class="vr-wall"></div><div class="vr-window"><i class="vr-shard" style="--x:12%;--y:18%;--w:13px;--h:25px;--o:.7;--d:19s;--delay:-7s;--dx:35px"></i><i class="vr-shard" style="--x:68%;--y:7%;--w:8px;--h:17px;--o:.48;--d:24s;--delay:-13s;--dx:-22px"></i><i class="vr-shard" style="--x:42%;--y:52%;--w:17px;--h:31px;--o:.55;--d:28s;--delay:-19s;--dx:28px"></i><i class="vr-shard" style="--x:84%;--y:35%;--w:6px;--h:12px;--o:.8;--d:17s;--delay:-4s;--dx:-18px"></i><span class="vr-sill"></span></div><div class="vr-windowGlow"></div><div class="vr-bed"><span class="vr-head"></span><span class="vr-mattress"></span><span class="vr-blanket"></span><span class="vr-pillow"></span></div><div class="vr-board"><span class="vr-board-note"></span><span class="vr-board-pin"></span></div><div class="vr-shelves"><span class="vr-shelf a"><i class="vr-shelf-book one"></i><i class="vr-shelf-book two"></i></span><span class="vr-shelf b"><i class="vr-shelf-book three"></i></span></div><div class="vr-desk"></div><div class="vr-lamp"></div><div class="vr-chair"></div><div class="vr-lightpool"></div><div class="vr-floor"></div><div class="vr-ambient"></div><div class="vr-caption">СВЕТ НЕ ДОХОДИТ ДО ВСЕХ УГЛОВ</div></div>';
+room.innerHTML = `
+<div class="vr-top">A QUIET PLACE // UNKNOWN SPACE</div>
+<button class="vr-close" type="button">ЗАКРЫТЬ ×</button>
+<div class="vr-stage" aria-label="Комната Незнакомца">
+<svg class="vr-art" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="v5wall" x2="0" y2="1"><stop stop-color="#182338"/><stop offset="1" stop-color="#22314c"/></linearGradient>
+<radialGradient id="v5void" cx="42%" cy="42%" r="68%"><stop stop-color="#445d8a" stop-opacity=".9"/><stop offset=".52" stop-color="#1e2d48" stop-opacity=".96"/><stop offset="1" stop-color="#0b111e"/></radialGradient>
+<linearGradient id="v5glass" x2="1" y2="1"><stop stop-color="#dce7f7" stop-opacity=".16"/><stop offset=".5" stop-color="#9fb4d6" stop-opacity=".02"/><stop offset="1" stop-color="#dce7f7" stop-opacity=".12"/></linearGradient>
+<radialGradient id="v5warm" cx="78%" cy="62%" r="36%"><stop stop-color="#f2d6a2" stop-opacity=".23"/><stop offset=".55" stop-color="#d88b9b" stop-opacity=".08"/><stop offset="1" stop-color="#d88b9b" stop-opacity="0"/></radialGradient>
+<linearGradient id="v5cone" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="#f6dfb2" stop-opacity=".48"/><stop offset=".55" stop-color="#e3a688" stop-opacity=".2"/><stop offset="1" stop-color="#c9718f" stop-opacity="0"/></linearGradient>
+<radialGradient id="v5bulb"><stop stop-color="#fff0cf" stop-opacity=".8"/><stop offset=".55" stop-color="#f0c88b" stop-opacity=".28"/><stop offset="1" stop-color="#f0c88b" stop-opacity="0"/></radialGradient>
+<pattern id="v5pattern" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M24 6 42 24 24 42 6 24Z" fill="none" stroke="#8991a8" stroke-opacity=".055" stroke-width=".8"/><circle cx="24" cy="24" r=".8" fill="#c6b1dc" fill-opacity=".08"/></pattern>
+<clipPath id="v5window"><rect x="40" y="103" width="224" height="193"/></clipPath>
+</defs>
+<rect width="800" height="450" fill="url(#v5wall)"/><rect y="36" width="800" height="351" fill="url(#v5pattern)"/><rect y="36" width="800" height="351" fill="url(#v5warm)"/>
+<rect width="800" height="36" fill="#101828"/><path d="M0 36H800" stroke="#8991a8" stroke-opacity=".35"/><rect y="387" width="800" height="63" fill="#1d283e"/><path d="M0 387H800" stroke="#5c6d8c" stroke-width="2"/>
+<path d="M40 103H264L355 387H40Z" fill="#aebbd1" opacity=".12"/>
+<g clip-path="url(#v5window)"><rect x="40" y="103" width="224" height="193" fill="url(#v5void)"/>
+<path d="M86 151Q128 135 188 137T154 217Q108 241 82 211" fill="none" stroke="#c6b1dc" stroke-opacity=".22" stroke-dasharray="2 3"/>
+<g fill="#546a91" stroke="#e2ebf7" stroke-width="1.1"><path d="m64 139 28-12 16 22-24 22-24-12Z"/><path d="m134 199 32-12 16 24-24 24-30-14Z"/><path d="m196 229 28-8 12 24-26 12-20-14Z"/></g>
+<path d="m176 125 26-6 10 18-22 10-18-8Z" fill="#6b7fa3" stroke="#c6b1dc"/><path d="m52 288 76-177h30l-76 177Z" fill="url(#v5glass)"/>
+<g fill="#e2ebf7"><circle cx="124" cy="157" r="1.4"/><circle cx="216" cy="179" r="1.2"/><circle cx="108" cy="259" r="1.5"/></g></g>
+<rect x="40" y="103" width="224" height="193" fill="none" stroke="#101828" stroke-width="8"/><rect x="45" y="108" width="214" height="183" fill="none" stroke="#9fb4d6" stroke-opacity=".28"/>
+<path d="M152 107V292" stroke="#18233a" stroke-width="3.5"/><path d="M154 107V292" stroke="#aebbd1" stroke-opacity=".22"/><rect x="35" y="283" width="234" height="13" fill="#4d5d7a" stroke="#18233a"/>
+<path d="M330 36V72" stroke="#d6b8e6" stroke-dasharray="2 2"/><path d="M330 72a8.5 8.5 0 1 0 7.5 12 6.5 6.5 0 1 1-7.5-12Z" fill="#d6b8e6" fill-opacity=".6"/>
+<g opacity=".34" fill="none" stroke-linecap="round"><path d="m406 154 9 11-7 11 11 11" stroke="#c6b1dc"/><path d="m415 165 9-3" stroke="#d97d9c"/><circle cx="408" cy="176" r="1.3" fill="#e8d59a" stroke="none"/></g>
+<!-- bed -->
+<rect y="294" width="38" height="98" fill="#5a1e38" stroke="#9e5c75" stroke-width="1.5"/><path d="M8 306V382" stroke="#9e5c75" stroke-opacity=".4"/>
+<rect x="26" y="379" width="296" height="8" fill="#25324a" stroke="#536482"/><rect x="28" y="332" width="292" height="47" fill="#929bb0" stroke="#c5c9d6" stroke-width="1.2"/>
+<path d="M28 339H320M28 372H320" stroke="#e8e1e6" stroke-opacity=".3"/><rect x="115" y="339" width="202" height="40" fill="#3a4b69" stroke="#7d8da8"/><path d="M115 339H317" stroke="#d97d9c" stroke-width="2.5"/>
+<path d="M148 340V378M176 340V378M204 340V378" stroke="#aebbd1" stroke-opacity=".22"/><rect x="42" y="318" width="67" height="20" rx="4" transform="rotate(-2 42 318)" fill="#cfcad9" stroke="#e8e1e6"/>
+<path d="m52 328 46-1" stroke="#7d8da8" stroke-opacity=".45" stroke-dasharray="2 2"/><path d="M235 358q35-4 73 2v18q-38-5-73-1Z" fill="#6f617d" stroke="#d97d9c"/>
+<!-- keepsakes -->
+<g transform="translate(734 88)"><path d="M0 0H66M0 54H66" stroke="#4f607d" stroke-width="5"/><rect x="8" y="-14" width="9" height="14" fill="#5a1e38" stroke="#9e5c75"/><path d="M36-10h6l2 4v6H34v-6Z" fill="#a8c3d0" fill-opacity=".25" stroke="#c6b1dc"/><circle cx="39" cy="-3" r="1.6" fill="#f0dfbd"/><rect x="28" y="38" width="9" height="16" fill="#3a4b69" stroke="#7d8da8"/></g>
+<!-- memory board -->
+<g transform="translate(486 178)"><rect width="236" height="84" fill="#2a3954" stroke="#536482" stroke-width="4"/><rect x="6" y="6" width="224" height="72" fill="none" stroke="#8991a8" stroke-opacity=".25"/>
+<rect x="24" y="18" width="54" height="32" transform="rotate(-7 24 18)" fill="#aba8bf" stroke="#d97d9c"/><path d="m31 27 35-1m-35 8 27-1" stroke="#35445f" stroke-width="1.2"/><circle cx="49" cy="17" r="3.8" fill="#d97d9c"/>
+<rect x="116" y="26" width="48" height="28" transform="rotate(6 116 26)" fill="#8b95b0" stroke="#c6b1dc"/><path d="m123 35 31 1" stroke="#25324a"/><circle cx="140" cy="26" r="3.4" fill="#d6b8e6"/><path d="m190 25 8 13-8 14-8-14Z" fill="#c6b1dc" fill-opacity=".65" stroke="#e8effa"/></g>
+<!-- desk and lamp -->
+<path d="M712 262H746L786 324H652Z" fill="url(#v5cone)"/><circle cx="729" cy="265" r="27" fill="url(#v5bulb)"/>
+<path d="M548 324V387M754 324V387" stroke="#283650" stroke-width="7"/><rect x="530" y="302" width="242" height="22" fill="#4f607d" stroke="#8991a8" stroke-width="1.2"/><path d="M531 304H771M531 323H771" stroke="#c5d1e3" stroke-opacity=".35"/>
+<g transform="translate(628 294) rotate(-6)"><rect width="28" height="8" rx="1" fill="#5a1e38" stroke="#9e5c75"/><path d="M3 4H25" stroke="#f0dfbd" stroke-opacity=".55"/></g>
+<g transform="translate(666 296) rotate(5)"><rect width="22" height="6" rx="1" fill="#d8d3e3" stroke="#9aa5bd"/><path d="M3 3H18" stroke="#35445f"/></g>
+<circle cx="698" cy="298" r="3" fill="none" stroke="#f0dfbd"/><path d="m703 295 10 2-3 4-6-1Z" fill="#c6b1dc" stroke="#fff0cf"/>
+<rect x="720" y="297" width="18" height="5" rx="1" fill="#6b7894" stroke="#9aa5bd"/><rect x="726" y="264" width="6" height="33" fill="#6b7894"/><path d="M710 260a19 15 0 0 1 38 0v5h-38Z" fill="#cbb99e" stroke="#f6dfb2" stroke-width="1.1"/><ellipse cx="729" cy="302" rx="46" ry="5" fill="#f6dfb2" fill-opacity=".5"/>
+<g transform="translate(506 332)"><rect x="4" y="34" width="88" height="21" rx="4" fill="#32415c" stroke="#697791"/><path d="M0 16q48-8 96 0l-2 21q-46-6-92 0Z" fill="#475978" stroke="#8fa1bf"/><path d="M12 19q36-5 72 0" fill="none" stroke="#c9718f" stroke-opacity=".6" stroke-width="1.4"/></g>
+<g fill="#f0dfbd"><circle cx="295" cy="175" r="2.5" fill-opacity=".8"/><circle cx="458" cy="142" r="1.9" fill-opacity=".7"/><circle cx="524" cy="212" r="2.4" fill-opacity=".8"/><circle cx="245" cy="255" r="1.9" fill-opacity=".7"/><circle cx="645" cy="148" r="2.1" fill-opacity=".75"/></g>
+<rect width="800" height="450" fill="none" stroke="#53617a"/>
+</svg>
+<div class="vr-art-vignette"></div><div class="vr-caption">СВЕТ НЕ ДОХОДИТ ДО ВСЕХ УГЛОВ</div>
+</div>`;
 document.body.appendChild(room);
 const stage=room.querySelector(".vr-stage"),closeButton=room.querySelector(".vr-close");
 const stranger=()=>document.getElementById("retoyesVisitor");
