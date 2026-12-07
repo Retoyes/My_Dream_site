@@ -290,51 +290,39 @@ function chooseRoomAction(action,manual=false){
   moveStranger(action);
   if(manual){
     window.clearTimeout(activityTimer);
-    activityTimer=window.setTimeout(()=>{lifePaused=false;scheduleRoomLife(1800)},action.hold);
+    activityTimer=window.setTimeout(()=>{lifePaused=false;scheduleRoomLife(6500+Math.random()*4500)},action.hold);
   }else{
-    scheduleRoomLife(action.hold+2500);
+    // Let the current activity breathe, then leave a quiet pause before choosing again.
+    scheduleRoomLife(action.hold+6500+Math.random()*4500);
   }
 }
 const roomActivities=[
-  {id:"window",scene:"observing",x:"12%",y:"22%",hold:4800},
-  {id:"bed",scene:"resting",x:"8%",y:"55%",hold:5200},
-  {id:"board",scene:"decoding",x:"57%",y:"29%",hold:12000},
-  {id:"book",scene:"reading",x:"67%",y:"53%",hold:13000},
-  {id:"cassette",scene:"listening",x:"74%",y:"53%",hold:6500},
-  {id:"magnifier",scene:"inspecting",x:"79%",y:"53%",hold:3900},
-  {id:"jar",scene:"collecting",x:"65%",y:"57%",hold:4200},
-  {id:"wander",scene:"wandering",x:"40%",y:"43%",hold:4400},
-  {id:"float",scene:"floating",x:"43%",y:"34%",hold:5200}
+  {id:"window",scene:"observing",x:"12%",y:"22%",hold:28000},
+  {id:"bed",scene:"resting",x:"8%",y:"55%",hold:42000},
+  {id:"board",scene:"decoding",x:"57%",y:"29%",hold:34000},
+  {id:"book",scene:"reading",x:"67%",y:"53%",hold:38000},
+  {id:"cassette",scene:"listening",x:"74%",y:"53%",hold:30000},
+  {id:"magnifier",scene:"inspecting",x:"79%",y:"53%",hold:26000},
+  {id:"jar",scene:"collecting",x:"65%",y:"57%",hold:27000},
+  {id:"wander",scene:"wandering",x:"40%",y:"43%",hold:18000},
+  {id:"float",scene:"floating",x:"43%",y:"34%",hold:24000}
 ];
 function scheduleRoomLife(delay){
   window.clearTimeout(lifeTimer);
   if(!inside||lifePaused||document.hidden)return;
   lifeTimer=window.setTimeout(()=>{
     if(!inside||lifePaused)return;
-    const node=stranger();
-    // Easily distracted: sometimes abandons an activity for a tiny detour.
-    if(Math.random()<.4){
-      if(node){
-        node.classList.add("is-curious");
-        node.dataset.scene="wandering";
-        node.classList.remove("scene-reading","scene-listening","scene-inspecting","scene-decoding","scene-collecting","scene-observing");
-        node.classList.add("scene-wandering");
-      }
-      const detour=roomActivities.filter(a=>["wander","float","window","magnifier"].includes(a.id));
-      const next=detour[Math.floor(Math.random()*detour.length)];
-      chooseRoomAction(next,false);
-      scheduleRoomLife(2200+Math.random()*2200);
-      return;
-    }
     const pool=roomActivities.filter(a=>a.id!==(activeAction&&activeAction.id));
-    const next=pool[Math.floor(Math.random()*pool.length)];
+    // Rest and quiet observation are more likely than another active task.
+    const weighted=pool.flatMap(a=>a.id==="bed"?[a,a,a]:a.id==="window"||a.id==="float"?[a,a]:[a]);
+    const next=weighted[Math.floor(Math.random()*weighted.length)];
     chooseRoomAction(next,false);
-  },delay??(2800+Math.random()*4200));
+  },delay??(9000+Math.random()*7000));
 }
 function startRoomLife(){
   const node=stranger();if(!node)return;
   lifePaused=false;
-  scheduleRoomLife(5000+Math.random()*3500);
+  scheduleRoomLife(10000+Math.random()*6000);
 }
 function stopRoomLife(){
   window.clearTimeout(lifeTimer);window.clearTimeout(activityTimer);window.clearTimeout(reactionTimer);
