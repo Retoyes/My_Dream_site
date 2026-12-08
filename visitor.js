@@ -1394,6 +1394,7 @@
   const moods=["happy","sleepy","irritated","eerie","shy"];
   let lastOutfitSignature=null, outfitQuestionPending=false;
   function pickOutfitLine(items){return items[Math.floor(Math.random()*items.length)];}
+  const newAccessoryClasses=["is-halo-pulse","is-halo-broken","is-halo-shards","is-halo-horizon","is-flower-bud","is-flower-bell","is-flower-petal","is-flower-dusk","is-dream-frame","is-paper-boat","is-dream-arrow","is-dream-key"];
   function getOutfitDialogue(language){
     const newOutfitLabels={
       ru:{"is-halo-pulse":"пульсирующий нимб","is-halo-broken":"разорванный нимб","is-halo-shards":"нимб из осколков","is-halo-horizon":"нимб-горизонт","is-flower-bud":"цветочный бутон","is-flower-bell":"цветок-колокольчик","is-flower-petal":"лепесток","is-flower-dusk":"сумеречный цветок","is-dream-frame":"рамка из сна","is-paper-boat":"бумажный кораблик","is-dream-arrow":"стрелка сна","is-dream-key":"ключ из сна"},
@@ -1500,7 +1501,7 @@
   }
   function setMood(restoreSaved=false){
     const outfitKey="retoyes_visitor_outfit_v1";
-    const newAccessoryClasses=["is-halo-pulse","is-halo-broken","is-halo-shards","is-halo-horizon","is-flower-bud","is-flower-bell","is-flower-petal","is-flower-dusk","is-dream-frame","is-paper-boat","is-dream-arrow","is-dream-key"];
+
     const outfitClasses=["mood-happy","mood-sleepy","mood-irritated","mood-eerie","mood-shy","has-halo","has-flower","flower-two","flower-three","halo-blue","halo-rose","halo-violet","halo-gold","halo-broken","halo-side","halo-tilted","halo-low","has-fast-flap","has-slow-flap",...newAccessoryClasses];
     const restore=()=>{
       try{
