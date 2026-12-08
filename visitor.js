@@ -1357,9 +1357,10 @@
   const moods=["happy","sleepy","irritated","eerie","shy"];
   let lastOutfitSignature=null, outfitQuestionPending=false;
   function pickOutfitLine(items){return items[Math.floor(Math.random()*items.length)];}
-  const newAccessoryClasses=window.VisitorAccessories.classes;
+  const accessories=window.VisitorAccessories||{classes:[],describe:()=>null,apply:()=>{},select:()=>[]};
+  const newAccessoryClasses=accessories.classes;
   function getOutfitDialogue(language){
-    const accessoryDialogue=window.VisitorAccessories.describe(root,language);
+    const accessoryDialogue=accessories.describe(root,language);
     if(accessoryDialogue)return accessoryDialogue;
     const haloColor=root.classList.contains("halo-blue")?"blue":root.classList.contains("halo-rose")?"rose":root.classList.contains("halo-violet")?"violet":"gold";
     const haloPosition=root.classList.contains("halo-broken")?"broken":root.classList.contains("halo-side")?"side":root.classList.contains("halo-tilted")?"tilted":root.classList.contains("halo-low")?"low":"normal";
@@ -1461,7 +1462,7 @@
         root.dataset.flowerCount=["0","1","2","3"].includes(String(saved.flowerCount))?String(saved.flowerCount):"0";
         const pins=[...root.querySelectorAll(".flower-pin")];
         saved.pins.forEach((value,index)=>{if(pins[index]&&typeof value==="string"&&/^translate\\([-\\d.]+ [-\\d.]+\\)$/.test(value))pins[index].setAttribute("transform",value);});
-        window.VisitorAccessories.apply(root);
+        accessories.apply(root);
         return true;
       }catch(error){return false;}
     };
@@ -1483,8 +1484,8 @@
     root.classList.add("mood-"+mood);
     root.classList.remove("has-halo","has-flower","flower-two","flower-three","halo-blue","halo-rose","halo-violet","halo-gold","halo-broken","halo-side","halo-tilted","halo-low","has-fast-flap","has-slow-flap",...newAccessoryClasses);
     root.dataset.flowerCount="0";
-    window.VisitorAccessories.select(mood).forEach(value=>root.classList.add(value));
-    window.VisitorAccessories.apply(root);
+    accessories.select(mood).forEach(value=>root.classList.add(value));
+    accessories.apply(root);
     const flap=Math.random();
     if(flap<.22)root.classList.add("has-fast-flap");
     else if(flap>.78)root.classList.add("has-slow-flap");
