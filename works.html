@@ -465,6 +465,10 @@ h1:hover{text-shadow:2px 0 var(--rose),-2px 0 #4668b5}
   text-transform:uppercase;
 }
 .work-status-badge.pending{border-color:#d6a85b;color:#f0ca83}
+.project-status-badge{display:inline-flex;align-items:center;padding:2px 7px;border:1px solid #9a97ad66;background:#090D19;color:var(--dim);font:10px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase}
+.project-status-badge.release{border-color:#6da88a;color:#9bd4b2}
+.project-status-badge.wip{border-color:#d6a85b;color:#f0ca83}
+.project-status-badge.abandoned{border-color:#8b718c;color:#c0a9c4}
 .work-status-badge.approved{border-color:#6da88a;color:#9bd4b2}
 .work-status-badge.rejected{border-color:var(--rose);color:#e6a0b6}
 .moderation-row{
@@ -759,6 +763,14 @@ footer a:hover{color:var(--rose)}
             </select>
           </div>
         </div>
+        <div class="field work-project-status-field">
+          <label for="workProjectStatusSelect" data-t="lblProjectStatus"></label>
+          <select id="workProjectStatusSelect">
+            <option value="release" data-t="projectStatusRelease"></option>
+            <option value="wip" data-t="projectStatusWip"></option>
+            <option value="abandoned" data-t="projectStatusAbandoned"></option>
+          </select>
+        </div>
         <div class="field">
           <label for="workBodyInput" data-t="lblWorkBody"></label>
           <textarea id="workBodyInput" maxlength="1000"></textarea>
@@ -917,6 +929,10 @@ const I18N = {
     lblWorkLinkLabel: "Подпись кнопки ссылки",
     lblWorkCode: "Фрагмент кода / текста (опционально)",
     lblWorkPinned: "Закрепить сверху доски",
+    lblProjectStatus: "Статус проекта",
+    projectStatusRelease: "Релиз",
+    projectStatusWip: "WIP",
+    projectStatusAbandoned: "Заброшено",
     publishBtn: "Прикрепить",
     savingBtn: "Сохраняем...",
     workSaved: "Готово!",
@@ -1009,6 +1025,10 @@ const I18N = {
     lblWorkLinkLabel: "Підпис кнопки посилання",
     lblWorkCode: "Фрагмент коду / тексту (опційно)",
     lblWorkPinned: "Закріпити зверху дошки",
+    lblProjectStatus: "Статус проєкту",
+    projectStatusRelease: "Реліз",
+    projectStatusWip: "WIP",
+    projectStatusAbandoned: "Закинуто",
     publishBtn: "Прикріпити",
     savingBtn: "Зберігаємо...",
     workSaved: "Готово!",
@@ -1101,6 +1121,10 @@ const I18N = {
     lblWorkLinkLabel: "Link button label",
     lblWorkCode: "Code / text snippet (optional)",
     lblWorkPinned: "Pin to top of board",
+    lblProjectStatus: "Project status",
+    projectStatusRelease: "Release",
+    projectStatusWip: "WIP",
+    projectStatusAbandoned: "Abandoned",
     publishBtn: "Pin it",
     savingBtn: "Saving...",
     workSaved: "Done!",
@@ -1547,6 +1571,17 @@ function buildWorkCard(w, idx) {
   catB.className = "cat-badge";
   catB.textContent = categoryLabel(w.category);
   badges.appendChild(catB);
+
+  const projectStatus = ["release", "wip", "abandoned"].includes(w.project_status)
+    ? w.project_status
+    : "release";
+  const projectStatusBadge = document.createElement("span");
+  projectStatusBadge.className = `project-status-badge ${projectStatus}`;
+  projectStatusBadge.textContent = t(
+    projectStatus === "release" ? "projectStatusRelease" :
+    projectStatus === "wip" ? "projectStatusWip" : "projectStatusAbandoned"
+  );
+  badges.appendChild(projectStatusBadge);
 
   if (currentUser && (isAdmin || currentUser.id === w.author_id)) {
     const statusBadge = document.createElement("span");
@@ -1995,6 +2030,10 @@ function openWorkModal(workObj = null, triggerEl = null) {
   document.getElementById("workTitleInput").value = workObj?.title || "";
   document.getElementById("workCategorySelect").value = workObj ? uiCategoryKey(workObj.category) : "programs";
   document.getElementById("workStyleSelect").value = workObj?.card_style || "pin";
+  document.getElementById("workProjectStatusSelect").value =
+    ["release", "wip", "abandoned"].includes(workObj?.project_status)
+      ? workObj.project_status
+      : "wip";
   document.getElementById("workBodyInput").value = workObj?.body || "";
   document.getElementById("workImageInput").value = workObj?.image_url || "";
   document.getElementById("workFileInput").value="";
@@ -2043,6 +2082,7 @@ workForm.onsubmit = async e => {
     title,
     category: normalizeDbCategory(document.getElementById("workCategorySelect").value),
     card_style: document.getElementById("workStyleSelect").value || "pin",
+    project_status: document.getElementById("workProjectStatusSelect").value || "wip",
     body: cleanText(document.getElementById("workBodyInput").value),
     image_url: imgVal || null,
     file_url: removeFile ? null : (existingWork?.file_url || null),
