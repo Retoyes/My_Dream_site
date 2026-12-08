@@ -1357,23 +1357,10 @@
   const moods=["happy","sleepy","irritated","eerie","shy"];
   let lastOutfitSignature=null, outfitQuestionPending=false;
   function pickOutfitLine(items){return items[Math.floor(Math.random()*items.length)];}
-  const newAccessoryClasses=["is-halo-pulse","is-halo-broken","is-halo-shards","is-halo-horizon","is-flower-bud","is-flower-bell","is-flower-petal","is-flower-dusk","is-dream-frame","is-paper-boat","is-dream-arrow","is-dream-key"];
+  const newAccessoryClasses=window.VisitorAccessories.classes;
   function getOutfitDialogue(language){
-    const newOutfitLabels={
-      ru:{"is-halo-pulse":"пульсирующий нимб","is-halo-broken":"разорванный нимб","is-halo-shards":"нимб из осколков","is-halo-horizon":"нимб-горизонт","is-flower-bud":"цветочный бутон","is-flower-bell":"цветок-колокольчик","is-flower-petal":"лепесток","is-flower-dusk":"сумеречный цветок","is-dream-frame":"рамка из сна","is-paper-boat":"бумажный кораблик","is-dream-arrow":"стрелка сна","is-dream-key":"ключ из сна"},
-      uk:{"is-halo-pulse":"пульсуючий німб","is-halo-broken":"розірваний німб","is-halo-shards":"німб з уламків","is-halo-horizon":"німб-горизонт","is-flower-bud":"квітковий бутон","is-flower-bell":"квітка-дзвіночок","is-flower-petal":"пелюстка","is-flower-dusk":"сутінкова квітка","is-dream-frame":"рамка зі сну","is-paper-boat":"паперовий кораблик","is-dream-arrow":"стрілка зі сну","is-dream-key":"ключ зі сну"},
-      en:{"is-halo-pulse":"a pulsing halo","is-halo-broken":"a broken halo","is-halo-shards":"a halo of shards","is-halo-horizon":"a horizon halo","is-flower-bud":"a flower bud","is-flower-bell":"a bell-shaped flower","is-flower-petal":"a loose petal","is-flower-dusk":"a dusk flower","is-dream-frame":"a dream frame","is-paper-boat":"a paper boat","is-dream-arrow":"a dream arrow","is-dream-key":"a dream key"}
-    };
-    const activeNewAccessory=newAccessoryClasses.find(value=>root.classList.contains(value));
-    if(activeNewAccessory){
-      const detail=newOutfitLabels[language][activeNewAccessory];
-      const linesByLanguage={
-        ru:"Сегодня у меня "+detail+". Не уверен, откуда она взялась, но здесь ей самое место.",
-        uk:"Сьогодні в мене "+detail+". Не знаю, звідки вона взялася, але тут їй саме місце.",
-        en:"I have "+detail+" today. I’m not sure where it came from, but it belongs here."
-      };
-      return {detail,line:linesByLanguage[language]};
-    }
+    const accessoryDialogue=window.VisitorAccessories.describe(root,language);
+    if(accessoryDialogue)return accessoryDialogue;
     const haloColor=root.classList.contains("halo-blue")?"blue":root.classList.contains("halo-rose")?"rose":root.classList.contains("halo-violet")?"violet":"gold";
     const haloPosition=root.classList.contains("halo-broken")?"broken":root.classList.contains("halo-side")?"side":root.classList.contains("halo-tilted")?"tilted":root.classList.contains("halo-low")?"low":"normal";
     const flowerCount=Number(root.dataset.flowerCount)||1;
@@ -1464,7 +1451,6 @@
   }
   function setMood(restoreSaved=false){
     const outfitKey="retoyes_visitor_outfit_v1";
-
     const outfitClasses=["mood-happy","mood-sleepy","mood-irritated","mood-eerie","mood-shy","has-halo","has-flower","flower-two","flower-three","halo-blue","halo-rose","halo-violet","halo-gold","halo-broken","halo-side","halo-tilted","halo-low","has-fast-flap","has-slow-flap",...newAccessoryClasses];
     const restore=()=>{
       try{
@@ -1472,20 +1458,16 @@
         if(!saved||!Array.isArray(saved.classes)||!Array.isArray(saved.pins))return false;
         root.classList.remove(...outfitClasses);
         saved.classes.filter(value=>outfitClasses.includes(value)).forEach(value=>root.classList.add(value));
-        if(!newAccessoryClasses.some(value=>root.classList.contains(value)))return false;
         root.dataset.flowerCount=["0","1","2","3"].includes(String(saved.flowerCount))?String(saved.flowerCount):"0";
         const pins=[...root.querySelectorAll(".flower-pin")];
-        saved.pins.forEach((value,index)=>{if(pins[index]&&typeof value==="string"&&/^translate\\([-\\d.]+ [-\\d.]+\\) rotate\\([-\\d.]+\\) scale\\([\\d.]+\\)$/.test(value))pins[index].setAttribute("transform",value);});
+        saved.pins.forEach((value,index)=>{if(pins[index]&&typeof value==="string"&&/^translate\\([-\\d.]+ [-\\d.]+\\)$/.test(value))pins[index].setAttribute("transform",value);});
+        window.VisitorAccessories.apply(root);
         return true;
       }catch(error){return false;}
     };
     const save=()=>{
       try{
-        localStorage.setItem(outfitKey,JSON.stringify({
-          classes:outfitClasses.filter(value=>root.classList.contains(value)),
-          flowerCount:root.dataset.flowerCount||"0",
-          pins:[...root.querySelectorAll(".flower-pin")].map(pin=>pin.getAttribute("transform")||"")
-        }));
+        localStorage.setItem(outfitKey,JSON.stringify({classes:outfitClasses.filter(value=>root.classList.contains(value)),flowerCount:root.dataset.flowerCount||"0",pins:[...root.querySelectorAll(".flower-pin")].map(pin=>pin.getAttribute("transform")||"")}));
       }catch(error){}
     };
     if(restoreSaved&&restore()){
@@ -1501,11 +1483,8 @@
     root.classList.add("mood-"+mood);
     root.classList.remove("has-halo","has-flower","flower-two","flower-three","halo-blue","halo-rose","halo-violet","halo-gold","halo-broken","halo-side","halo-tilted","halo-low","has-fast-flap","has-slow-flap",...newAccessoryClasses);
     root.dataset.flowerCount="0";
-    const categoryRoll=Math.random();
-    const category=categoryRoll<1/3?"halo":categoryRoll<2/3?"flower":"dream";
-    const categoryClasses=newAccessoryClasses.filter(value=>value.startsWith("is-"+category+"-"));
-    const selected=categoryClasses[Math.floor(Math.random()*categoryClasses.length)];
-    root.classList.add(selected);
+    window.VisitorAccessories.select(mood).forEach(value=>root.classList.add(value));
+    window.VisitorAccessories.apply(root);
     const flap=Math.random();
     if(flap<.22)root.classList.add("has-fast-flap");
     else if(flap>.78)root.classList.add("has-slow-flap");
