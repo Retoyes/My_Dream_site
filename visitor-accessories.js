@@ -14,18 +14,21 @@
   const dreamPool=["is-dream-frame","is-paper-boat","is-dream-arrow","is-dream-key"];
   const pick=items=>items[Math.floor(Math.random()*items.length)];
   function select(mood){
-    const weights={halo:.30,flower:.40,dream:.30};
-    if(mood==="happy"||mood==="shy")weights.flower+=.05;
-    if(mood==="sleepy"||mood==="eerie")weights.dream+=.05;
-    if(mood==="irritated")weights.halo+=.05;
-    const roll=Math.random()*(weights.halo+weights.flower+weights.dream);
-    const category=roll<weights.halo?"halo":roll<weights.halo+weights.flower?"flower":"dream";
-    if(category==="halo")return pick(haloPool).slice();
-    const pool=(category==="flower"?flowerPool:dreamPool).slice(),selected=[];
-    for(const chance of [.45,.25,.10]){
-      if(Math.random()>=chance||!pool.length)break;
-      selected.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
-    }
+    let haloChance=.30,flowerChance=.45,dreamChance=.45;
+    if(mood==="happy"||mood==="shy")flowerChance+=.05;
+    if(mood==="sleepy"||mood==="eerie")dreamChance+=.05;
+    if(mood==="irritated")haloChance+=.05;
+    const selected=[];
+    if(Math.random()<haloChance)selected.push(...pick(haloPool));
+    const rollSlots=(pool,chance)=>{
+      const available=pool.slice();
+      for(const probability of [.45,.25,.10]){
+        if(Math.random()>=Math.min(1,probability+chance-.45)||!available.length)break;
+        selected.push(available.splice(Math.floor(Math.random()*available.length),1)[0]);
+      }
+    };
+    rollSlots(flowerPool,flowerChance);
+    rollSlots(dreamPool,dreamChance);
     return selected;
   }
   function apply(root){
