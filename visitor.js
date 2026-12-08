@@ -1679,13 +1679,6 @@
     lastVisitorInteraction=now;
     if(root.classList.contains("is-open")){root.classList.remove("is-open","is-whisper");window.clearTimeout(selfTalkVisibleTimer);return;}
     if(outfitQuestionPending&&currentContext!=="door"&&greeted){askOutfit();return;}
-    const hasNewSecret=Boolean(nextSecretTopic());
-    const reluctance=root.dataset.scene==="resting"?.58:root.dataset.scene==="reading"?.52:root.dataset.scene==="listening"?.48:root.classList.contains("mood-eerie")?.48:root.classList.contains("mood-shy")?.44:root.classList.contains("mood-irritated")?.42:.34;
-    if(!hasNewSecret && Math.random()<reluctance){
-      root.classList.add("is-avoiding");
-      window.setTimeout(()=>root.classList.remove("is-avoiding"),900);
-      return;
-    }
     open();refreshBubblePosition();
   });
   window.addEventListener("resize",()=>{
