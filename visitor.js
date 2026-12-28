@@ -1033,7 +1033,26 @@
     refreshBubblePosition();
   }
   const homeScenes=["floating","resting","sleeping","observing","wandering","reading","listening","inspecting","decoding","collecting"];
-  let sceneTimer=null, movementTimer=null, movementBusy=false;
+  let sceneTimer=null, movementTimer=null, movementBusy=false, movementSequence=0, movementTimers=[];
+  function clearMovementSequence(){
+    movementSequence++;
+    movementTimers.forEach(id=>window.clearTimeout(id));
+    movementTimers=[];
+    window.clearTimeout(movementTimer);
+    movementTimer=null;
+    movementBusy=false;
+    root.classList.remove("is-portal-out","is-portal-in","is-flying");
+    root.style.transition="";
+  }
+  function movementTimeout(callback,delay,sequence){
+    const id=window.setTimeout(()=>{
+      movementTimers=movementTimers.filter(timer=>timer!==id);
+      if(sequence!==movementSequence)return;
+      callback();
+    },delay);
+    movementTimers.push(id);
+    return id;
+  }
   function updateBubbleSide(){
     const leftSide=root.classList.contains("place-left")||root.classList.contains("place-left-low");
     root.classList.toggle("bubble-to-right",leftSide);
@@ -1073,9 +1092,7 @@
     if(root.classList.contains("is-open"))refreshBubblePosition();
   }
   function placeScene(scene){
-    window.clearTimeout(movementTimer);
-    movementBusy=false;
-    root.classList.remove("is-portal-out","is-portal-in","is-flying");
+    clearMovementSequence();
     root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-decoding","scene-collecting","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden","bubble-to-right","bubble-to-left","look-left","look-right","gaze-left","gaze-right","gaze-up","gaze-down");
     root.dataset.scene=scene;
     root.classList.add("scene-"+scene);
@@ -1118,7 +1135,7 @@
         placeScene(chooseScene());
         scheduleScene();
       }
-    },35000+Math.random()*25000);
+    },75000+Math.random()*35000);
   }
   const selfTalkLines={
     ru:{
@@ -1242,6 +1259,8 @@
       });
   }
   function moveToPoint(x,y,mode="flight"){
+    clearMovementSequence();
+    const sequence=movementSequence;
     const width=root.offsetWidth||94,height=root.offsetHeight||114;
     const pageWidth=Math.max(document.documentElement.scrollWidth,document.body.scrollWidth,innerWidth);
     const pageHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,innerHeight);
@@ -1253,7 +1272,7 @@
       movementBusy=true;
       root.classList.remove("is-flying","is-portal-in");
       root.classList.add("is-portal-out");
-      window.setTimeout(()=>{
+      movementTimeout(()=>{
         root.style.transition="none";
         root.style.left=Math.round(x)+"px";root.style.top=Math.round(y)+"px";
         window.requestAnimationFrame(()=>{
@@ -1261,22 +1280,22 @@
           root.style.transition="";
           root.classList.remove("is-portal-out");
           root.classList.add("is-portal-in");
-          window.setTimeout(()=>{root.classList.remove("is-portal-in");movementBusy=false;},900);
+          movementTimeout(()=>{root.classList.remove("is-portal-in");movementBusy=false;},900,sequence);
         });
-      },1400);
+      },1400,sequence);
     }else if(mode==="dodge"){
       movementBusy=true;
       root.classList.remove("is-portal-out","is-portal-in","is-flying");
       root.style.transition="left 1.65s cubic-bezier(.2,.8,.25,1),top 1.65s cubic-bezier(.2,.8,.25,1)";
       root.style.left=Math.round(x)+"px";root.style.top=Math.round(y)+"px";
-      window.setTimeout(()=>{root.style.transition="";movementBusy=false;},1750);
+      movementTimeout(()=>{root.style.transition="";movementBusy=false;},1750,sequence);
     }else{
       movementBusy=true;
       root.classList.remove("is-portal-out","is-portal-in");
       root.classList.add("is-flying");
-      root.style.transition="left 4.6s cubic-bezier(.18,.72,.22,1),top 4.6s cubic-bezier(.18,.72,.22,1)";
+      root.style.transition="left 3.4s cubic-bezier(.18,.72,.22,1),top 3.4s cubic-bezier(.18,.72,.22,1)";
       root.style.left=Math.round(x)+"px";root.style.top=Math.round(y)+"px";
-      window.setTimeout(()=>{root.classList.remove("is-flying");root.style.transition="";movementBusy=false;},4800);
+      movementTimeout(()=>{root.classList.remove("is-flying");root.style.transition="";movementBusy=false;},3600,sequence);
     }
     lastAnchor={side:x<innerWidth/2?"left":"right",level:y<innerHeight*.32?"high":y<innerHeight*.68?"mid":"low"};
     if(root.classList.contains("is-open"))refreshBubblePosition();
@@ -1340,10 +1359,10 @@
         const pageHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,innerHeight);
         const x=12+Math.random()*(pageWidth-(root.offsetWidth||94)-24);
         const y=12+Math.random()*(pageHeight-(root.offsetHeight||114)-24);
-        moveToPoint(x,y,roll>.91?"portal":"flight");
+        moveToPoint(x,y,"flight");
       }
       scheduleIndependentMove();
-    },16000+Math.random()*15000);
+    },55000+Math.random()*35000);
   }
   if(!life||life.isHere()){
     const saved=life&&life.getState();
@@ -1591,9 +1610,7 @@
     root.classList.toggle("is-door-context",currentContext==="door");
     if(currentContext==="door"){
       window.clearTimeout(sceneTimer);
-      window.clearTimeout(movementTimer);
-      movementBusy=false;
-      root.classList.remove("is-portal-out","is-portal-in","is-flying");
+      clearMovementSequence();
       root.classList.remove("scene-floating","scene-resting","scene-sleeping","scene-observing","scene-wandering","scene-reading","scene-listening","scene-inspecting","scene-small","place-left","place-right","place-left-low","place-right-high","is-hidden");
       root.dataset.scene="door";
       root.classList.add("bubble-to-left");
@@ -1623,7 +1640,7 @@
       scheduleSelfTalk();
     }else{
       window.clearTimeout(sceneTimer);
-      window.clearTimeout(movementTimer);
+      clearMovementSequence();
       window.clearTimeout(selfTalkTimer);
       window.clearTimeout(selfTalkVisibleTimer);
       root.classList.remove("is-open","is-whisper","is-portal-in");
