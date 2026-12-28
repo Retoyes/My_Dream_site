@@ -1,4 +1,4 @@
-/* RETOYES typography — shared font layer. */
+/* RETOYES typography — restrained shared layer. */
 @import url('https://fonts.googleapis.com/css2?family=Tiny5&display=swap');
 
 @font-face {
@@ -9,26 +9,35 @@
   font-display: swap;
 }
 
+/* Keep the original quiet, readable body typography. */
 body {
-  font-size: 15.5px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 16px;
 }
 
-body *:not(svg):not(svg *) {
-  font-family: "Departure Mono", ui-monospace, monospace !important;
+/* Restore the site's original editorial heading character. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 400;
 }
 
-h1, h2, h3, h4, h5, h6,
+/* Pixel lettering is an accent, not the main voice of the page. */
 .brand-link {
   font-family: "Tiny5", "Departure Mono", monospace !important;
   font-weight: 400;
   letter-spacing: .025em;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  line-height: 1.35;
+/* Use Departure Mono only for navigation and small interface details. */
+header, nav, button, .route-tag,
+[class*="meta"], [class*="tag"], [class*="count"],
+[class*="kicker"], [class*="hint"], [class*="stamp"],
+[class*="label"], [class*="status"] {
+  font-family: "Departure Mono", ui-monospace, monospace !important;
 }
 
-button, input, textarea, select {
+/* Keep form controls consistent without changing their scale. */
+input, textarea, select {
   font-family: "Departure Mono", ui-monospace, monospace !important;
 }
 
