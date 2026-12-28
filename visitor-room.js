@@ -338,15 +338,15 @@ function chooseRoomAction(action,manual=false){
   }
 }
 const roomActivities=[
-  {id:"window",scene:"observing",x:"12%",y:"22%",hold:28000},
-  {id:"bed",scene:"resting",x:"8%",y:"55%",hold:42000},
-  {id:"board",scene:"decoding",x:"57%",y:"29%",hold:34000},
-  {id:"book",scene:"reading",x:"67%",y:"53%",hold:38000},
-  {id:"cassette",scene:"listening",x:"74%",y:"53%",hold:30000},
-  {id:"magnifier",scene:"inspecting",x:"79%",y:"53%",hold:26000},
-  {id:"jar",scene:"collecting",x:"65%",y:"57%",hold:27000},
-  {id:"wander",scene:"wandering",x:"40%",y:"43%",hold:18000},
-  {id:"float",scene:"floating",x:"43%",y:"34%",hold:24000}
+  {id:"window",scene:"observing",x:"12%",y:"22%",hold:42000},
+  {id:"bed",scene:"resting",x:"8%",y:"55%",hold:65000},
+  {id:"board",scene:"decoding",x:"57%",y:"29%",hold:52000},
+  {id:"book",scene:"reading",x:"67%",y:"53%",hold:58000},
+  {id:"cassette",scene:"listening",x:"74%",y:"53%",hold:48000},
+  {id:"magnifier",scene:"inspecting",x:"79%",y:"53%",hold:42000},
+  {id:"jar",scene:"collecting",x:"65%",y:"57%",hold:43000},
+  {id:"wander",scene:"wandering",x:"40%",y:"43%",hold:32000},
+  {id:"float",scene:"floating",x:"43%",y:"34%",hold:38000}
 ];
 function scheduleRoomLife(delay){
   window.clearTimeout(lifeTimer);
@@ -358,12 +358,12 @@ function scheduleRoomLife(delay){
     const weighted=pool.flatMap(a=>a.id==="bed"?[a,a,a]:a.id==="window"||a.id==="float"?[a,a]:[a]);
     const next=weighted[Math.floor(Math.random()*weighted.length)];
     chooseRoomAction(next,false);
-  },delay??(9000+Math.random()*7000));
+  },delay??(15000+Math.random()*9000));
 }
 function startRoomLife(){
   const node=stranger();if(!node)return;
   lifePaused=false;
-  scheduleRoomLife(10000+Math.random()*6000);
+  scheduleRoomLife(18000+Math.random()*10000);
 }
 function stopRoomLife(){
   window.clearTimeout(lifeTimer);window.clearTimeout(activityTimer);window.clearTimeout(reactionTimer);
