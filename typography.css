@@ -96,3 +96,70 @@ body, body *:not(svg):not(path) {
   .site-header { align-items: flex-start; }
   .site-header .header-right { width: 100%; }
 }
+
+/* Keep the entire top bar on one horizontal line. */
+body > header,
+body > header.site-header {
+  display: flex;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between;
+  gap: clamp(6px, .8vw, 12px);
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+}
+body > header::-webkit-scrollbar { display: none; }
+
+body > header > .brand-group,
+body > header > .header-right,
+body > header .nav-links,
+body > header .lang-nav,
+body > header [data-auth-slot] {
+  flex: 0 0 auto;
+  flex-wrap: nowrap !important;
+  white-space: nowrap;
+}
+
+body > header > .brand-group {
+  gap: clamp(7px, 1vw, 14px);
+}
+
+body > header > .header-right {
+  width: auto !important;
+  min-width: max-content;
+  gap: clamp(5px, .7vw, 10px);
+}
+
+body > header .nav-links {
+  gap: clamp(7px, .9vw, 12px);
+}
+
+body > header .nav-links a {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+body > header .lang-nav {
+  gap: 0;
+}
+
+body > header .lang-nav button {
+  padding-left: 6px;
+  padding-right: 6px;
+  font-size: 11px;
+}
+
+@media (max-width: 760px) {
+  body > header,
+  body > header.site-header {
+    align-items: center !important;
+  }
+  body > header > .header-right {
+    width: auto !important;
+  }
+}
+
