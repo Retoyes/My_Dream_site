@@ -9,7 +9,10 @@
   font-display: swap;
 }
 
-body,
+body {
+  font-size: 15.5px;
+}
+
 body *:not(svg):not(svg *) {
   font-family: "Departure Mono", ui-monospace, monospace !important;
 }
