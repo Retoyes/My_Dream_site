@@ -1,86 +1,91 @@
-/* RETOYES — readable retro-terminal typography and one calm shared header. */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+/* RETOYES typography — restore the restrained original hierarchy. */
+@import url('https://fonts.googleapis.com/css2?family=Tiny5&display=swap');
 
-/* Keep long-form reading comfortable; use the terminal face for interface text. */
+@font-face {
+  font-family: "Departure Mono";
+  src: url("https://raw.githubusercontent.com/rektdeckard/departure-mono/main/public/assets/DepartureMono-1.500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Comfortable reading text. */
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 16px;
 }
 
-/* Clear monospaced lettering for navigation, controls, metadata and labels. */
-header, nav, button, input, textarea, select,
-.route-tag, [class*="meta"], [class*="tag"], [class*="count"],
-[class*="kicker"], [class*="hint"], [class*="stamp"],
-[class*="label"], [class*="status"] {
-  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace !important;
-}
-
-/* Keep existing heading sizes and spacing; only change the typeface. */
+/* Keep the editorial serif headings that gave the site its original character. */
 h1, h2, h3, h4, h5, h6 {
-  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace !important;
-  font-weight: 500;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 400;
 }
 
-/* Shared top bar: same alignment and spacing on home, Music and every section. */
+/* Pixel font only as a small signature accent. */
+.brand-link {
+  font-family: "Tiny5", ui-monospace, monospace !important;
+  font-weight: 400;
+  letter-spacing: .025em;
+}
+
+/* Monospaced lettering for navigation and compact interface labels. */
+header, nav, button, input, textarea, select,
+.route-tag, .account-chip, .auth-user-btn, .auth-guest-btn,
+.user-btn, .wall-meta, .route-tag, .deck-tag, .cabinet-count,
+.archive-count, .char-count, .filter-label, .composer-hint {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace !important;
+}
+
+/* Shared navigation geometry; preserve each page's own background and identity. */
 .site-header {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  gap: 12px !important;
-  flex-wrap: wrap !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 .site-header .brand-group {
-  display: flex !important;
-  align-items: center !important;
-  gap: 14px !important;
-  flex-wrap: wrap !important;
-}
-.site-header .brand-link {
-  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace !important;
-  font-weight: 600;
-  color: var(--text);
-  text-decoration: none;
-  letter-spacing: .04em;
-}
-.site-header .route-tag {
-  font-size: 13px;
-  color: var(--dim);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 .site-header .header-right {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  flex-wrap: wrap !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 .site-header .nav-links {
-  display: flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-  flex-wrap: wrap !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 .site-header .nav-links a {
   font-size: 13px;
   text-decoration: none;
   color: var(--dim);
-  border-bottom: 1px solid transparent;
+  white-space: nowrap;
 }
 .site-header .nav-links a:hover,
 .site-header .nav-links a[aria-current="page"] {
   color: var(--text);
 }
 .site-header .nav-links a[aria-current="page"] {
-  border-bottom-color: var(--rose);
+  border-bottom: 1px solid var(--rose);
 }
 .site-header .lang-nav {
-  display: flex !important;
-  align-items: center !important;
-  gap: 2px !important;
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 .site-header .lang-nav button {
   font-size: 12px;
-  padding: 4px 7px;
 }
 
-/* No blinking, shaking or decorative motion in the navigation. */
+/* Keep the navigation calm and static. */
 .site-header,
 .site-header * {
   animation: none !important;
@@ -88,6 +93,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 760px) {
-  .site-header { align-items: flex-start !important; }
+  .site-header { align-items: flex-start; }
   .site-header .header-right { width: 100%; }
 }
