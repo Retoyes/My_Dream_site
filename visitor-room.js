@@ -173,6 +173,7 @@ function showTravelRift(targetPage){
   removeTravelRift();
   pendingTravelPage=targetPage;
   const node=stranger(),rect=node?.getBoundingClientRect();
+  if(!node||!rect||node.classList.contains("is-away")||rect.width<1||rect.height<1)return;
   const rift=document.createElement("button");
   rift.id="visitorTravelRift";rift.type="button";
   rift.setAttribute("aria-label","Последовать за Незнакомцем или заглянуть в его комнату");
@@ -180,8 +181,8 @@ function showTravelRift(targetPage){
   rift.title="Разлом ещё открыт";
   rift.style.width=Math.max(140,rect&&rect.width?rect.width*1.45:140)+"px";
   rift.style.height=Math.max(150,rect&&rect.height?rect.height*1.3:150)+"px";
-  rift.style.left=(rect&&rect.width?rect.left+rect.width/2:innerWidth/2)+"px";
-  rift.style.top=(rect&&rect.height?rect.top+rect.height/2:innerHeight/2)+"px";
+  rift.style.left=(rect.left+rect.width/2)+"px";
+  rift.style.top=(rect.top+rect.height/2)+"px";
   rift.addEventListener("click",()=>{
     if(!pendingTravelPage)return;
     choice.querySelector("h2").textContent="Ты заметил разлом";
