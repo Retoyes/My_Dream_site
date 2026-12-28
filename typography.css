@@ -163,3 +163,9 @@ body > header .lang-nav button {
   }
 }
 
+/* Give each page's main title the same pixel identity as the RETOYES logo. */
+body h1 {
+  font-family: "Tiny5", ui-monospace, monospace !important;
+  font-weight: 400 !important;
+  letter-spacing: .035em;
+}
