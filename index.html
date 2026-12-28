@@ -10,11 +10,12 @@
 body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 main,header,footer{max-width:880px;margin:auto;padding:0 22px}
-header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace;flex-wrap:nowrap}
-.header-right{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0}
-.top-links{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}
-.top-links a{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--dim);text-decoration:none;padding:4px 5px;border-radius:3px;white-space:nowrap;transition:color .2s ease,background .2s ease}
-.top-links a:hover{color:var(--rose);background:#101b3888}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;font-family:ui-monospace,Consolas,monospace;flex-wrap:wrap}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.nav-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav-links a{font-size:13px;text-decoration:none;color:var(--dim);white-space:nowrap}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text)}
+.nav-links a[aria-current="page"]{border-bottom:1px solid var(--rose)}
 .lang-nav{display:flex;align-items:center;gap:2px}
 button{font:inherit;font-size:13px;background:none;color:var(--dim);border:1px solid transparent;padding:5px 9px;cursor:pointer;transition:color .2s ease,border-color .2s ease,background .2s ease}
 button[aria-pressed=true]{color:var(--text);border-color:var(--wine)}
@@ -326,10 +327,10 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
   <div class="header-right">
     <nav class="nav-links" aria-label="Sections">
       <a href="music.html">Music</a>
-      <a href="memories.html">Memories</a>
-      <a href="guestbook.html">Guestbook</a>
-      <a href="friends.html">Friends</a>
-      <a href="works.html">Our Works</a>
+      <a href="memories.html"><span data-t="navMemories">Memories</span></a>
+      <a href="guestbook.html"><span data-t="navGuestbook">Guestbook</span></a>
+      <a href="friends.html"><span data-t="navFriends">Friends</span></a>
+      <a href="works.html"><span data-t="navWorks">Works</span></a>
     </nav>
     <span data-auth-slot></span>
     <nav class="lang-nav" aria-label="Language">
