@@ -1,5 +1,5 @@
 /* RETOYES typography — restore the restrained original hierarchy. */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Tiny5&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Tiny5&display=swap');
 
 @font-face {
   font-family: "Departure Mono";
@@ -9,16 +9,16 @@
   font-display: swap;
 }
 
-/* Comfortable reading text. */
+/* A squared, technical typeface across the whole site. */
 body {
-  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-family: "IBM Plex Mono", ui-monospace, monospace !important;
   font-size: 16px;
 }
 
-/* Keep the editorial serif headings that gave the site its original character. */
+/* Keep headings in the same family, with a little more weight. */
 h1, h2, h3, h4, h5, h6 {
-  font-family: Georgia, "Times New Roman", serif !important;
-  font-weight: 400;
+  font-family: "IBM Plex Mono", ui-monospace, monospace !important;
+  font-weight: 500;
 }
 
 /* Pixel font only as a small signature accent. */
@@ -28,12 +28,12 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: .025em;
 }
 
-/* Monospaced lettering for navigation and compact interface labels. */
-header, nav, button, input, textarea, select,
-.route-tag, .account-chip, .auth-user-btn, .auth-guest-btn,
-.user-btn, .wall-meta, .route-tag, .deck-tag, .cabinet-count,
-.archive-count, .char-count, .filter-label, .composer-hint {
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace !important;
+/* Keep every interface element in the same squared family. */
+body, body *:not(svg):not(path) {
+  font-family: "IBM Plex Mono", ui-monospace, monospace !important;
+}
+.brand-link {
+  font-family: "Tiny5", ui-monospace, monospace !important;
 }
 
 /* Shared navigation geometry; preserve each page's own background and identity. */
