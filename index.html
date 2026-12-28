@@ -318,20 +318,24 @@ footer{border-top:1px solid rgba(154,151,173,.12)}
   <link rel="stylesheet" href="typography.css?v=20261228-1">
 </head>
 <body>
-<header>
-  <span>retoyes://home</span>
+<header class="site-header">
+  <div class="brand-group">
+    <a class="brand-link" href="index.html">RETOYES</a>
+    <span class="route-tag">retoyes://home</span>
+  </div>
   <div class="header-right">
-    <nav class="top-links" aria-label="Pages">
-      <a href="guestbook.html"><span class="ico" aria-hidden="true">✎</span><span data-t="navGuestbook"></span></a>
-      <a href="memories.html"><span class="ico" aria-hidden="true">✦</span><span data-t="navMemories"></span></a>
-      <a href="friends.html"><span class="ico" aria-hidden="true">❖</span><span data-t="navFriends"></span></a>
-      <a href="works.html"><span class="ico" aria-hidden="true">◈</span><span data-t="navWorks"></span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="music.html">Music</a>
+      <a href="memories.html">Memories</a>
+      <a href="guestbook.html">Guestbook</a>
+      <a href="friends.html">Friends</a>
+      <a href="works.html">Our Works</a>
     </nav>
     <span data-auth-slot></span>
     <nav class="lang-nav" aria-label="Language">
-      <button data-l="ru">RU</button>
-      <button data-l="uk">UA</button>
-      <button data-l="en">EN</button>
+      <button type="button" data-l="ru">RU</button>
+      <button type="button" data-l="uk">UA</button>
+      <button type="button" data-l="en">EN</button>
     </nav>
   </div>
 </header>
