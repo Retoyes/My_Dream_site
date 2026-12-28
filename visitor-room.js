@@ -151,12 +151,19 @@ style.textContent += `
 const entry=document.createElement("button");entry.id="visitorRoomEntry";entry.type="button";entry.textContent="РАЗЛОМ";document.body.appendChild(entry);
 const travelRiftStyle=document.createElement("style");
 travelRiftStyle.textContent=`
-#visitorTravelRift{position:fixed;z-index:9997;width:54px;height:78px;padding:0;border:0;background:radial-gradient(ellipse at center,rgba(198,177,220,.22),rgba(120,105,165,.08) 35%,transparent 72%);cursor:pointer;transform:translate(-50%,-50%);filter:drop-shadow(0 0 13px #c6b1dc88);animation:visitorTravelRift 1.8s ease-in-out infinite}
-#visitorTravelRift:before{content:"";position:absolute;left:50%;top:50%;width:17px;height:57px;transform:translate(-50%,-50%) rotate(13deg);border:1px solid #c6b1dcbb;border-radius:50%;box-shadow:0 0 8px #c6b1dcaa,inset 0 0 9px #c6b1dc77;background:linear-gradient(90deg,transparent,#c6b1dc22,transparent)}
-#visitorTravelRift:after{content:"";position:absolute;left:50%;top:50%;width:3px;height:45px;transform:translate(-50%,-50%) rotate(-9deg);background:linear-gradient(transparent,#f0dfbdcc,transparent);filter:blur(2px)}
-#visitorTravelRift:hover{filter:drop-shadow(0 0 22px #d6b8e6)}
-@keyframes visitorTravelRift{0%,100%{opacity:.65;scale:.92 1}50%{opacity:1;scale:1.12 1.06}}
-@media(prefers-reduced-motion:reduce){#visitorTravelRift{animation:none}}
+#visitorTravelRift{position:fixed;z-index:9997;width:92px;height:72px;padding:0;border:0;background:transparent;cursor:pointer;transform:translate(-50%,-50%);filter:drop-shadow(0 0 12px #9b6d9b66);animation:none}
+#visitorTravelRift svg{display:block;width:100%;height:100%;overflow:visible}
+#visitorTravelRift .rift-core{transform-box:fill-box;transform-origin:center;animation:visitorRiftOpen 3.2s ease-in-out both}
+#visitorTravelRift .rift-seam{transform-box:fill-box;transform-origin:center;animation:visitorRiftSeam 3.2s ease-in-out both}
+#visitorTravelRift .rift-flash{transform-box:fill-box;transform-origin:center;animation:visitorRiftFlash 3.2s ease-out both}
+#visitorTravelRift .rift-mote{opacity:0;animation:visitorRiftMote 2.2s ease-out both}
+#visitorTravelRift .rift-mote:nth-child(2){animation-delay:.08s}
+#visitorTravelRift:hover{filter:drop-shadow(0 0 19px #c6a0c6aa)}
+@keyframes visitorRiftOpen{0%{opacity:0;transform:scale(.04,.12)}18%{opacity:1;transform:scale(1,.94)}35%,76%{opacity:.96;transform:scale(1,1)}100%{opacity:0;transform:scale(.08,.16)}}
+@keyframes visitorRiftSeam{0%,10%{opacity:0;transform:scaleY(.08)}22%,76%{opacity:.9;transform:scaleY(1)}100%{opacity:0;transform:scaleY(.08)}}
+@keyframes visitorRiftFlash{0%,16%,100%{opacity:0;transform:scale(.2,.4)}24%{opacity:.95;transform:scale(1.1,1)}38%,76%{opacity:0;transform:scale(.8,.8)}}
+@keyframes visitorRiftMote{0%,15%{opacity:0;transform:translate(0,0)}35%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@media(prefers-reduced-motion:reduce){#visitorTravelRift .rift-core{animation:none;opacity:.8;transform:none}#visitorTravelRift .rift-seam{animation:none;opacity:.8;transform:none}#visitorTravelRift .rift-flash,#visitorTravelRift .rift-mote{display:none}}
 `;
 document.head.appendChild(travelRiftStyle);
 let pendingTravelPage=null,travelRiftTimer=0;
@@ -169,6 +176,7 @@ function showTravelRift(targetPage){
   const rift=document.createElement("button");
   rift.id="visitorTravelRift";rift.type="button";
   rift.setAttribute("aria-label","Последовать за Незнакомцем или заглянуть в его комнату");
+  rift.innerHTML = '<svg viewBox="0 0 160 100" aria-hidden="true"><defs><radialGradient id="travelRiftAbyss" cx="50%" cy="50%" r="65%"><stop offset="0" stop-color="#08050d"/><stop offset=".58" stop-color="#24152e"/><stop offset=".86" stop-color="#6b4064"/><stop offset="1" stop-color="#a86d91" stop-opacity=".9"/></radialGradient><linearGradient id="travelRiftSeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3a4cf" stop-opacity="0"/><stop offset=".5" stop-color="#faf0fc"/><stop offset="1" stop-color="#c3a4cf" stop-opacity="0"/></linearGradient><radialGradient id="travelRiftGlow"><stop stop-color="#a86d91" stop-opacity=".42"/><stop offset="1" stop-color="#0d0e16" stop-opacity="0"/></radialGradient></defs><ellipse cx="118" cy="78.5" rx="18" ry="3" fill="url(#travelRiftGlow)"/><g transform="translate(118 52)"><path class="rift-core" d="M.4-26.2 5.6-18.8 3.4-14.6 10.8-9.2 7.2-4.1 12.6 1.6 6.4 7.4 9.8 14.2 4.1 20.2 .9 26-3.5 19.4-8.6 14.8-5.8 8.5-11.9 2.8-7.4-3.2-10.5-10.6-4.6-15.4-6.2-20.5Z" fill="url(#travelRiftAbyss)" stroke="#cfaed4" stroke-width="1.25" stroke-linejoin="miter"/><path d="M.1-15.5 3.6-8.2 1.1-3.8 5.2 2.4 2.2 9.8-.7 14.6-3.4 7.6-5.5 1.5-2.3-5.4-3.8-11.2Z" fill="#b77ba3" opacity=".28"/><polyline class="rift-seam" points=".4,-26.5 -2.2,-17.5 1.8,-9.5 -3.6,-1.5 2.4,6.5 -1.4,15.5 .9,26" fill="none" stroke="url(#travelRiftSeam)" stroke-width="1.35" stroke-linecap="round"/><polyline class="rift-flash" points=".2,-19 -2.5,-11.5 2.1,-4.2 -3.1,3.6 1.7,11.4 -.6,18.5" fill="none" stroke="#f7eaf9" stroke-width="2.1" stroke-linecap="round"/><circle class="rift-mote" cx="2" cy="-5" r="1" fill="#ebd2e8" style="--dx:12px;--dy:-14px"/><circle class="rift-mote" cx="-2" cy="-7" r=".9" fill="#cca9de" style="--dx:-12px;--dy:-15px"/><circle class="rift-mote" cx="2" cy="4" r=".9" fill="#deabd0" style="--dx:13px;--dy:10px"/><circle class="rift-mote" cx="-2" cy="7" r=".85" fill="#d7c4ed" style="--dx:-11px;--dy:14px"/></g></svg>';
   rift.title="Разлом ещё открыт";
   rift.style.left=(rect&&rect.width?rect.left+rect.width/2:innerWidth/2)+"px";
   rift.style.top=(rect&&rect.height?rect.top+rect.height/2:innerHeight/2)+"px";
@@ -182,7 +190,7 @@ function showTravelRift(targetPage){
     hideEntry();choice.hidden=false;
   });
   document.body.appendChild(rift);
-  travelRiftTimer=window.setTimeout(removeTravelRift,2000);
+  travelRiftTimer=window.setTimeout(removeTravelRift,3300);
 }
 window.addEventListener("retoyes:visitor-life-change",event=>{
   const detail=event.detail;
