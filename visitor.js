@@ -23,8 +23,8 @@
     "#retoyesVisitor.scene-listening .prop-cassette .prop-motion{animation:visitor-cassette-still 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}",
     "#retoyesVisitor.scene-inspecting .prop-magnifier .prop-motion{animation:visitor-magnifier-still 6.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}",
     "#retoyesVisitor.scene-reading #retoyesVisitor__toggle{animation:visitor-read-lean 7.8s ease-in-out infinite}",
-    "#retoyesVisitor.scene-decoding #retoyesVisitor__toggle{animation:visitor-code-hover 5.4s ease-in-out infinite}",
-    "#retoyesVisitor.scene-collecting #retoyesVisitor__toggle{animation:visitor-collect-hover 4.6s ease-in-out infinite}",
+    "#retoyesVisitor.scene-decoding #retoyesVisitor__toggle{animation:visitor-code-hover 8.5s ease-in-out infinite}",
+    "#retoyesVisitor.scene-collecting #retoyesVisitor__toggle{animation:visitor-collect-hover 8.5s ease-in-out infinite}",
     "#retoyesVisitor.scene-prop.prop-code,#retoyesVisitor .scene-prop.prop-jar{display:none}",
     "#retoyesVisitor.scene-decoding .prop-code,#retoyesVisitor.scene-collecting .prop-jar{display:block}",
     "#retoyesVisitor.scene-decoding .prop-code{transform-box:fill-box;transform-origin:center;animation:visitor-code-panel 5.2s ease-in-out infinite}",
@@ -65,8 +65,8 @@
     "@keyframes visitor-inspect-body{0%,100%{transform:translate(-1px,3px) scale(.96)}50%{transform:translate(3px,5px) scale(.965)}}",
     "@keyframes visitor-magnifier-still{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-.5px,.4px) rotate(.5deg)}}",
     "@keyframes visitor-mote-glow{0%,100%{transform:scale(.96);opacity:.78}50%{transform:scale(1.06);opacity:1}}",
-    "@keyframes visitor-code-hover{0%,100%{transform:translateY(0) rotate(-1deg)}45%{transform:translateY(-4px) rotate(1deg)}70%{transform:translateY(-2px) rotate(0)}}",
-    "@keyframes visitor-collect-hover{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-5px) rotate(-3deg)}68%{transform:translateY(-1px) rotate(2deg)}}",
+    "@keyframes visitor-code-hover{0%,100%{transform:translateY(0) rotate(-.4deg)}45%{transform:translateY(-2px) rotate(.5deg)}70%{transform:translateY(-1px) rotate(0)}}",
+    "@keyframes visitor-collect-hover{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-2px) rotate(-1deg)}68%{transform:translateY(-.5px) rotate(.7deg)}}",
     "@keyframes visitor-code-panel{0%,100%{opacity:.84;translate:0 0;rotate:0deg}32%{opacity:1;translate:-1px -2px;rotate:-1.2deg}68%{opacity:.92;translate:1px 1px;rotate:.8deg}}",
     "@keyframes visitor-code-focus{0%,100%{transform:translate(4px,3px)}38%,62%{transform:translate(5px,4px)}78%{transform:translate(3px,2px)}}",
     "@keyframes visitor-mote-focus{0%,100%{transform:translate(4px,4px)}35%{transform:translate(5px,3px)}68%{transform:translate(3px,5px)}}",
@@ -94,7 +94,7 @@
     "@keyframes visitor-sleep-look{0%,100%{transform:translate(0,0)}24%,58%{transform:translate(5px,-1px)}78%{transform:translate(1px,0)}}",
     "@keyframes visitor-sleep-shift{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-3px) rotate(-4deg)}70%{transform:translateY(1px) rotate(2deg)}}",
     "@keyframes visitor-sleep-eye{0%,70%,100%{transform:scaleY(.12)}82%{transform:scaleY(.2)}}",
-    "#retoyesVisitor.scene-floating #retoyesVisitor__toggle{animation:visitor-hover 4.8s ease-in-out infinite}",
+    "#retoyesVisitor.scene-floating #retoyesVisitor__toggle{animation:visitor-hover 9s ease-in-out infinite}",
     "#retoyesVisitor.scene-observing #retoyesVisitor__toggle{animation:visitor-observe-shift 8.2s ease-in-out infinite}",
     "#retoyesVisitor.scene-wandering #retoyesVisitor__toggle{animation:visitor-drift 7s ease-in-out infinite}",
     "#retoyesVisitor.place-left{left:clamp(10px,3vw,34px);right:auto}",
@@ -113,7 +113,7 @@
     "@keyframes visitor-rift-out{0%{opacity:0;transform:translate(-50%,-50%) scale(.2,1.8) rotate(18deg);filter:blur(3px)}24%{opacity:1;transform:translate(-50%,-50%) scale(1.08,1.3) rotate(-7deg);filter:blur(0)}72%{opacity:1;transform:translate(-50%,-50%) scale(1,1.08) rotate(2deg);filter:blur(.2px)}100%{opacity:0;transform:translate(-50%,-50%) scale(.22,1.35) rotate(10deg);filter:blur(2px)}}",
     "@keyframes visitor-portal-out{0%{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}55%{opacity:.8;transform:scale(.78,.92) rotate(-5deg);filter:blur(1px)}100%{opacity:0;transform:scale(.08,.7) rotate(12deg);filter:blur(5px)}}",
     "@keyframes visitor-portal-in{0%{opacity:0;transform:scale(.08,.7) rotate(-12deg);filter:blur(5px)}55%{opacity:.85;transform:scale(.82,.94) rotate(5deg);filter:blur(1px)}100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}}",
-    "@keyframes visitor-hover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(2deg)}}",
+    "@keyframes visitor-hover{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-3px) rotate(.6deg)}}",
     "@keyframes visitor-drift{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(7px,-8px) rotate(4deg)}70%{transform:translate(-5px,-3px) rotate(-3deg)}}",
     "#retoyesVisitor *{box-sizing:border-box}",
     "#retoyesVisitor__toggle{display:block;width:106px;height:114px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 9px 20px rgba(0,0,0,.62));transition:transform .3s ease,filter .3s ease}",
@@ -1257,6 +1257,7 @@
         root.style.transition="none";
         root.style.left=Math.round(x)+"px";root.style.top=Math.round(y)+"px";
         window.requestAnimationFrame(()=>{
+          if(sequence!==movementSequence)return;
           root.style.transition="";
           root.classList.remove("is-portal-out");
           root.classList.add("is-portal-in");
